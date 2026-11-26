@@ -385,8 +385,9 @@ void main(){ vec3 p = position, n = normal; float a = atan(p.x, p.y);
  float back = clamp(-p.z, 0., 1.);
  p += n * (.04 + .1 * f1 * f2 + .22 * back * f1 * uS); p.z -= back * back * uS * 1.7 * (.65 + .35 * f2);
  vK = back; vec4 mv = modelViewMatrix * vec4(p, 1.); vN = normalize(normalMatrix * n); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`;
+// max(): pow of a negative base is NaN on Metal GPUs (SwiftShader returns 0), and bloom smears NaN pixels into black blocks
 const AURA_FS = `uniform vec3 uC; uniform float uI, uP; varying vec3 vN, vV; varying float vK;
-void main(){ float f = pow(1. - abs(dot(vN, vV)), uP); gl_FragColor = vec4(uC * uI * f * (1. - .45 * vK), 1.); }`;
+void main(){ float f = pow(max(1. - abs(dot(normalize(vN), normalize(vV))), 0.), uP); gl_FragColor = vec4(uC * uI * f * (1. - .45 * vK), 1.); }`;
 const auraMats = [], ghosts = [], machs = [];
 let auraSparks = null;
 const MACH_T = [2.95, 5.0, 6.6, 11.2, 12.15];
