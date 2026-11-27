@@ -360,6 +360,22 @@ const BANNER = {w: 13, h: 13 * 328 / 2005 * 1.55, y: 9.25};
   for (const s of [-1, 1]) for (const ax of [0, 1]) { const m = Hm.clone().multiply(M(0, 0, tz)).multiply(M(0, 0, 0, ax * Math.PI / 2)); ubox('trim', m, s * (tw / 2 + .05), h + 7, 0, .5, 14, .5); }
   add('roof', new THREE.ConeGeometry(tw * .78, 6.5, 4, 1).rotateY(Math.PI / 4), Hm.clone().multiply(M(0, h + 14.45 + 3.25, tz)), '#43504a');
   ubox('iron', Hm, 0, h + 21.2, tz, .12, 2, .12);
+  for (const s of [-1, 1]) { // wall lanterns either side of the door
+    ubox('iron', Hm, s * 2.25, 3.3, D / 2 + .25, .06, .06, .5); ubox('iron', Hm, s * 2.25, 3.05, D / 2 + .48, .05, .5, .05);
+    add('lamp', new THREE.CylinderGeometry(.17, .13, .5, 6), Hm.clone().multiply(M(s * 2.25, 2.6, D / 2 + .48)));
+    add('iron', new THREE.ConeGeometry(.24, .2, 6), Hm.clone().multiply(M(s * 2.25, 2.95, D / 2 + .48))); }
+  for (const s of [-1, 1]) { // flag poles on the cornice, cloth in ink and lime
+    add('iron', new THREE.CylinderGeometry(.045, .06, 4.6, 8), Hm.clone().multiply(M(s * 11.2, h + 2.3, D / 2 - .2)));
+    add('trim', new THREE.SphereGeometry(.1, 10, 8), Hm.clone().multiply(M(s * 11.2, h + 4.65, D / 2 - .2)));
+    const fg = new THREE.PlaneGeometry(2.3, 1.4, 20, 6), fp = fg.attributes.position;
+    for (let i = 0; i < fp.count; i++) { const u = (fp.getX(i) + 1.15) / 2.3; fp.setZ(i, .22 * u * Math.sin(u * 5.5 + s)); fp.setY(i, fp.getY(i) - .25 * u * u); }
+    fg.computeVertexNormals(); fg.translate(1.15, 0, 0);
+    add('flag', fg, Hm.clone().multiply(M(s * 11.2, h + 3.8, D / 2 - .2, s < 0 ? Math.PI * .15 : Math.PI * .85)), s < 0 ? INK : LIME); }
+}
+// warm uplights washing the banner and facade (the hall stands against the low sun)
+for (const s of [-1, 1]) {
+  const sp = new THREE.SpotLight(C('#ffc683'), 170, 32, .55, .85, 2); sp.position.set(PX + s * 5.5, .35, HALL_Z + 5.5); sp.target.position.set(PX + s * 2.8, BANNER.y + .3, HALL_Z); scene.add(sp, sp.target);
+  const fx = new THREE.Mesh(new THREE.BoxGeometry(.5, .3, .4), MAT.iron); fx.position.set(PX + s * 5.5, .15, HALL_Z + 5.5); fx.lookAt(sp.target.position); scene.add(fx);
 }
 // clock face (canvas) and banner (official logo, dot painted over)
 const clockC = canvas(512, 512);
@@ -453,7 +469,7 @@ function tree(x, z, s = 1, potted = false) {
 }
 seed = 83;
 for (const side of [-1, 1]) for (let z = 40 + side * 3; z > Z_PLAZA + 4; z -= 11 + rnd() * 6) { if (z < 19 && z > -15) continue; const fr = frame(z), p = fr.p.clone().addScaledVector(fr.n, side * (STREET_HALF + 1.4)); tree(p.x, p.z, .9 + rnd() * .2, true); }
-for (const [dx, dz] of [[-14, -66], [14, -66], [-14, -91], [14, -91], [-19, -79], [19, -79]]) tree(PX + dx, dz, 1 + rnd() * .2);
+for (const [dx, dz] of [[-14, -66], [14, -66], [-14, -91], [14, -91], [-11.5, -79], [11.5, -79]]) tree(PX + dx, dz, 1 + rnd() * .2);
 // benches in the plaza
 for (const [dx, dz, ry] of [[-7, -73, Math.PI / 2], [7, -73, -Math.PI / 2], [-7, -87, Math.PI / 2], [7, -87, -Math.PI / 2]]) {
   const Hm = M(PX + dx, 0, dz, ry);
@@ -461,6 +477,33 @@ for (const [dx, dz, ry] of [[-7, -73, Math.PI / 2], [7, -73, -Math.PI / 2], [-7,
   for (let k = 0; k < 2; k++) box('wood', Hm, 0, .7 + k * .14, -.28, 1.8, .1, .04, '#8a6a4c', 0, -.2);
   for (const s of [-1, 1]) ubox('iron', Hm, s * .78, .3, 0, .06, .6, .5);
 }
+// plaza dressing: cafe terrace with striped umbrellas, flower beds round the trees, lamps, bollards
+seed = 191;
+T.umbrella = ctex(stripeTex('#f2ede1', '#2f5a3a', 8), true, false);
+MAT.umbrella = std({map: T.umbrella, roughness: .85, side: THREE.DoubleSide});
+function chair(Hm, x, z, ry) { const m = Hm.clone().multiply(M(x, 0, z, ry));
+  box('paint', m, 0, .46, 0, .42, .035, .4, '#1f2a26'); box('paint', m, 0, .72, -.19, .42, .38, .03, '#1f2a26', 0, -.08);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) ubox('iron', m, sx * .18, .23, sz * .17, .025, .46, .025); }
+for (const side of [-1, 1]) for (let z = Z_PLAZA - 5.5; z > HALL_Z + 6; z -= 4.4) {
+  const x = PX + side * (PLAZA_HW - 3.2), Hm = M(x, 0, z);
+  add('stone', new THREE.CylinderGeometry(.38, .38, .035, 28), Hm.clone().multiply(M(0, .75, 0)), '#ede9e1');
+  add('iron', new THREE.CylinderGeometry(.035, .035, .72, 8), Hm.clone().multiply(M(0, .38, 0))); add('iron', new THREE.CylinderGeometry(.22, .25, .04, 16), Hm.clone().multiply(M(0, .02, 0)));
+  const nc = 2 + Math.floor(rnd() * 2); for (let c = 0; c < nc; c++) { const a = c / nc * Math.PI * 2 + rnd(); chair(Hm, Math.sin(a) * .62, Math.cos(a) * .62, a + Math.PI); }
+  add('produce', new THREE.CylinderGeometry(.04, .035, .12, 10), Hm.clone().multiply(M(.1, .83, -.05)), '#f4f1ea'); // cup
+  if (side > 0 || rnd() < .5) { add('iron', new THREE.CylinderGeometry(.025, .025, 2.5, 8), Hm.clone().multiply(M(0, 1.25, 0)));
+    add('umbrella', new THREE.ConeGeometry(1.45, .45, 16, 1, true), Hm.clone().multiply(M(0, 2.45, 0, rnd())));
+    add('umbrella', new THREE.CylinderGeometry(1.45, 1.45, .14, 16, 1, true), Hm.clone().multiply(M(0, 2.16, 0))); }
+}
+function flowerBed(x, z, r) { const Hm = M(x, 0, z);
+  add('stone', new THREE.LatheGeometry([new THREE.Vector2(r, 0), new THREE.Vector2(r + .18, 0), new THREE.Vector2(r + .18, .4), new THREE.Vector2(r, .42)], 40), Hm, '#d6cdbf');
+  add('leaf', new THREE.CylinderGeometry(r, r, .3, 32), Hm.clone().multiply(M(0, .2, 0)), '#3d3226');
+  const n = Math.floor(r * r * 16); for (let i = 0; i < n; i++) { const a = rnd() * 6.28, rr = Math.sqrt(rnd()) * (r - .15), px = Math.cos(a) * rr, pz = Math.sin(a) * rr;
+    if (rr < .35) continue; add('leaf', blob(.13 + rnd() * .1, 1, .3, rnd() * 9), Hm.clone().multiply(M(px, .38 + rnd() * .1, pz)), pick(['#4f7a36', '#3d6430', '#6c9443', '#5b8a3c']));
+    if (rnd() < .65) add('produce', new THREE.SphereGeometry(.045 + rnd() * .03, 8, 6), Hm.clone().multiply(M(px + (rnd() - .5) * .12, .55 + rnd() * .1, pz + (rnd() - .5) * .12)), pick(['#f6f1e6', '#f6f1e6', LIME, '#f2d36a', '#f3c1ae', '#ffffff'])); } }
+for (const [dx, dz] of [[-14, -66], [14, -66], [-14, -91], [14, -91], [-11.5, -79], [11.5, -79]]) flowerBed(PX + dx, dz, 1.35);
+for (const [dx, dz] of [[-9, -64], [9, -64], [-9, -95], [9, -95]]) lamp(PX + dx, dz, 0);
+for (let i = -3; i <= 3; i++) { if (Math.abs(i) < 2) continue; const b = M(PX + i * 1.6, 0, Z_PLAZA - .4);
+  add('iron', new THREE.CylinderGeometry(.09, .11, .8, 12), b.clone().multiply(M(0, .4, 0))); add('iron', new THREE.SphereGeometry(.1, 12, 8), b.clone().multiply(M(0, .82, 0))); }
 // fountain
 {
   const Hm = M(PX, 0, FOUNT_Z);
@@ -513,9 +556,14 @@ async function buildSign() {
   const fields = new THREE.Mesh(new THREE.CircleGeometry(3000, 64).rotateX(-Math.PI / 2), std({color: '#6d7448', roughness: 1}));
   fields.position.y = -.02; fields.receiveShadow = true; scene.add(fields);
   // distant low hills, softened by the haze
-  seed = 121; const hm = std({color: '#59654a', roughness: 1});
-  for (let i = 0; i < 30; i++) { const a = rnd() * Math.PI * 2, r = 700 + rnd() * 700, h = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), hm);
-    h.scale.set(160 + rnd() * 220, 14 + rnd() * 26, 160 + rnd() * 220); h.position.set(Math.cos(a) * r, -2, -20 + Math.sin(a) * r); scene.add(h); }
+  seed = 121; const tl = [];
+  for (let i = 0; i < 900; i++) { const a = rnd() * Math.PI * 2, r = 85 + Math.pow(rnd(), .7) * 230, x = Math.cos(a) * r, z = -20 + Math.sin(a) * r;
+    if (Math.abs(x) < 42 && z > -118 && z < 78) continue;
+    const g = blob(1, 1, .18, rnd() * 9), sc = 3 + rnd() * 4; g.scale(sc, sc * (1 + rnd() * .5), sc); g.translate(x, sc * .8, z);
+    const col = C(pick(['#3f5a33', '#4b6a3a', '#56743f', '#3a5230'])), n = g.attributes.position.count, ca = new Float32Array(n * 3);
+    for (let k = 0; k < n; k++) { ca[k * 3] = col.r; ca[k * 3 + 1] = col.g; ca[k * 3 + 2] = col.b; }
+    g.setAttribute('color', new THREE.BufferAttribute(ca, 3)); tl.push(g.index ? g.toNonIndexed() : g); }
+  const treeLine = new THREE.Mesh(mergeGeometries(tl), std({vertexColors: true, roughness: .9})); treeLine.castShadow = treeLine.receiveShadow = true; scene.add(treeLine);
   const cg = new THREE.SphereGeometry(1, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2);
   const items = [];
   seed = 131;
@@ -684,8 +732,8 @@ function shot(t) {
   }
   // E: the town hall, the dot lands as the logo's dot
   const d = BANNER_DOT || V(PX, 8, HALL_Z), k = ease(seg(t, 16.3, 20));
-  const pos = V(PX + lerp(-4, 0, k), lerp(5.2, 7.6, k), HALL_Z + lerp(36, 29, k));
-  return {pos, look: V(PX, lerp(10.5, 8.9, k), HALL_Z), fov: 34, focus: d, ap: .02, sh: 30};
+  const pos = V(PX + lerp(-5, -1.2, k), lerp(2.6, 4.2, k), HALL_Z + lerp(33, 26.5, k));
+  return {pos, look: V(PX - .6, lerp(12.2, 10.2, k), HALL_Z), fov: 38, focus: d, ap: .02, sh: 34};
 }
 
 function update(t) {
@@ -737,6 +785,15 @@ const post = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, rtOp
 const src = new ShaderPass({uniforms: {tSrc: {value: null}}, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
   fragmentShader: 'uniform sampler2D tSrc; varying vec2 vUv; void main(){ gl_FragColor = texture2D(tSrc, vUv); }'}, 'none');
 src.uniforms.tSrc.value = accRT.texture; post.addPass(src);
+const shafts = new ShaderPass({uniforms: {tDiffuse: {value: null}, sunUv: {value: new THREE.Vector2(.5, .5)}, strength: {value: 0}, aspect: {value: ASPECT}},
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 sunUv; uniform float strength, aspect; varying vec2 vUv;
+    void main(){ vec3 base = texture2D(tDiffuse, vUv).rgb; vec2 d = sunUv - vUv; vec2 st = d / 72.; vec2 uv = vUv; float decay = 1.; vec3 acc = vec3(0.);
+      for (int i = 0; i < 72; i++) { uv += st; vec3 c = texture2D(tDiffuse, clamp(uv, .001, .999)).rgb; float l = dot(c, vec3(.2126, .7152, .0722));
+        acc += c / max(l, 1e-4) * clamp(l - 2.2, 0., 6.) * decay; decay *= .975; }
+      float fall = exp(-1.6 * length(d * vec2(aspect, 1.)));
+      gl_FragColor = vec4(base + acc / 72. * strength * fall * vec3(1., .82, .58), 1.); }`});
+post.addPass(shafts);
 post.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), .22, .7, 3.0));
 post.addPass(new OutputPass());
 const grade = new ShaderPass({uniforms: {tDiffuse: {value: null}, seed: {value: 0}, aspect: {value: ASPECT}},
@@ -789,6 +846,8 @@ function renderFrame(t, spp = SPP) {
   }
   renderer.setRenderTarget(null);
   grade.uniforms.seed.value = (frameNo++ % 97) * 1.37 + t;
+  { const sp = camera.position.clone().addScaledVector(SUN_DIR, 4000).project(camera), fwd = V(0, 0, -1).applyQuaternion(camera.quaternion);
+    shafts.uniforms.sunUv.value.set(sp.x * .5 + .5, sp.y * .5 + .5); shafts.uniforms.strength.value = 1.1 * sm((fwd.dot(SUN_DIR) - .15) / .55); }
   post.render();
 }
 
