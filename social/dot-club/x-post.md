@@ -4,11 +4,7 @@ File: out/hotcoin-dot-club.mp4 (15.4 s, 4:5) with the meme's own track (cut from
 local only, not in git because the repo is public; X may mute or claim it). Rebuild: make-music-meme.py, then render + mux.
 
 ## X
-Everyone came for the coins. They stayed for the dot. 🟢
-
-$BTC $ETH $SOL $XRP $DOGE
-
-hotcoin.com
+Dot understood the Friday assignment. 🟢
 
 ## Instagram
 Club night, deadpan edition. 🟢
