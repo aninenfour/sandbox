@@ -7,7 +7,7 @@ import numpy as np, soundfile as sf, pyloudnorm as pyln, os
 from scipy import signal
 
 SR = 48000
-BPM = 133.0
+BPM = 132.02  # matched to the meme track (measured)
 BEAT = 60 / BPM; BAR = 4 * BEAT; STEP = BEAT / 4
 T_GREEN, T_CARD = 7 * BAR, 8 * BAR
 DUR = 9 * BAR + .8

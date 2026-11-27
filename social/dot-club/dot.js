@@ -62,7 +62,7 @@ export function createDot(THREE, opt = {}) {
     const bm = phys({color: '#3F7A2A', roughness: .3, clearcoat: 1, clearcoatRoughness: .12, emissive: '#1d3a12', emissiveIntensity: .3});
     const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, .062, 16, false), bm); tube.castShadow = true; brow.add(tube);
     for (const q of [pts[0], pts[24]]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.062, 16, 12), bm); e.position.copy(q); brow.add(e); }
-    if (opt.loop !== false) { const lp = new THREE.Mesh(new THREE.TorusGeometry(.22, .05, 16, 48, Math.PI), bm); lp.position.y = .95; lp.castShadow = true; body.add(lp); }
+    if (opt.loop !== false) { const lp = new THREE.Mesh(new THREE.TorusGeometry(.22, .05, 16, 48, Math.PI), phys({color: '#3F7A2A', roughness: .55, clearcoat: .2, clearcoatRoughness: .5})); lp.position.y = .95; lp.castShadow = true; body.add(lp); }
   }
   const lidU = new THREE.Group(), lidL = new THREE.Group(); eye.add(lidU, lidL);
   {

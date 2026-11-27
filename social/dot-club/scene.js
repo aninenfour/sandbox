@@ -18,10 +18,10 @@ import {createDot} from './dot.js';
 const P = new URLSearchParams(location.search);
 const W = +P.get('w') || 1080, H = +P.get('h') || 1350, ASPECT = W / H;
 const SPP = +P.get('spp') || 32, FPS = +P.get('fps') || 30, SHUTTER = 0.5;
-const STYLE = P.get('style') || '', CROWD_EYES = P.get('crowdEyes') === '1', MOOD = +P.get('mood') || 1; // look switches for comparing edits
+const STYLE = P.get('style') ?? 'board', CROWD_EYES = P.get('crowdEyes') !== '0', MOOD = +(P.get('mood') ?? 2); // look D is the default; switches kept for comparisons
 
-// ---------- timing (133 BPM, video t = 0 is the first kick) ----------
-const BPM = 133, BEAT = 60 / BPM, BAR = 4 * BEAT;
+// ---------- timing (132.02 BPM, measured from the meme's track; video t = 0 is the first kick) ----------
+const BPM = +P.get('bpm') || 132.02, BEAT = 60 / BPM, BAR = 4 * BEAT;
 const T_MED = 2 * BAR, T_WIDE = 5 * BAR, T_GREEN = 7 * BAR, T_CARD = 8 * BAR, DUR = 9 * BAR + .8; // 3.61, 9.02, 12.63, 14.44, 17.04
 // ---------- helpers ----------
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -119,8 +119,23 @@ for (const [x, z, col] of [[-6, -9, LIME], [6, -9, '#cfe4ff'], [-3, -11, '#cfe4f
 // ---------- the hero dot ----------
 const DOT_R = .5;
 const dot = createDot(THREE, {style: STYLE}); dot.root.scale.setScalar(DOT_R); scene.add(dot.root);
+dot.feet.forEach((f) => { f.visible = false; }); // no legs: the dot sits on the floor like the logo dot
 
-// ---------- crowd of balls (backs and sides to camera, no faces: one hero per frame) ----------
+// ---------- crowd: crypto coin balls (brand colour, CoinGecko logo on the belly, sleepy eyes) ----------
+// Logos: social/dot-club/coins/ from fetch-coins.mjs (CoinGecko image field only). No exchange tokens, no green coins.
+const COIN_COLS = {bitcoin: '#F7931A', ethereum: '#627EEA', solana: '#7B3FE4', ripple: '#23292F', dogecoin: '#C2A633', cardano: '#0033AD', 'the-open-network': '#0098EA',
+  'avalanche-2': '#E84142', chainlink: '#2A5ADA', litecoin: '#A6A9AA', tron: '#EB0029', sui: '#4DA2FF', polkadot: '#E6007A', 'shiba-inu': '#F2A43A'};
+const COIN_IMG = {};
+{ let meta = null; try { meta = await (await fetch('/social/dot-club/coins/coins.json')).json(); } catch (e) { console.warn('coin logos missing: run node social/dot-club/fetch-coins.mjs'); }
+  if (meta) await Promise.all(Object.entries(meta.coins).map(async ([id, c]) => { COIN_IMG[id] = await loadImg('/social/dot-club/coins/' + c.file); })); }
+function coinTex(id) { // equirect ball texture: brand colour, logo centred on the front (u = .25) just below the equator
+  const c = canvas(1024, 512), g = c.getContext('2d'), col = COIN_COLS[id] || '#56606a';
+  g.fillStyle = col; g.fillRect(0, 0, 1024, 512);
+  const sh = g.createLinearGradient(0, 0, 0, 512); sh.addColorStop(0, 'rgba(255,255,255,.10)'); sh.addColorStop(.5, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(0,0,0,.18)'); g.fillStyle = sh; g.fillRect(0, 0, 1024, 512);
+  const img = COIN_IMG[id]; if (img) { const w = 205, h = 205; g.save(); g.translate(256, 292); g.scale(1, 1); g.drawImage(img, -w / 2, -h / 2, w, h); g.restore(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+const COIN_IDS = Object.keys(COIN_COLS).filter((k) => COIN_IMG[k]).length ? Object.keys(COIN_COLS).filter((k) => COIN_IMG[k]) : Object.keys(COIN_COLS);
+const coinTexCache = {}; const getCoinTex = (id) => coinTexCache[id] ||= coinTex(id);
 const CROWD_COLS = ['#1d2630', '#2a3542', '#c9d2d8', '#e8ecee', '#2f4a33', '#3f6b3a', '#56606a', '#11161b', '#9aa7b0'];
 const crowd = [];
 {
@@ -132,18 +147,18 @@ const crowd = [];
     const x = (rnd() - .5) * 17, z = 5.5 - rnd() * 15;
     if (Math.hypot(x, z) < 1.5 || (Math.abs(x) < 1.2 && z > 0 && z < 4.5) || (z > 4 && Math.abs(x + 1) < 1.7)) continue;
     if (crowd.some((c) => Math.hypot(c.x - x, c.z - z) < 1.05)) continue;
-    const r = .42 + rnd() * .2, col = pick(CROWD_COLS);
-    const mat = new THREE.MeshPhysicalMaterial({color: col, roughness: .45 + rnd() * .2, clearcoat: .25, clearcoatRoughness: .4, sheen: .3, sheenColor: C('#ffffff')});
+    const r = .42 + rnd() * .2, coinId = COIN_IDS[crowd.length % COIN_IDS.length], col = COIN_COLS[coinId];
+    const mat = new THREE.MeshPhysicalMaterial({map: getCoinTex(coinId), roughness: .3 + rnd() * .15, clearcoat: .7, clearcoatRoughness: .15, sheen: .25, sheenColor: C('#ffffff')});
+    const lidMat = new THREE.MeshPhysicalMaterial({color: col, roughness: .35, clearcoat: .7, clearcoatRoughness: .15});
     const g = new THREE.Group(), b = new THREE.Mesh(ballGeo, mat); b.scale.set(r, r * 1.03, r); b.position.y = r; b.castShadow = b.receiveShadow = true; g.add(b);
-    for (const s of [-1, 1]) { const f = new THREE.Mesh(footGeo, new THREE.MeshPhysicalMaterial({color: new THREE.Color(col).multiplyScalar(.7), roughness: .5})); f.scale.set(r * .27, r * .17, r * .38); f.position.set(s * r * .38, r * .07, r * .1); f.castShadow = true; g.add(f); }
     g.position.set(x, 0, z); g.rotation.y = Math.PI + (rnd() - .5) * 1.2; scene.add(g);
-    if (CROWD_EYES && rnd() < .82) { // two sleepy eyes, facing roughly toward the camera
+    if (CROWD_EYES) { // two sleepy eyes, facing roughly toward the camera
       g.rotation.y = Math.atan2(-x, 7 - z) + (rnd() - .5) * .9;
       const lx = (rnd() - .5) * .5, ly = (rnd() - .5) * .3;
-      for (const sd of [-1, 1]) { const d = V(sd * .3, .2, .93).normalize();
+      for (const sd of [-1, 1]) { const d = V(sd * .3, .34, .9).normalize();
         const e = new THREE.Mesh(eyeGeo, scleraMat); e.scale.setScalar(.2); e.position.copy(d).multiplyScalar(.93); b.add(e);
         const pu = new THREE.Mesh(eyeGeo, pupilMat); pu.scale.setScalar(.1); pu.position.copy(d.clone().add(V(lx, ly, 0)).normalize().multiplyScalar(.93 + .12)).add(d.clone().multiplyScalar(0)); b.add(pu);
-        const lid = new THREE.Mesh(lidGeo, mat); lid.scale.setScalar(.215); lid.position.copy(e.position); lid.lookAt(e.position.clone().add(V(0, 1, 0))); lid.rotation.x += .55 + rnd() * .35; b.add(lid); }
+        const lid = new THREE.Mesh(lidGeo, lidMat); lid.scale.setScalar(.215); lid.position.copy(e.position); lid.lookAt(e.position.clone().add(V(0, 1, 0))); lid.rotation.x += .55 + rnd() * .35; b.add(lid); }
     }
     const hands = rnd() < .45 ? [-1, 1].map((s) => { const src = dot.gloves[s < 0 ? 0 : 1], ud = src.userData; src.userData = {}; const h = src.clone(); src.userData = ud; h.scale.setScalar(r * .75); scene.add(h); return h; }) : null;
     crowd.push({g, b, r, x, z, ph: rnd() * Math.PI * 2, amp: .6 + rnd() * .6, hands, lag: rnd() * .25});

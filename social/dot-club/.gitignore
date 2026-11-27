@@ -4,3 +4,7 @@ out/music*.wav
 out/*.log
 out/contact-sheet*.jpg
 out/*-preview.mp4
+coins/
+out/music-ref.wav
+out/*meme-audio*.mp4
+out/look-compare.jpg
