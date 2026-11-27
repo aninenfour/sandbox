@@ -1,8 +1,7 @@
 # Hotcoin Dot Club: post copy
 
-Files: out/hotcoin-dot-club.mp4 (original score, safe to post anywhere).
-out/hotcoin-dot-club-meme-audio.mp4 uses the meme's own track (local only, not in git; copyright risk, see CLAUDE.md).
-For TikTok / Reels, the cleanest way to use the meme sound is the platform's own sound library on the original-score file.
+File: out/hotcoin-dot-club.mp4 (15.4 s, 4:5) with the meme's own track (cut from the reference video at the user's request;
+local only, not in git because the repo is public; X may mute or claim it). Rebuild: make-music-meme.py, then render + mux.
 
 ## X
 Everyone came for the coins. They stayed for the dot. 🟢

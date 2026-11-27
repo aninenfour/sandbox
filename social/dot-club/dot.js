@@ -11,7 +11,7 @@ export function createDot(THREE, opt = {}) {
   // large black pupil with two catchlights and a thin green ring, dark green brow bar, optional loop on top. Glossy toy finish.
   const BOARD = opt.style === 'board';
   const ED = BOARD ? V(0, .06, 1).normalize() : V(0, .14, 1).normalize();
-  const bodyMat = BOARD ? phys({color: opt.color || '#7EC25A', roughness: .3, clearcoat: 1, clearcoatRoughness: .1, sheen: .35, sheenColor: C('#e8ffc8'), sheenRoughness: .4})
+  const bodyMat = BOARD ? phys({color: opt.color || '#7EC25A', roughness: .34, clearcoat: 1, clearcoatRoughness: .2, sheen: .35, sheenColor: C('#e8ffc8'), sheenRoughness: .4})
     : phys({color: opt.color || '#7EC25A', roughness: .46, clearcoat: .3, clearcoatRoughness: .32, sheen: .55, sheenColor: C('#e2ffb8'), sheenRoughness: .42});
   {
     const g = new THREE.SphereGeometry(1, 160, 120), p = g.attributes.position, n = V(), gs = (x) => Math.exp(-x * x);
@@ -51,8 +51,8 @@ export function createDot(THREE, opt = {}) {
     irisG.add(new THREE.Mesh(cap, phys({map: t, roughness: .25, clearcoat: 1, clearcoatRoughness: .02})));
     if (BOARD) { // painted-style catchlights that ride with the pupil, like the 2D character
       const cm = new THREE.MeshBasicMaterial({color: new THREE.Color('#ffffff').multiplyScalar(1.6)});
-      for (const [ex, ey, r] of [[.17, .2, .085], [-.16, -.17, .04]]) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), cm); m.scale.z = .3;
-        const d = V(ex, ey, 1).normalize().multiplyScalar(ER + .012); m.position.copy(d); m.lookAt(d.clone().multiplyScalar(2)); irisG.add(m); }
+      for (const [ex, ey, r] of [[.17, .2, .085], [-.16, -.17, .04]]) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), cm); m.scale.z = .12;
+        const d = V(ex, ey, 1).normalize().multiplyScalar(ER + .006); /* stays under the shut lid */ m.position.copy(d); m.lookAt(d.clone().multiplyScalar(2)); irisG.add(m); }
     }
   }
   // brow bar (board style): a rounded dark green stroke lying on the surface above the eye; raise/tilt for moods

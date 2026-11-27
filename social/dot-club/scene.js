@@ -22,7 +22,8 @@ const STYLE = P.get('style') ?? 'board', CROWD_EYES = P.get('crowdEyes') !== '0'
 
 // ---------- timing (132.02 BPM, measured from the meme's track; video t = 0 is the first kick) ----------
 const BPM = +P.get('bpm') || 132.02, BEAT = 60 / BPM, BAR = 4 * BEAT;
-const T_MED = 2 * BAR, T_WIDE = 5 * BAR, T_GREEN = 7 * BAR, T_CARD = 8 * BAR, DUR = 9 * BAR + .8; // 3.61, 9.02, 12.63, 14.44, 17.04
+const T0 = .326; // first kick of the meme track (measured), so the beat grid matches the music exactly
+const T_MED = T0 + 7 * BEAT, T_WIDE = T0 + 16 * BEAT, T_GREEN = T0 + 24 * BEAT, T_CARD = T0 + 28 * BEAT, DUR = T_CARD + 2.4; // 3.51 hands, 7.6, 11.23 green, 13.05 logo, 15.45 end
 // ---------- helpers ----------
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const seg = (t, a, b) => cl((t - a) / (b - a));
@@ -145,25 +146,32 @@ const crowd = [];
   const scleraMat = new THREE.MeshPhysicalMaterial({color: '#eef0ec', roughness: .25, clearcoat: 1}), pupilMat = new THREE.MeshPhysicalMaterial({color: '#07090a', roughness: .15, clearcoat: 1});
   for (let i = 0; i < 90; i++) {
     const x = (rnd() - .5) * 17, z = 5.5 - rnd() * 15;
-    if (Math.hypot(x, z) < 1.5 || (Math.abs(x) < 1.2 && z > 0 && z < 4.5) || (z > 4 && Math.abs(x + 1) < 1.7)) continue;
+    if (Math.hypot(x, z) < 1.5 || (z > 1.1 && Math.abs(x - .12 * z) < 1.25)) continue; // camera lane
     if (crowd.some((c) => Math.hypot(c.x - x, c.z - z) < 1.05)) continue;
     const r = .42 + rnd() * .2, coinId = COIN_IDS[crowd.length % COIN_IDS.length], col = COIN_COLS[coinId];
-    const mat = new THREE.MeshPhysicalMaterial({map: getCoinTex(coinId), roughness: .3 + rnd() * .15, clearcoat: .7, clearcoatRoughness: .15, sheen: .25, sheenColor: C('#ffffff')});
+    const mat = new THREE.MeshPhysicalMaterial({map: getCoinTex(coinId), roughness: .45 + rnd() * .1, clearcoat: .35, clearcoatRoughness: .35, sheen: .25, sheenColor: C('#ffffff')}); // satin: no glitter when out of focus
     const lidMat = new THREE.MeshPhysicalMaterial({color: col, roughness: .35, clearcoat: .7, clearcoatRoughness: .15});
     const g = new THREE.Group(), b = new THREE.Mesh(ballGeo, mat); b.scale.set(r, r * 1.03, r); b.position.y = r; b.castShadow = b.receiveShadow = true; g.add(b);
     g.position.set(x, 0, z); g.rotation.y = Math.PI + (rnd() - .5) * 1.2; scene.add(g);
-    if (CROWD_EYES) { // two sleepy eyes, facing roughly toward the camera
-      g.rotation.y = Math.atan2(-x, 7 - z) + (rnd() - .5) * .9;
-      const lx = (rnd() - .5) * .5, ly = (rnd() - .5) * .3;
+    const eyes = [];
+    const yawCam = Math.atan2(-x, 7 - z) + (rnd() - .5) * .7, yawDot = Math.atan2(-x, -z);
+    if (CROWD_EYES) { // two eyes; sleepy while dancing, then wide / wtf / side-eye at the dot
+      g.rotation.y = yawCam;
       for (const sd of [-1, 1]) { const d = V(sd * .3, .34, .9).normalize();
         const e = new THREE.Mesh(eyeGeo, scleraMat); e.scale.setScalar(.2); e.position.copy(d).multiplyScalar(.93); b.add(e);
-        const pu = new THREE.Mesh(eyeGeo, pupilMat); pu.scale.setScalar(.1); pu.position.copy(d.clone().add(V(lx, ly, 0)).normalize().multiplyScalar(.93 + .12)).add(d.clone().multiplyScalar(0)); b.add(pu);
-        const lid = new THREE.Mesh(lidGeo, lidMat); lid.scale.setScalar(.215); lid.position.copy(e.position); lid.lookAt(e.position.clone().add(V(0, 1, 0))); lid.rotation.x += .55 + rnd() * .35; b.add(lid); }
+        const pu = new THREE.Mesh(eyeGeo, pupilMat); pu.scale.setScalar(.1); b.add(pu);
+        const lid = new THREE.Mesh(lidGeo, lidMat); lid.scale.setScalar(.215); lid.position.copy(e.position); lid.lookAt(e.position.clone().add(V(0, 1, 0))); b.add(lid);
+        eyes.push({e, pu, lid, d, q0: lid.quaternion.clone(), sleepy: .55 + rnd() * .35}); }
     }
     const hands = rnd() < .45 ? [-1, 1].map((s) => { const src = dot.gloves[s < 0 ? 0 : 1], ud = src.userData; src.userData = {}; const h = src.clone(); src.userData = ud; h.scale.setScalar(r * .75); scene.add(h); return h; }) : null;
-    crowd.push({g, b, r, x, z, ph: rnd() * Math.PI * 2, amp: .6 + rnd() * .6, hands, lag: rnd() * .25});
+    // reaction: dancers keep grooving with hands up; the rest turn to stare at the dot (double-take, staggered)
+    const react = hands ? 'dance' : (z > 1.6 ? 'side' : pick(['wow', 'wow', 'wtf']));
+    crowd.push({g, b, r, x, z, ph: rnd() * Math.PI * 2, amp: .6 + rnd() * .6, hands, lag: rnd() * .25, eyes, yawCam, yawDot, react, tTurn: 4.6 + rnd() * 3.2, wtfSide: rnd() < .5 ? 0 : 1});
   }
 }
+
+const fgBalls = [0, 1, 2].map((i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.MeshStandardMaterial({color: ['#1a2a33', '#14202a', '#22323d'][i], roughness: .75}));
+  m.scale.setScalar(.42); m.castShadow = false; scene.add(m); return {m, t0: [4.9, 7.4, 9.4][i], dur: [1.6, 1.5, 1.8][i], dir: [1, -1, 1][i], h: [-.78, -.85, -.8][i]}; });
 
 // ---------- end card overlay (2D, exact official logo) ----------
 const ov = canvas(W, H); ov.style.cssText = 'position:absolute;left:0;top:0'; document.body.appendChild(ov);
@@ -187,100 +195,139 @@ function drawCard(t) {
   og.globalAlpha = 1;
 }
 
-// ---------- choreography ----------
-const B = (t) => t / BEAT;
+// ---------- choreography: a slow unveil, then the whole body feels every beat ----------
+const B = (t) => (t - T0) / BEAT;
+const fr = (x) => x - Math.floor(x);
 function dance(t) {
-  const b = B(t), f = b - Math.floor(b), onB = .5 + .5 * Math.cos(2 * Math.PI * b); // 1 on the beat, 0 on the off-beat
+  const b = B(t), f = fr(b), onB = .5 + .5 * Math.cos(2 * Math.PI * b);
+  const kick = t > T0 - .02 ? Math.exp(-f * 5.5) : 0;                         // hit on each kick, decays through the beat
+  const rock = Math.sign(Math.cos(Math.PI * b)) * Math.pow(Math.abs(Math.cos(Math.PI * b)), .55); // lean arrives on the beat, alternating sides
+  const feel = .35 * sm(seg(t, 0, 2.4)) + .65 * sm(seg(t, T_MED - .8, T_MED + 1.6)); // head-nods first, whole body once the hands are up
+  const big = 1 + .35 * sm(seg(t, T_WIDE - 1, T_WIDE + 1));
   const s = {};
-  const groove = sm(seg(t, .1, .6));
-  s.dip = -.06 * onB * groove;                       // knees on the beat
-  s.sq = 1 - .075 * Math.exp(-f * 7) * groove - .05 * onB * groove;       // squash on each kick
-  s.nod = .13 * onB * groove;                          // head nod forward
-  s.sway = .12 * Math.sin(Math.PI * b) * groove;     // side to side every two beats
-  s.yaw = .18 * Math.sin(Math.PI * b / 2) * groove + (t > T_WIDE ? .1 * Math.sin(Math.PI * b / 4) : 0);
-  s.shift = .07 * Math.sin(Math.PI * b) * groove;
-  // eye: deadpan half lids, slow drift, a lazy blink on some bar starts, wide open when the green hits
-  const blink = [2 * BAR + .2, 4 * BAR + .2, 6 * BAR + .2].reduce((a, x) => Math.max(a, Math.sin(Math.PI * seg(t, x, x + .28))), 0);
-  const wake = sm(seg(t, T_GREEN, T_GREEN + .25));
-  const shut = sm(seg(t, T_CARD - 1.5 * BEAT, T_CARD - .5 * BEAT));
-  s.eye = [lerp(.74, 1, wake) * (1 - blink) * (1 - shut), .35 * Math.sin(t * .7) * (1 - wake), -.05 + .1 * wake, lerp(.22, 0, wake) * (1 - shut)];
-  // gloves: pop up at bar 3, side-to-side wave (bars 3-4), alternating pumps (bar 5), big overhead crossing wave (bars 6-7)
-  const pop = back(seg(t, T_MED - .12, T_MED + .32));
+  s.sway = .2 * rock * feel * big;                       // roll side to side on every beat
+  s.shift = .07 * rock * feel * big;                     // weight shift with the roll
+  s.nod = (.17 * kick - .04) * feel + .03;               // nod forward on the kick
+  s.sq = 1 - .085 * kick * feel;                         // squash on the kick
+  s.yaw = (.12 * Math.sin(Math.PI * b / 2) + .05 * noise(t, 3)) * feel;
+  s.roll = .05 * Math.sin(Math.PI * b / 2) * feel;
+  // eye: shut and vibing at first, opens to a deadpan half-lid as the hands come up, squeezes on kicks,
+  // one slow look at the camera, wide when the green hits, shut again before the logo
+  const open0 = lerp(.04, .6, sm(seg(t, 2.3, T_MED + .4)));
+  const squeeze = .12 * kick * sm(seg(t, T_MED, T_MED + 1));
+  const blink = Math.sin(Math.PI * seg(t, T0 + 19 * BEAT, T0 + 19 * BEAT + .3));
+  const wake = sm(seg(t, T_GREEN, T_GREEN + .25)), shut = sm(seg(t, T_CARD - 1.5 * BEAT, T_CARD - .5 * BEAT));
+  const glance = sm(seg(t, T0 + 13 * BEAT, T0 + 14 * BEAT)) * (1 - sm(seg(t, T0 + 17 * BEAT, T0 + 18 * BEAT)));
+  s.eye = [lerp(Math.max(0, open0 - squeeze) * (1 - blink), 1, wake) * (1 - shut), lerp(.25 * Math.sin(t * .45), 0, Math.max(glance, wake)), lerp(-.25, .05, Math.max(glance, wake)), lerp(.25, 0, wake) * (1 - shut)];
+  s.brow = [lerp(-.7 + .25 * kick * feel, 1.2, wake), .2 * rock * feel * (1 - wake)];
+  // gloves: float up into frame around 3.5 s (like the reference), then ride the groove; bigger overhead waves in the wide
+  const up = ease(seg(t, T_MED - .5, T_MED + 1.1));
   const exit = ease(seg(t, T_GREEN + 2 * BEAT, T_GREEN + 3.5 * BEAT));
-  const hand = [];
-  for (const i of [0, 1]) {
-    const sd = i ? 1 : -1;
-    let x = sd * 1.15, y = 2.2, z = .35, rz = sd * -.25, rx = -.1, curl = .15;
-    if (t < 4 * BAR) { const w = Math.sin(Math.PI * b); x += .45 * w; rz += -.55 * w; y += .1 * onB; }
-    else if (t < T_WIDE) { const up = Math.sin(Math.PI * b + (i ? Math.PI : 0)); y += .35 * up; x += sd * .1 * up; rz += sd * .2 * up; curl = .25 - .2 * up; }
-    else { const w = Math.sin(Math.PI * b / 2); x = sd * 1.05 + .9 * w; y = 2.55 + .15 * onB; rz = -.7 * w + sd * -.1; }
+  s.hand = [0, 1].map((i) => {
+    const sd = i ? 1 : -1, wB = big - 1;
+    let x = sd * (1.12 - .1 * wB) + (.28 + .5 * wB) * rock, y = 2.15 + .3 * wB + .12 * onB, z = .35;
+    let rz = sd * -.2 - (.35 + .3 * wB) * rock, rx = -.12 + .1 * kick, curl = .22 + .12 * Math.sin(Math.PI * b + i);
     if (t > T_GREEN) { const k = sm(seg(t, T_GREEN, T_GREEN + BEAT)); y += .25 * k; x += sd * .35 * k; rz = lerp(rz, sd * -.5, k); curl = lerp(curl, 0, k); }
     y += 2.5 * exit; x += sd * 1.5 * exit;
-    hand.push({pos: V(x, y - 2.6 * (1 - pop), z), rot: new THREE.Euler(rx, 0, rz), curl, scale: cl(pop * 1.15, 0, 1)});
-  }
-  s.hand = hand;
+    return {pos: V(x, y - 2.4 * (1 - up), z), rot: new THREE.Euler(rx, 0, rz), curl, scale: cl(up * 1.6, 0, 1)};
+  });
   return s;
 }
+const _dotW = V(), _q = new THREE.Quaternion(), _X = V(1, 0, 0);
 function applyDance(t) {
   const s = dance(t);
-  dot.root.position.set(s.shift, 0, 0); // the dip is carried by the squash, never below the floor
+  dot.root.position.set(s.shift, 0, 0);
   dot.yaw.rotation.set(0, s.yaw, 0);
-  dot.body.rotation.set(s.nod, 0, s.sway); dot.body.scale.set(1 / Math.sqrt(s.sq), s.sq, 1 / Math.sqrt(s.sq)); dot.body.position.y = 1 * s.sq;
+  dot.body.rotation.set(s.nod + s.roll, 0, s.sway); dot.body.scale.set(1 / Math.sqrt(s.sq), s.sq, 1 / Math.sqrt(s.sq)); dot.body.position.y = 1 * s.sq;
   dot.setEye(...s.eye);
-  if (dot.setBrow) dot.setBrow(lerp(-.6, 1.2, sm(seg(t, T_GREEN, T_GREEN + .25))) + .15 * Math.sin(Math.PI * B(t) / 2), .25 * (1 - sm(seg(t, T_GREEN, T_GREEN + .25))));
-  dot.feet.forEach((f, i) => { const ph = Math.PI * B(t) + i * Math.PI; f.position.y = -.93 + .06 * Math.max(0, Math.sin(ph)); f.rotation.z = (i ? -1 : 1) * .15 * Math.max(0, Math.sin(ph)); });
+  if (dot.setBrow) dot.setBrow(...s.brow);
   s.hand.forEach((h, i) => dot.setGlove(i, h.pos, h.rot, h.curl, h.scale));
-  // crowd: same groove, each with its own phase lag and energy; hands up from the medium shot on, all up in the wide
+  _dotW.set(s.shift, .5, 0);
+  // crowd: dancers groove with hands up; the others do a double-take and stare at the dot
   crowd.forEach((c) => {
     const bb = B(t - c.lag * BEAT), onb = .5 + .5 * Math.cos(2 * Math.PI * bb);
-    c.b.position.y = c.r * (1 - .05 * onb * c.amp); c.b.scale.set(c.r * (1 + .03 * onb * c.amp), c.r * 1.03 * (1 - .05 * onb * c.amp), c.r);
-    c.g.rotation.z = .1 * c.amp * Math.sin(Math.PI * bb + c.ph); c.g.position.y = 0;
-    if (c.hands) { const up = sm(seg(t, T_MED + c.lag, T_MED + .4 + c.lag)) * (t > T_WIDE - .2 ? 1 : .7);
+    const turn = c.react === 'dance' ? 0 : back(seg(t, c.tTurn, c.tTurn + .45)), stare = c.react === 'dance' ? 0 : sm(seg(t, c.tTurn - .1, c.tTurn + .2));
+    const amp = c.amp * (1 - .8 * stare);
+    c.b.position.y = c.r * (1 - .05 * onb * amp); c.b.scale.set(c.r * (1 + .03 * onb * amp), c.r * 1.03 * (1 - .05 * onb * amp), c.r);
+    const faceYaw = c.react === 'side' ? lerp(c.yawCam, c.yawDot, .25) : c.yawDot;
+    c.g.rotation.y = lerp(c.yawCam, faceYaw, turn);
+    c.g.rotation.z = .1 * amp * Math.sin(Math.PI * bb + c.ph) + (c.react === 'wtf' ? .16 * stare * (c.wtfSide ? 1 : -1) : 0);
+    c.g.position.y = 0; c.g.updateMatrixWorld(true);
+    const target = c.b.worldToLocal(_dotW.clone());
+    c.eyes.forEach((ey, j) => {
+      let dir = target.clone().sub(ey.e.position).normalize();
+      const ang = dir.angleTo(ey.d); if (ang > .75) dir = ey.d.clone().lerp(dir, .75 / ang).normalize();
+      const idle = ey.d.clone().add(V(.12 * Math.sin(t * .7 + c.ph), -.08, 0)).normalize();
+      const look = idle.clone().lerp(dir, stare).normalize();
+      ey.pu.position.copy(ey.e.position).addScaledVector(look, .115);
+      ey.pu.scale.setScalar(lerp(.1, c.react === 'wow' ? .085 : .095, stare));
+      let lidA = ey.sleepy - .25 * onb * (c.react === 'dance' ? 1 : 0);
+      const wide = c.react === 'wow' ? -.35 : c.react === 'wtf' ? (j === c.wtfSide ? -.35 : .95) : .7; // side-eye stays half-lidded
+      lidA = lerp(lidA, wide, stare);
+      ey.lid.quaternion.copy(ey.q0).multiply(_q.setFromAxisAngle(_X, lidA));
+    });
+    if (c.hands) { const up = sm(seg(t, T_MED + .3 + c.lag, T_MED + .9 + c.lag)) * (t > T_WIDE - .2 ? 1 : .75);
       c.hands.forEach((h, j) => { const sd = j ? 1 : -1, w = Math.sin(Math.PI * bb + c.ph);
         const local = V(sd * c.r * 1.25 + c.r * .4 * w, c.r * (1.7 + 1.0 * up) + c.r * .15 * onb, 0).applyAxisAngle(V(0, 1, 0), c.g.rotation.y);
         h.position.copy(c.g.position).add(local); h.rotation.set(0, c.g.rotation.y, sd * -.2 - .5 * w); h.scale.setScalar(c.r * .75 * cl(up * 1.3)); h.visible = up > .02; }); }
   });
-  // lights: beams sweep on the bar, everything turns green at T_GREEN, a white strobe on the first green beat
+  // club light: pulses on every kick, alternating a cooler and a greener flash (the reference's throbbing light)
+  const b = B(t), kick = t > T0 - .02 ? Math.exp(-fr(b) * 4) : 0, alt = Math.floor(b) % 2 === 0;
   const g = sm(seg(t, T_GREEN - .05, T_GREEN + .15));
   beams.forEach((bm, i) => {
-    const sw = Math.sin(t * .9 + bm.ph) * .45, tilt = .35 + .15 * Math.sin(t * .6 + bm.ph * 2);
-    const tgt = g > 0 ? V(lerp(bm.x * .9 + Math.sin(t * .9 + bm.ph) * 4, 0, g), 0, lerp(bm.z + 9 + Math.cos(t * .7 + bm.ph) * 3, 0, g)) : V(bm.x * .9 + Math.sin(t * .9 + bm.ph) * 4, 0, bm.z + 9 + Math.cos(t * .7 + bm.ph) * 3);
+    const tgt = V(bm.x * .9 + Math.sin(t * .9 + bm.ph) * 4, 0, bm.z + 9 + Math.cos(t * .7 + bm.ph) * 3).lerp(V(0, 0, 0), g);
     bm.sl.target.position.copy(tgt); bm.sl.target.updateMatrixWorld();
     const dir = tgt.clone().sub(bm.sl.position).normalize(); bm.cone.quaternion.setFromUnitVectors(V(0, -1, 0), dir);
-    const col = bm.col.clone().lerp(C(i % 2 ? GREEN : LIME), g); bm.sl.color.copy(col); bm.cone.material.uniforms.color.value.copy(col).multiplyScalar(lerp(.09, .12, g));
-    bm.sl.intensity = lerp(160, 120, g); void sw; void tilt;
+    const col = bm.col.clone().lerp(C(i % 2 ? GREEN : LIME), g); bm.sl.color.copy(col); bm.cone.material.uniforms.color.value.copy(col).multiplyScalar(lerp(.07 + .05 * kick, .12, g));
+    bm.sl.intensity = lerp(140 + 60 * kick, 120, g);
   });
   const strobe = t > T_GREEN ? Math.exp(-((t - T_GREEN) % BEAT) * 14) * (t < T_GREEN + 2 * BEAT ? .6 : .2) : 0;
-  topLights.forEach((l) => { l.color.set('#cfe4ff').lerp(C(LIME), g); l.intensity = 120 * (1 + 1.2 * strobe * g); });
-  tubeMat.color.set('#d8ecff').lerp(C(LIME), g).multiplyScalar(6 * (1 + strobe));
-  rim.color.set('#7fb6ff').lerp(C(GREEN), g); hemi.color.set('#2f5f8a').lerp(C('#3f7a2a'), g);
+  topLights.forEach((l) => { l.color.set('#cfe4ff').lerp(C(LIME), g); l.intensity = 120 * (.75 + .55 * kick) * (1 + 1.2 * strobe * g); });
+  key.color.set(alt ? '#cfe2ff' : '#d4ffd8').lerp(C(LIME), g); key.intensity = 30 * (.8 + .7 * kick);
+  tubeMat.color.set('#d8ecff').lerp(C(LIME), g).multiplyScalar(6 * (.8 + .35 * kick) * (1 + strobe));
+  rim.color.set(alt ? '#7fb6ff' : '#7fe0c0').lerp(C(GREEN), g); rim.intensity = 420 * (.8 + .4 * kick);
+  hemi.color.set('#2f5f8a').lerp(C('#3f7a2a'), g);
   greenFlood.intensity = 18 * g * (1 + .5 * strobe);
   scene.fog.color.copy(FOG_BLUE).lerp(FOG_GREEN, g); scene.background.copy(scene.fog.color);
 }
 
 // ---------- camera shots ----------
 function eyeWorld() { dot.root.updateMatrixWorld(true); return dot.eye.getWorldPosition(V()); }
+const camK = { // distance from the dot, orbit angle, height angle, look height, fov, aperture (continuous, no cuts)
+  d: mono([[0, 1.32], [2.2, 1.5], [3.6, 1.95], [5.2, 2.7], [7.2, 3.8], [9.2, 5.2], [T_GREEN, 6.4]]),
+  az: mono([[0, .06], [3.6, -.02], [5.2, -.16], [7.2, -.06], [9.2, .08], [T_GREEN, .13]]),
+  el: mono([[0, .02], [3.6, .07], [5.2, .1], [7.2, .12], [9.2, .14], [T_GREEN, .16]]),
+  ly: mono([[0, 0], [3.4, 0], [6.4, 1], [T_GREEN, 1]]),
+  fov: mono([[0, 30], [3.6, 33], [6, 36], [T_GREEN, 38]]),
+  ap: mono([[0, .01], [3, .02], [5.2, .045], [T_GREEN, .055]]),
+};
+function mono(keys) { const n = keys.length, xs = keys.map((k) => k[0]), ys = keys.map((k) => k[1]), d = [], m = new Array(n);
+  for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+  m[0] = d[0]; m[n - 1] = d[n - 2]; for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  return (t) => { if (t <= xs[0]) return ys[0]; if (t >= xs[n - 1]) return ys[n - 1]; let i = 0; while (t > xs[i + 1]) i++;
+    const h = xs[i + 1] - xs[i], s = (t - xs[i]) / h, s2 = s * s, s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * ys[i] + (s3 - 2 * s2 + s) * h * m[i] + (-2 * s3 + 3 * s2) * ys[i + 1] + (s3 - s2) * h * m[i + 1]; }; }
+function basePull(t) {
+  const c = V(0, .5, 0), d = camK.d(t), az = camK.az(t), el = camK.el(t);
+  const hwA = lerp(.018, .07, seg(t, 0, 8));
+  const hw = V(noise(t * .8, 1) * hwA, noise(t * .8, 9) * hwA * .7, noise(t * .6, 17) * hwA * .5);
+  const e = eyeWorld(), k = camK.ly(t);
+  const look = e.clone().add(V(0, .06, 0)).lerp(V(0, .88, -.3), k); // close-ups frame eye + brow
+  const pos = look.clone().add(V(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(d)).add(hw);
+  pos.y = Math.max(.35, pos.y);
+  return {pos, look, fov: camK.fov(t), focus: k < .5 ? e : c.clone().add(V(0, 0, .45)), ap: camK.ap(t)};
+}
 function shot(t) {
-  const hw = (a, sd) => V(noise(t * .8, sd) * a, noise(t * .8, sd + 9) * a * .7, noise(t * .6, sd + 17) * a * .5); // handheld
-  if (t < T_MED) { // 1: extreme close-up on the deadpan eye, drifting out
-    const e = eyeWorld(), k = ease(seg(t, 0, T_MED));
-    const pos = e.clone().add(V(lerp(.1, .28, k), lerp(.05, .14, k), lerp(1.15, 1.85, k))).add(hw(.03, 1));
-    return {pos, look: e.clone().add(V(0, -.02, 0)), fov: lerp(30, 34, k), focus: e, ap: .012};
-  }
-  if (t < T_WIDE) { // 2: medium, gloves up, swaying with the dot
-    const k = seg(t, T_MED, T_WIDE), c = V(0, .5, 0);
-    const pos = V(lerp(.55, -.45, ease(k)), lerp(.78, .86, k), lerp(3.3, 3.6, k)).add(hw(.05, 4));
-    return {pos, look: V(0, .78, 0), fov: 36, focus: c.clone().add(V(0, 0, .45)), ap: .045};
-  }
-  if (t < T_GREEN) { // 3: wide from inside the crowd, low, heads in the foreground
-    const k = ease(seg(t, T_WIDE, T_GREEN)), c = V(0, .5, 0);
-    const pos = V(lerp(-1.3, -.7, k), lerp(1.05, 1.1, k), lerp(7.6, 6.2, k)).add(hw(.06, 7));
-    return {pos, look: V(0, 1.05, -1), fov: 38, focus: c.clone().add(V(0, 0, .4)), ap: .055};
-  }
-  // 4: the green hits, push into the dot until it fills the frame
-  const k = ease(seg(t, T_GREEN, T_CARD)), c = V(0, .5, 0);
-  const pos = V(lerp(.4, .02, k), lerp(.86, .55, k), lerp(3.6, .78, Math.pow(k, 1.2))).add(hw(.05 * (1 - k), 11));
-  return {pos, look: c.clone().lerp(eyeWorld(), .3 * (1 - k)), fov: lerp(36, 40, k), focus: c.clone().add(V(0, 0, .5)), ap: lerp(.05, .01, k)};
+  if (t < T_GREEN) return basePull(t);
+  // the green hits: push into the dot until it fills the frame
+  const a = basePull(T_GREEN), k = ease(seg(t, T_GREEN, T_CARD)), c = V(0, .5, 0);
+  const pos = a.pos.clone().lerp(V(.02, .55, .78), Math.pow(k, 1.1));
+  return {pos, look: a.look.clone().lerp(c, k), fov: lerp(a.fov, 40, k), focus: c.clone().add(V(0, 0, .5)), ap: lerp(a.ap, .01, k)};
+}
+function placeForeground(t) { // heads drifting across the lens during the pull-back
+  const b = basePull(t), fwd = b.look.clone().sub(b.pos).normalize(), right = V().crossVectors(fwd, V(0, 1, 0)).normalize();
+  fgBalls.forEach((g) => { const k = seg(t, g.t0, g.t0 + g.dur); g.m.visible = k > 0 && k < 1;
+    g.m.position.copy(b.pos).addScaledVector(fwd, .95).addScaledVector(right, g.dir * lerp(-1.25, 1.25, k)).add(V(0, g.h, 0)); });
 }
 
 // ================= rendering (accumulated sub-frames) =================
@@ -297,7 +344,7 @@ const accRT = new THREE.WebGLRenderTarget(W, H, {type: THREE.HalfFloatType, dept
 const accQuad = new FullScreenQuad(new THREE.ShaderMaterial({
   uniforms: {tSrc: {value: null}, w: {value: 1}},
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
-  fragmentShader: 'uniform sampler2D tSrc; uniform float w; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(tSrc, vUv).rgb * w, w); }',
+  fragmentShader: 'uniform sampler2D tSrc; uniform float w; varying vec2 vUv; void main(){ vec3 c = texture2D(tSrc, vUv).rgb; bool ok = c.r >= 0. && c.g >= 0. && c.b >= 0. && c.r < 6e4 && c.g < 6e4 && c.b < 6e4; c = ok ? min(c, vec3(64.)) : vec3(0.); gl_FragColor = vec4(c * w, w); }', // invalid samples caused black bloom blocks
   blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, depthTest: false, depthWrite: false}));
 const post = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, rtOpt));
 const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
@@ -337,7 +384,7 @@ function renderFrame(t, spp = SPP) {
   renderer.setRenderTarget(accRT); renderer.setClearColor(0x000000, 0); renderer.clear();
   for (let i = 0; i < spp; i++) {
     const ts = t + ((i + .5) / spp - .5) * SHUTTER / FPS;
-    applyDance(ts);
+    applyDance(ts); placeForeground(ts);
     const s = shot(ts);
     const r = Math.sqrt(halton(i + 1, 2)) * s.ap, th = halton(i + 1, 3) * Math.PI * 2;
     applyCamera(s, r * Math.cos(th), r * Math.sin(th), halton(i + 1, 5) - .5, halton(i + 1, 7) - .5);

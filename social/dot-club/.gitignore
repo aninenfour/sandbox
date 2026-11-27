@@ -8,3 +8,7 @@ coins/
 out/music-ref.wav
 out/*meme-audio*.mp4
 out/look-compare.jpg
+out/*-share.mp4
+out/hotcoin-dot-club.mp4
+out/music-meme.wav
+.DS_Store
