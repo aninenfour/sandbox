@@ -32,7 +32,7 @@ const page = await browser.newPage({viewport: {width: W, height: H}});
 page.on('pageerror', (e) => console.error('PAGE ERROR', e.message));
 page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.error('console:', m.text().slice(0, 300)); });
 const t0 = Date.now();
-await page.goto(`http://127.0.0.1:${server.address().port}/social/dot-club/scene.html?w=${W}&h=${H}&spp=${SPP}&fps=${FPS}`);
+await page.goto(`http://127.0.0.1:${server.address().port}/social/dot-club/scene.html?w=${W}&h=${H}&spp=${SPP}&fps=${FPS}${process.env.Q ? "&" + process.env.Q : ""}`);
 const info = await page.waitForFunction(() => window.READY, null, {timeout: 120000}).then((h) => h.jsonValue());
 const gl = await page.evaluate(() => { const g = document.querySelector('canvas').getContext('webgl2'); const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : '?'; });
 console.log('gl:', gl, '| ready', JSON.stringify(info), `${Date.now() - t0}ms`);
@@ -43,7 +43,7 @@ if (MODE === 'stills') {
   const files = [];
   for (const t of times) {
     const t1 = Date.now(); await page.evaluate((t) => window.setT(t), t);
-    const f = path.join(OUT, `still${SUF}-${t.toFixed(2)}.jpg`); fs.writeFileSync(f, await shot()); files.push(f);
+    const f = path.join(OUT, `still${SUF}${process.env.TAG ? '-' + process.env.TAG : ''}-${t.toFixed(2)}.jpg`); fs.writeFileSync(f, await shot()); files.push(f);
     console.log('still', t, (Date.now() - t1) + 'ms');
   }
   const cols = Math.min(4, files.length), tw = 400, th = Math.round(tw * H / W), n = files.length;

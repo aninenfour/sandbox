@@ -18,6 +18,7 @@ import {createDot} from './dot.js';
 const P = new URLSearchParams(location.search);
 const W = +P.get('w') || 1080, H = +P.get('h') || 1350, ASPECT = W / H;
 const SPP = +P.get('spp') || 32, FPS = +P.get('fps') || 30, SHUTTER = 0.5;
+const STYLE = P.get('style') || '', CROWD_EYES = P.get('crowdEyes') === '1', MOOD = +P.get('mood') || 1; // look switches for comparing edits
 
 // ---------- timing (133 BPM, video t = 0 is the first kick) ----------
 const BPM = 133, BEAT = 60 / BPM, BAR = 4 * BEAT;
@@ -43,11 +44,12 @@ const GREEN = '#7EC25A', LIME = '#B8F26A', INK = '#0B0E11';
 const renderer = new THREE.WebGLRenderer({antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance'});
 renderer.setPixelRatio(1); renderer.setSize(W, H);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
-renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = MOOD === 2 ? 1.1 : 1.0;
 renderer.domElement.style.position = 'absolute'; document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const FOG_BLUE = new THREE.Color().setRGB(.035, .085, .14), FOG_GREEN = new THREE.Color().setRGB(.05, .13, .03);
-scene.fog = new THREE.FogExp2(FOG_BLUE.clone(), .055);
+if (MOOD === 2) FOG_BLUE.setRGB(.028, .095, .125);
+scene.fog = new THREE.FogExp2(FOG_BLUE.clone(), MOOD === 2 ? .078 : .055);
 scene.background = FOG_BLUE.clone();
 const camera = new THREE.PerspectiveCamera(34, ASPECT, .05, 200); scene.add(camera);
 
@@ -103,6 +105,9 @@ const beamMat = (col) => new THREE.ShaderMaterial({uniforms: {color: {value: new
   fragmentShader: 'uniform vec3 color; uniform float amt; varying vec3 vN; varying vec3 vV; varying float vY; void main(){ float f = pow(abs(dot(normalize(vN), normalize(vV))), 2.5); gl_FragColor = vec4(color * f * pow(vY, 1.6) * amt, 1.); }',
   transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide});
 const beams = [];
+const shafts = [];
+if (MOOD === 2) for (const tb of tubes) { const len = 6.6, geo = new THREE.ConeGeometry(1.5, len, 32, 1, true); geo.translate(0, -len / 2, 0);
+  const m = new THREE.Mesh(geo, beamMat('#cfe4ff')); m.material.uniforms.color.value.multiplyScalar(.028); m.userData.noAO = true; m.position.copy(tb.position); scene.add(m); shafts.push(m); }
 for (const [x, z, col] of [[-6, -9, LIME], [6, -9, '#cfe4ff'], [-3, -11, '#cfe4ff'], [3, -11, LIME]]) {
   const sl = new THREE.SpotLight(C(col), 160, 26, .12, .5, 2); sl.position.set(x, ROOM.h - .3, z); scene.add(sl, sl.target);
   const len = 16, geo = new THREE.ConeGeometry(Math.tan(.12) * len, len, 40, 1, true); geo.translate(0, -len / 2, 0);
@@ -113,7 +118,7 @@ for (const [x, z, col] of [[-6, -9, LIME], [6, -9, '#cfe4ff'], [-3, -11, '#cfe4f
 
 // ---------- the hero dot ----------
 const DOT_R = .5;
-const dot = createDot(THREE); dot.root.scale.setScalar(DOT_R); scene.add(dot.root);
+const dot = createDot(THREE, {style: STYLE}); dot.root.scale.setScalar(DOT_R); scene.add(dot.root);
 
 // ---------- crowd of balls (backs and sides to camera, no faces: one hero per frame) ----------
 const CROWD_COLS = ['#1d2630', '#2a3542', '#c9d2d8', '#e8ecee', '#2f4a33', '#3f6b3a', '#56606a', '#11161b', '#9aa7b0'];
@@ -121,6 +126,8 @@ const crowd = [];
 {
   seed = 23;
   const ballGeo = new THREE.SphereGeometry(1, 64, 48), footGeo = new THREE.SphereGeometry(1, 24, 16);
+  const eyeGeo = new THREE.SphereGeometry(1, 32, 24), lidGeo = new THREE.SphereGeometry(1.02, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2);
+  const scleraMat = new THREE.MeshPhysicalMaterial({color: '#eef0ec', roughness: .25, clearcoat: 1}), pupilMat = new THREE.MeshPhysicalMaterial({color: '#07090a', roughness: .15, clearcoat: 1});
   for (let i = 0; i < 90; i++) {
     const x = (rnd() - .5) * 17, z = 5.5 - rnd() * 15;
     if (Math.hypot(x, z) < 1.5 || (Math.abs(x) < 1.2 && z > 0 && z < 4.5) || (z > 4 && Math.abs(x + 1) < 1.7)) continue;
@@ -130,6 +137,14 @@ const crowd = [];
     const g = new THREE.Group(), b = new THREE.Mesh(ballGeo, mat); b.scale.set(r, r * 1.03, r); b.position.y = r; b.castShadow = b.receiveShadow = true; g.add(b);
     for (const s of [-1, 1]) { const f = new THREE.Mesh(footGeo, new THREE.MeshPhysicalMaterial({color: new THREE.Color(col).multiplyScalar(.7), roughness: .5})); f.scale.set(r * .27, r * .17, r * .38); f.position.set(s * r * .38, r * .07, r * .1); f.castShadow = true; g.add(f); }
     g.position.set(x, 0, z); g.rotation.y = Math.PI + (rnd() - .5) * 1.2; scene.add(g);
+    if (CROWD_EYES && rnd() < .82) { // two sleepy eyes, facing roughly toward the camera
+      g.rotation.y = Math.atan2(-x, 7 - z) + (rnd() - .5) * .9;
+      const lx = (rnd() - .5) * .5, ly = (rnd() - .5) * .3;
+      for (const sd of [-1, 1]) { const d = V(sd * .3, .2, .93).normalize();
+        const e = new THREE.Mesh(eyeGeo, scleraMat); e.scale.setScalar(.2); e.position.copy(d).multiplyScalar(.93); b.add(e);
+        const pu = new THREE.Mesh(eyeGeo, pupilMat); pu.scale.setScalar(.1); pu.position.copy(d.clone().add(V(lx, ly, 0)).normalize().multiplyScalar(.93 + .12)).add(d.clone().multiplyScalar(0)); b.add(pu);
+        const lid = new THREE.Mesh(lidGeo, mat); lid.scale.setScalar(.215); lid.position.copy(e.position); lid.lookAt(e.position.clone().add(V(0, 1, 0))); lid.rotation.x += .55 + rnd() * .35; b.add(lid); }
+    }
     const hands = rnd() < .45 ? [-1, 1].map((s) => { const src = dot.gloves[s < 0 ? 0 : 1], ud = src.userData; src.userData = {}; const h = src.clone(); src.userData = ud; h.scale.setScalar(r * .75); scene.add(h); return h; }) : null;
     crowd.push({g, b, r, x, z, ph: rnd() * Math.PI * 2, amp: .6 + rnd() * .6, hands, lag: rnd() * .25});
   }
@@ -197,6 +212,7 @@ function applyDance(t) {
   dot.yaw.rotation.set(0, s.yaw, 0);
   dot.body.rotation.set(s.nod, 0, s.sway); dot.body.scale.set(1 / Math.sqrt(s.sq), s.sq, 1 / Math.sqrt(s.sq)); dot.body.position.y = 1 * s.sq;
   dot.setEye(...s.eye);
+  if (dot.setBrow) dot.setBrow(lerp(-.6, 1.2, sm(seg(t, T_GREEN, T_GREEN + .25))) + .15 * Math.sin(Math.PI * B(t) / 2), .25 * (1 - sm(seg(t, T_GREEN, T_GREEN + .25))));
   dot.feet.forEach((f, i) => { const ph = Math.PI * B(t) + i * Math.PI; f.position.y = -.93 + .06 * Math.max(0, Math.sin(ph)); f.rotation.z = (i ? -1 : 1) * .15 * Math.max(0, Math.sin(ph)); });
   s.hand.forEach((h, i) => dot.setGlove(i, h.pos, h.rot, h.curl, h.scale));
   // crowd: same groove, each with its own phase lag and energy; hands up from the medium shot on, all up in the wide
@@ -276,12 +292,13 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), .55, .75, 1.1); post.
 post.addPass(new OutputPass());
 const grade = new ShaderPass({uniforms: {tDiffuse: {value: null}, seed: {value: 0}, aspect: {value: ASPECT}, green: {value: 0}},
   vertexShader: VS,
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float seed, aspect, green; varying vec2 vUv;
+  fragmentShader: `#define TEAL vec3(${MOOD === 2 ? '.9, 1.02, 1.03' : '1., 1., 1.'})
+    uniform sampler2D tDiffuse; uniform float seed, aspect, green; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + seed) * 43758.5453); }
     void main(){ vec2 q = (vUv - .5) * vec2(aspect, 1.);
       vec2 ca = (vUv - .5) * .0025; vec3 c = vec3(texture2D(tDiffuse, vUv + ca).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - ca).b);
       float l = dot(c, vec3(.299, .587, .114));
-      c = mix(c * vec3(.92, 1.0, 1.08), c, smoothstep(.0, .45, l)); // cool shadows
+      c = mix(c * vec3(.92, 1.0, 1.08) * TEAL, c, smoothstep(.0, .45, l)); // cool shadows
       c *= mix(.62, 1., smoothstep(1.1, .2, length(q)));
       c += (h(vUv * 1000.) - .5) * .035;
       gl_FragColor = vec4(c, 1.); }`});
