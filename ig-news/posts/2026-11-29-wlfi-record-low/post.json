@@ -1,0 +1,92 @@
+{
+ "type": "news",
+ "style": "v2",
+ "date": "NOV 29",
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "cover_crop.jpg",
+   "photo_pos": "50% 30%",
+   "tag": "BREAKING",
+   "headline": "Trump-backed [WLFI] token {halves} in one day"
+  },
+  {
+   "kind": "ngrid",
+   "title": "From party to record low",
+   "text": "WLFI's market value is now about $540M.",
+   "pill": "-95%",
+   "pill_neg": true,
+   "cells": [
+    {
+     "photo": "party.jpg",
+     "photo_pos": "50% 40%",
+     "label": "WLFI peak, Sep 2025",
+     "value": "$0.33"
+    },
+    {
+     "photo": "redphone.jpg",
+     "photo_pos": "50% 50%",
+     "label": "Record low, Nov 28",
+     "value": "$0.016",
+     "neg": true
+    }
+   ],
+   "source": "The Block Nov 28 (ATH $0.33, record low $0.0158 on Binance, ~95% below ATH, mcap ~$543M); CoinGecko API (ATH $0.3313 Sep 1 2025, ATL $0.0158 Nov 28 2026, mcap $541M); CNBC Nov 28 (~$0.016, above $0.30 in Sep 2025)"
+  },
+  {
+   "kind": "nquote",
+   "photo": "sun1.jpg",
+   "photo_pos": "50% 0%",
+   "quote": "Insider circular lending to [cash out].",
+   "name": "Justin Sun",
+   "role": "Tron founder, on X, Nov 28",
+   "check_title": "WHAT THE DATA SAYS",
+   "check": [
+    {
+     "v": "$75M",
+     "l": "borrowed by World Liberty in April, with its own WLFI as collateral"
+    },
+    {
+     "v": "$20M",
+     "l": "of ether sold Friday by its reserve wallet to cut that loan",
+     "neg": true
+    }
+   ],
+   "source": "The Block Nov 28 + CryptoPotato Nov 28 (Sun on X, 'insider circular lending to cash out'; CNBC renders it 'insiders borrowing in a circular fashion to cash out'); The Block Nov 28 + CoinDesk Apr 9 2026 ($75M borrowed on Dolomite against ~5B WLFI); The Block (EmberCN) + Cointelegraph (Lookonchain) ~$20M ETH sold",
+   "bubble_top": 700,
+   "tail_x": 560
+  },
+  {
+   "kind": "nbig",
+   "tag": "THE CATCH",
+   "title": "Its dollar coin wobbled too",
+   "kicker": "USD1 STABLECOIN, NOV 28 LOW",
+   "big": "$0.96",
+   "neg": true,
+   "label": "Back near $1 within hours",
+   "spark": [0.9999, 0.9999, 1.0, 0.9999, 1.0, 1.0001, 0.9999, 0.9999, 0.999, 0.9968, 0.9605, 0.9946, 0.9959, 0.9979, 0.9981, 0.9981, 0.9983, 0.9983, 0.9984, 0.9982, 0.9983, 0.9984],
+   "text": [
+    "World Liberty blames Binance for closing WLFI futures positions.",
+    "It says it sold ether, [not one WLFI token]."
+   ],
+   "source": "CoinGecko API usd1-wlfi hourly (low $0.9605 Nov 28 07:00 UTC, ~$0.998 after); The Block Nov 28 ($0.94 vs USDT on Binance, back to ~$0.997 by 4 a.m. ET); CNBC + The Block (World Liberty blames Binance auto-closing perps); The Block + CryptoPotato/search coverage ('not a single WLFI token was sold')"
+  },
+  {
+   "kind": "end"
+  }
+ ],
+ "sources": [
+  "The Block, Nov 28 2026 (Zack Abrams): WLFI record low $0.0158 on Binance before 1 a.m. ET Nov 28, -52% in 24h, ~95% below ATH $0.33, mcap ~$543M; World Liberty reserve wallet sold ~$20M ETH (~$19.3M loss, EmberCN); April loan: ~5B WLFI pledged to borrow $75M on Dolomite (co-founded by WLF CTO Corey Caplan); USD1 $0.94 vs USDT on Binance, ~$0.997 by 4 a.m. ET; Justin Sun on X urged delisting, 'insider circular lending to cash out', no evidence given; WLF: 'not a single WLFI token was sold'",
+  "CNBC, Nov 28 2026: WLFI ~$0.016, down >50% from $0.037 a day earlier (CoinMarketCap); above $0.30 in Sep 2025; World Liberty says Binance auto-settled and closed WLFI perpetual futures; Binance reviewing; Sun: 'yet another instance of insiders borrowing in a circular fashion to cash out'; Trump family entity owns ~38%",
+  "CryptoPotato, Nov 28 2026: Sun 'just another rerun of insider circular lending to cash out', urged 'immediate delisting'; WLF 'no involvement' in Binance closures",
+  "Cointelegraph, Nov 28 2026: Sun called for WLFI delisting; WLFI $0.01923, more than half off in 24h; ~$20M crypto sold by WLF strategic reserve (Lookonchain)",
+  "CoinGecko API Nov 29: WLFI ATH $0.3313 (Sep 1 2025), ATL $0.0158 (Nov 28 2026), mcap $541M; USD1 hourly low $0.9605 (Nov 28 07:00 UTC)",
+  "CoinDesk, Apr 9 2026: World Liberty pledged 5B WLFI to borrow ~$75M on Dolomite"
+ ],
+ "photo_credits": [
+  "Eric Trump, Donald Trump Jr. and World Liberty team at Nasdaq: Getty Images via The Block",
+  "Justin Sun: MelfarraTron / Wikimedia Commons (Justin_Sun-1_(cropped).jpg), CC BY-SA 4.0",
+  "Glitter glass: Shamblen Studios / Unsplash (lJt-3NUFng4)",
+  "Red chart phone: Jack B / Unsplash (_6KWbHyfJDE)"
+ ]
+}
