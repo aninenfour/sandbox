@@ -126,6 +126,11 @@ SQUARE_CSS = """html,body{height:1080px}
 .tiers .its{gap:12px;padding:0 12px}.tiers .it{font-size:17px;gap:3px}.tiers .it img{width:56px;height:56px;padding:5px}
 .tlegend{top:790px;font-size:22px}.tnote{top:836px;font-size:50px}.tnote small{font-size:32px;margin-top:8px}
 """
+# --square + frame style (review Nov 29): the frame card/text sit at 380/1230 px of a 1920 frame, so in the 1080 square cut the
+# hook text fell below the frame and the X cover showed only a cropped photo (tier lists Nov 7, Nov 14, Nov 28). Re-place them.
+SQUARE_FRAME_CSS = """.bg{left:170px;right:170px;top:70px;height:560px;border-radius:32px}
+.tx{top:660px;bottom:auto}.t,.hook .t{font-size:72px}.num.tag{margin-bottom:18px}.sub{font-size:34px;margin-top:16px}
+"""
 TIER_COLORS = {'S': '#FF7F7F', 'A': '#FFBF7F', 'B': '#FFDF7F', 'C': '#BFFF7F', 'D': '#7FFF7F', 'F': '#C77DFF'}
 
 
@@ -187,6 +192,8 @@ def main():
     CSS += STYLE_CSS[spec.get('style', 'frame')]  # frame = house style (owner, Oct 24)
     if tt and spec.get('style', 'frame') == 'frame':
         CSS += TIKTOK_CSS
+    if sq and spec.get('style', 'frame') == 'frame':
+        CSS += SQUARE_FRAME_CSS
     out = ROOT / 'media' / post.name
     work = out / ('reel_frames' + sfx)
     shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)

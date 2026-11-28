@@ -483,5 +483,23 @@
   ],
   "owner_decision": "Academy covers: in 4 posts the TikTok hook (result number, e.g. '$100 a month into Bitcoin since Dec 2021 is worth $8,402 now') read stronger than the IG 'How to X in 3 numbers' cover; try the result-number line as the IG cover for a week? DOT MATRIX: no insights synced yet, judge vs MEME REACT/WHAT IF tomorrow.",
   "skipped": false
+ },
+ {
+  "date": "2026-11-29",
+  "time_utc": "2026-11-28T22:55Z",
+  "looked_at": "Publer published/scheduled/failed Nov 27-29 (IG/FB/TikTok), IG insights Nov 22-29, TikTok + FB Nov 24-29; renders: death-cross news 5 slides + Story, ChatGPT tier list Reel (9:16, TikTok, square X cut, covers), DOT MATRIX #2 contact_916 (scheduled Sun 16:00), weekly preview Nov 30-Dec 6 7 slides + Story (scheduled Sun 19:00); DCA Academy was checked yesterday.",
+  "metrics_summary": "DOT MATRIX #1 (~30 h): IG 80 reach / 0 shares, TT 91 / 0, FB 220 / 0 (best FB reach of the week; FB video views 42). Compare: turkey MEME REACT (~58 h) IG 165 / 1 share / 2 saves, TT 251 / 0, FB < 46; Bezos WHAT IF (~3 days) IG 142 / TT 26 / FB 61 / 0 shares. So DOT MATRIX: below MEME REACT on IG and TikTok, above WHAT IF on TikTok and FB, 0 shares like both. Team gm dot-city Reel (same look) IG 129 / TT 119. ChatGPT tier list (~1.3 h): no insights synced yet. Death-cross news (~13 h): IG 19 / TT 73 vs Musk at 13 h IG 24 / TT 146 (weak, no face). Team Poyais story Reel IG 466 (best IG of the week). DCA Academy: not synced yet.",
+  "findings": [
+   "Failed posts Nov 27-29: none. DCA Academy published IG 19:01, FB 19:03, Story 19:05, TikTok 19:10; tier list IG/FB 21:31, TikTok 21:35, Story 21:36. DOT MATRIX #2 (16:00) and weekly (19:00/19:02/19:05) queued on IG/FB/TikTok.",
+   "Bug (recurring, X): the tier-list square cut (reel.py --square) has no hook on frame 0. The frame style places the photo card at 380-1200 px and the text at 1230 px of a 1920 frame and is appended after SQUARE_CSS, so in 1080x1080 the TIER LIST pill and headline fall off the bottom: the X cover/first 4 s showed only a cropped phone (also Nov 7 decade and Nov 14 gaming tier lists).",
+   "Renders otherwise clean: death-cross slides readable (slide 4 has empty lower third, news template, minor); tier list 9:16 + TikTok fine (0.8 s crossfade briefly overlaps cover text and 'S&P 500: D', as in earlier tier lists); DOT MATRIX #2 frames readable, Download pill on end card; weekly days and times consistent with sources in log.",
+   "Hooks: death cross 'Bitcoin death cross is near. 2022's one: -64%' passes the lint but '2022's one' is clunky (better: 'Bitcoin death cross is near. In 2022: -64%'). Tier list 'ChatGPT turns 4. 10 assets ranked' is clear; the TikTok line 'Since ChatGPT launched, Nvidia went 8.9x. Microsoft, its biggest backer: 1.9x' is stronger (result + contrast), the 5th post in a row where the TikTok line beats the IG cover (already raised to owner Nov 28). DOT MATRIX #2 '3 a.m.? Crypto is open.' fine. No new rule.",
+   "Chore: tracker doc Scheduled -> instagram.com/p/DgSGYqfCn74/ (DCA) and instagram.com/reel/DgSXc6VBtxj/ (tier list); TikTok doc Scheduled -> tiktok.com/@hotcoin.com/video/7713176624212053249 (DCA) and .../7713213887293787398 (tier list). Only those 4 cells, revision-locked, both docs re-read. Death cross was already linked in both docs. log.json / tiktok_log.json / tracker.json updated."
+  ],
+  "changes": [
+   "reel.py: SQUARE_FRAME_CSS applied after the frame style for --square (photo card 70-630 px, hook text from 660 px, 72 px headline), so the X cut shows the TIER LIST pill + hook on frame 0. Tested by re-rendering the ChatGPT tier list square cut into scratch (frame 0 + all tier boards checked); before/after research/2026-W48/square_hook_before_after.jpg; PLAYBOOK §7b check line + STYLE_NOTES changelog. The published X post was not touched. WHAT IF B2 and IN COMMON not touched."
+  ],
+  "owner_decision": "DOT MATRIX #1 after ~30 h: IG 80 / TT 91 / FB 220, 0 shares anywhere; below MEME REACT on IG/TT (165/251) but above WHAT IF on TT/FB. One more post (#2 Sun 16:00) before judging; decide after #2 whether the current cadence (next one Tue Dec 1) stays. Academy/tier covers: the TikTok result-number line keeps beating the IG cover (5 in a row), still waiting on your call from Nov 28.",
+  "skipped": false
  }
 ]

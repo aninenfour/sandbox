@@ -2606,9 +2606,11 @@
    "ig_story": "2026-11-28T19:05",
    "x_research": "2026-11-28T20:30"
   },
-  "status": "scheduled",
-  "note": "15:40 run Nov 27: no Reel (WHAT IF paused). Variant b after Nov 27 a. Hook = how-to promise with a number (W48). Line chart: only the peak mark (a Jul 2022 mark collided with the $100 first-point label). All 5 posts verified scheduled in Publer.",
-  "doc_row": true
+  "status": "published",
+  "note": "15:40 run Nov 27: no Reel (WHAT IF paused). Variant b after Nov 27 a. Hook = how-to promise with a number (W48). Line chart: only the peak mark (a Jul 2022 mark collided with the $100 first-point label). All 5 posts verified scheduled in Publer. Nov 29 daily review: published IG 19:01, FB 19:03, IG Story 19:05, TikTok 19:10 (tiktok.com/@hotcoin.com/video/7713176624212053249); doc cells swapped to links.",
+  "doc_row": true,
+  "ig_url": "https://www.instagram.com/p/DgSGYqfCn74/",
+  "fb_url": "https://www.facebook.com/107965200554050_1681282180457216"
  },
  {
   "id": "2026-11-27-dotmatrix-brand",
@@ -2670,7 +2672,7 @@
   "slot": "2026-11-28T21:30:00+08:00",
   "title": "Tier list: 4 years since ChatGPT (Nov 30 2022 close to Nov 27 2026): S Nvidia 8.9x; A Meta 5.3x, Bitcoin 3.5x; B Google 2.7x, Amazon 2.6x, Apple 2.4x; C Gold 2.1x, Tesla 2.1x, Microsoft 1.9x; D S&P 500 1.8x",
   "hook": "ChatGPT turns 4. 10 assets ranked",
-  "status": "scheduled",
+  "status": "published",
   "music": "Torey (Arulo, Mixkit) #304",
   "platforms": [
    "ig_reel 21:30",
@@ -2684,9 +2686,11 @@
    "Nasdaq.com historical: Nov 24/25 2026 closes match Yahoo for all 7 stocks",
    "BTC: Yahoo 17,168.57 (Nov 30 2022) -> 59,708 (Nov 28 2026); CoinGecko 59,712 Nov 28"
   ],
-  "note": "Fresh tier theme (last: Nov 14 game stocks, 5y; no tier list Nov 21). ChatGPT 4th anniversary Mon Nov 30, mixes stocks + gold + BTC per tier rule. Same frame/tier look as before (reel.py). Hook photo: Tim Witzdam / Unsplash (qSN755lI9Cw, phone showing chatgpt.com). Logos MSFT/GOOGL/AMZN added to assets/logos (financialmodelingprep image-stock). X gets the square cut per PLAYBOOK 7b (tier lists use reel.py --square, no story_x45 for this template). Publer covers checked (IG + TikTok = frame 0 hook). Media commit e238b49.",
+  "note": "Fresh tier theme (last: Nov 14 game stocks, 5y; no tier list Nov 21). ChatGPT 4th anniversary Mon Nov 30, mixes stocks + gold + BTC per tier rule. Same frame/tier look as before (reel.py). Hook photo: Tim Witzdam / Unsplash (qSN755lI9Cw, phone showing chatgpt.com). Logos MSFT/GOOGL/AMZN added to assets/logos (financialmodelingprep image-stock). X gets the square cut per PLAYBOOK 7b (tier lists use reel.py --square, no story_x45 for this template). Publer covers checked (IG + TikTok = frame 0 hook). Media commit e238b49. Nov 29 daily review: published IG + FB 21:31, TikTok 21:35 (tiktok.com/@hotcoin.com/video/7713213887293787398), IG Story 21:36; doc cells swapped to links. The X square cut (reel_square.mp4) had no hook text on frame 0 (frame-style card/text placed for 1920 px); fixed in reel.py for future tier lists, this post not touched.",
   "commit": "e238b49",
-  "doc_row": true
+  "doc_row": true,
+  "ig_url": "https://www.instagram.com/reel/DgSXc6VBtxj/",
+  "fb_url": "https://www.facebook.com/reel/2164448394184420"
  },
  {
   "id": "2026-11-29-weekly-nov30",
