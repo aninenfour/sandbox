@@ -157,7 +157,7 @@ const pucker = new THREE.Mesh(new THREE.TorusGeometry(.038, .016, 12, 32), phys(
 
 // ---------- burning coins: wide worried eyes on the dot, one glove points at the extinguisher, the other waves for help ----------
 const coinBalls = [];
-const COINS = [['bitcoin', '#F7931A', -1.35, -2.3], ['solana', '#7B3FE4', -2.45, -3.9], ['ethereum', '#627EEA', -1.05, -5.4], ['ripple', '#23292F', .55, -7.0], ['dogecoin', '#C2A633', 2.1, -7.6]];
+const COINS = [['bitcoin', '#F7931A', -1.35, -2.3], ['solana', '#7B3FE4', -2.45, -3.9], ['ethereum', '#627EEA', -1.05, -5.4], ['ripple', '#F2F2EE', .55, -7.0], ['dogecoin', '#C2A633', 2.1, -7.6]];
 function pointingGlove(src, point) { const ud = src.userData; src.userData = {}; const h = src.clone(); src.userData = ud;
   const hand = h.children[0], piv = hand.children.filter((c) => c.isGroup); // [finger0 (index), finger1, finger2, thumb]
   if (point) { piv.slice(1, 3).forEach((p) => { p.rotation.x = -1.5; p.children.filter((c) => c.isGroup).forEach((k) => { k.rotation.x = -1.4; }); }); piv[3].rotation.x = -.9; }
@@ -165,13 +165,23 @@ function pointingGlove(src, point) { const ud = src.userData; src.userData = {};
 async function buildCoins() {
   for (const [id, col, x, z] of COINS) {
     let img = null; try { img = await loadImg(`/social/dot-club/coins/${id}.png`); } catch (e) { console.warn('coin logo missing, run social/dot-club/fetch-coins.mjs'); }
-    const c = canvas(1024, 512), g = c.getContext('2d'); g.fillStyle = col; g.fillRect(0, 0, 1024, 512); if (img) g.drawImage(img, 256 - 100, 292 - 100, 200, 200);
+    const c = canvas(1024, 512), g = c.getContext('2d'); g.fillStyle = col; g.fillRect(0, 0, 1024, 512);
+    const L = 250, lx = 256 - L / 2, ly = 298 - L / 2; // big logo on the belly, below the eyes
+    if (img && id === 'ripple') { // white ball: keep only the mark from the official logo, drawn black (its dark disc is dropped)
+      const t = canvas(L, L), tg = t.getContext('2d'); tg.drawImage(img, 0, 0, L, L); const im = tg.getImageData(0, 0, L, L), px = im.data;
+      for (let k = 0; k < px.length; k += 4) { const lum = (px[k] + px[k + 1] + px[k + 2]) / 3; px[k + 3] = lum < 110 ? px[k + 3] : 0; px[k] = px[k + 1] = px[k + 2] = 18; }
+      tg.putImageData(im, 0, 0); for (const [ox, oy] of [[0, 0], [-3, 0], [3, 0], [0, -3], [0, 3], [-2, -2], [2, 2], [-2, 2], [2, -2]]) g.drawImage(t, lx + ox, ly + oy); // slightly bolder strokes
+    } else if (img && id === 'ethereum') { // the official diamond, recoloured white so it reads on the blue ball
+      const t = canvas(L, L), tg = t.getContext('2d'); tg.drawImage(img, 0, 0, L, L); const im = tg.getImageData(0, 0, L, L), px = im.data;
+      for (let k = 0; k < px.length; k += 4) { const lum = (px[k] + px[k + 1] + px[k + 2]) / 3; px[k] = px[k + 1] = px[k + 2] = 245 - (lum > 120 ? 40 : 0); }
+      tg.putImageData(im, 0, 0); g.drawImage(t, lx, ly);
+    } else if (img) g.drawImage(img, lx, ly, L, L);
     const sh = g.createLinearGradient(0, 0, 0, 512); sh.addColorStop(0, 'rgba(0,0,0,.35)'); sh.addColorStop(.4, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.fillRect(0, 0, 1024, 512); // soot on top
     const r = .5, b = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), phys({map: ctex(c), roughness: .45, clearcoat: .3}));
     b.scale.setScalar(r); b.position.set(x, r, z); b.castShadow = b.receiveShadow = true; scene.add(b);
     const eyes = [];
-    for (const sd of [-1, 1]) { const d = V(sd * .3, .34, .9).normalize();
-      const e = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), phys({color: '#eef0ec', roughness: .25, clearcoat: 1})); e.scale.setScalar(.21); e.position.copy(d).multiplyScalar(.93); b.add(e);
+    for (const sd of [-1, 1]) { const d = V(sd * .27, .56, .78).normalize();
+      const e = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), phys({color: id === 'ripple' ? '#ffffff' : '#eef0ec', roughness: .25, clearcoat: 1})); e.scale.setScalar(.2); e.position.copy(d).multiplyScalar(.93); b.add(e);
       const pu = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), phys({color: '#07090a', roughness: .15, clearcoat: 1})); pu.scale.setScalar(.085); b.add(pu);
       const lid = new THREE.Mesh(new THREE.SphereGeometry(1.02, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), phys({color: col, roughness: .4})); lid.scale.setScalar(.225); lid.position.copy(e.position); lid.lookAt(e.position.clone().add(V(0, 1, 0))); lid.rotation.x -= .35 + sd * .12; b.add(lid); // worried, a little uneven
       eyes.push({e, pu, d}); }
