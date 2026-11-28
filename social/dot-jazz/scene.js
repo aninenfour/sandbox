@@ -1,6 +1,6 @@
-// Hotcoin "Jazz for your Soul": the dot walks into a burning trading room, decides this is fine, finds the HOPIUM + COPIUM
-// extinguisher, can't read the instructions (taped over) and plays it like a sax while everything burns.
-// Meme formats referenced (situation only, no copied artwork or people): "this is fine", "Jazz for your Soul".
+// Hotcoin "Jazz for your Soul": the dot glides into a burning trading room, the burning coins point at the HOPIUM + COPIUM
+// extinguisher begging for help, it turns it around to read "how to use" (taped over), and plays it like a sax while it all burns.
+// Meme format referenced (situation only, no copied artwork or people): "Jazz for your Soul".
 // Deterministic: window.setT(t). All geometry procedural. Coin logos: CoinGecko only (social/dot-club/coins via fetch-coins.mjs).
 // Hotcoin mark: official logo PNG on the end card. Renderer: accumulated sub-frames (AA, DOF, soft shadows, motion blur) + GTAO.
 // URL params: w, h, spp, fps
@@ -19,7 +19,7 @@ const W = +P.get('w') || 1080, H = +P.get('h') || 1350, ASPECT = W / H;
 const SPP = +P.get('spp') || 32, FPS = +P.get('fps') || 30, SHUTTER = .5;
 const DUR = 18;
 // beats of the story (seconds)
-const T = {corridor: 0, door: 3.2, fine: 4.8, notice: 7.4, label: 8.8, shrug: 10.2, solo: 11.4, ghost: 12.4, title: 13.2, end: 15.4};
+const T = {corridor: 0, door: 3.0, walk: 4.4, point: 5.6, notice: 7.0, grab: 8.4, turn: 9.3, shrug: 10.6, solo: 11.6, ghost: 12.6, title: 13.4, end: 15.6};
 
 // ---------- helpers ----------
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -106,29 +106,28 @@ function desk(x, z, ry, monitors = 2, sd = 1) {
 }
 desk(-2.6, -7.5, .25, 2, 1); desk(2.6, -7.8, -.2, 2, 2); desk(-2.8, -2.6, .1, 1, 3);
 // the hero's desk, facing the camera; monitors face away from camera (screens toward the dot)
-const heroDesk = desk(0, -4.2, Math.PI, 0, 4);
 const mug = new THREE.Group(); { const b = new THREE.Mesh(new THREE.CylinderGeometry(.07, .065, .15, 32, 1, true), phys({color: '#f4f2ec', roughness: .3, clearcoat: .6, side: THREE.DoubleSide})); b.position.y = .075; mug.add(b);
   const bot = new THREE.Mesh(new THREE.CircleGeometry(.065, 32).rotateX(-Math.PI / 2), phys({color: '#f4f2ec'})); bot.position.y = .002; mug.add(bot);
   const cof = new THREE.Mesh(new THREE.CircleGeometry(.066, 32).rotateX(-Math.PI / 2), std({color: '#3a2214', roughness: .2})); cof.position.y = .12; mug.add(cof);
   const h = new THREE.Mesh(new THREE.TorusGeometry(.045, .012, 10, 24), phys({color: '#f4f2ec'})); h.position.set(.08, .08, 0); mug.add(h);
-  mug.traverse((o) => { if (o.isMesh) o.castShadow = true; }); scene.add(mug); }
+  mug.traverse((o) => { if (o.isMesh) o.castShadow = true; }); scene.add(mug); mug.visible = false; }
 // chair
 const chair = new THREE.Group(); { const s = new THREE.Mesh(new THREE.BoxGeometry(.55, .07, .5), darkMat); s.position.y = .47; chair.add(s); const bk = new THREE.Mesh(new THREE.BoxGeometry(.55, .6, .06), darkMat); bk.position.set(0, .8, -.25); chair.add(bk);
-  const p = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .45, 8), darkMat); p.position.y = .22; chair.add(p); chair.position.set(0, 0, -4.95); chair.traverse((o) => { if (o.isMesh) o.castShadow = true; }); scene.add(chair); }
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .45, 8), darkMat); p.position.y = .22; chair.add(p); chair.position.set(0, 0, -4.95); chair.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
 
 // ---------- the extinguisher: HOPIUM + COPIUM, instructions taped over ----------
 function labelTex() { const c = canvas(1024, 512), g = c.getContext('2d');
   g.fillStyle = '#d42a24'; g.fillRect(0, 0, 1024, 512);
-  // front label wraps the centre (u .25 is the front of a cylinder rotated to face +x... set by mesh rotation)
-  const fx = 256 - 150; g.fillStyle = '#f4f1e8'; g.fillRect(fx, 40, 300, 430);
-  g.fillStyle = INK; g.textAlign = 'center'; g.font = '900 78px "Inter Tight", Arial'; g.fillText('HOPIUM', 256, 140);
-  g.font = '700 34px "JetBrains Mono", monospace'; g.fillText('+', 256, 190); g.font = '900 78px "Inter Tight", Arial'; g.fillText('COPIUM', 256, 268);
-  g.fillStyle = '#d42a24'; g.fillRect(fx + 20, 292, 260, 6);
-  // instruction panel, taped over
-  g.fillStyle = '#ffffff'; g.fillRect(fx + 20, 310, 260, 150); g.fillStyle = '#333'; g.font = '700 22px "Inter Tight", Arial'; g.fillText('HOW TO USE', 256, 336);
-  for (let i = 0; i < 5; i++) { g.fillStyle = '#9a9a9a'; g.fillRect(fx + 40, 350 + i * 20, 220 - (i % 2) * 40, 8); }
-  g.save(); g.translate(256, 400); for (const [r, y] of [[-.12, -18], [.08, 10], [-.04, 36]]) { g.rotate(r); g.fillStyle = 'rgba(160,160,150,.95)'; g.fillRect(-150, y - 16, 300, 30); g.rotate(-r); } g.restore();
-  g.save(); g.translate(300, 405); g.rotate(.12); g.fillStyle = '#f2d84b'; g.fillRect(-60, -48, 120, 100); g.fillStyle = '#222'; g.font = '700 26px "Caveat", "Comic Sans MS", cursive'; g.fillText('good', 0, -6); g.fillText('luck', 0, 26); g.restore();
+  // front (u .25 faces +z of the extinguisher group): HOPIUM + COPIUM
+  g.fillStyle = '#f4f1e8'; g.fillRect(256 - 150, 60, 300, 330);
+  g.fillStyle = INK; g.textAlign = 'center'; g.font = '900 78px "Inter Tight", Arial'; g.fillText('HOPIUM', 256, 170);
+  g.font = '700 34px "JetBrains Mono", monospace'; g.fillText('+', 256, 222); g.font = '900 78px "Inter Tight", Arial'; g.fillText('COPIUM', 256, 305);
+  g.fillStyle = '#d42a24'; g.fillRect(256 - 130, 340, 260, 8);
+  // back (u .75): HOW TO USE, taped over, with a note
+  const bx = 768; g.fillStyle = '#ffffff'; g.fillRect(bx - 150, 60, 300, 360); g.fillStyle = '#222'; g.font = '800 40px "Inter Tight", Arial'; g.fillText('HOW TO USE', bx, 120);
+  for (let i = 0; i < 9; i++) { g.fillStyle = '#9a9a9a'; g.fillRect(bx - 120, 150 + i * 26, 240 - (i % 3) * 40, 10); }
+  g.save(); g.translate(bx, 270); for (const [r, y] of [[-.1, -70], [.07, -22], [-.05, 26], [.09, 74]]) { g.rotate(r); g.fillStyle = 'rgba(150,150,140,.96)'; g.fillRect(-170, y - 22, 340, 42); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(-170, y - 22, 340, 6); g.rotate(-r); } g.restore();
+  g.save(); g.translate(bx + 30, 300); g.rotate(.12); g.fillStyle = '#f2d84b'; g.fillRect(-85, -70, 170, 140); g.fillStyle = '#222'; g.font = '700 44px "Comic Sans MS", cursive'; g.fillText('good', 0, -8); g.fillText('luck', 0, 42); g.restore();
   return ctex(c); }
 const ext = new THREE.Group(); // origin at the bottom of the cylinder
 {
@@ -148,25 +147,36 @@ scene.add(ext);
 const hoseMat = std({color: '#16181a', roughness: .5});
 let hose = new THREE.Mesh(new THREE.BufferGeometry(), hoseMat); hose.castShadow = true; scene.add(hose);
 const horn = new THREE.Mesh(new THREE.CylinderGeometry(.05, .014, .3, 24, 1, true), std({color: '#101214', roughness: .35, side: THREE.DoubleSide})); horn.castShadow = true; scene.add(horn);
-const bracket = new THREE.Mesh(new THREE.BoxGeometry(.06, .24, .2), darkMat); bracket.position.set(RW - .03, 1.15, -3.2); scene.add(bracket);
+const EXT_Z = -5.6;
+const bracket = new THREE.Mesh(new THREE.BoxGeometry(.06, .24, .2), darkMat); bracket.position.set(RW - .03, 1.15, EXT_Z); scene.add(bracket);
 const sign = new THREE.Mesh(new THREE.PlaneGeometry(.38, .2), std({map: (() => { const c = canvas(256, 128), g = c.getContext('2d'); g.fillStyle = '#c8231e'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#fff'; g.font = '800 30px "Inter Tight", Arial'; g.textAlign = 'center'; g.fillText('FIRE', 128, 56); g.fillText('EXTINGUISHER', 128, 96); return ctex(c); })(), roughness: .5}));
-sign.rotation.y = -Math.PI / 2; sign.position.set(RW - .01, 2.05, -3.2); scene.add(sign);
+sign.rotation.y = -Math.PI / 2; sign.position.set(RW - .01, 2.05, EXT_Z); scene.add(sign);
+// solo props: a short nozzle at the end of the hose and a little pucker where it goes in (meme exception to the no-mouth rule)
+const nozzleM = new THREE.Mesh(new THREE.CylinderGeometry(.016, .02, .12, 16), std({color: '#0d0f10', roughness: .3})); nozzleM.castShadow = true; scene.add(nozzleM);
+const pucker = new THREE.Mesh(new THREE.TorusGeometry(.038, .016, 12, 32), phys({color: '#3F7A2A', roughness: .35, clearcoat: .8})); pucker.castShadow = true; scene.add(pucker);
 
-// ---------- burning coin balls (BTC, ETH) with chill half-lidded eyes ----------
-const COIN = {bitcoin: '#F7931A', ethereum: '#627EEA'};
+// ---------- burning coins: wide worried eyes on the dot, one glove points at the extinguisher, the other waves for help ----------
 const coinBalls = [];
+const COINS = [['bitcoin', '#F7931A', -1.35, -2.3], ['solana', '#7B3FE4', -2.45, -3.9], ['ethereum', '#627EEA', -1.05, -5.4], ['ripple', '#23292F', .55, -7.0], ['dogecoin', '#C2A633', 2.1, -7.6]];
+function pointingGlove(src, point) { const ud = src.userData; src.userData = {}; const h = src.clone(); src.userData = ud;
+  const hand = h.children[0], piv = hand.children.filter((c) => c.isGroup); // [finger0 (index), finger1, finger2, thumb]
+  if (point) { piv.slice(1, 3).forEach((p) => { p.rotation.x = -1.5; p.children.filter((c) => c.isGroup).forEach((k) => { k.rotation.x = -1.4; }); }); piv[3].rotation.x = -.9; }
+  scene.add(h); return h; }
 async function buildCoins() {
-  for (const [id, col, x, z] of [['bitcoin', '#F7931A', -2.15, -5.6], ['ethereum', '#627EEA', 2.2, -6.1]]) {
+  for (const [id, col, x, z] of COINS) {
     let img = null; try { img = await loadImg(`/social/dot-club/coins/${id}.png`); } catch (e) { console.warn('coin logo missing, run social/dot-club/fetch-coins.mjs'); }
     const c = canvas(1024, 512), g = c.getContext('2d'); g.fillStyle = col; g.fillRect(0, 0, 1024, 512); if (img) g.drawImage(img, 256 - 100, 292 - 100, 200, 200);
-    const sh = g.createLinearGradient(0, 0, 0, 512); sh.addColorStop(0, 'rgba(0,0,0,.25)'); sh.addColorStop(.4, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.fillRect(0, 0, 1024, 512); // soot on top
-    const r = .55, b = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), phys({map: ctex(c), roughness: .45, clearcoat: .3}));
-    b.scale.setScalar(r); b.position.set(x, r, z); b.rotation.y = Math.atan2(-x, 3 - z); b.castShadow = b.receiveShadow = true; scene.add(b);
+    const sh = g.createLinearGradient(0, 0, 0, 512); sh.addColorStop(0, 'rgba(0,0,0,.35)'); sh.addColorStop(.4, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.fillRect(0, 0, 1024, 512); // soot on top
+    const r = .5, b = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), phys({map: ctex(c), roughness: .45, clearcoat: .3}));
+    b.scale.setScalar(r); b.position.set(x, r, z); b.castShadow = b.receiveShadow = true; scene.add(b);
+    const eyes = [];
     for (const sd of [-1, 1]) { const d = V(sd * .3, .34, .9).normalize();
-      const e = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), phys({color: '#eef0ec', roughness: .25, clearcoat: 1})); e.scale.setScalar(.2); e.position.copy(d).multiplyScalar(.93); b.add(e);
-      const pu = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), phys({color: '#07090a', roughness: .15, clearcoat: 1})); pu.scale.setScalar(.1); pu.position.copy(d).multiplyScalar(1.05); b.add(pu);
-      const lid = new THREE.Mesh(new THREE.SphereGeometry(1.02, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), phys({color: col, roughness: .4})); lid.scale.setScalar(.215); lid.position.copy(e.position); lid.lookAt(e.position.clone().add(V(0, 1, 0))); lid.rotation.x += .75; b.add(lid); }
-    coinBalls.push({b, x, z, r});
+      const e = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), phys({color: '#eef0ec', roughness: .25, clearcoat: 1})); e.scale.setScalar(.21); e.position.copy(d).multiplyScalar(.93); b.add(e);
+      const pu = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), phys({color: '#07090a', roughness: .15, clearcoat: 1})); pu.scale.setScalar(.085); b.add(pu);
+      const lid = new THREE.Mesh(new THREE.SphereGeometry(1.02, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), phys({color: col, roughness: .4})); lid.scale.setScalar(.225); lid.position.copy(e.position); lid.lookAt(e.position.clone().add(V(0, 1, 0))); lid.rotation.x -= .35 + sd * .12; b.add(lid); // worried, a little uneven
+      eyes.push({e, pu, d}); }
+    const point = pointingGlove(dot.gloves[1], true), wave = pointingGlove(dot.gloves[0], false);
+    coinBalls.push({b, x, z, r, eyes, point, wave, ph: coinBalls.length * 1.3});
   }
 }
 
@@ -194,8 +204,8 @@ function flame(x, y, z, w, h, t0 = 0, grow = 1) { const m = new THREE.Mesh(new T
 seed = 41;
 // fires in the room (grow over time), around the walls, on the side desks, along the ceiling, on the coins
 for (let i = 0; i < 14; i++) flame(-3.6 + rnd() * 7.2, 0, -9.6 + rnd() * .6, .9 + rnd() * .8, 1.2 + rnd() * 1.4, 0, 1.5);
-for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { const z = -1.4 - i * 1.5 - rnd() * .6; if (s > 0 && z > -4.6 && z < -1.9) continue; flame(s * (3.55 + rnd() * .3), 0, z, .8 + rnd() * .6, 1 + rnd() * 1.3, 0, 1.4); }
-for (let i = 0; i < 12; i++) { const x = (rnd() - .5) * 7, z = -1.2 - rnd() * 8.4; if (Math.abs(x) < 1.3 && z > -6.2 && z < -2.6) continue; if (x > 2.6 && z > -4.6 && z < -1.9) continue; flame(x, 0, z, .5 + rnd() * .5, .6 + rnd() * .8, 0, 1.6); }
+for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { const z = -1.4 - i * 1.5 - rnd() * .6; if (s > 0 && z > -7.2 && z < -4.0) continue; flame(s * (3.55 + rnd() * .3), 0, z, .8 + rnd() * .6, 1 + rnd() * 1.3, 0, 1.4); }
+for (let i = 0; i < 16; i++) { const x = (rnd() - .5) * 7, z = -1.2 - rnd() * 8.4; if (x > -.4 && z > -6.8 && z < -.3) continue; if (COINS.some(([, , cx, cz]) => Math.hypot(cx - x, cz - z) < 1.0)) continue; flame(x, 0, z, .5 + rnd() * .5, .6 + rnd() * .8, 0, 1.6); }
 for (const [x, z] of [[-2.6, -7.5], [2.6, -7.8], [-2.8, -2.6]]) for (let i = 0; i < 3; i++) flame(x + (rnd() - .5) * 1.4, .76, z + (rnd() - .5) * .5, .5 + rnd() * .4, .7 + rnd() * .6, 0, 1.3);
 for (let i = 0; i < 10; i++) flame(-3.5 + rnd() * 7, RH - .45, -2 - rnd() * 7.5, 1 + rnd() * .8, .55 + rnd() * .3, 4.5, 1.6);
 const coinFlames = [];
@@ -214,7 +224,7 @@ const smoke = new THREE.Mesh(new THREE.PlaneGeometry(RW * 2, 10).rotateX(Math.PI
 // ---------- lights ----------
 const hemi = new THREE.HemisphereLight(C('#fff1e0'), C('#3a2a20'), .55); scene.add(hemi);
 const corridorKey = new THREE.SpotLight(C('#fff3e2'), 14, 14, .9, .8, 2); corridorKey.castShadow = true; corridorKey.shadow.mapSize.set(2048, 2048); corridorKey.shadow.bias = -.0004; corridorKey.shadow.normalBias = .02; scene.add(corridorKey, corridorKey.target);
-const roomKey = new THREE.SpotLight(C('#ffb070'), 60, 14, .8, .9, 2); roomKey.position.set(-1.2, RH - .2, -1.6); roomKey.target.position.set(0, .6, -4.8); roomKey.castShadow = true; roomKey.shadow.mapSize.set(2048, 2048); roomKey.shadow.bias = -.0004; roomKey.shadow.normalBias = .02; scene.add(roomKey, roomKey.target);
+const roomKey = new THREE.SpotLight(C('#ffb070'), 60, 14, .8, .9, 2); roomKey.position.set(-1.2, RH - .2, -1.6); roomKey.target.position.set(.8, .6, -4.6); roomKey.castShadow = true; roomKey.shadow.mapSize.set(2048, 2048); roomKey.shadow.bias = -.0004; roomKey.shadow.normalBias = .02; scene.add(roomKey, roomKey.target);
 const face = new THREE.SpotLight(C('#ffd2a0'), 10, 6, .5, 1, 2); scene.add(face, face.target);
 
 // ---------- the dot ----------
@@ -223,46 +233,52 @@ const dot = createDot(THREE, {style: 'board'}); dot.root.scale.setScalar(DOT_R);
 dot.feet.forEach((f) => { f.visible = false; });
 
 // ---------- story: dot pose, gloves, extinguisher, camera ----------
-const EXT_WALL = V(RW - .2, .7, -3.2);
+const EXT_WALL = V(RW - .2, .7, EXT_Z);
+const DS = V(1.55, 0, -4.4); // where the solo happens
 function story(t) {
-  const s = {pos: V(), yaw: 0, sq: 1, nod: 0, roll: 0, eye: [.6, 0, 0, .2], brow: [-.5, 0], gloves: [null, null], ext: {pos: EXT_WALL.clone(), rot: new THREE.Euler(0, -Math.PI / 2, 0)}, held: false, mug: null, cam: null, fireK: 0};
-  s.fireK = .55 + .45 * sm(seg(t, T.door, T.fine)) + .9 * sm(seg(t, T.solo, T.end - .5)); // fire grows harder during the solo
-  if (t < T.door) { // gliding down the corridor toward the room (-z) with little hops, deadpan; camera backs away in front of it
-    const k = seg(t, 0, T.door), hop = Math.abs(Math.sin(t * Math.PI * 2.2));
-    s.pos.set(.05 * Math.sin(t * 2.2), .06 * hop, lerp(9.5, 1.8, k)); s.sq = 1 - .06 * (1 - hop); s.yaw = Math.PI; s.roll = .06 * Math.sin(t * Math.PI * 2.2);
-    s.eye = [.55, .2 * Math.sin(t), -.1, .25];
+  const s = {pos: V(), yaw: 0, sq: 1, nod: 0, roll: 0, eye: [.6, 0, 0, .2], brow: [-.5, 0], gloves: [null, null], ext: {pos: EXT_WALL.clone(), rot: new THREE.Euler(0, -Math.PI / 2, 0)}, held: false, solo: false, cam: null, fireK: 0, look: null};
+  s.fireK = .7 + .3 * sm(seg(t, T.door, T.walk)) + .9 * sm(seg(t, T.solo, T.end - .5)); // fire grows harder during the solo
+  const glideTo = (a, b, k) => { const hop = Math.abs(Math.sin(t * Math.PI * 2.2)); s.pos.copy(a).lerp(b, k); s.pos.y = .05 * hop; s.sq = 1 - .05 * (1 - hop); s.roll = .05 * Math.sin(t * Math.PI * 2.2); };
+  if (t < T.door) { // gliding down the corridor toward the room with little hops, deadpan; the camera backs away ahead of it
+    glideTo(V(0, 0, 9.5), V(0, 0, 1.8), seg(t, 0, T.door)); s.yaw = Math.PI; s.eye = [.55, .2 * Math.sin(t), -.1, .25];
     s.cam = {pos: V(.3, .8, s.pos.z - 3.1), look: V(0, .62, s.pos.z), fov: 34, focus: V(0, .5, s.pos.z - .45), ap: .03};
-  } else if (t < T.fine) { // stops in the doorway, sees the fire; over-the-shoulder into the room
-    s.pos.set(-.25, 0, 1.0); s.yaw = Math.PI + .15; s.eye = [lerp(.55, .9, sm(seg(t, T.door, T.door + .4))), 0, .1, 0]; s.brow = [lerp(-.5, .6, sm(seg(t, T.door, T.door + .4))), 0];
-    s.cam = {pos: V(.55, 1.15, 2.7), look: V(-.1, .85, -5.5), fov: 38, focus: V(0, .8, -5.6), ap: .03};
-  } else if (t < T.notice) { // this is fine: sitting at the desk in the middle of the fire, mug in glove
-    s.pos.set(0, .5, -4.95); s.yaw = 0; const b = Math.sin(t * 1.6);
-    s.eye = [.55 - .45 * Math.max(0, Math.sin(Math.PI * seg(t, 6.0, 6.35))), .05, -.1, .3]; s.brow = [-.2, .05 * b];
-    s.mug = V(.36, .76, -4.55); s.gloves[1] = {pos: V(.85, .6, .7), rot: new THREE.Euler(0, 0, -.6), curl: .9};
-    if (t > 6.4) { const k = sm(seg(t, 6.4, 6.9)) * (1 - sm(seg(t, 7.0, 7.3))); s.mug.y += .22 * k; s.gloves[1].pos.y += .45 * k; s.mug.x -= .12 * k; s.gloves[1].pos.x -= .25 * k; }
-    s.cam = {pos: V(0, 1.12, -.6), look: V(0, 1.0, -5.4), fov: 44, focus: V(0, 1, -4.6), ap: .02};
-  } else if (t < T.label) { // notices the extinguisher on the wall to its right
-    s.pos.set(0, .5, -4.95); const k = ease(seg(t, T.notice, T.notice + .5)); s.yaw = -1.0 * k; s.eye = [lerp(.55, .85, k), .5 * k, .05, 0]; s.brow = [lerp(-.2, .7, k), 0];
-    s.mug = V(.36, .76, -4.55);
-    s.cam = {pos: V(-1.35, 1.5, -6.9), look: V(2.0, .85, -3.7), fov: 42, focus: V(3.6, 1.1, -3.25), ap: .018};
-  } else if (t < T.shrug) { // insert: the instructions are taped over
-    s.pos.set(1.4, 0, -4.6); s.yaw = -1.2; s.eye = [.5, 0, 0, .5]; s.brow = [-.8, .3];
-    const lbl = EXT_WALL.clone().add(V(-.17, .47, 0));
-    s.cam = {pos: lbl.clone().add(V(-1.65, .05, .22 + .04 * Math.sin(t))), look: lbl.clone().add(V(0, -.02, 0)), fov: 30, focus: lbl.clone().add(V(-.17, 0, 0)), ap: .006};
-  } else if (t < T.solo) { // holds it up, squints at the taped-over instructions, shrugs
-    s.pos.set(1.9, 0, -3.6); s.yaw = -.35; const sh = sm(seg(t, T.shrug + .5, T.shrug + .75)) * (1 - sm(seg(t, T.solo - .2, T.solo)));
-    s.eye = [.32 + .3 * sh, -.15, -.2, .75 * (1 - sh)]; s.brow = [-.9 + 1.5 * sh, .5 * (1 - sh)]; s.roll = .12 * sh;
-    s.held = true; s.ext = {pos: V(1.9 + .42, .1 + .1 * sh, -3.6 + .45), rot: new THREE.Euler(-.1, -.55, .1)};
-    s.gloves = [{pos: V(.45, .5 + .9 * sh, 1.0), rot: new THREE.Euler(.2, 0, .5 + .5 * sh), curl: .7 - .5 * sh}, {pos: V(1.25, .45 + .9 * sh, .95), rot: new THREE.Euler(.2, 0, -.5 - .5 * sh), curl: .7 - .5 * sh}];
-    s.cam = {pos: V(.75, .95, -1.25), look: V(1.85, .7, -3.4), fov: 38, focus: V(1.85, .62, -3.0), ap: .02};
-  } else { // the solo: leans back, extinguisher held across the body like a sax, horn at the face, eye shut, fire roaring
-    const b = (t - T.solo) * 1.6; s.pos.set(0, 0, -3.6); s.yaw = .3 + .08 * Math.sin(b); s.held = true;
-    s.roll = -.14 + .1 * Math.sin(b * 2); s.nod = -.38 - .1 * Math.sin(b * 2 + .5); s.sq = 1 - .04 * Math.abs(Math.sin(b * 2));
+  } else if (t < T.walk) { // the doorway: the room is on fire, every coin is burning
+    glideTo(V(0, 0, 1.8), V(-.1, 0, .9), ease(seg(t, T.door, T.door + .5))); s.yaw = Math.PI + .1;
+    const k = sm(seg(t, T.door + .2, T.door + .5)); s.eye = [lerp(.55, .85, k), 0, .1, 0]; s.brow = [lerp(-.5, .5, k), 0];
+    s.cam = {pos: V(.6, 1.15, 2.7), look: V(-.6, .7, -5), fov: 40, focus: V(-1.3, .6, -3.5), ap: .03};
+  } else if (t < T.point) { // gliding in past the burning coins
+    glideTo(V(-.1, 0, .9), V(.7, 0, -3.3), ease(seg(t, T.walk, T.point))); s.yaw = Math.PI - .25; s.eye = [.6, -.4, 0, .2]; s.brow = [-.3, 0];
+    s.cam = {pos: s.pos.clone().add(V(-.8, .95, 2.1)), look: s.pos.clone().add(V(-.3, .45, -2.5)), fov: 44, focus: s.pos.clone().add(V(0, .5, 0)), ap: .03}; // following past the burning coins
+  } else if (t < T.notice) { // all the coins point at the extinguisher; the dot looks at them, then at the wall
+    s.pos.set(.85, 0, -3.6); const k = ease(seg(t, T.point + .7, T.point + 1.1)); s.yaw = lerp(-1.86, 2.17, k); // from the coins on its left, round past the camera, to the extinguisher
+    s.eye = [lerp(.6, .85, k), lerp(-.6, .5, k), 0, lerp(.2, 0, k)]; s.brow = [lerp(-.2, .6, k), 0];
+    s.cam = {pos: V(3.45, 1.05, -5.0), look: V(-1.0, .55, -4.0), fov: 52, focus: V(.85, .6, -3.6), ap: .015}; // reverse shot from the extinguisher: every coin points at us
+  } else if (t < T.grab) { // glides to the wall, over the shoulder: HOPIUM + COPIUM
+    glideTo(V(.85, 0, -3.6), V(2.85, 0, -5.4), ease(seg(t, T.notice, T.notice + 1.0))); s.yaw = Math.PI / 2 + .15; s.eye = [.8, 0, .05, 0]; s.brow = [.4, 0];
+    s.cam = {pos: V(.55, 1.25, -2.9), look: EXT_WALL.clone().add(V(0, .4, 0)), fov: 36, focus: EXT_WALL.clone().add(V(0, .4, 0)), ap: .012};
+  } else if (t < T.shrug) { // takes it off the wall, reads the front, turns it around: "how to use" is taped over
+    s.pos.set(2.85, 0, -5.4); s.yaw = Math.PI / 2; s.held = true;
+    const lift = ease(seg(t, T.grab, T.grab + .4)), spin = ease(seg(t, T.turn, T.turn + .6));
+    const held = s.pos.clone().add(V(.62, .32, .02));
+    s.ext = {pos: EXT_WALL.clone().lerp(held, lift), rot: new THREE.Euler(0, -Math.PI / 2 + Math.PI * spin, 0)};
+    s.gloves = [{pos: V(1.05, .95, -.42), rot: new THREE.Euler(0, Math.PI / 2, .3), curl: .7}, {pos: V(1.05, .95, .46), rot: new THREE.Euler(0, Math.PI / 2, -.3), curl: .7}];
+    s.gloves.forEach((g) => { g.pos.x = lerp(1.6, 1.05, lift); });
+    s.eye = [lerp(.8, .4, spin), 0, -.1, lerp(0, .7, spin)]; s.brow = [lerp(.4, -.9, spin), .4 * spin];
+    s.cam = {pos: s.pos.clone().add(V(-.8, 1.95, .55)), look: held.clone().add(V(0, .4, 0)), fov: 30, focus: held.clone().add(V(-.17, .45, 0)), ap: .008}; // high over the shoulder
+  } else if (t < T.solo) { // well then: squints, shrugs
+    s.pos.set(2.85, 0, -5.4); s.yaw = -.3; s.held = true; const sh = sm(seg(t, T.shrug + .35, T.shrug + .6)) * (1 - sm(seg(t, T.solo - .2, T.solo)));
+    s.ext = {pos: s.pos.clone().add(V(.62, 0, .3)), rot: new THREE.Euler(0, -.66, 0)}; // set down on the floor, label to camera
+    s.eye = [.35 + .3 * sh, -.2, -.2, .7 * (1 - sh)]; s.brow = [-.9 + 1.6 * sh, .5 * (1 - sh)]; s.roll = .12 * sh;
+    s.gloves = [{pos: V(-1.25, .55 + .7 * sh, .35), rot: new THREE.Euler(-1.2 * sh, 0, .9), curl: .45 - .35 * sh}, {pos: V(1.25, .55 + .7 * sh, .35), rot: new THREE.Euler(-1.2 * sh, 0, -.9), curl: .45 - .35 * sh}];
+    s.cam = {pos: s.pos.clone().add(V(-1.1, .95, 2.2)), look: s.pos.clone().add(V(.25, .6, 0)), fov: 38, focus: s.pos.clone().add(V(.1, .55, .4)), ap: .02};
+  } else { // the solo: extinguisher across the body like a sax, nozzle in the mouth, leaning back, eye shut, fire roaring
+    const b = (t - T.solo) * 1.6; s.pos.copy(DS); s.yaw = -.25 + .08 * Math.sin(b); s.held = true; s.solo = true;
+    s.roll = -.12 + .09 * Math.sin(b * 2); s.nod = -.32 - .1 * Math.sin(b * 2 + .5); s.sq = 1 - .04 * Math.abs(Math.sin(b * 2));
     s.eye = [.0, 0, 0, 0]; s.brow = [1.0 + .3 * Math.sin(b * 2), .15];
-    s.ext = {pos: V(.55, .08, -3.0), rot: new THREE.Euler(.15, -.6, .5 + .06 * Math.sin(b * 2))};
-    s.gloves = [{pos: V(.55, .95, 1.25), rot: new THREE.Euler(-.3, .3, -1.1), curl: .75 + .2 * Math.sin(b * 6)}, {pos: V(1.35, .35, 1.15), rot: new THREE.Euler(-.2, .2, -1.3), curl: .7 + .25 * Math.sin(b * 6 + 1)}];
+    s.ext = {pos: DS.clone().add(V(.36, .02, .62)), rot: new THREE.Euler(.38, -.7, .42 + .05 * Math.sin(b * 2))};
+    s.gloves = [{pos: V(.3, .85, 1.6), rot: new THREE.Euler(-.4, -.3, -1.0), curl: .75 + .2 * Math.sin(b * 6)}, {pos: V(.62, .3, 1.75), rot: new THREE.Euler(-.3, -.3, -1.3), curl: .6 + .3 * Math.sin(b * 6 + 1)}];
     const k = seg(t, T.solo, T.end);
-    s.cam = {pos: V(lerp(-1.75, -1.5, k), lerp(.42, .5, k), lerp(-.45, -.75, k)), look: V(-.22, .76, -3.45), fov: lerp(46, 42, k), focus: V(.2, .7, -3.2), ap: .02};
+    s.cam = {pos: DS.clone().add(V(lerp(-1.3, -1.15, k), lerp(.5, .55, k), lerp(2.05, 1.85, k))), look: DS.clone().add(V(-.18, .66, .2)), fov: lerp(44, 40, k), focus: DS.clone().add(V(.05, .55, .45)), ap: .018};
   }
   return s;
 }
@@ -277,24 +293,45 @@ function applyStory(t) {
   const top = V(0, ext.userData.Hc + .16, 0).applyMatrix4(ext.matrixWorld);
   let nozzle, ndir;
   dot.root.updateMatrixWorld(true);
-  if (t >= T.solo) { // horn pressed under the eye where a mouth would be (meme stickers may break the no-mouth rule)
-    const mouth = V(0, -.6, .84).applyMatrix4(dot.body.matrixWorld); nozzle = mouth; ndir = V(.3, -.5, 1).transformDirection(dot.body.matrixWorld).negate(); }
-  else { nozzle = V(.26, ext.userData.Hc * .5, -.04).applyMatrix4(ext.matrixWorld); ndir = V(0, -1, 0); }
-  const mid = top.clone().lerp(nozzle, .5).add(V(0, -.25, 0));
-  hose.geometry.dispose(); hose.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([top, top.clone().add(V(0, .08, 0)), mid, nozzle.clone().addScaledVector(ndir, .3), nozzle.clone().addScaledVector(ndir, .15)]), 40, .022, 10);
-  horn.position.copy(nozzle.clone().addScaledVector(ndir, .02)); horn.quaternion.setFromUnitVectors(V(0, 1, 0), ndir.clone().negate());
-  mug.visible = !!s.mug; if (s.mug) mug.position.copy(s.mug);
+  nozzleM.visible = pucker.visible = s.solo; horn.visible = !s.solo;
+  if (s.solo) { // the nozzle goes into the mouth spot under the eye, with a little pucker around it
+    const nL = V(0, -.5, .87).normalize(), mouth = nL.clone().multiplyScalar(.985).applyMatrix4(dot.body.matrixWorld), n = nL.clone().transformDirection(dot.body.matrixWorld);
+    const out1 = mouth.clone().addScaledVector(n, .1), out2 = mouth.clone().addScaledVector(n, .3).add(V(0, -.1, 0));
+    const mid = top.clone().lerp(out2, .5).addScaledVector(n, .18).add(V(0, .05, 0));
+    hose.geometry.dispose(); hose.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([top, top.clone().add(V(0, .1, 0)), mid, out2, out1]), 48, .022, 10);
+    nozzleM.position.copy(mouth.clone().addScaledVector(n, .03)); nozzleM.quaternion.setFromUnitVectors(V(0, 1, 0), n);
+    pucker.position.copy(mouth.clone().addScaledVector(n, .012)); pucker.quaternion.setFromUnitVectors(V(0, 0, 1), n);
+  } else {
+    nozzle = V(.26, ext.userData.Hc * .5, -.04).applyMatrix4(ext.matrixWorld); ndir = V(0, -1, 0).applyQuaternion(ext.quaternion);
+    const mid = top.clone().lerp(nozzle, .5).add(V(0, -.15, 0)).add(V(.2, 0, 0).applyQuaternion(ext.quaternion));
+    hose.geometry.dispose(); hose.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([top, top.clone().add(V(0, .08, 0)), mid, nozzle.clone().addScaledVector(ndir, -.05)]), 40, .022, 10);
+    horn.position.copy(nozzle.clone().addScaledVector(ndir, .12)); horn.quaternion.setFromUnitVectors(V(0, 1, 0), ndir.clone().negate());
+  }
   // fire
   flames.forEach((f, i) => { const g = cl(s.fireK * f.grow * (f.t0 ? sm(seg(t, f.t0, f.t0 + 2)) : 1), 0, 2.4), fl = 1 + .12 * Math.sin(t * 9 + f.ph) + .08 * Math.sin(t * 17 + f.ph * 2);
     f.m.visible = g > .02; f.m.position.set(f.x, f.y, f.z); f.m.scale.set(f.w * (.7 + .3 * g), f.h * g * fl, 1); f.m.material.uniforms.time.value = t + f.ph; f.m.material.uniforms.amt.value = .5;
     f.m.quaternion.copy(camera.quaternion); });
   fireLights.forEach((L) => { L.l.intensity = 5 * s.fireK * (1 + .3 * Math.sin(t * 11 + L.ph) + .2 * Math.sin(t * 23 + L.ph * 3)); });
   smokeMat.uniforms.time.value = t; smokeMat.uniforms.amt.value = .35 + .4 * s.fireK;
-  coinBalls.forEach((c, i) => { c.b.position.y = c.r * (1 + .02 * Math.sin(t * 3 + i)); });
+  // coins: face the dot, pupils on it, one glove points at the extinguisher (from the moment they see the dot), the other waves
+  const dotC = s.pos.clone().add(V(0, .5, 0)), extC = EXT_WALL.clone().add(V(0, .45, 0));
+  coinBalls.forEach((c, i) => {
+    const panic = Math.sin(t * 7 + c.ph);
+    c.b.position.set(c.x, c.r * (1 + .03 * Math.abs(panic)), c.z); c.b.rotation.set(0, Math.atan2(dotC.x - c.x, dotC.z - c.z) + .25 * Math.sin(t * 1.3 + c.ph), .06 * panic);
+    c.b.updateMatrixWorld(true);
+    const tgt = c.b.worldToLocal(dotC.clone());
+    c.eyes.forEach((ey) => { let dir = tgt.clone().sub(ey.e.position).normalize(); const ang = dir.angleTo(ey.d); if (ang > .75) dir = ey.d.clone().lerp(dir, .75 / ang).normalize(); ey.pu.position.copy(ey.e.position).addScaledVector(dir, .135); });
+    const ctr = V(c.x, c.r, c.z), up = sm(seg(t, T.door + .1 + i * .12, T.door + .5 + i * .12));
+    const toExt = extC.clone().sub(ctr).normalize(), side = V().crossVectors(V(0, 1, 0), toExt).normalize();
+    const pp = ctr.clone().addScaledVector(toExt, c.r * 1.25).add(V(0, c.r * .35, 0)).addScaledVector(side, -.08);
+    c.point.position.copy(pp); c.point.quaternion.setFromUnitVectors(V(0, 1, 0), toExt.clone().add(V(0, .12 * Math.sin(t * 9 + c.ph), 0)).normalize()); c.point.scale.setScalar(.3 * up); c.point.visible = up > .02;
+    const wp = ctr.clone().addScaledVector(toExt, -c.r * .6).add(V(0, c.r * 1.55, 0)).addScaledVector(side, .25);
+    c.wave.position.copy(wp); c.wave.rotation.set(0, Math.atan2(dotC.x - c.x, dotC.z - c.z), .55 * Math.sin(t * 9 + c.ph)); c.wave.scale.setScalar(.28 * up); c.wave.visible = up > .02;
+  });
   // lights follow the action
   const inCorr = t < T.door;
   corridorKey.intensity = inCorr ? 14 : 0; corridorKey.position.set(.5, CH - .1, s.pos.z + 2.4); corridorKey.target.position.copy(s.pos); corridorKey.target.updateMatrixWorld();
-  face.position.copy(s.cam.pos).add(V(.4, .6, 0)); face.target.position.copy(s.pos).add(V(0, .5, 0)); face.target.updateMatrixWorld(); face.intensity = t > T.fine ? 8 : 4;
+  face.position.copy(s.cam.pos).add(V(.4, .6, 0)); face.target.position.copy(s.pos).add(V(0, .5, 0)); face.target.updateMatrixWorld(); face.intensity = t > T.door ? 8 : 4;
   scene.fog.density = inCorr ? .025 : .055 + .03 * s.fireK; scene.fog.color.set(inCorr ? '#2a221c' : '#3a2416');
   return s;
 }
@@ -311,8 +348,6 @@ function caption(text, x, y, size, alpha, align = 'center', serif = false) {
 }
 function drawOverlay(t) {
   og.clearRect(0, 0, W, H);
-  const fine = sm(seg(t, T.fine + .35, T.fine + .6)) * (1 - sm(seg(t, T.notice - .2, T.notice)));
-  if (fine > 0) caption('This is fine.', W / 2, H * .14, 92, fine);
   const tt = sm(seg(t, T.title, T.title + .5)) * (1 - sm(seg(t, T.end - .3, T.end)));
   if (tt > 0) { caption('Jazz for', W * .36, H * .8, 128, tt, 'center', true); caption('your Soul', W * .62, H * .9, 128, tt, 'center', true); }
   if (t > T.end) { // smoke to ink, the dot lands as the logo dot
