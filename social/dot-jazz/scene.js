@@ -17,9 +17,10 @@ import {createDot} from '../dot-club/dot.js';
 const P = new URLSearchParams(location.search);
 const W = +P.get('w') || 1080, H = +P.get('h') || 1350, ASPECT = W / H;
 const SPP = +P.get('spp') || 32, FPS = +P.get('fps') || 30, SHUTTER = .5;
-const DUR = 18;
+const DUR = 19.2;
 // beats of the story (seconds)
-const T = {corridor: 0, door: 3.0, walk: 4.4, point: 5.6, notice: 7.0, grab: 8.4, turn: 9.3, shrug: 10.6, solo: 11.6, ghost: 12.6, title: 13.4, end: 15.6};
+// solo = the music hit (BOOM): hard cut from aiming at the fire to playing it like a sax
+const T = {corridor: 0, door: 3.0, walk: 4.4, point: 5.6, notice: 7.0, grab: 8.4, turn: 9.2, nod: 10.4, aim: 11.4, solo: 12.6, ghost: 13.6, title: 14.3, end: 16.6};
 
 // ---------- helpers ----------
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -157,9 +158,10 @@ const pucker = new THREE.Mesh(new THREE.TorusGeometry(.038, .016, 12, 32), phys(
 
 // ---------- burning coins: wide worried eyes on the dot, one glove points at the extinguisher, the other waves for help ----------
 const coinBalls = [];
-const COINS = [['bitcoin', '#F7931A', -1.35, -2.3], ['solana', '#7B3FE4', -2.45, -3.9], ['ethereum', '#627EEA', -1.05, -5.4], ['ripple', '#F2F2EE', .55, -7.0], ['dogecoin', '#C2A633', 2.1, -7.6]];
+const COINS = [['bitcoin', '#F7931A', -1.35, -2.3], ['solana', '#7B3FE4', -2.45, -3.9], ['ethereum', '#627EEA', -1.05, -5.4], ['ripple', '#F2F2EE', .55, -7.0], ['dogecoin', '#C2A633', -2.7, -7.3]];
 function pointingGlove(src, point) { const ud = src.userData; src.userData = {}; const h = src.clone(); src.userData = ud;
   const hand = h.children[0], piv = hand.children.filter((c) => c.isGroup); // [finger0 (index), finger1, finger2, thumb]
+  h.userData.piv = piv;
   if (point) { piv.slice(1, 3).forEach((p) => { p.rotation.x = -1.5; p.children.filter((c) => c.isGroup).forEach((k) => { k.rotation.x = -1.4; }); }); piv[3].rotation.x = -.9; }
   scene.add(h); return h; }
 async function buildCoins() {
@@ -244,10 +246,13 @@ dot.feet.forEach((f) => { f.visible = false; });
 
 // ---------- story: dot pose, gloves, extinguisher, camera ----------
 const EXT_WALL = V(RW - .2, .7, EXT_Z);
-const DS = V(1.55, 0, -4.4); // where the solo happens
+const DS = V(2.4, 0, -5.0); // where he aims, and where the solo happens
+const FIRE_T = V(1.6, .9, -9.5); // the coins point here: the wall of fire
+const AIM_T = V(.55, 1.0, -7.0); // he aims down the room at the burning XRP and the wall of fire behind it
+const AP = V(1.15, 0, -2.6); // where he stands to aim
 function story(t) {
-  const s = {pos: V(), yaw: 0, sq: 1, nod: 0, roll: 0, eye: [.6, 0, 0, .2], brow: [-.5, 0], gloves: [null, null], ext: {pos: EXT_WALL.clone(), rot: new THREE.Euler(0, -Math.PI / 2, 0)}, held: false, solo: false, cam: null, fireK: 0, look: null};
-  s.fireK = .7 + .3 * sm(seg(t, T.door, T.walk)) + .9 * sm(seg(t, T.solo, T.end - .5)); // fire grows harder during the solo
+  const s = {aim: false, pos: V(), yaw: 0, sq: 1, nod: 0, roll: 0, eye: [.6, 0, 0, .2], brow: [-.5, 0], gloves: [null, null], ext: {pos: EXT_WALL.clone(), rot: new THREE.Euler(0, -Math.PI / 2, 0)}, held: false, solo: false, cam: null, fireK: 0, look: null};
+  s.fireK = .7 + .3 * sm(seg(t, T.door, T.walk)) + .55 * sm(seg(t, T.solo - .02, T.solo + .12)) + .6 * sm(seg(t, T.solo + .3, T.end - .5)); // flares on the hit, then keeps growing
   const glideTo = (a, b, k) => { const hop = Math.abs(Math.sin(t * Math.PI * 2.2)); s.pos.copy(a).lerp(b, k); s.pos.y = .05 * hop; s.sq = 1 - .05 * (1 - hop); s.roll = .05 * Math.sin(t * Math.PI * 2.2); };
   if (t < T.door) { // gliding down the corridor toward the room with little hops, deadpan; the camera backs away ahead of it
     glideTo(V(0, 0, 9.5), V(0, 0, 1.8), seg(t, 0, T.door)); s.yaw = Math.PI; s.eye = [.55, .2 * Math.sin(t), -.1, .25];
@@ -266,7 +271,7 @@ function story(t) {
   } else if (t < T.grab) { // glides to the wall, over the shoulder: HOPIUM + COPIUM
     glideTo(V(.85, 0, -3.6), V(2.85, 0, -5.4), ease(seg(t, T.notice, T.notice + 1.0))); s.yaw = Math.PI / 2 + .15; s.eye = [.8, 0, .05, 0]; s.brow = [.4, 0];
     s.cam = {pos: V(.55, 1.25, -2.9), look: EXT_WALL.clone().add(V(0, .4, 0)), fov: 36, focus: EXT_WALL.clone().add(V(0, .4, 0)), ap: .012};
-  } else if (t < T.shrug) { // takes it off the wall, reads the front, turns it around: "how to use" is taped over
+  } else if (t < T.nod) { // takes it off the wall, reads the front, turns it around: "how to use" is taped over
     s.pos.set(2.85, 0, -5.4); s.yaw = Math.PI / 2; s.held = true;
     const lift = ease(seg(t, T.grab, T.grab + .4)), spin = ease(seg(t, T.turn, T.turn + .6));
     const held = s.pos.clone().add(V(.62, .32, .02));
@@ -275,20 +280,27 @@ function story(t) {
     s.gloves.forEach((g) => { g.pos.x = lerp(1.6, 1.05, lift); });
     s.eye = [lerp(.8, .4, spin), 0, -.1, lerp(0, .7, spin)]; s.brow = [lerp(.4, -.9, spin), .4 * spin];
     s.cam = {pos: s.pos.clone().add(V(-.8, 1.95, .55)), look: held.clone().add(V(0, .4, 0)), fov: 30, focus: held.clone().add(V(-.17, .45, 0)), ap: .008}; // high over the shoulder
-  } else if (t < T.solo) { // well then: squints, shrugs
-    s.pos.set(2.85, 0, -5.4); s.yaw = -.3; s.held = true; const sh = sm(seg(t, T.shrug + .35, T.shrug + .6)) * (1 - sm(seg(t, T.solo - .2, T.solo)));
-    s.ext = {pos: s.pos.clone().add(V(.62, 0, .3)), rot: new THREE.Euler(0, -.66, 0)}; // set down on the floor, label to camera
-    s.eye = [.35 + .3 * sh, -.2, -.2, .7 * (1 - sh)]; s.brow = [-.9 + 1.6 * sh, .5 * (1 - sh)]; s.roll = .12 * sh;
-    s.gloves = [{pos: V(-1.25, .55 + .7 * sh, .35), rot: new THREE.Euler(-1.2 * sh, 0, .9), curl: .45 - .35 * sh}, {pos: V(1.25, .55 + .7 * sh, .35), rot: new THREE.Euler(-1.2 * sh, 0, -.9), curl: .45 - .35 * sh}];
-    s.cam = {pos: s.pos.clone().add(V(-1.1, .95, 2.2)), look: s.pos.clone().add(V(.25, .6, 0)), fov: 38, focus: s.pos.clone().add(V(.1, .55, .4)), ap: .02};
+  } else if (t < T.aim) { // looks back at the coins: they nod hard, thumbs up, point at the fire: yes, use it!
+    s.pos.set(2.85, 0, -5.4); const k = ease(seg(t, T.nod, T.nod + .35)); s.yaw = lerp(Math.PI / 2, -Math.PI / 2 - .25, k); s.held = true;
+    s.ext = {pos: s.pos.clone().add(V(lerp(.62, -.1, k), .3, lerp(.02, -.55, k))), rot: new THREE.Euler(0, Math.PI / 2 + Math.PI * k, 0)};
+    s.gloves = [{pos: V(lerp(1.05, -.55, k), .95, lerp(-.42, -1.05, k)), rot: new THREE.Euler(0, 0, .3), curl: .7}, {pos: V(lerp(1.05, .35, k), .95, lerp(.46, -1.15, k)), rot: new THREE.Euler(0, 0, -.3), curl: .7}];
+    s.eye = [.85, -.2, .1, 0]; s.brow = [.8, -.3];
+    s.cam = {pos: V(.15, .85, -2.88), look: V(-1.75, .62, -4.65), fov: 56, focus: V(-1.75, .6, -4.65), ap: .02}; // his point of view: the coins nod, thumbs up, point at the fire
+  } else if (t < T.solo) { // he aims it at the fire, determined; the camera pushes in; the music builds
+    const k = ease(seg(t, T.aim, T.solo)), tr = .012 * Math.sin(t * 37);
+    s.pos.copy(AP); s.yaw = Math.PI + .08; s.held = true; s.aim = true; s.sq = 1 - .03 * k;
+    s.ext = {pos: AP.clone().add(V(-.45, .05, .12)), rot: new THREE.Euler(0, Math.PI, .1)};
+    s.gloves = [{pos: V(-.85, 1.15, .2), rot: new THREE.Euler(0, Math.PI, -.2), curl: .8}, {pos: V(-.35 + tr, 2.15, -.45), rot: new THREE.Euler(-1.45, 0, 0), curl: .85}]; // horn up on the shoulder, sighting down it
+    s.eye = [.5, 0, -.05, .65]; s.brow = [-1.0, -.35];
+    s.cam = {pos: AP.clone().add(V(lerp(.55, .45, k), lerp(1.3, 1.22, k), lerp(2.75, 2.25, k))), look: V(.8, .72, -6.2), fov: lerp(42, 37, k), focus: AIM_T, ap: .016}; // behind him, down the room: horn up, burning XRP + fire ahead; slow push-in
   } else { // the solo: extinguisher across the body like a sax, nozzle in the mouth, leaning back, eye shut, fire roaring
-    const b = (t - T.solo) * 1.6; s.pos.copy(DS); s.yaw = -.25 + .08 * Math.sin(b); s.held = true; s.solo = true;
+    const b = (t - T.solo) * 1.6; s.pos.copy(DS); s.yaw = -.25 + .08 * Math.sin(b); s.held = true; s.solo = true; const punch = Math.exp(-(t - T.solo) * 7);
     s.roll = -.12 + .09 * Math.sin(b * 2); s.nod = -.32 - .1 * Math.sin(b * 2 + .5); s.sq = 1 - .04 * Math.abs(Math.sin(b * 2));
     s.eye = [.0, 0, 0, 0]; s.brow = [1.0 + .3 * Math.sin(b * 2), .15];
     s.ext = {pos: DS.clone().add(V(.36, .02, .62)), rot: new THREE.Euler(.38, -.7, .42 + .05 * Math.sin(b * 2))};
     s.gloves = [{pos: V(.3, .85, 1.6), rot: new THREE.Euler(-.4, -.3, -1.0), curl: .75 + .2 * Math.sin(b * 6)}, {pos: V(.62, .3, 1.75), rot: new THREE.Euler(-.3, -.3, -1.3), curl: .6 + .3 * Math.sin(b * 6 + 1)}];
     const k = seg(t, T.solo, T.end);
-    s.cam = {pos: DS.clone().add(V(lerp(-1.3, -1.15, k), lerp(.5, .55, k), lerp(2.05, 1.85, k))), look: DS.clone().add(V(-.18, .66, .2)), fov: lerp(44, 40, k), focus: DS.clone().add(V(.05, .55, .45)), ap: .018};
+    s.cam = {pos: DS.clone().add(V(lerp(-1.3, -1.15, k), lerp(.5, .55, k), lerp(2.05, 1.85, k))), look: DS.clone().add(V(-.18, .66, .2)), fov: lerp(44, 40, k) - 7 * punch, focus: DS.clone().add(V(.05, .55, .45)), ap: .018};
   }
   return s;
 }
@@ -303,7 +315,7 @@ function applyStory(t) {
   const top = V(0, ext.userData.Hc + .16, 0).applyMatrix4(ext.matrixWorld);
   let nozzle, ndir;
   dot.root.updateMatrixWorld(true);
-  nozzleM.visible = pucker.visible = s.solo; horn.visible = !s.solo;
+  nozzleM.visible = pucker.visible = s.solo; horn.visible = !s.solo; horn.scale.setScalar(1);
   if (s.solo) { // the nozzle goes into the mouth spot under the eye, with a little pucker around it
     const nL = V(0, -.5, .87).normalize(), mouth = nL.clone().multiplyScalar(.985).applyMatrix4(dot.body.matrixWorld), n = nL.clone().transformDirection(dot.body.matrixWorld);
     const out1 = mouth.clone().addScaledVector(n, .1), out2 = mouth.clone().addScaledVector(n, .3).add(V(0, -.1, 0));
@@ -311,6 +323,11 @@ function applyStory(t) {
     hose.geometry.dispose(); hose.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([top, top.clone().add(V(0, .1, 0)), mid, out2, out1]), 48, .022, 10);
     nozzleM.position.copy(mouth.clone().addScaledVector(n, .03)); nozzleM.quaternion.setFromUnitVectors(V(0, 1, 0), n);
     pucker.position.copy(mouth.clone().addScaledVector(n, .012)); pucker.quaternion.setFromUnitVectors(V(0, 0, 1), n);
+  } else if (s.aim) {
+    const hand = dot.gloves[1].getWorldPosition(V()); ndir = AIM_T.clone().sub(hand).normalize(); nozzle = hand.clone().addScaledVector(ndir, .05);
+    const mid = top.clone().lerp(nozzle, .5).add(V(0, -.25, 0));
+    hose.geometry.dispose(); hose.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([top, top.clone().add(V(0, .08, 0)), mid, nozzle.clone().addScaledVector(ndir, -.12)]), 40, .022, 10);
+    horn.position.copy(nozzle.clone().addScaledVector(ndir, .2)); horn.quaternion.setFromUnitVectors(V(0, 1, 0), ndir.clone().negate()); horn.scale.setScalar(1.5);
   } else {
     nozzle = V(.26, ext.userData.Hc * .5, -.04).applyMatrix4(ext.matrixWorld); ndir = V(0, -1, 0).applyQuaternion(ext.quaternion);
     const mid = top.clone().lerp(nozzle, .5).add(V(0, -.15, 0)).add(V(.2, 0, 0).applyQuaternion(ext.quaternion));
@@ -327,16 +344,19 @@ function applyStory(t) {
   const dotC = s.pos.clone().add(V(0, .5, 0)), extC = EXT_WALL.clone().add(V(0, .45, 0));
   coinBalls.forEach((c, i) => {
     const panic = Math.sin(t * 7 + c.ph);
-    c.b.position.set(c.x, c.r * (1 + .03 * Math.abs(panic)), c.z); c.b.rotation.set(0, Math.atan2(dotC.x - c.x, dotC.z - c.z) + .25 * Math.sin(t * 1.3 + c.ph), .06 * panic);
+    const ask = sm(seg(t, T.nod + .2 + i * .05, T.nod + .4 + i * .05)) * (1 - sm(seg(t, T.aim - .15, T.aim))), nodA = ask * .38 * Math.max(0, Math.sin((t - T.nod) * 11 + c.ph));
+    c.b.rotation.order = 'YXZ'; c.b.position.set(c.x, c.r * (1 + .03 * Math.abs(panic)), c.z); c.b.rotation.set(nodA, Math.atan2(dotC.x - c.x, dotC.z - c.z) + .25 * Math.sin(t * 1.3 + c.ph) * (1 - ask), .06 * panic * (1 - ask));
     c.b.updateMatrixWorld(true);
     const tgt = c.b.worldToLocal(dotC.clone());
     c.eyes.forEach((ey) => { let dir = tgt.clone().sub(ey.e.position).normalize(); const ang = dir.angleTo(ey.d); if (ang > .75) dir = ey.d.clone().lerp(dir, .75 / ang).normalize(); ey.pu.position.copy(ey.e.position).addScaledVector(dir, .135); });
     const ctr = V(c.x, c.r, c.z), up = sm(seg(t, T.door + .1 + i * .12, T.door + .5 + i * .12));
-    const toExt = extC.clone().sub(ctr).normalize(), side = V().crossVectors(V(0, 1, 0), toExt).normalize();
+    const after = sm(seg(t, T.solo + .1, T.solo + .4)), tgtP = extC.clone().lerp(FIRE_T, ask).lerp(dotC, after);
+    const toExt = tgtP.clone().sub(ctr).normalize(), side = V().crossVectors(V(0, 1, 0), toExt).normalize();
     const pp = ctr.clone().addScaledVector(toExt, c.r * 1.25).add(V(0, c.r * .35, 0)).addScaledVector(side, -.08);
     c.point.position.copy(pp); c.point.quaternion.setFromUnitVectors(V(0, 1, 0), toExt.clone().add(V(0, .12 * Math.sin(t * 9 + c.ph), 0)).normalize()); c.point.scale.setScalar(.3 * up); c.point.visible = up > .02;
     const wp = ctr.clone().addScaledVector(toExt, -c.r * .6).add(V(0, c.r * 1.55, 0)).addScaledVector(side, .25);
-    c.wave.position.copy(wp); c.wave.rotation.set(0, Math.atan2(dotC.x - c.x, dotC.z - c.z), .55 * Math.sin(t * 9 + c.ph)); c.wave.scale.setScalar(.28 * up); c.wave.visible = up > .02;
+    c.wave.position.copy(wp); c.wave.rotation.set(0, Math.atan2(dotC.x - c.x, dotC.z - c.z), .55 * Math.sin(t * 9 + c.ph) * (1 - ask)); c.wave.scale.setScalar(.28 * up); c.wave.visible = up > .02;
+    { const pv = c.wave.userData.piv; pv.slice(0, 3).forEach((p) => { p.rotation.x = -1.5 * ask; p.children.filter((k) => k.isGroup).forEach((k) => { k.rotation.x = -1.4 * ask; }); }); pv[3].rotation.x = 0; pv[3].rotation.z = .9 - .9 * ask; } // thumbs up while they ask
   });
   // lights follow the action
   const inCorr = t < T.door;
@@ -450,5 +470,5 @@ LOGO = await loadImg('/hotcoin-tradfi/public/brand/logo-official-white.png');
 await document.fonts.ready;
 renderFrame(0, 1);
 window.setT = (t) => { renderFrame(t); return true; };
-window.DBG = {renderer, ghostRT, grade, renderFrame, camera, post};
+window.DBG = {renderer, ghostRT, grade, renderFrame, camera, post, THREE, applyStory, story, dot, horn, DS, AIM_T};
 window.READY = {spp: SPP, w: W, h: H, dur: DUR, beats: T};
