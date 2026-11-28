@@ -5,3 +5,4 @@ out/*.log
 out/contact-sheet*.jpg
 .DS_Store
 out/coins-closeup.jpg
+out/*-share.mp4

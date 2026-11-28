@@ -201,14 +201,17 @@ const flameMat = (sd) => new THREE.ShaderMaterial({
     float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
     float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++) { s += a * n(p); p *= 2.03; a *= .5; } return s; }
     void main(){ vec2 uv = vUv; float y = uv.y; vec2 p = vec2((uv.x - .5) * 2., y);
-      float q = fbm(vec2(p.x * 1.6 + sd, y * 2.2 - time * 1.8));
-      float r = fbm(vec2(p.x * 3.5 - sd, y * 4. - time * 3.2));
-      float w = mix(.95, .05, pow(y, .8)) * (.7 + .6 * q);
-      float d = abs(p.x + .5 * (q - .5) * y) / max(w, .001);
-      float m = smoothstep(1., .3, d) * smoothstep(0., .06, y) * smoothstep(.95, .45 + .35 * r, y + .3 * (q - .4));
-      float heat = smoothstep(.75, 0., d) * (1. - y * .9) * (.6 + .6 * r);
-      vec3 col = mix(vec3(.9, .12, .02), vec3(1.6, .55, .08), smoothstep(.1, .5, heat));
-      col = mix(col, vec3(2.2, 1.5, .6), smoothstep(.55, .95, heat));
+      vec2 w = vec2(fbm(vec2(p.x * 2. + sd, y * 3. - time * 2.6)), fbm(vec2(p.x * 2. + sd + 7.3, y * 3. - time * 2.6)));
+      float nz = fbm(vec2(p.x * 3.2 + w.x * 1.6, y * 4.2 - time * 3.6 + w.y * 1.2));
+      float tongues = fbm(vec2(p.x * 7. + sd * 2., y * 2.5 - time * 4.5));
+      float shape = (1. - y) * 1.2 - abs(p.x + .35 * (w.x - .5) * y) * (1.25 + y * 1.8);
+      float f = shape + (nz - .5) * 1.25 * (.3 + y) + (tongues - .5) * .5 * y + .08;
+      float m = smoothstep(0., .3, f) * smoothstep(0., .04, y);
+      float heat = smoothstep(.05, 1.05, f) * (1. - .35 * y);
+      vec3 col = vec3(.42, .04, .005);
+      col = mix(col, vec3(1.35, .3, .03), smoothstep(.08, .4, heat));
+      col = mix(col, vec3(2.4, 1.05, .22), smoothstep(.38, .72, heat));
+      col = mix(col, vec3(3.1, 2.3, 1.2), smoothstep(.72, 1., heat));
       gl_FragColor = vec4(col * m * amt, 1.); }`,
   transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide});
 const flames = [];
@@ -221,6 +224,11 @@ for (let i = 0; i < 16; i++) { const x = (rnd() - .5) * 7, z = -1.2 - rnd() * 8.
 for (const [x, z] of [[-2.6, -7.5], [2.6, -7.8], [-2.8, -2.6]]) for (let i = 0; i < 3; i++) flame(x + (rnd() - .5) * 1.4, .76, z + (rnd() - .5) * .5, .5 + rnd() * .4, .7 + rnd() * .6, 0, 1.3);
 for (let i = 0; i < 10; i++) flame(-3.5 + rnd() * 7, RH - .45, -2 - rnd() * 7.5, 1 + rnd() * .8, .55 + rnd() * .3, 4.5, 1.6);
 const coinFlames = [];
+const embers = (() => { const n = 420, pos = new Float32Array(n * 3), base = []; for (let i = 0; i < n; i++) { const f = flames[Math.floor(rnd() * flames.length)]; base.push([f.x + (rnd() - .5) * f.w * .6, f.y + .1, f.z + (rnd() - .5) * .3, rnd() * 3, .6 + rnd() * 1.4, rnd() * 6]); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const c = canvas(32, 32), x = c.getContext('2d'), r = x.createRadialGradient(16, 16, 0, 16, 16, 16); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = r; x.fillRect(0, 0, 32, 32);
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({color: new THREE.Color(3.2, 1.4, .35), size: .03, map: ctex(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}));
+  pts.frustumCulled = false; scene.add(pts); return {pts, base}; })();
 const fireLights = [[-2.2, .9, -6], [2.2, .9, -6.6], [0, 1.4, -8.6], [-3, 1, -2.8], [3, 1, -3.4]].map(([x, y, z], i) => { const l = new THREE.PointLight(C('#ff8a3a'), 0, 9, 1.6); l.position.set(x, y, z); scene.add(l); return {l, ph: i * 1.7}; });
 // smoke under the ceiling: dark soft cards
 const smokeMat = new THREE.ShaderMaterial({uniforms: {time: {value: 0}, amt: {value: 0}},
@@ -246,6 +254,7 @@ dot.feet.forEach((f) => { f.visible = false; });
 
 // ---------- story: dot pose, gloves, extinguisher, camera ----------
 const EXT_WALL = V(RW - .2, .7, EXT_Z);
+const CUTS = [T.door, T.walk, T.point, T.notice, T.grab, T.nod, T.aim, T.solo];
 const DS = V(2.4, 0, -5.0); // where he aims, and where the solo happens
 const FIRE_T = V(1.6, .9, -9.5); // the coins point here: the wall of fire
 const AIM_T = V(.55, 1.0, -7.0); // he aims down the room at the burning XRP and the wall of fire behind it
@@ -315,14 +324,13 @@ function applyStory(t) {
   const top = V(0, ext.userData.Hc + .16, 0).applyMatrix4(ext.matrixWorld);
   let nozzle, ndir;
   dot.root.updateMatrixWorld(true);
-  nozzleM.visible = pucker.visible = s.solo; horn.visible = !s.solo; horn.scale.setScalar(1);
-  if (s.solo) { // the nozzle goes into the mouth spot under the eye, with a little pucker around it
-    const nL = V(0, -.5, .87).normalize(), mouth = nL.clone().multiplyScalar(.985).applyMatrix4(dot.body.matrixWorld), n = nL.clone().transformDirection(dot.body.matrixWorld);
-    const out1 = mouth.clone().addScaledVector(n, .1), out2 = mouth.clone().addScaledVector(n, .3).add(V(0, -.1, 0));
-    const mid = top.clone().lerp(out2, .5).addScaledVector(n, .18).add(V(0, .05, 0));
-    hose.geometry.dispose(); hose.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([top, top.clone().add(V(0, .1, 0)), mid, out2, out1]), 48, .022, 10);
-    nozzleM.position.copy(mouth.clone().addScaledVector(n, .03)); nozzleM.quaternion.setFromUnitVectors(V(0, 1, 0), n);
-    pucker.position.copy(mouth.clone().addScaledVector(n, .012)); pucker.quaternion.setFromUnitVectors(V(0, 0, 1), n);
+  nozzleM.visible = pucker.visible = false; horn.visible = true; horn.scale.setScalar(1);
+  if (s.solo) { // the horn's wide end is held over the mouth area like a mouthpiece: it covers it, nothing goes in
+    const nL = V(0, -.5, .87).normalize(), mouth = nL.clone().multiplyScalar(1.0).applyMatrix4(dot.body.matrixWorld), n = nL.clone().transformDirection(dot.body.matrixWorld);
+    const HS = 1.35, back = mouth.clone().addScaledVector(n, .3 * HS); // narrow end of the horn, where the hose attaches
+    horn.scale.setScalar(HS); horn.position.copy(mouth.clone().addScaledVector(n, .15 * HS - .005)); horn.quaternion.setFromUnitVectors(V(0, 1, 0), n.clone().negate());
+    const out2 = back.clone().addScaledVector(n, .18).add(V(0, -.12, 0)), mid = top.clone().lerp(out2, .5).addScaledVector(n, .2).add(V(0, .05, 0));
+    hose.geometry.dispose(); hose.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([top, top.clone().add(V(0, .1, 0)), mid, out2, back]), 48, .022, 10);
   } else if (s.aim) {
     const hand = dot.gloves[1].getWorldPosition(V()); ndir = AIM_T.clone().sub(hand).normalize(); nozzle = hand.clone().addScaledVector(ndir, .05);
     const mid = top.clone().lerp(nozzle, .5).add(V(0, -.25, 0));
@@ -340,6 +348,8 @@ function applyStory(t) {
     f.m.quaternion.copy(camera.quaternion); });
   fireLights.forEach((L) => { L.l.intensity = 5 * s.fireK * (1 + .3 * Math.sin(t * 11 + L.ph) + .2 * Math.sin(t * 23 + L.ph * 3)); });
   smokeMat.uniforms.time.value = t; smokeMat.uniforms.amt.value = .35 + .4 * s.fireK;
+  { const pa = embers.pts.geometry.attributes.position.array; embers.base.forEach(([x, y, z, ph, sp, sw], i) => { const life = 2.2, a = ((t * sp * .45 + ph) % life) / life;
+      pa[i * 3] = x + .25 * Math.sin(t * 1.7 + sw) * a; pa[i * 3 + 1] = y + a * 2.6 * s.fireK; pa[i * 3 + 2] = z + .2 * Math.cos(t * 1.3 + sw) * a; }); embers.pts.geometry.attributes.position.needsUpdate = true; }
   // coins: face the dot, pupils on it, one glove points at the extinguisher (from the moment they see the dot), the other waves
   const dotC = s.pos.clone().add(V(0, .5, 0)), extC = EXT_WALL.clone().add(V(0, .45, 0));
   coinBalls.forEach((c, i) => {
@@ -410,13 +420,13 @@ src.uniforms.tSrc.value = accRT.texture; post.addPass(src);
 post.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), .35, .55, 1.5));
 post.addPass(new OutputPass());
 // grade + the "Jazz for your Soul" double exposure: a big soft close-up of the dot's face, screened over the lower left
-const grade = new ShaderPass({uniforms: {tDiffuse: {value: null}, tGhost: {value: ghostRT.texture}, ghost: {value: 0}, seed: {value: 0}, aspect: {value: ASPECT}},
+const grade = new ShaderPass({uniforms: {tDiffuse: {value: null}, tGhost: {value: ghostRT.texture}, ghost: {value: 0}, ghostC: {value: new THREE.Vector2(.3, .32)}, seed: {value: 0}, aspect: {value: ASPECT}},
   vertexShader: VS,
-  fragmentShader: `uniform sampler2D tDiffuse, tGhost; uniform float ghost, seed, aspect; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse, tGhost; uniform float ghost, seed, aspect; uniform vec2 ghostC; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + seed) * 43758.5453); }
     void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
       if (ghost > 0.) { vec3 g = texture2D(tGhost, vUv).rgb; bool ok = g.r >= 0. && g.g >= 0. && g.b >= 0. && g.r < 6e4 && g.g < 6e4 && g.b < 6e4; g = ok ? g : vec3(0.); g = g / (1. + g); g = pow(g, vec3(1. / 2.2));
-        vec2 q = (vUv - vec2(.3, .32)) * vec2(aspect, 1.); float m = smoothstep(.5, .1, length(q));
+        vec2 q = (vUv - ghostC) * vec2(aspect, 1.); float m = smoothstep(.5, .1, length(q));
         c = mix(c, g * 1.1, clamp(ghost * m * 1.6, 0., .62)); } // soft double exposure, like the photo
       vec2 q = (vUv - .5) * vec2(aspect, 1.); c *= mix(.7, 1., smoothstep(1.05, .25, length(q)));
       c += (h(vUv * 1000.) - .5) * .03;
@@ -440,7 +450,8 @@ function renderFrame(t, spp = SPP) {
   if (t > T.end + .6) { renderer.setRenderTarget(null); renderer.setClearColor(INK); renderer.clear(); return; }
   renderer.setRenderTarget(accRT); renderer.setClearColor(0x000000, 0); renderer.clear();
   for (let i = 0; i < spp; i++) {
-    const ts = t + ((i + .5) / spp - .5) * SHUTTER / FPS;
+    let ts = t + ((i + .5) / spp - .5) * SHUTTER / FPS;
+    for (const c of CUTS) { if (t < c && ts >= c) ts = c - 1e-4; else if (t >= c && ts < c) ts = c; } // motion blur never crosses a hard cut
     const s0 = story(ts); const cam = {...s0.cam, pos: s0.cam.pos.clone().add(hw(ts, .025))};
     const r = Math.sqrt(halton(i + 1, 2)) * cam.ap, th = halton(i + 1, 3) * Math.PI * 2;
     applyCamera(cam, r * Math.cos(th), r * Math.sin(th), halton(i + 1, 5) - .5, halton(i + 1, 7) - .5);
@@ -452,8 +463,9 @@ function renderFrame(t, spp = SPP) {
     renderer.setRenderTarget(accRT); renderer.autoClear = false; accQuad.render(renderer); renderer.autoClear = true;
   }
   // ghost close-up for the double exposure (solo only): eye shut, blissful, lit by the fire
-  const ga = t > T.ghost ? sm(seg(t, T.ghost, T.ghost + .6)) * (.55 + .25 * Math.sin((t - T.ghost) * 2.4)) * (1 - sm(seg(t, T.end - .4, T.end))) : 0;
-  grade.uniforms.ghost.value = ga;
+  const GH = [[T.ghost, T.ghost + 1.1, .3, .32], [T.ghost + 1.25, T.ghost + 2.05, .66, .66], [T.ghost + 2.2, T.end - .05, .36, .62]]; // [in, out, centre x, centre y]
+  let ga = 0; for (const [a, b, cx, cy] of GH) { const w = Math.sin(Math.PI * seg(t, a, b)); if (w > ga) { ga = w; grade.uniforms.ghostC.value.set(cx, cy); } }
+  ga *= .9; grade.uniforms.ghost.value = ga;
   if (ga > 0) { applyStory(t); const e = dot.eye.getWorldPosition(V()); const save = {fov: camera.fov};
     const fwd = V(0, .06, 1).normalize().transformDirection(dot.body.matrixWorld), side = V().crossVectors(fwd, V(0, 1, 0)).normalize(); camera.fov = 34; camera.position.copy(e).addScaledVector(fwd, 1.3).addScaledVector(side, .38).add(V(0, -.05, 0)); camera.lookAt(e.clone().add(V(0, -.1, 0))); camera.updateProjectionMatrix();
     flames.forEach((f) => { f.m.quaternion.copy(camera.quaternion); });
