@@ -17,10 +17,10 @@ import {createDot} from '../dot-club/dot.js';
 const P = new URLSearchParams(location.search);
 const W = +P.get('w') || 1080, H = +P.get('h') || 1350, ASPECT = W / H;
 const SPP = +P.get('spp') || 32, FPS = +P.get('fps') || 30, SHUTTER = .5;
-const DUR = 19.2;
+const DUR = 24.0;
 // beats of the story (seconds)
 // solo = the music hit (BOOM): hard cut from aiming at the fire to playing it like a sax
-const T = {corridor: 0, door: 3.0, walk: 4.4, point: 5.6, notice: 7.0, grab: 8.4, turn: 9.2, nod: 10.4, aim: 11.4, solo: 12.6, ghost: 13.6, title: 14.3, end: 16.6};
+const T = {corridor: 0, door: 3.0, walk: 4.4, point: 5.6, notice: 7.0, grab: 8.4, turn: 9.2, nod: 10.4, aim: 11.4, solo: 12.6, s2: 15.2, s3: 18.2, ghost: 13.6, title: 16.4, end: 21.6}; // a longer solo in three shots
 
 // ---------- helpers ----------
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -224,6 +224,7 @@ for (let i = 0; i < 16; i++) { const x = (rnd() - .5) * 7, z = -1.2 - rnd() * 8.
 for (const [x, z] of [[-2.6, -7.5], [2.6, -7.8], [-2.8, -2.6]]) for (let i = 0; i < 3; i++) flame(x + (rnd() - .5) * 1.4, .76, z + (rnd() - .5) * .5, .5 + rnd() * .4, .7 + rnd() * .6, 0, 1.3);
 for (let i = 0; i < 10; i++) flame(-3.5 + rnd() * 7, RH - .45, -2 - rnd() * 7.5, 1 + rnd() * .8, .55 + rnd() * .3, 4.5, 1.6);
 const coinFlames = [];
+for (let i = 0; i < 18; i++) { const x = (rnd() - .5) * 7, z = -1.0 - rnd() * 8.6; if (Math.hypot(x - 1.3, z + 4.0) < 1.5) continue; if (Math.hypot(x, z + 1.95) < 1.3 || Math.hypot(x - 2.5, z + .8) < 1.3 || x > 2.4) continue; flame(x, 0, z, .6 + rnd() * .6, .9 + rnd() * 1.1, 12.9 + rnd() * 6.5, 1.3); } // new fires catch during the solo
 const embers = (() => { const n = 420, pos = new Float32Array(n * 3), base = []; for (let i = 0; i < n; i++) { const f = flames[Math.floor(rnd() * flames.length)]; base.push([f.x + (rnd() - .5) * f.w * .6, f.y + .1, f.z + (rnd() - .5) * .3, rnd() * 3, .6 + rnd() * 1.4, rnd() * 6]); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const c = canvas(32, 32), x = c.getContext('2d'), r = x.createRadialGradient(16, 16, 0, 16, 16, 16); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = r; x.fillRect(0, 0, 32, 32);
@@ -254,14 +255,14 @@ dot.feet.forEach((f) => { f.visible = false; });
 
 // ---------- story: dot pose, gloves, extinguisher, camera ----------
 const EXT_WALL = V(RW - .2, .7, EXT_Z);
-const CUTS = [T.door, T.walk, T.point, T.notice, T.grab, T.nod, T.aim, T.solo];
-const DS = V(2.4, 0, -5.0); // where he aims, and where the solo happens
+const CUTS = [T.door, T.walk, T.point, T.notice, T.grab, T.nod, T.aim, T.solo, T.s2, T.s3];
+const DS = V(1.3, 0, -4.0); // where the solo happens (mid-room, so the panic is all around him)
 const FIRE_T = V(1.6, .9, -9.5); // the coins point here: the wall of fire
 const AIM_T = V(.55, 1.0, -7.0); // he aims down the room at the burning XRP and the wall of fire behind it
 const AP = V(1.15, 0, -2.6); // where he stands to aim
 function story(t) {
   const s = {aim: false, pos: V(), yaw: 0, sq: 1, nod: 0, roll: 0, eye: [.6, 0, 0, .2], brow: [-.5, 0], gloves: [null, null], ext: {pos: EXT_WALL.clone(), rot: new THREE.Euler(0, -Math.PI / 2, 0)}, held: false, solo: false, cam: null, fireK: 0, look: null};
-  s.fireK = .7 + .3 * sm(seg(t, T.door, T.walk)) + .55 * sm(seg(t, T.solo - .02, T.solo + .12)) + .6 * sm(seg(t, T.solo + .3, T.end - .5)); // flares on the hit, then keeps growing
+  s.fireK = .7 + .3 * sm(seg(t, T.door, T.walk)) + .55 * sm(seg(t, T.solo - .02, T.solo + .12)) + 1.25 * sm(seg(t, T.solo + .3, T.end - .8)); // flares on the hit, then burns harder and harder through the solo
   const glideTo = (a, b, k) => { const hop = Math.abs(Math.sin(t * Math.PI * 2.2)); s.pos.copy(a).lerp(b, k); s.pos.y = .05 * hop; s.sq = 1 - .05 * (1 - hop); s.roll = .05 * Math.sin(t * Math.PI * 2.2); };
   if (t < T.door) { // gliding down the corridor toward the room with little hops, deadpan; the camera backs away ahead of it
     glideTo(V(0, 0, 9.5), V(0, 0, 1.8), seg(t, 0, T.door)); s.yaw = Math.PI; s.eye = [.55, .2 * Math.sin(t), -.1, .25];
@@ -308,8 +309,17 @@ function story(t) {
     s.eye = [.0, 0, 0, 0]; s.brow = [1.0 + .3 * Math.sin(b * 2), .15];
     s.ext = {pos: DS.clone().add(V(.36, .02, .62)), rot: new THREE.Euler(.38, -.7, .42 + .05 * Math.sin(b * 2))};
     s.gloves = [{pos: V(.3, .85, 1.6), rot: new THREE.Euler(-.4, -.3, -1.0), curl: .75 + .2 * Math.sin(b * 6)}, {pos: V(.62, .3, 1.75), rot: new THREE.Euler(-.3, -.3, -1.3), curl: .6 + .3 * Math.sin(b * 6 + 1)}];
-    const k = seg(t, T.solo, T.end);
-    s.cam = {pos: DS.clone().add(V(lerp(-1.3, -1.15, k), lerp(.5, .55, k), lerp(2.05, 1.85, k))), look: DS.clone().add(V(-.18, .66, .2)), fov: lerp(44, 40, k) - 7 * punch, focus: DS.clone().add(V(.05, .55, .45)), ap: .018};
+    if (t < T.s2) { // 1: the punch-in on the hit
+      const k = seg(t, T.solo, T.s2);
+      s.cam = {pos: DS.clone().add(V(lerp(-1.3, -1.15, k), lerp(.5, .55, k), lerp(2.05, 1.85, k))), look: DS.clone().add(V(-.18, .66, .2)), fov: lerp(44, 40, k) - 7 * punch, focus: DS.clone().add(V(.05, .55, .45)), ap: .018};
+    } else if (t < T.s3) { // 2: wide and low: he plays on while the coins run around in panic and the room burns
+      const k = ease(seg(t, T.s2, T.s3));
+      s.cam = {pos: DS.clone().add(V(lerp(-1.25, -1.05, k), lerp(.62, .68, k), lerp(3.25, 2.85, k))), look: V(.75, .9, -5.6), fov: 54, focus: DS.clone().add(V(0, .55, .4)), ap: .012};
+    } else { // 3: low hero angle, slow orbit, eye shut, lost in it
+      const k = ease(seg(t, T.s3, T.end)), a = lerp(-1.0, -.55, k);
+      s.cam = {pos: DS.clone().add(V(Math.sin(a) * 2.35, .36, Math.cos(a) * 2.35 + .2)), look: DS.clone().add(V(.18, .72, .2)), fov: 42, focus: DS.clone().add(V(0, .55, .45)), ap: .016};
+    }
+    s.roll *= 1.3; s.nod -= .06 * Math.max(0, Math.sin(b * 4)); // more into it as the solo goes on
   }
   return s;
 }
@@ -343,29 +353,43 @@ function applyStory(t) {
     horn.position.copy(nozzle.clone().addScaledVector(ndir, .12)); horn.quaternion.setFromUnitVectors(V(0, 1, 0), ndir.clone().negate());
   }
   // fire
-  flames.forEach((f, i) => { const g = cl(s.fireK * f.grow * (f.t0 ? sm(seg(t, f.t0, f.t0 + 2)) : 1), 0, 2.4), fl = 1 + .12 * Math.sin(t * 9 + f.ph) + .08 * Math.sin(t * 17 + f.ph * 2);
-    f.m.visible = g > .02; f.m.position.set(f.x, f.y, f.z); f.m.scale.set(f.w * (.7 + .3 * g), f.h * g * fl, 1); f.m.material.uniforms.time.value = t + f.ph; f.m.material.uniforms.amt.value = .5;
+  flames.forEach((f, i) => { const g = cl(s.fireK * f.grow * (f.t0 ? sm(seg(t, f.t0, f.t0 + 2)) : 1), 0, 3.2), fl = 1 + .12 * Math.sin(t * 9 + f.ph) + .08 * Math.sin(t * 17 + f.ph * 2);
+    f.m.visible = g > .02; if (!f.coin) f.m.position.set(f.x, f.y, f.z); f.m.scale.set(f.w * (.7 + .3 * g), f.h * g * fl, 1); f.m.material.uniforms.time.value = t + f.ph; f.m.material.uniforms.amt.value = .5;
     f.m.quaternion.copy(camera.quaternion); });
   fireLights.forEach((L) => { L.l.intensity = 5 * s.fireK * (1 + .3 * Math.sin(t * 11 + L.ph) + .2 * Math.sin(t * 23 + L.ph * 3)); });
   smokeMat.uniforms.time.value = t; smokeMat.uniforms.amt.value = .35 + .4 * s.fireK;
   { const pa = embers.pts.geometry.attributes.position.array; embers.base.forEach(([x, y, z, ph, sp, sw], i) => { const life = 2.2, a = ((t * sp * .45 + ph) % life) / life;
-      pa[i * 3] = x + .25 * Math.sin(t * 1.7 + sw) * a; pa[i * 3 + 1] = y + a * 2.6 * s.fireK; pa[i * 3 + 2] = z + .2 * Math.cos(t * 1.3 + sw) * a; }); embers.pts.geometry.attributes.position.needsUpdate = true; }
+      pa[i * 3] = x + .25 * Math.sin(t * 1.7 + sw) * a; pa[i * 3 + 1] = y + a * 2.4 * Math.min(s.fireK, 2.2); pa[i * 3 + 2] = z + .2 * Math.cos(t * 1.3 + sw) * a; }); embers.pts.geometry.attributes.position.needsUpdate = true; }
   // coins: face the dot, pupils on it, one glove points at the extinguisher (from the moment they see the dot), the other waves
   const dotC = s.pos.clone().add(V(0, .5, 0)), extC = EXT_WALL.clone().add(V(0, .45, 0));
   coinBalls.forEach((c, i) => {
     const panic = Math.sin(t * 7 + c.ph);
     const ask = sm(seg(t, T.nod + .2 + i * .05, T.nod + .4 + i * .05)) * (1 - sm(seg(t, T.aim - .15, T.aim))), nodA = ask * .38 * Math.max(0, Math.sin((t - T.nod) * 11 + c.ph));
     c.b.rotation.order = 'YXZ'; c.b.position.set(c.x, c.r * (1 + .03 * Math.abs(panic)), c.z); c.b.rotation.set(nodA, Math.atan2(dotC.x - c.x, dotC.z - c.z) + .25 * Math.sin(t * 1.3 + c.ph) * (1 - ask), .06 * panic * (1 - ask));
+    const run = sm(seg(t, T.solo + .25 + i * .12, T.solo + 1.1 + i * .12));
+    if (run > 0) { // panic: laps around the room, hopping, leaning into the run
+      const ts = t - T.solo, w = (1.25 + .22 * i) * (i % 2 ? 1 : -1), ph = i * 1.3, rx = 1.6 + .3 * (i % 2), rz = 1.8 + .35 * (i % 3);
+      const px = -1.3 + rx * Math.cos(w * ts + ph), pz = -6.0 + rz * Math.sin(w * ts + ph), vx = -rx * w * Math.sin(w * ts + ph), vz = rz * w * Math.cos(w * ts + ph);
+      const hop = .22 * Math.abs(Math.sin(t * 9.5 + c.ph));
+      c.b.position.set(lerp(c.x, px, run), c.r + hop * run, lerp(c.z, pz, run));
+      c.b.rotation.set(.28 * run, lerp(c.b.rotation.y, Math.atan2(vx, vz), run), .12 * Math.sin(t * 9.5 + c.ph) * run);
+    }
     c.b.updateMatrixWorld(true);
+    flames.forEach((f) => { if (f.coin === c) { f.m.position.set(c.b.position.x + f.dx, c.b.position.y + c.r * .55, c.b.position.z + f.dz); } });
     const tgt = c.b.worldToLocal(dotC.clone());
     c.eyes.forEach((ey) => { let dir = tgt.clone().sub(ey.e.position).normalize(); const ang = dir.angleTo(ey.d); if (ang > .75) dir = ey.d.clone().lerp(dir, .75 / ang).normalize(); ey.pu.position.copy(ey.e.position).addScaledVector(dir, .135); });
-    const ctr = V(c.x, c.r, c.z), up = sm(seg(t, T.door + .1 + i * .12, T.door + .5 + i * .12));
+    const ctr = c.b.position.clone(), up = sm(seg(t, T.door + .1 + i * .12, T.door + .5 + i * .12));
     const after = sm(seg(t, T.solo + .1, T.solo + .4)), tgtP = extC.clone().lerp(FIRE_T, ask).lerp(dotC, after);
     const toExt = tgtP.clone().sub(ctr).normalize(), side = V().crossVectors(V(0, 1, 0), toExt).normalize();
     const pp = ctr.clone().addScaledVector(toExt, c.r * 1.25).add(V(0, c.r * .35, 0)).addScaledVector(side, -.08);
     c.point.position.copy(pp); c.point.quaternion.setFromUnitVectors(V(0, 1, 0), toExt.clone().add(V(0, .12 * Math.sin(t * 9 + c.ph), 0)).normalize()); c.point.scale.setScalar(.3 * up); c.point.visible = up > .02;
     const wp = ctr.clone().addScaledVector(toExt, -c.r * .6).add(V(0, c.r * 1.55, 0)).addScaledVector(side, .25);
     c.wave.position.copy(wp); c.wave.rotation.set(0, Math.atan2(dotC.x - c.x, dotC.z - c.z), .55 * Math.sin(t * 9 + c.ph) * (1 - ask)); c.wave.scale.setScalar(.28 * up); c.wave.visible = up > .02;
+    if (run > 0) { // both gloves flail over the head while running
+      const fwd = V(Math.sin(c.b.rotation.y), 0, Math.cos(c.b.rotation.y)), sd = V().crossVectors(V(0, 1, 0), fwd).normalize();
+      c.point.position.copy(ctr).addScaledVector(sd, .42).add(V(0, c.r * 1.35 + .12 * Math.sin(t * 15 + c.ph), 0)); c.point.rotation.set(0, c.b.rotation.y, -.6 + .9 * Math.sin(t * 15 + c.ph)); c.point.scale.setScalar(.3);
+      c.wave.position.copy(ctr).addScaledVector(sd, -.42).add(V(0, c.r * 1.35 + .12 * Math.sin(t * 15 + c.ph + 2), 0)); c.wave.rotation.set(0, c.b.rotation.y, .6 + .9 * Math.sin(t * 15 + c.ph + 2)); c.wave.scale.setScalar(.28);
+    }
     { const pv = c.wave.userData.piv; pv.slice(0, 3).forEach((p) => { p.rotation.x = -1.5 * ask; p.children.filter((k) => k.isGroup).forEach((k) => { k.rotation.x = -1.4 * ask; }); }); pv[3].rotation.x = 0; pv[3].rotation.z = .9 - .9 * ask; } // thumbs up while they ask
   });
   // lights follow the action
@@ -463,7 +487,7 @@ function renderFrame(t, spp = SPP) {
     renderer.setRenderTarget(accRT); renderer.autoClear = false; accQuad.render(renderer); renderer.autoClear = true;
   }
   // ghost close-up for the double exposure (solo only): eye shut, blissful, lit by the fire
-  const GH = [[T.ghost, T.ghost + 1.1, .3, .32], [T.ghost + 1.25, T.ghost + 2.05, .66, .66], [T.ghost + 2.2, T.end - .05, .36, .62]]; // [in, out, centre x, centre y]
+  const GH = [[13.6, 14.7, .3, .32], [15.9, 16.9, .66, .66], [17.6, 18.7, .36, .62], [19.4, 21.3, .62, .34]]; // [in, out, centre x, centre y]
   let ga = 0; for (const [a, b, cx, cy] of GH) { const w = Math.sin(Math.PI * seg(t, a, b)); if (w > ga) { ga = w; grade.uniforms.ghostC.value.set(cx, cy); } }
   ga *= .9; grade.uniforms.ghost.value = ga;
   if (ga > 0) { applyStory(t); const e = dot.eye.getWorldPosition(V()); const save = {fov: camera.fov};
@@ -477,7 +501,7 @@ function renderFrame(t, spp = SPP) {
 
 await buildCoins();
 // coin flames: fire on top of the burning coins
-coinBalls.forEach((c) => { for (let i = 0; i < 3; i++) flame(c.x + (rnd() - .5) * .3, c.r * 1.6, c.z + (rnd() - .5) * .2, .55, .9, 0, 1.2); });
+coinBalls.forEach((c) => { for (let i = 0; i < 3; i++) { const dx = (rnd() - .5) * .3, dz = (rnd() - .5) * .2; flame(c.x + dx, c.r * 1.6, c.z + dz, .55, .9, 0, 1.2); Object.assign(flames[flames.length - 1], {coin: c, dx, dz}); } });
 LOGO = await loadImg('/hotcoin-tradfi/public/brand/logo-official-white.png');
 await document.fonts.ready;
 renderFrame(0, 1);

@@ -9,7 +9,8 @@ from scipy import signal
 SR = 48000
 BPM = 60 / (2.52 / 4)            # 95.24: one bar = 2.52 s, so the BOOM (12.6 s) lands on the downbeat of bar 5
 BEAT = 60 / BPM; BAR = 4 * BEAT
-T_ROOM, T_ASK, T_AIM, T_BOOM, T_END, DUR = 3.0, 10.4, 11.4, 12.6, 16.6, 19.2
+T_ROOM, T_ASK, T_AIM, T_BOOM, T_END, DUR = 3.0, 10.4, 11.4, 12.6, 21.6, 24.0
+PRE = bool(os.environ.get('PRE_ONLY'))  # only the build-up before the BOOM (for the mix with a supplied track)
 N = int(DUR * SR)
 rng = np.random.default_rng(80)
 mix = np.zeros((N, 2)); rev_send = np.zeros((N, 2))
@@ -114,10 +115,10 @@ CH = {  # voicings (smooth jazz-soul, D minor centre)
     'Dm9': ['F3', 'A3', 'C4', 'E4'], 'G13': ['F3', 'B3', 'E4', 'A4'], 'Cmaj9': ['E3', 'G3', 'B3', 'D4'],
     'Bbmaj7': ['D3', 'F3', 'A3', 'C4'], 'A7b9': ['G3', 'Db4', 'F4', 'Bb4'], 'Dm11': ['C4', 'F4', 'G4', 'A4']}
 ROOT = {'Dm9': 'D2', 'G13': 'G1', 'Cmaj9': 'C2', 'Bbmaj7': 'Bb1', 'A7b9': 'A1', 'Dm11': 'D2'}
-prog = ['Dm9', 'G13', 'Cmaj9', 'Bbmaj7', 'A7b9', 'Dm9', 'G13', 'Bbmaj7']
+prog = ['Dm9', 'G13', 'Cmaj9', 'Bbmaj7', 'A7b9', 'Dm9', 'G13', 'Bbmaj7', 'Dm9', 'G13']
 for i, c in enumerate(prog):
     t = bar(i)
-    if t >= T_END + .1: break
+    if t >= T_END + .1 or (PRE and t >= T_BOOM - .01): break
     if i == 4:  # bar 4: stop-time stabs while the coins nod (ask), then tension under the aim
         for k in range(3): chord(CH[c], t + k * BEAT, BEAT * .45, .9, .2)
         chord(CH[c], T_AIM, T_BOOM - T_AIM - .12, .55, .35)
@@ -131,8 +132,8 @@ for i, c in enumerate(prog):
         if t + b0 * BEAT < T_ROOM - .2 and b0 > 0: continue
         add(bass(mi, d * BEAT, sl, .9 if t >= T_ROOM else .6), t + b0 * BEAT)
 # final chord under the logo
-chord(['D3', 'F3', 'A3', 'C4', 'E4', 'G4'], T_END, 2.4, .7, .5)
-add(bass(m('D2'), 2.2, vel=.8), T_END)
+if not PRE: chord(['D3', 'F3', 'A3', 'C4', 'E4', 'G4'], T_END, 2.4, .7, .5)
+if not PRE: add(bass(m('D2'), 2.2, vel=.8), T_END)
 
 # drums: light groove from the room reveal, gated 80s snare after the BOOM
 def groove(t0, t1, big=False):
@@ -156,9 +157,10 @@ rn = int((T_BOOM - T_AIM - .12) * SR); rt = np.arange(rn) / SR
 b, a = signal.butter(2, [1500 / (SR / 2), 8000 / (SR / 2)], 'band')
 add(signal.lfilter(b, a, rng.standard_normal(rn)) * (rt / rt[-1]) ** 2.2 * .35, T_AIM)
 # BOOM: full band hit, crash, then the gated-snare groove under the solo
-add(kick(1.2), T_BOOM); add(snare80(1.3), T_BOOM, 1, 0, .4); add(crash(1.0), T_BOOM, 1, -.2, .4); add(crash(.7), T_BOOM + .01, 1, .3, .3)
-groove(T_BOOM + BEAT / 2, T_END - .05, big=True)
-add(crash(.6), T_END, 1, .2, .5)
+if not PRE:
+    add(kick(1.2), T_BOOM); add(snare80(1.3), T_BOOM, 1, 0, .4); add(crash(1.0), T_BOOM, 1, -.2, .4); add(crash(.7), T_BOOM + .01, 1, .3, .3)
+    groove(T_BOOM + BEAT / 2, T_END - .05, big=True)
+    add(crash(.6), T_END, 1, .2, .5)
 
 # the solo (written here; D minor pentatonic / dorian over Dm9 - G13 - Bbmaj7), starts exactly on the BOOM
 SOLO = [  # (beat, note, beats, scoop, bend, vel)
@@ -168,7 +170,7 @@ SOLO = [  # (beat, note, beats, scoop, bend, vel)
     (5.0, m('A4'), .5, 0, None, .85), (5.5, m('C5'), .5, 1, None, .9), (6.0, m('D5'), 3.6, 2, None, 1.0),
     (9.6, m('D5'), .6, 0, -5, .7),
 ]
-add(sax(SOLO, T_BOOM), T_BOOM, 1.0, -.05, .45)
+if not PRE: add(sax(SOLO, T_BOOM), T_BOOM, 1.0, -.05, .45)
 # vinyl crackle for the period feel
 cr = np.zeros(N); idx = rng.integers(0, N, 900); cr[idx] = rng.uniform(-.5, .5, len(idx)); cr += rng.standard_normal(N) * .004
 b, a = signal.butter(2, [800 / (SR / 2), 9000 / (SR / 2)], 'band'); cr = signal.lfilter(b, a, cr)
@@ -185,5 +187,5 @@ meter = pyln.Meter(SR); mix = pyln.normalize.loudness(mix, meter.integrated_loud
 pk = np.abs(mix).max(); lim = 10 ** (-1 / 20)
 if pk > lim: mix = np.tanh(mix / pk * 1.2) / np.tanh(1.2) * lim
 os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out'), exist_ok=True)
-dst = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', 'music.wav')
+dst = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', 'music-pre.wav' if PRE else 'music.wav')
 sf.write(dst, mix.astype(np.float32), SR); print('wrote', dst, f'{DUR:.1f}s', f'{BPM:.2f} BPM')
