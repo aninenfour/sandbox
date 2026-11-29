@@ -2746,5 +2746,31 @@
   "note": "New subjects vs #1 (bull/candle/athlete/phone/BTC coin). Bear statue scene dropped (read as a blob in dots). rembg isnet cutouts. Frame 0 = lit clock + line; contact sheets checked. Media commit 4e9a03b. Next DOT MATRIX: Tue Dec 1 16:00.",
   "commit": "4e9a03b",
   "doc_row": true
+ },
+ {
+  "id": "2026-11-29-wlfi-record-low",
+  "type": "news",
+  "slot": "2026-11-29T10:00:00+08:00",
+  "title": "Trump-backed WLFI token halves in one day (record low $0.016 Nov 28, -95% from $0.33 Sep 2025 peak, mcap ~$540M; Justin Sun on X 'insider circular lending to cash out', urged delisting; $75M April Dolomite loan vs own WLFI; ~$20M ETH sold by WLF reserve; USD1 low $0.96 CoinGecko; WLF blames Binance perps closures, says no WLFI sold)",
+  "score": 11,
+  "status": "skipped",
+  "layouts": [
+   "nhero",
+   "ngrid",
+   "nquote",
+   "nbig"
+  ],
+  "ngrid_used": true,
+  "nquote_used": true,
+  "sources": [
+   "The Block Nov 28 2026",
+   "CNBC Nov 28 2026",
+   "CryptoPotato Nov 28 2026",
+   "Cointelegraph Nov 28 2026",
+   "CoinGecko API (WLFI ATH/ATL/mcap, USD1 hourly)",
+   "CoinDesk Apr 9 2026"
+  ],
+  "note": "07:40 run (Sun). Built and rendered (render.py no warnings, media commit de8a50e, tt/ 1080x1350 made) but NOT scheduled: the session was suspended mid-run and resumed at 12:11 UTC+8; Publer refused the 10:00 slot as past, and the run prompt allows a late slot only up to 11:30 (also 13:00 Daily News is within 2 h). Nothing was created in Publer (checked). Score 11/12 (hook 3, relevance 3, fresh 3, visual 2: Getty photo of Eric Trump/Don Jr at Nasdaq via The Block). nquote: Sun's words 'insider circular lending to cash out' verbatim in The Block + CryptoPotato (CNBC has a different rendering). Skipped candidates: CZ vs Netflix 'The Altruists' (8, low trader relevance), Tether Russian stakeholder FT (8, single outlet), Latvia central bank (6). Gap check: next 07:40 run may reuse this post at 10:00 Nov 30 if WLFI is still the story, numbers refreshed (not covered by any Hotcoin channel as of 12:11).",
+  "doc_row": false
  }
 ]
