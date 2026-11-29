@@ -668,5 +668,12 @@
   "twitter": "LABtrade_",
   "image": "https://coin-images.coingecko.com/coins/images/70014/large/lab.png?1760352822",
   "logo": "lab"
+ },
+ "MRVLB": {
+  "id": "marvell-technology-bstocks-tokenized-stock",
+  "name": "Marvell Technology (bStocks Tokenized Stock)",
+  "twitter": "binance",
+  "image": "https://coin-images.coingecko.com/coins/images/102174586/large/mrvlb-bstocks.png?1784149265",
+  "logo": "mrvlb"
  }
 }

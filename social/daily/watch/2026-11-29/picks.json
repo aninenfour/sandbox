@@ -1,0 +1,7 @@
+{"items": [
+ {"sym": "BTC", "kind": "crypto", "handle": "", "why": "Back under $60K, down about 1.1% in 24h"},
+ {"sym": "ETH", "kind": "crypto", "why": "Down about 1.2% in 24h, trading near $1,645"},
+ {"sym": "SOL", "kind": "crypto", "why": "Down about 1.7% in 24h, holding near $70"},
+ {"sym": "MRVLB", "kind": "tradfi", "why": "Week ahead: Q3 results Tue Dec 1 after the US close"},
+ {"sym": "QQQB", "kind": "tradfi", "why": "Week ahead: US jobs report Fri Dec 4, 21:30 UTC+8"}
+]}

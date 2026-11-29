@@ -1,0 +1,73 @@
+{
+ "date": "NOV 29",
+ "dow": "SUN",
+ "template": "list",
+ "window": "Prices at Nov 29 12:52 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Back under $60K, down about 1.1% in 24h",
+   "last": 59356.01,
+   "ch": -1.14,
+   "vol": 362411231.52,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "ETH",
+   "name": "Ethereum",
+   "kind": "crypto",
+   "handle": "@ethereum",
+   "why": "Down about 1.2% in 24h, trading near $1,645",
+   "last": 1645.16,
+   "ch": -1.18,
+   "vol": 89069639.72,
+   "logo": "eth",
+   "bg": "#ffffff",
+   "glow": "#62688f"
+  },
+  {
+   "sym": "SOL",
+   "name": "Solana",
+   "kind": "crypto",
+   "handle": "@solana",
+   "why": "Down about 1.7% in 24h, holding near $70",
+   "last": 70.44,
+   "ch": -1.74,
+   "vol": 8917588.54,
+   "logo": "sol",
+   "bg": "#ffffff",
+   "glow": "#8d4df7"
+  },
+  {
+   "sym": "MRVLB",
+   "name": "Marvell",
+   "kind": "tradfi",
+   "handle": "@MarvellTech",
+   "why": "Week ahead: Q3 results Tue Dec 1 after the US close",
+   "last": 141.07,
+   "ch": 0.15,
+   "vol": 566739.23,
+   "logo": "mrvlb",
+   "bg": "#13171a",
+   "glow": "#ffb22d"
+  },
+  {
+   "sym": "QQQB",
+   "name": "Nasdaq 100 ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "Week ahead: US jobs report Fri Dec 4, 21:30 UTC+8",
+   "last": 649.86,
+   "ch": -0.14,
+   "vol": 531543.94,
+   "logo": "qqqb",
+   "bg": "#000ad2",
+   "glow": "#000ad2"
+  }
+ ]
+}
