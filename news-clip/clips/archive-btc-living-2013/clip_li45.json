@@ -1,0 +1,13 @@
+{
+  "src": "src/kahle_p2_raw.mp4",
+  "segments": [[11.6, 30.2], [30.3, 43.6], [44.1, 59.5], [63.3, 70.9]],
+  "transcript": "src/kahle_p2.txt.json",
+  "crop": "864:720:170:0",
+  "kicker": "MAY 2013 · BITCOIN CONFERENCE, SAN JOSE",
+  "headline": "Part 2: the sushi place next door started taking Bitcoin. Then 60 people showed up",
+  "hi": ["Bitcoin", "60 people"],
+  "sub_fix": {"Bitcoins": "Bitcoin", "Bitcoins.": "Bitcoin.", "bitcoin": "Bitcoin", "bitcoin.": "Bitcoin.", "converged.": "converted."},
+  "hl_size": 58,
+  "name": "archive-btc-living-2013-li45",
+  "format": "li45"
+}

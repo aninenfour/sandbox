@@ -1,0 +1,65 @@
+{
+  "name": "thennow-ep2-walter-1949",
+  "src": "HowtoKee1949.mp4",
+  "source_note": "How to Keep a Job (Coronet, 1949), Prelinger Archives, archive.org/details/HowtoKee1949, CC public domain mark",
+  "transcript": "HowtoKee1949.txt.json",
+  "segments": [
+    [
+      340.0,
+      356.0
+    ],
+    [
+      363.3,
+      365.35
+    ],
+    [
+      374.1,
+      381.6
+    ],
+    [
+      539.0,
+      554.5
+    ]
+  ],
+  "flags": [
+    [
+      354.6,
+      "Can't take feedback"
+    ],
+    [
+      380.2,
+      "Watches the clock"
+    ],
+    [
+      549.6,
+      "Complains, never fixes"
+    ]
+  ],
+  "endDur": 7.6,
+  "card": {
+    "kicker": "HIRING, THEN AND NOW \u00b7 EP 2",
+    "head1": "Meet Walter, 1949.",
+    "head2": "Every team has one.",
+    "year": "1949",
+    "end": {
+      "h1": "Don't be Walter in 2026.",
+      "h2": "Be this instead:",
+      "sub": "OUR TAKE, FROM THE OTHER SIDE OF THE TABLE",
+      "tips": [
+        "Ask for feedback before you get it",
+        "Finish the work, then check the clock",
+        "Bring a fix with every complaint"
+      ],
+      "roles": [
+        "BD and partnerships \u00b7 Growth \u00b7 Operations",
+        "Product \u00b7 Engineering \u00b7 Media",
+        "Internships too. Most roles are remote."
+      ],
+      "cta1": "Apply on Moledao or DM us",
+      "cta2": "moledao.io/companies/hotcoin/jobs"
+    }
+  },
+  "sub_fix": {
+    "hunting": "punching"
+  }
+}

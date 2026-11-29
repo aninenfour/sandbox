@@ -20,7 +20,9 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   New series approved by the owner, every 3 days.
 
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
-- Sun Nov 29: rest.
+- Sun Nov 29: rest. Prepared ahead: archive part 2 (Kahle 2013, sushi place takes Bitcoin, 55 s,
+  news-clip/clips/archive-btc-living-2013) scheduled Mon Nov 30 22:30; hiring ep 2 "Meet Walter" (49 s,
+  episodes/ep2.json) rendered and uploaded, scheduling for Tue Dec 1 18:00 waits on owner approval in Publer.
 - "Hiring, then and now" episodes (every 3 days): ep 2 Tue Dec 1 18:00 (the clock-watcher, How to Keep a Job 1949,
   ~6:05 to 6:40), ep 3 Fri Dec 4 13:00 in place of that day's static post (Office Etiquette 1950: first-job mistakes,
   "Experience: none"), ep 4 Mon Dec 7, ep 5 Thu Dec 10. Transcripts in linkedin/videos/src/pd/*.txt.

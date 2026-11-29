@@ -54,12 +54,12 @@ window.draw = (t, frame) => {
       txt(s, 156 + sh, y + 1, '700 33px "Inter Tight"', k > 0 ? '#FFFFFF' : 'rgba(243,240,232,.38)'); });
   }
   // end card
-  if (t > E) { const u = t - E, a = ease(u / 0.5); const en = CFG.end;
+  if (t > E) { const u = t - E, a = ease(u / 0.3); const en = CFG.end;
     x.save(); x.globalAlpha = a; x.fillStyle = PAPER; x.fillRect(0, 0, W, H); x.restore();
     if (a > 0) {
       x.globalAlpha = a; x.drawImage(LOGO, 64, 58, 38 * LOGO.width / LOGO.height, 38); txt(CFG.kicker, W - 64, 78, '700 20px "JetBrains Mono"', MUTE, 1, 'right'); x.globalAlpha = 1;
       const hl = (s, y, col, d) => { const k = ease((u - d) / 0.4); txt(s, 64, y + (1 - k) * 24, '800 64px "Inter Tight"', col, k); };
-      hl(en.h1, 180, INK, 0.15); hl(en.h2, 256, GREEN, 0.3);
+      hl(en.h1, 180, INK, 0.35); hl(en.h2, 256, GREEN, 0.5);
       txt(en.sub, 64, 340, '700 22px "JetBrains Mono"', MUTE, ease((u - 0.6) / 0.3));
       en.tips.forEach((s, i) => { const d = 0.8 + i * 0.35, k = ease((u - d) / 0.35), y = 450 + i * 104;
         x.save(); x.globalAlpha = k; x.fillStyle = '#FFFFFF'; rr(60 + (1 - k) * 30, y - 44, 960, 88, 18); x.fill(); x.restore();
