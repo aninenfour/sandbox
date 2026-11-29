@@ -25,7 +25,7 @@ keep it free". Same episode (Jobs + Churchill), same script, facts and VO as v1 
 - Total for a new episode with 2 animated people: about 50 min of CPU, $0.
 
 ## Files
-- `reel.mp4` (34.7 s, spoken CTA + end card, 27 MB: the grain and constant motion need the 6 Mbps cap). tiktok.mp4 / story_x45.mp4 are not committed (rebuild with the same command when it is scheduled)
+- `reel.mp4` (34.7 s, spoken CTA + end card, 27 MB: the grain and constant motion need the 6 Mbps cap). `tiktok.mp4` + `story_x45.mp4` (33.0 s, no CTA)
 - `cover.jpg` (frame 0), `contact.jpg`, `safezones.jpg`, `compare.mp4` (v1 left, v2 right, synced)
 - `episode/incommon.json` (`"look": "v2"`, `"anim"`), `episode/anim/{jobs,churchill}/f000..077.webp`, `episode/photos/*_hi_cut.png`.
   Other photos, the hand and the VO are reused from `../incommon/episode/` (relative paths).
