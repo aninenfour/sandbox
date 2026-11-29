@@ -87,6 +87,7 @@
 | 28/11 | 19:38 | Event LAST CALL (text) | Ronaldinho x Hotcoin termina dom 29/11 04:00 (link in reply) | scheduled |
 | 29/11 | 09:19 | GM | Foz do Iguaçu: linha pela passarela até a ponta, sobre as cataratas | scheduled |
 | 29/11 | 12:07 | Agenda (dark variant) | Prazos: Spot #24 30/11 12:59, payroll EUA 04/12 10:30, TradFi taxa zero 04/12 12:59, 9º aniversário em breve | scheduled |
+| 29/11 | 13:43 | Placar do dia (led bg) | $ARX Arcium +13,8% x $BTC +1,0% (24h até 12:07) | scheduled |
 | 29/11 | 15:23 | Learn do dia | 7 golpes cripto e sinais de alerta (pt_PT link in reply), PT only | scheduled |
 | 29/11 | 19:41 | Event LAST CALL (text) | Desafio Spot #24 termina seg 30/11 12:59 (link in reply) | scheduled |
 
@@ -149,3 +150,4 @@
 - 28/11 12:07 check 2: no new announcements (latest: 9th anniversary teaser and 0G swap, both 27/11, covered). Placar UP Unitas (CoinGecko unitas +18.1%), lights background, 13:47. Skipped KCS (broken +37045%) and O (no CoinGecko match).
 - 28/11 16:13 check 3: no new announcements. Ronaldinho page unchanged (ends 29/11 15:00 UTC+8 = 04:00 Brasília, no sold-out/early-end): last call 19:38 stays. Placar 13:47 published. Today on PT: GM, team Black Friday meme, placar, Ronaldinho last call (no meme from us, team posted one). Sun 29: GM + Agenda + evening last call Spot #24 (Mon 12:59). Mon 30: weekly review.
 - 29/11 07:43 check 1: no new announcements. Spot #24 page re-read: ends 30/11 23:59 UTC+8 = 12:59 Brasília, no sold-out note. Learn: 6 new articles mapped (scams, TRON, crypto vs stocks, ETH vs SOL, SHIB, Pizza Day); scams posted today. Team posted a GIF meme 06:43, so no meme from us. BLS payroll 04/12 08:30 ET = 10:30 verified on bls.gov. Ours today: 4 (GM, Agenda, Learn, last call) + 1 team.
+- 29/11 12:07 check 2: no new announcements. Placar ARX Arcium (CoinGecko arcium +14.0%), led background, 13:43. Skipped KOR, GNR (no CoinGecko match). Ours today: 5 (cap reached).
