@@ -1,0 +1,176 @@
+{
+ "voice": "bIHbv24MWmeRgasZH58o",
+ "model": "eleven_v3",
+ "duration": 9.095,
+ "words": [
+  {
+   "word": "Bitcoin's",
+   "start": 0.0,
+   "end": 0.505,
+   "at": 0.0,
+   "until": 15.2
+  },
+  {
+   "word": "spent",
+   "start": 0.547,
+   "end": 0.758,
+   "at": 16.4,
+   "until": 22.7
+  },
+  {
+   "word": "the",
+   "start": 0.779,
+   "end": 0.842,
+   "at": 23.4,
+   "until": 25.3
+  },
+  {
+   "word": "last",
+   "start": 0.926,
+   "end": 1.263,
+   "at": 27.8,
+   "until": 37.9
+  },
+  {
+   "word": "ten",
+   "start": 1.326,
+   "end": 1.516,
+   "at": 39.8,
+   "until": 45.5
+  },
+  {
+   "word": "days",
+   "start": 1.6,
+   "end": 1.937,
+   "at": 48.0,
+   "until": 58.1
+  },
+  {
+   "word": "circling",
+   "start": 1.979,
+   "end": 2.358,
+   "at": 59.4,
+   "until": 70.7
+  },
+  {
+   "word": "sixty",
+   "start": 2.428,
+   "end": 2.779,
+   "at": 72.8,
+   "until": 83.4
+  },
+  {
+   "word": "thousand",
+   "start": 2.825,
+   "end": 3.2,
+   "at": 84.8,
+   "until": 96.0
+  },
+  {
+   "word": "dollars,",
+   "start": 3.284,
+   "end": 4.379,
+   "at": 98.5,
+   "until": 131.4
+  },
+  {
+   "word": "and",
+   "start": 4.421,
+   "end": 4.547,
+   "at": 132.6,
+   "until": 136.4
+  },
+  {
+   "word": "suddenly",
+   "start": 4.613,
+   "end": 5.137,
+   "at": 138.4,
+   "until": 154.1
+  },
+  {
+   "word": "everyone's",
+   "start": 5.221,
+   "end": 5.979,
+   "at": 156.6,
+   "until": 179.4
+  },
+  {
+   "word": "drawing",
+   "start": 6.011,
+   "end": 6.232,
+   "at": 180.3,
+   "until": 187.0
+  },
+  {
+   "word": "lines",
+   "start": 6.302,
+   "end": 6.653,
+   "at": 189.1,
+   "until": 199.6
+  },
+  {
+   "word": "on",
+   "start": 6.681,
+   "end": 6.737,
+   "at": 200.4,
+   "until": 202.1
+  },
+  {
+   "word": "their",
+   "start": 6.751,
+   "end": 6.821,
+   "at": 202.5,
+   "until": 204.6
+  },
+  {
+   "word": "charts",
+   "start": 6.881,
+   "end": 7.242,
+   "at": 206.4,
+   "until": 217.3
+  },
+  {
+   "word": "like",
+   "start": 7.276,
+   "end": 7.411,
+   "at": 218.3,
+   "until": 222.3
+  },
+  {
+   "word": "it's",
+   "start": 7.439,
+   "end": 7.579,
+   "at": 223.2,
+   "until": 227.4
+  },
+  {
+   "word": "some",
+   "start": 7.613,
+   "end": 7.747,
+   "at": 228.4,
+   "until": 232.4
+  },
+  {
+   "word": "kind",
+   "start": 7.798,
+   "end": 8.0,
+   "at": 233.9,
+   "until": 240.0
+  },
+  {
+   "word": "of",
+   "start": 8.028,
+   "end": 8.084,
+   "at": 240.8,
+   "until": 242.5
+  },
+  {
+   "word": "magic.",
+   "start": 8.197,
+   "end": 9.095,
+   "at": 245.9,
+   "until": 272.9
+  }
+ ],
+ "tempo": 0.95
+}

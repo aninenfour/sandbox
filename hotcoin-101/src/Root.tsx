@@ -34,6 +34,7 @@ import { Ep19, EP19_TOTAL } from './ep19/Ep19';
 import { Ep20, EP20_TOTAL } from './ep20/Ep20';
 import { Ep20zh, EP20ZH_TOTAL } from './ep20zh/Ep20zh';
 import { Ep21zh, EP21ZH_TOTAL } from './ep21zh/Ep21zh';
+import { Ep22, EP22_TOTAL } from './ep22/Ep22';
 import { Ep21, EP21_TOTAL } from './ep21/Ep21';
 import { Thumb14A, Thumb14AV, Thumb14B, Thumb14BV } from './thumbs/Thumbs14';
 import { Thumb15A, Thumb15AV, Thumb15B, Thumb15BV } from './thumbs/Thumbs15';
@@ -43,6 +44,7 @@ import { Thumb18A, Thumb18AV, Thumb18B, Thumb18BV } from './thumbs/Thumbs18';
 import { Thumb19A, Thumb19AV, Thumb19B, Thumb19BV } from './thumbs/Thumbs19';
 import { Thumb20A, Thumb20AV, Thumb20B, Thumb20BV } from './thumbs/Thumbs20';
 import { Thumb21A, Thumb21AV, Thumb21B, Thumb21BV } from './thumbs/Thumbs21';
+import { Thumb22A, Thumb22AV, Thumb22B, Thumb22BV } from './thumbs/Thumbs22';
 import { ResearchTrailer, ResearchShort, TRAILER_TOTAL, SHORT_TOTAL } from './research/Research';
 import { HwSlide1, HwSlide2, HwSlide3, HwSlide4, HW_W, HW_H } from './halloween/Slides';
 
@@ -81,6 +83,10 @@ const THUMBS = [
   { id: 'thumb-021-b-16x9', component: Thumb21B, width: 1920, height: 1080 },
   { id: 'thumb-021-a-9x16', component: Thumb21AV, width: 1080, height: 1920 },
   { id: 'thumb-021-b-9x16', component: Thumb21BV, width: 1080, height: 1920 },
+  { id: 'thumb-022-a-16x9', component: Thumb22A, width: 1920, height: 1080 },
+  { id: 'thumb-022-b-16x9', component: Thumb22B, width: 1920, height: 1080 },
+  { id: 'thumb-022-a-9x16', component: Thumb22AV, width: 1080, height: 1920 },
+  { id: 'thumb-022-b-9x16', component: Thumb22BV, width: 1080, height: 1920 },
   // Halloween carousel, 4 slides at 4:5
   { id: 'halloween-1', component: HwSlide1, width: HW_W, height: HW_H },
   { id: 'halloween-2', component: HwSlide2, width: HW_W, height: HW_H },
@@ -101,6 +107,7 @@ const NOTEBOOK_EPISODES = [
   { slug: 'gas-fees-zh', component: Ep20zh, units: EP20ZH_TOTAL },
   { slug: 'ape-rug-degen-zh', component: Ep21zh, units: EP21ZH_TOTAL },
   { slug: 'ape-rug-degen', component: Ep21, units: EP21_TOTAL },
+  { slug: 'support-resistance', component: Ep22, units: EP22_TOTAL },
 ];
 
 // Notebook look (FILE 013 onward) sign-off comps

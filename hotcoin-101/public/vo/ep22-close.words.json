@@ -1,0 +1,189 @@
+{
+ "voice": "bIHbv24MWmeRgasZH58o",
+ "model": "eleven_v3",
+ "duration": 10.56,
+ "words": [
+  {
+   "word": "So",
+   "start": 0,
+   "end": 0.4,
+   "at": 0,
+   "until": 12
+  },
+  {
+   "word": "sixty",
+   "start": 0.453,
+   "end": 0.72,
+   "at": 13.6,
+   "until": 21.6
+  },
+  {
+   "word": "thousand",
+   "start": 0.773,
+   "end": 1.2,
+   "at": 23.2,
+   "until": 36
+  },
+  {
+   "word": "right",
+   "start": 1.253,
+   "end": 1.52,
+   "at": 37.6,
+   "until": 45.6
+  },
+  {
+   "word": "now",
+   "start": 1.6,
+   "end": 1.84,
+   "at": 48,
+   "until": 55.2
+  },
+  {
+   "word": "isn't",
+   "start": 1.92,
+   "end": 2.24,
+   "at": 57.6,
+   "until": 67.2
+  },
+  {
+   "word": "a",
+   "start": 2.28,
+   "end": 2.32,
+   "at": 68.4,
+   "until": 69.6
+  },
+  {
+   "word": "magic",
+   "start": 2.373,
+   "end": 2.64,
+   "at": 71.2,
+   "until": 79.2
+  },
+  {
+   "word": "floor.",
+   "start": 2.72,
+   "end": 3.44,
+   "at": 81.6,
+   "until": 103.2
+  },
+  {
+   "word": "It's",
+   "start": 3.627,
+   "end": 4.12,
+   "at": 108.8,
+   "until": 123.6
+  },
+  {
+   "word": "just",
+   "start": 4.144,
+   "end": 4.24,
+   "at": 124.3,
+   "until": 127.2
+  },
+  {
+   "word": "a",
+   "start": 4.28,
+   "end": 4.32,
+   "at": 128.4,
+   "until": 129.6
+  },
+  {
+   "word": "price",
+   "start": 4.373,
+   "end": 4.64,
+   "at": 131.2,
+   "until": 139.2
+  },
+  {
+   "word": "a",
+   "start": 4.68,
+   "end": 4.72,
+   "at": 140.4,
+   "until": 141.6
+  },
+  {
+   "word": "lot",
+   "start": 4.78,
+   "end": 4.96,
+   "at": 143.4,
+   "until": 148.8
+  },
+  {
+   "word": "of",
+   "start": 4.987,
+   "end": 5.04,
+   "at": 149.6,
+   "until": 151.2
+  },
+  {
+   "word": "people",
+   "start": 5.074,
+   "end": 5.28,
+   "at": 152.2,
+   "until": 158.4
+  },
+  {
+   "word": "remember.",
+   "start": 5.342,
+   "end": 6.16,
+   "at": 160.3,
+   "until": 184.8
+  },
+  {
+   "word": "And",
+   "start": 6.4,
+   "end": 7.12,
+   "at": 192,
+   "until": 213.6
+  },
+  {
+   "word": "memory",
+   "start": 7.166,
+   "end": 7.44,
+   "at": 215,
+   "until": 223.2
+  },
+  {
+   "word": "can",
+   "start": 7.48,
+   "end": 7.6,
+   "at": 224.4,
+   "until": 228
+  },
+  {
+   "word": "hold...",
+   "start": 7.696,
+   "end": 8.96,
+   "at": 230.9,
+   "until": 268.8
+  },
+  {
+   "word": "or",
+   "start": 9.093,
+   "end": 9.36,
+   "at": 272.8,
+   "until": 280.8
+  },
+  {
+   "word": "it",
+   "start": 9.547,
+   "end": 9.92,
+   "at": 286.4,
+   "until": 297.6
+  },
+  {
+   "word": "can",
+   "start": 9.96,
+   "end": 10.08,
+   "at": 298.8,
+   "until": 302.4
+  },
+  {
+   "word": "break.",
+   "start": 10.147,
+   "end": 10.56,
+   "at": 304.4,
+   "until": 316.8
+  }
+ ]
+}
