@@ -1,0 +1,87 @@
+{
+ "type": "news",
+ "style": "v2",
+ "date": "NOV 30",
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "cover.jpg",
+   "photo_pos": "50% 30%",
+   "tag": "DATA",
+   "badge": {
+    "src": "BTC.svg",
+    "pos": "tr",
+    "fit": "70%",
+    "bg": "#fff"
+   },
+   "headline": "[$5.4B] pulled from Bitcoin ETFs. {Worst month ever}"
+  },
+  {
+   "kind": "nbig",
+   "tag": "WHAT HAPPENED",
+   "title": "November smashed the old record",
+   "kicker": "THE OLD RECORD",
+   "big": "$4.51B",
+   "delta": "beaten ~20%",
+   "label": "June 2026, out of US spot Bitcoin ETFs",
+   "text": [
+    "November passed it with [days still left] in the month.",
+    "Outflows ran {8 trading days in a row} through Friday."
+   ],
+   "source": "The Block Nov 26 + Cointelegraph Nov 26 (Farside): $5.39B through Nov 25; Cointelegraph + Decrypt Nov 29 (SoSoValue): June 2026 record $4.51B; The Block: 7th straight day Nov 25, Decrypt: 8 sessions through Nov 27"
+  },
+  {
+   "kind": "ngrid",
+   "title": "The funds are shrinking",
+   "text": "Total assets in US spot Bitcoin ETFs: outflows plus a falling price.",
+   "pill": "-$24B+",
+   "pill_neg": true,
+   "cells": [
+    {
+     "photo": "g_oct.jpg",
+     "photo_pos": "50% 40%",
+     "label": "October",
+     "value": "$100B+"
+    },
+    {
+     "photo": "g_now.jpg",
+     "photo_pos": "50% 50%",
+     "label": "Now",
+     "value": "$76.2B",
+     "neg": true
+    }
+   ],
+   "source": "SoSoValue via Decrypt Nov 29 and CoinTurk Nov 29: total net assets $76.2B, down from more than $100B in October"
+  },
+  {
+   "kind": "nphoto",
+   "tag": "WHY IT MATTERS",
+   "title": "2026 could end in the red",
+   "photo": "btc.jpg",
+   "photo_pos": "50% 50%",
+   "overlay": "2026 so far: {about -$5B}",
+   "text": [
+    "After [+$35.2B] in 2024 and [+$21.4B] in 2025, it would be the first year of net outflows.",
+    "Bitcoin is near $60K (Nov 30)."
+   ],
+   "source": "SoSoValue via Decrypt Nov 29 + CoinTurk Nov 29 (2024 $35.2B, 2025 $21.4B, 2026 YTD ~-$5B as of Nov 25); CoinGecko $59,867 Nov 30 07:55 UTC+8; Decrypt ~$59,300 weekend"
+  },
+  {
+   "kind": "end"
+  }
+ ],
+ "sources": [
+  "The Block, Nov 26 2026: spot bitcoin ETFs $5.39B net outflows in November through Nov 25, already a monthly record; $453.1M out Nov 25, 7th straight day; IBIT -$329.7M that day",
+  "Cointelegraph, Nov 26 2026 (Farside Investors): $5.39B November net outflows through Wednesday; previous record $4.51B in June; Morgan Stanley MSBT +$114.1M in November",
+  "Decrypt, Nov 29 2026 (Decrypt tracker + SoSoValue): ~$5.5B November outflows after $389M Friday, 8 straight sessions; June record $4.51B; Feb 2025 $3.56B; total net assets $76.2B vs >$100B in October; 2026 YTD ~-$5B (Nov 25); 2024 +$35.2B, 2025 +$21.4B",
+  "CoinTurk, Nov 29 2026 (Decrypt + SoSoValue): same figures",
+  "CoinGecko simple price Nov 30 2026 07:55 UTC+8: BTC $59,867"
+ ],
+ "photo_credits": [
+  "NYSE building: Irvin Liang / Unsplash (ljll1KD2Kt8)",
+  "Wall Street flags: Maria Lin Kim / Unsplash (PdtSqv_EWVQ)",
+  "Candlestick screen: Maxim Hopman / Unsplash (fiXLQXAhCfk)",
+  "Bitcoin coin: Shutter Speed / Unsplash (rEoBwI7hNCU)",
+  "BTC logo: assets/logos/BTC.svg"
+ ]
+}
