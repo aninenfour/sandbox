@@ -1,0 +1,23 @@
+{
+ "twitter": {
+  "state": "published",
+  "link": "https://x.com/1065817584396713984/status/2127041132441866284",
+  "id": "6b0c3109ae875fbe648b1149",
+  "error": null,
+  "verified_full_text": true
+ },
+ "facebook": {
+  "state": "published",
+  "link": "https://www.facebook.com/107965200554050_1682525083666259",
+  "id": "6b0c3125ae875fbe648b1184",
+  "error": null
+ },
+ "telegram": {
+  "state": "published",
+  "link": "https://t.me/c/2399913285/6095",
+  "id": "6b0c318730f2f352003d9a94",
+  "error": null,
+  "via": "Publer MCP, media_url of FB post image (tmp URL, no thumb_ prefix)"
+ },
+ "note": "AXON is a fresh listing (open=low=0.02), +232% under the 1000% cap, matches Hotcoin ticker; KOR/GNR/AXON have no CoinGecko logo (ticker badges); LinkedIn paused per runbook"
+}

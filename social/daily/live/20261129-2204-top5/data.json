@@ -1,0 +1,59 @@
+{
+ "window": "24H to Nov 29 22:04 (UTC+8)",
+ "date": "NOV 29",
+ "day": "2026-11-29",
+ "template": "podium",
+ "gainers": [
+  {
+   "sym": "AXON",
+   "name": "",
+   "ch": 232.5,
+   "vol": 126377.7,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "ARX",
+   "name": "Arcium",
+   "ch": 20.46,
+   "vol": 389174.15,
+   "handle": "@Arcium",
+   "logo": "arx",
+   "bg": "#6d45ff",
+   "glow": "#6d45ff"
+  },
+  {
+   "sym": "KOR",
+   "name": "",
+   "ch": 18.51,
+   "vol": 330961.14,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "GNR",
+   "name": "",
+   "ch": 12.83,
+   "vol": 877317.42,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "KORUB",
+   "name": "South Korea Bull 3X ETF (bStocks Tokenized ETF)",
+   "ch": 10.77,
+   "vol": 601281.89,
+   "handle": "",
+   "logo": "korub",
+   "bg": "#0063a6",
+   "glow": "#0063a6"
+  }
+ ],
+ "link": "📊 $AXON live price and chart: https://www.hotcoin.com/en_US/price/axon-finance-axon/"
+}

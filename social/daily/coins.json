@@ -543,13 +543,6 @@
   "image": "https://coin-images.coingecko.com/coins/images/102174588/large/babab-bstocks.png?1784149906",
   "logo": "babab"
  },
- "KOR": {
-  "id": "kor-protocol",
-  "name": "Kor Protocol",
-  "twitter": "korprotocol",
-  "image": "https://coin-images.coingecko.com/coins/images/102179879/large/Frame_29.jpg?1793329019",
-  "logo": "kor"
- },
  "LUNC": {
   "id": "terra-luna",
   "name": "Terra Luna Classic",
@@ -675,5 +668,12 @@
   "twitter": "binance",
   "image": "https://coin-images.coingecko.com/coins/images/102174586/large/mrvlb-bstocks.png?1784149265",
   "logo": "mrvlb"
+ },
+ "KORUB": {
+  "id": "south-korea-bull-3x-etf-bstocks-tokenized-stock",
+  "name": "South Korea Bull 3X ETF (bStocks Tokenized ETF)",
+  "twitter": "binance",
+  "image": "https://coin-images.coingecko.com/coins/images/102174771/large/korub.png?1784798671",
+  "logo": "korub"
  }
 }
