@@ -270,16 +270,36 @@ def resolve(spec_path, use_vo=True):
                 if key in holder:
                     holder[key]['img'] = im(holder[key]['src'], holder[key].get('grade', 'bw' if holder[key].get('bw') else 'color'))
         out_scenes.append(s)
-    people = [{'name': p['name'], 'img': im(p['cut'], 'color' if not p.get('bw') else 'bw'), 'x': p.get('x'), 'h': p.get('h')} for p in sp['people']]
+    people = [{'name': p['name'], 'img': im(p['cut'], 'color' if not p.get('bw') else 'bw'), 'x': p.get('x'), 'h': p.get('h'),
+               'bottom': p.get('bottom'), 'anim': p.get('anim')} for p in sp['people']]
     imgs.update(textures())
     imgs['grain'] = data_uri(ROOT / 'assets' / 'grain.png')
     imgs['symbol'] = data_uri(ROOT / 'assets' / 'symbol.svg')
     if sp.get('hand'): imgs['hand'] = data_uri(base / sp['hand'])
-    js = {'scenes': out_scenes, 'people': people, 'img': imgs, 'question': sp['question'], 'cta': sp.get('cta', 'Trade stocks and crypto on Hotcoin'),
+    js = {'look': sp.get('look', 'v1'), 'anim': anim_frames(sp.get('anim') or {}, base), 'scenes': out_scenes, 'people': people, 'img': imgs, 'question': sp['question'], 'cta': sp.get('cta', 'Trade stocks and crypto on Hotcoin'),
           'dur': dur, 'dur_nc': dur_nc, 'end_t': t_end, 'chart': chart_data(sp['chart'], base) if sp.get('chart') else None,
           'hand_tip': sp.get('hand_tip'), 'hand_w': sp.get('hand_w'),
           'fonts': {'arch': data_uri(ROOT / 'assets' / 'fonts' / 'Archivo.ttf'), 'man': data_uri(ROOT / 'assets' / 'fonts' / 'Manrope.ttf')}}
     return sp, js, segs, cta
+
+
+def anim_frames(spec, base):
+    """v2: animated faces. {"key": "anim/dir" | {"dir": "anim/dir", "crop": [l, t, r, b] (fractions), "step": 1}} ->
+    {"key": [WebP data URIs]} (frames from tools/animface.py: LivePortrait + BiRefNet cut-out, 25 fps)."""
+    from PIL import Image
+    out = {}
+    for key, v in spec.items():
+        v = {'dir': v} if isinstance(v, str) else v
+        files = sorted((base / v['dir']).glob('f*.webp'))[::v.get('step', 1)]
+        uris = []
+        for f in files:
+            if v.get('crop'):
+                im = Image.open(f); l, t, r, b = v['crop']; im = im.crop((round(l * im.width), round(t * im.height), round(r * im.width), round(b * im.height)))
+                buf = io.BytesIO(); im.save(buf, 'WEBP', quality=82); uris.append('data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode())
+            else:
+                uris.append(data_uri(f))
+        out[key] = uris
+    return out
 
 
 # ------------------------------------------------------------------ render
