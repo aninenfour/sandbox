@@ -1,6 +1,48 @@
 {
- "_note": "Hotcoin Learn articles mapped 17/11/2026 from hotcoin.com/en_US/learn/ (date = cover image upload date in img.hotbtech.cn/cms/support/<date>/). pt_PT pages exist but the article body is English (only site UI is Portuguese). One Learn post per day max, newest OK first; skip days when nothing is left. PT X: pt-BR hook + pt_PT link in first reply. FB + Hotcoin Research X: English copy + en_US link. Queue empty after 26/11 (rainbow chart on hold): skip Learn days until new articles appear.",
+ "_note": "Hotcoin Learn articles mapped 17/11/2026 from hotcoin.com/en_US/learn/ (date = cover image upload date in img.hotbtech.cn/cms/support/<date>/). pt_PT pages exist but the article body is English (only site UI is Portuguese). One Learn post per day max, newest OK first; skip days when nothing is left. PT X: pt-BR hook + pt_PT link in first reply. FB + Hotcoin Research X: English copy + en_US link. Queue empty after 26/11 (rainbow chart on hold): skip Learn days until new articles appear. 29/11: 6 new articles mapped (dates ~27-28/11 from image folders).",
  "queue": [
+  {
+   "slug": "crypto-scams-list-7-common-tactics",
+   "date": "2026-11-28",
+   "title": "Crypto Scams List: 7 Common Tactics, Their Red Flags, and What to Check",
+   "pt_hook": "7 golpes cripto mais comuns e os sinais de alerta de cada um",
+   "status": "posted 29/11 (PT 15:23)"
+  },
+  {
+   "slug": "tron-trx",
+   "date": "2026-11-27",
+   "title": "What Is TRON (TRX)? Why Most USDT Transfers Use TRC20",
+   "pt_hook": "Por que a maioria das transferências de USDT usa TRC20?",
+   "status": "queued"
+  },
+  {
+   "slug": "crypto-vs-stocks",
+   "date": "2026-11-27",
+   "title": "How Are Crypto and Stocks Different? Risks, Trading Hours, and Valuation",
+   "pt_hook": "Cripto x ações: risco, horário e como cada um é avaliado",
+   "status": "queued"
+  },
+  {
+   "slug": "ethereum-vs-solana",
+   "date": "2026-11-27",
+   "title": "Ethereum vs Solana: How to Compare Speed, Fees, and Ecosystem",
+   "pt_hook": "Ethereum x Solana: velocidade, taxas e ecossistema",
+   "status": "queued"
+  },
+  {
+   "slug": "shiba-inu",
+   "date": "2026-11-27",
+   "title": "What Is Shiba Inu (SHIB)? Shibarium, Burn Mechanism and Risks",
+   "pt_hook": "Shiba Inu ($SHIB): Shibarium, queima de tokens e riscos",
+   "status": "queued"
+  },
+  {
+   "slug": "bitcoin-pizza-day",
+   "date": "2026-11-27",
+   "title": "What Is Bitcoin Pizza Day? The Story of 10,000 BTC for Two Pizzas",
+   "pt_hook": "10.000 BTC por duas pizzas: a história do Bitcoin Pizza Day",
+   "status": "queued (evergreen story, last; best near 22 May)"
+  },
   {
    "slug": "stock-split",
    "date": "2026-11-12",
