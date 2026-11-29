@@ -1,0 +1,10 @@
+{
+  "src": "src/gavin.mp4",
+  "segments": [[283.95, 288.7], [290.1, 299.3], [340.85, 359.45]],
+  "seg_crops": ["440:480:190:0", "440:480:110:0", "440:480:90:0"],
+  "transcript": "src/gavin.txt.json",
+  "kicker": "FEB 2011 · AMHERST, MASSACHUSETTS",
+  "headline": "In 2011, he said all bitcoin was worth about $3 million. Now it is over $1 trillion. Watch what he said next",
+  "hi": ["$3 million", "$1 trillion"],
+  "sub_fix": {"dollars": "dollar as", "as about": "about", "million the": "million, the"}
+}
