@@ -2772,5 +2772,43 @@
   ],
   "note": "07:40 run (Sun). Built and rendered (render.py no warnings, media commit de8a50e, tt/ 1080x1350 made) but NOT scheduled: the session was suspended mid-run and resumed at 12:11 UTC+8; Publer refused the 10:00 slot as past, and the run prompt allows a late slot only up to 11:30 (also 13:00 Daily News is within 2 h). Nothing was created in Publer (checked). Score 11/12 (hook 3, relevance 3, fresh 3, visual 2: Getty photo of Eric Trump/Don Jr at Nasdaq via The Block). nquote: Sun's words 'insider circular lending to cash out' verbatim in The Block + CryptoPotato (CNBC has a different rendering). Skipped candidates: CZ vs Netflix 'The Altruists' (8, low trader relevance), Tether Russian stakeholder FT (8, single outlet), Latvia central bank (6). Gap check: next 07:40 run may reuse this post at 10:00 Nov 30 if WLFI is still the story, numbers refreshed (not covered by any Hotcoin channel as of 12:11).",
   "doc_row": false
+ },
+ {
+  "id": "2026-11-29-reel-skip",
+  "type": "reel",
+  "slot": "2026-11-29T21:30:00+08:00",
+  "title": "21:30 Reel slot left empty (Sunday)",
+  "status": "skipped",
+  "note": "15:40 run Nov 29: PLAYBOOK §7b (owner Nov 28): WHAT IF only Tue/Fri (next: B2 episode Tue Dec 1), tier list Saturday only, IN COMMON v2 not approved for the schedule. No Sunday Reel."
+ },
+ {
+  "id": "2026-11-30-academy-ai-coins",
+  "type": "academy",
+  "slot": "2026-11-30T19:00:00+08:00",
+  "title": "Crypto 101 (ChatGPT turns 4): AI coin FET went 51x then -96%. FET $0.063 Nov 30 2022 -> $3.27 top close Mar 2024 -> $0.12 Nov 28 2026; from Mar 2024 tops FET -96%, Render -90%, NEAR -66%; $1,000 on ChatGPT launch day: BTC $3,450, FET $1,950, NEAR $1,720 (price only)",
+  "score": null,
+  "variant": "a",
+  "layouts": [
+   "nhero",
+   "tslide-line",
+   "ngrid",
+   "tslide-bars"
+  ],
+  "sources": [
+   "Coin Metrics community API PriceUSD (FET, RNDR, NEAR, BTC)",
+   "Bitstamp daily OHLC (FET/USD, NEAR/USD, BTC/USD)",
+   "CoinGecko markets, AI category (ATH + current: FET, Render, NEAR)",
+   "OpenAI 'Introducing ChatGPT' (Nov 30 2022) + Wikipedia"
+  ],
+  "channels": {
+   "instagram": "2026-11-30T19:00",
+   "facebook": "2026-11-30T19:00",
+   "tiktok_photo": "2026-11-30T19:02",
+   "ig_story": "2026-11-30T19:05",
+   "x_research": "2026-11-30T20:30"
+  },
+  "media_commit": "c8bdfe9694b2a076a1cc6d11947f40bb1609d70b",
+  "status": "scheduled",
+  "note": "15:40 run Nov 29. Calendar topic 'Crypto 101: AI tokens, what they are' adapted to the ChatGPT 4th anniversary (on-this-day rule) and the AI-coin round trip. Variant a after Nov 28 b. Cover: Sam Altman Nov 2022 (Commons, CC BY 2.0; weekly preview uses a different Altman photo) + real OpenAI symbol badge. Render launch-day price had only one source (Coin Metrics), so Render appears only in the drop-from-top cell (2 sources). Chapter photos first hidden (free space < 200 px): copy shortened to one line each, re-rendered, no WARNING lines."
  }
 ]
