@@ -22,6 +22,16 @@ Owner decisions (Nov 26, these override older rules here and in CLAUDE.md where 
   (https://claude.ai/artifact/R7pmTZfEGjH8Kp1DyLf4x5). Themes and rules are reviewed and refreshed at least weekly
   (Monday), so nothing repeats. See linkedin/RUNBOOK.md.
 
+Week 2 changes (Monday review, Nov 30; from week 1 numbers, Publer reach on Nov 30):
+- Careers content is the reach engine: hiring carousel 318 reach (38% of followers, 366 clicks), hiring ep 1 video 45
+  (29 views), the team's intern reshare 50. Everything else 6 to 38. So careers gets 2 to 3 slots a week: the
+  "Hiring, then and now" episode every 3 days plus a refreshed roles post whenever Moledao changes.
+- Promo-only event posts reach least (Earn last call 6, the team's anniversary teaser 4). Max one event post a week
+  unless a new campaign launches, always with the "why we run it" angle; free slots go to careers and 101.
+- Evening slot moves from 22:30 to 21:00 Beijing (ep 1 at 21:00 reached 45; 22:30 posts 12 to 23).
+- Topic beats format: the 1% how-to video reached 12, the interview video 45. Keep how-to videos, but hook them to
+  work and career angles where possible (e.g. "the risk rule a trading desk would hire you for").
+
 ## 1. Where we start (Publer, Aug 27 to Nov 25, 2026)
 - 100 LinkedIn posts in 90 days, most mirrored from X. Best post: 9 engagements. Many posts: 0.
 - What worked: #Hotcoin101 education (position sizing 9, candles 8, blockchain 7), the Bitcoin whitepaper anniversary (4).

@@ -19,16 +19,21 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   21:00 "Hiring, then and now" ep 1, a 1949 job interview with a red-flags scorecard (41 s, linkedin/videos/thennow.mjs).
   New series approved by the owner, every 3 days.
 
+- Nov 30 (Monday review): week 1 by reach: top 3 hiring carousel 318 (366 clicks, 2 comments), hiring ep 1 video 45,
+  Thanksgiving 38. Bottom 3: Earn last call 6, 1% rule video 12, bots carousel 24 (tied with Year 9). Followers gained:
+  not available from Publer for the page; ask the team for the LinkedIn admin follower count to track weekly.
+  Moledao rescan: 15 listings, 13 distinct roles (was 16). Gone: Futures BD, Spot Listing BD, C2C Business Lead,
+  CFD R&D Engineer (Java), Media Operations Director, AI Video Creative Intern. New: Channel Business Operations,
+  Operations Intern/Assistant, Overseas Derivatives Operations. 11 of 13 remote. Scan saved in
+  linkedin/carousels/moledao-scan-2026-11-30.json. Ep 2 end card and caption updated to the new roles.
+  Scheduled today: 13:00 funding rate carousel (white data style, 6 slides), 18:00 TradFi 0 Fee Carnival,
+  22:30 archive part 2. Tue Dec 1 18:00: hiring ep 2.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
-- Sun Nov 29: rest. Prepared ahead: archive part 2 (Kahle 2013, sushi place takes Bitcoin, 55 s,
-  news-clip/clips/archive-btc-living-2013) scheduled Mon Nov 30 22:30; hiring ep 2 "Meet Walter" (49 s,
-  episodes/ep2.json) rendered and uploaded, scheduling for Tue Dec 1 18:00 waits on owner approval in Publer.
 - "Hiring, then and now" episodes (every 3 days): ep 2 Tue Dec 1 18:00 (the clock-watcher, How to Keep a Job 1949,
   ~6:05 to 6:40), ep 3 Fri Dec 4 13:00 in place of that day's static post (Office Etiquette 1950: first-job mistakes,
   "Experience: none"), ep 4 Mon Dec 7, ep 5 Thu Dec 10. Transcripts in linkedin/videos/src/pd/*.txt.
-- Mon Nov 30: 13:00 101 funding rate carousel (6 slides, cover mon-funding). 18:00 TradFi 0 Fee Carnival (ends Dec 4,
-  cover mon-tradfi). 22:30 archive part 2 "living on Bitcoin for a week" (Kahle talk 7:12 to 8:00, li45 layout).
-- Tue Dec 1: 13:00 Data Desk "November in numbers" (final month data, notify employees). 22:30 proof of reserves
-  (check for a snapshot newer than Oct 29).
-- Thu Dec 3: "8 teams behind every exchange" carousel (moved from Nov 26 to make room for the hiring post), last slide
-  links the open roles.
+- Tue Dec 1: 13:00 Data Desk "November in numbers" (final month data). 18:00 hiring ep 2 (scheduled). Proof of
+  reserves moves to Wed Dec 2 21:00 (check for a snapshot newer than Oct 29), keeping 3 h between posts.
+- Thu Dec 3: "8 teams behind every exchange" carousel, last 2 slides = the 13 current roles with pay ranges (new
+  cover, Moledao link, DM us). Week 2 rules in STRATEGY.md: evening slot 21:00, max one event post a week.

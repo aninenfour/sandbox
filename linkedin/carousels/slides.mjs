@@ -6,6 +6,9 @@
 //  - autumn: TradFi launch Sep 7, 2026 (newsfilecorp release 312987); TOKEN2049 Singapore Oct 7 to 8, 2026 at Marina Bay Sands
 //    (TOKEN2049 press release Aug 2026), booth Level 5 PB5-5 + PB5-6 (our Oct posts); PoR snapshot Oct 29, 2026 (BTC 105%,
 //    ETH 109%, USDT 113%); Global Legends Challenge prizes from our campaign post (jersey, ball, gift box, iPhone 18 Pro).
+//  - funding (Nov 30): illustrative worked example, no live rates. Math: 10,000 x 0.01% = 1 USDT per settlement, x3 a day
+//    = 3, x30 = 90 USDT; at 0.10%: 10 per settlement, 30 a day, 900 in 30 days = 9% of the position. Intervals and
+//    rates vary by contract (see the contract page countdown); positive funding: longs pay shorts, negative: shorts pay longs.
 //  - hiring: moledao.io/companies/hotcoin/jobs/ (21 listings, 16 distinct roles), pulled Nov 26, 2026.
 // Run: node linkedin/carousels/slides.mjs <deck>   -> linkedin/carousels/out/<deck>/NN.png + <deck>.pdf
 import fs from 'fs'; import path from 'path'; import {createRequire} from 'module'; import {execFileSync} from 'child_process';
@@ -67,10 +70,81 @@ body{width:1080px;height:1350px;background:#07090A;color:#F2F4EF;font-family:'In
 <script>(async()=>{await document.fonts.ready;const g=document.getElementById('g').getContext('2d'),d=g.createImageData(1080,1350);let s=9;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<d.data.length;i+=4){const v=r()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);document.body.dataset.done=1})();</script>
 </body></html>`;
 
+// White data slide (Nov 30): the team's best performer style. White ground, ink type, green/red numbers, hairlines.
+const LOGO_B = b64(`${ROOT}/hotcoin-tradfi/public/brand/logo-official-black.png`);
+const whiteShell = (inner, n, total) => `<!doctype html><html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=block');
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;background:#FFFFFF;color:#0B0E11;font-family:'Inter Tight',sans-serif;overflow:hidden;position:relative}
+.k{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;letter-spacing:4px;color:#17A86B;text-transform:uppercase}
+.h{font-weight:800;font-size:78px;letter-spacing:-3px;line-height:1.03;margin-top:18px}
+.s{font-weight:600;font-size:34px;letter-spacing:-.5px;line-height:1.32;color:#5B6168;margin-top:22px}
+.num{font-weight:900;font-size:220px;letter-spacing:-10px;line-height:.9}
+.g{color:#17A86B}.r{color:#E5484D}
+.tbl{margin-top:44px;border-top:2px solid #0B0E11}
+.tr{display:grid;grid-template-columns:1fr auto;padding:26px 0;border-bottom:1px solid #DADDE0;align-items:baseline}
+.tr .a{font-weight:600;font-size:34px;color:#3A3F45}.tr .b{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:38px}
+.card{flex:1;border-radius:24px;padding:40px 36px;border:2px solid #0B0E11}
+.card .t{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:22px;letter-spacing:3px;text-transform:uppercase}
+.card .b{font-weight:800;font-size:58px;letter-spacing:-2px;line-height:1.05;margin-top:22px}
+.card .c{font-weight:600;font-size:28px;color:#5B6168;margin-top:18px;line-height:1.3}
+.pg{position:absolute;right:72px;top:76px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;letter-spacing:3px;color:#8A9096}
+</style></head><body>
+<img src="${LOGO_B}" style="position:absolute;left:72px;top:68px;height:40px">
+<div class="pg">${String(n).padStart(2, '0')} / ${String(total).padStart(2, '0')}</div>
+<div style="position:absolute;left:72px;right:72px;top:170px;bottom:90px;display:flex;flex-direction:column">${inner}</div>
+<script>document.fonts.ready.then(()=>document.body.dataset.done=1)</script></body></html>`;
+
 const JOBS = JSON.parse(fs.readFileSync(`${DIR}/hotcoin-jobs.json`, 'utf8'));
 const jobRows = (ids) => ids.map(id => { const j = JOBS.find(x => x.key === id); return `<div class="job"><div><div class="r">${j.en}</div><div class="zh">${j.zh}</div></div><div><div class="p">${j.pay || 'Pay on request'}</div><div class="w">${j.where}</div></div></div>`; }).join('');
 
 const DECKS = {
+  funding: {cover: `${ROOT}/linkedin/covers/out/mon-funding.png`, white: true, slides: [
+    `<div class="k">The basics</div><div class="h">Perpetual futures<br>never expire.</div><div class="s">So something has to keep their price close to the real (spot) price. That something is funding: a small payment between traders, at set times.</div>
+     <svg viewBox="0 0 936 420" style="margin-top:auto;width:100%">
+       <line x1="0" y1="250" x2="936" y2="250" stroke="#0B0E11" stroke-width="5"/>
+       <path d="M0 250 C 120 250 160 120 280 110 S 420 230 520 236 S 700 330 800 330 S 900 260 936 252" fill="none" stroke="#17A86B" stroke-width="7"/>
+       <text x="0" y="292" font-family="JetBrains Mono" font-weight="700" font-size="24" fill="#0B0E11">SPOT PRICE</text>
+       <text x="300" y="96" font-family="JetBrains Mono" font-weight="700" font-size="24" fill="#17A86B">PERP ABOVE SPOT: FUNDING +</text>
+       <text x="560" y="380" font-family="JetBrains Mono" font-weight="700" font-size="24" fill="#E5484D">PERP BELOW SPOT: FUNDING −</text>
+     </svg>`,
+    `<div class="k">Who pays whom</div><div class="h" style="margin-bottom:48px">It depends on<br>the sign.</div>
+     <div style="display:flex;gap:28px"><div class="card"><div class="t g">Funding positive +</div><div class="b">Longs pay shorts.</div><div class="c">Perp trades above spot. More traders want to be long.</div></div>
+     <div class="card"><div class="t r">Funding negative −</div><div class="b">Shorts pay longs.</div><div class="c">Perp trades below spot. More traders want to be short.</div></div></div>
+     <svg viewBox="0 0 936 300" style="margin-top:56px;width:100%">
+       <rect x="0" y="70" width="300" height="160" rx="24" fill="#E8F7EF"/><text x="150" y="168" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="56" fill="#0B0E11">LONGS</text>
+       <rect x="636" y="70" width="300" height="160" rx="24" fill="#FDECEC"/><text x="786" y="168" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="56" fill="#0B0E11">SHORTS</text>
+       <path d="M320 120 H600" stroke="#17A86B" stroke-width="8"/><path d="M600 104 L628 120 L600 136 Z" fill="#17A86B"/>
+       <text x="468" y="100" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="24" fill="#17A86B">WHEN +</text>
+       <path d="M616 190 H336" stroke="#E5484D" stroke-width="8"/><path d="M336 174 L308 190 L336 206 Z" fill="#E5484D"/>
+       <text x="468" y="236" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="24" fill="#E5484D">WHEN −</text>
+     </svg>
+     <div class="s" style="margin-top:auto">The exchange doesn't keep it. It moves between traders.</div>`,
+    `<div class="k">Worked example</div><div class="h">A normal day.</div><div class="s">Long 10,000 USDT, funding +0.01% per settlement, 3 settlements a day.</div>
+     <div class="tbl"><div class="tr"><div class="a">Each settlement</div><div class="b">10,000 × 0.01% = <span class="r">1 USDT</span></div></div>
+     <div class="tr"><div class="a">Per day</div><div class="b">1 × 3 = <span class="r">3 USDT</span></div></div>
+     <div class="tr"><div class="a">Over 30 days</div><div class="b"><span class="r">90 USDT</span></div></div></div>
+     <svg viewBox="0 0 936 220" style="margin-top:60px;width:100%">
+       <line x1="20" y1="110" x2="916" y2="110" stroke="#0B0E11" stroke-width="4"/>
+       ${[0, 1, 2].map(i => `<circle cx="${120 + i * 300}" cy="110" r="22" fill="#E5484D"/><text x="${120 + i * 300}" y="60" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="30" fill="#E5484D">−1 USDT</text><text x="${120 + i * 300}" y="178" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="24" fill="#5B6168">SETTLEMENT ${i + 1}</text>`).join('')}
+     </svg>
+     <div class="s" style="margin-top:auto">Small, but it is charged on your position size, not your margin.</div>`,
+    `<div class="k">When a trade gets crowded</div><div class="num r" style="margin-top:20px">9%</div><div class="h" style="font-size:64px">of the position, gone in 30 days.</div>
+     <div class="tbl"><div class="tr"><div class="a">Funding +0.10% per settlement</div><div class="b">10 USDT</div></div>
+     <div class="tr"><div class="a">Per day (3 settlements)</div><div class="b">30 USDT</div></div>
+     <div class="tr"><div class="a">Over 30 days, 10,000 USDT long</div><div class="b r">900 USDT</div></div></div>
+     <svg viewBox="0 0 936 250" style="margin-top:46px;width:100%">
+       <text x="0" y="40" font-family="JetBrains Mono" font-weight="700" font-size="24" fill="#5B6168">30 DAYS AT 0.01%</text><rect x="0" y="56" width="${876 * 90 / 900}" height="54" rx="8" fill="#0B0E11"/><text x="${876 * 90 / 900 + 16}" y="96" font-family="JetBrains Mono" font-weight="700" font-size="30" fill="#0B0E11">90</text>
+       <text x="0" y="170" font-family="JetBrains Mono" font-weight="700" font-size="24" fill="#5B6168">30 DAYS AT 0.10%</text><rect x="0" y="186" width="800" height="54" rx="8" fill="#E5484D"/><text x="816" y="226" font-family="JetBrains Mono" font-weight="700" font-size="30" fill="#E5484D">900</text>
+     </svg>
+     <div class="s" style="margin-top:auto">Very high funding usually means everyone is on the same side.</div>`,
+    `<div class="k">Before you open a perp</div><div class="h" style="margin-bottom:40px">Three checks.</div>
+     <div class="tbl" style="margin-top:0"><div class="tr"><div class="a" style="color:#0B0E11;font-weight:700;font-size:40px">01  The rate and its sign</div></div>
+     <div class="tr"><div class="a" style="color:#0B0E11;font-weight:700;font-size:40px">02  The countdown to the next settlement</div></div>
+     <div class="tr"><div class="a" style="color:#0B0E11;font-weight:700;font-size:40px">03  How long you plan to hold</div></div></div>
+     <div class="s" style="font-size:30px">Rates and settlement times vary by contract. Example figures, not live rates. Futures trading is high risk.</div>
+     <div style="margin-top:auto"><div class="h" style="font-size:64px">Follow Hotcoin for<br>a new <span class="g">101</span> every week.</div></div>`,
+  ]},
   autumn: {cover: `${ROOT}/linkedin/covers/out/fri-autumn.png`, slides: [
     {photo: 'screen.jpg', pos: '50% 40%', html: `<div class="k">September 7</div><div class="big">TradFi</div><div class="h">US stock-linked products, 24/7, with stablecoins.</div><div class="s">Trade when Wall Street sleeps, weekends included.</div>`},
     {photo: 'mbs-night.jpg', pos: '50% 35%', html: `<div class="k">October 7 to 8 · Singapore</div><div class="big">TOKEN2049</div><div class="h">Our green booth at Marina Bay Sands.</div><div class="s">Level 5, PB5-5 and PB5-6. Two days of traders, builders and football.</div>`},
@@ -108,7 +182,7 @@ const total = D.slides.length + 1;
 fs.copyFileSync(D.cover, `${OUT}/01.png`);
 const br = await chromium.launch(); const p = await br.newPage({viewport: {width: 1080, height: 1350}, deviceScaleFactor: 2});
 for (const [i, inner] of D.slides.entries()) {
-  await p.setContent(typeof inner === 'object' ? photoShell(inner, i + 2, total) : shell(inner, i + 2, total, i % 2 ? {cx: -120, cy: 1250, cx2: 1100, cy2: 1320} : {}), {waitUntil: 'networkidle'});
+  await p.setContent(typeof inner === 'object' ? photoShell(inner, i + 2, total) : D.white ? whiteShell(inner, i + 2, total) : shell(inner, i + 2, total, i % 2 ? {cx: -120, cy: 1250, cx2: 1100, cy2: 1320} : {}), {waitUntil: 'networkidle'});
   await p.waitForSelector('body[data-done]'); await p.waitForTimeout(120);
   if (typeof inner !== 'object') { const ov = await p.evaluate(() => { const c = document.querySelector('body>div:nth-of-type(2)'); return c.scrollHeight - c.clientHeight; });
   if (ov > 2) console.warn(`slide ${i + 2}: content overflows by ${ov}px`); }
