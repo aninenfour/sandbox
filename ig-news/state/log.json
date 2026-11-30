@@ -2863,7 +2863,8 @@
    "CoinGecko Nov 30 BTC $59,867"
   ],
   "media_commit": "7f916e1b2f13add3ce3f52eb2df983cf76a698cd",
-  "note": "07:40 run Mon Nov 30. Score 10/12 (hook 3, relevance 3, fresh 3, visual 1: no face fits market-wide flow data, NYSE photo + BTC logo badge). Not covered by any Hotcoin channel in 48h (Publer search 'ETF' Nov 28-30). Headline $5.4B = $5.39B through Nov 25 (The Block + Farside); Decrypt's ~$5.5B incl. Friday is one tracker only. Slide 2 shows the old record ($4.51B) so the cover number is not repeated. AUM and yearly flows: SoSoValue (primary data) via Decrypt + CoinTurk. Other candidates: AI vs cryptography rumours / disclosure group (8, no clear fact), CZ vs Netflix (8, low trader relevance), YZi Labs robotics (7), Massachusetts crypto ATMs (6). render.py: one collision fixed, no WARNING. Photos: Irvin Liang, Maria Lin Kim, Maxim Hopman, Shutter Speed / Unsplash."
+  "note": "07:40 run Mon Nov 30. Score 10/12 (hook 3, relevance 3, fresh 3, visual 1: no face fits market-wide flow data, NYSE photo + BTC logo badge). Not covered by any Hotcoin channel in 48h (Publer search 'ETF' Nov 28-30). Headline $5.4B = $5.39B through Nov 25 (The Block + Farside); Decrypt's ~$5.5B incl. Friday is one tracker only. Slide 2 shows the old record ($4.51B) so the cover number is not repeated. AUM and yearly flows: SoSoValue (primary data) via Decrypt + CoinTurk. Other candidates: AI vs cryptography rumours / disclosure group (8, no clear fact), CZ vs Netflix (8, low trader relevance), YZi Labs robotics (7), Massachusetts crypto ATMs (6). render.py: one collision fixed, no WARNING. Photos: Irvin Liang, Maria Lin Kim, Maxim Hopman, Shutter Speed / Unsplash.",
+  "doc_row": true
  },
  {
   "id": "2026-11-30-memereact-skip",

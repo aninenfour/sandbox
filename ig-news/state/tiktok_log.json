@@ -657,7 +657,7 @@
   "topic": "Academy: ChatGPT turns 4, AI coins (FET 51x then -96%)",
   "hook": "ChatGPT turns 4. AI coin FET went 51x, then -96%",
   "status": "scheduled",
-  "doc_row": false
+  "doc_row": true
  },
  {
   "id": "2026-11-30-incommon-jobs-churchill",
@@ -675,6 +675,6 @@
   "topic": "News: Bitcoin ETFs record November outflows",
   "hook": "$5.39B pulled out of Bitcoin ETFs in November. Worst month ever",
   "status": "scheduled",
-  "doc_row": false
+  "doc_row": true
  }
 ]
