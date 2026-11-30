@@ -1,0 +1,33 @@
+{
+ "slug": "salad-oil-swindle",
+ "thumb": {"text": "He borrowed millions on fake oil", "hi": ["fake", "oil"], "kicker": "True story", "img": "s06", "zoom": 1.5, "fx": 35, "fy": 28},
+ "highlight": ["In 1963", "million", "salad", "tanks", "De Angelis", "water", "twice", "receipts", "fifty one", "collapsed", "twenty", "never", "asset"],
+ "scenes": [
+  {"at": "In1963", "img": "s01", "mode": "wide"},
+  {"at": "borrowed a hundred", "img": "s05", "mode": "close", "fx": 40, "fy": 55},
+  {"at": "against salad oil", "img": "s03", "mode": "wide"},
+  {"at": "But nobody looked", "img": "s04", "mode": "close", "fx": 20, "fy": 45},
+  {"at": "His name was", "img": "s01", "mode": "close", "fx": 50, "fy": 32},
+  {"at": "and his tank farm", "img": "s01", "mode": "close", "fx": 80, "fy": 30},
+  {"at": "So how do", "img": "s03", "mode": "close", "fx": 62, "fy": 30},
+  {"at": "Step one", "step": 1},
+  {"at": "Fill the tanks", "img": "s02", "mode": "wide"},
+  {"at": "with just a layer", "img": "s03", "mode": "close", "fx": 65, "fy": 26},
+  {"at": "Step two", "step": 2},
+  {"at": "Pump the real oil", "img": "s04", "mode": "wide"},
+  {"at": "so inspectors counted", "img": "s04", "mode": "close", "fx": 20, "fy": 45},
+  {"at": "Step three", "step": 3},
+  {"at": "Borrow against it", "img": "s05", "mode": "wide"},
+  {"at": "Warehouse receipts vouched", "img": "s05", "mode": "close", "fx": 62, "fy": 42},
+  {"at": "and fifty one banks", "img": "s05", "mode": "close", "fx": 28, "fy": 40},
+  {"at": "Step four", "step": 4},
+  {"at": "Watch it sink", "img": "s06", "mode": "wide"},
+  {"at": "In November1963", "img": "s06", "mode": "close", "fx": 35, "fy": 30},
+  {"at": "it all collapsed", "img": "s06", "mode": "close", "fx": 70, "fy": 75},
+  {"at": "and took a", "img": "s07", "mode": "wide"},
+  {"at": "He got twenty", "img": "s08", "mode": "wide"},
+  {"at": "And the banks were", "img": "s03", "mode": "close", "fx": 60, "fy": 55},
+  {"at": "A receipt isn't", "img": "s09", "mode": "wide"},
+  {"at": "Ask to see", "img": "s09", "mode": "close", "fx": 50, "fy": 38}
+ ]
+}
