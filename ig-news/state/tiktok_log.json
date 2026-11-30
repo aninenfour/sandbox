@@ -684,6 +684,6 @@
   "topic": "Academy: Stocks 101, earnings day moves (Meta, Marvell)",
   "hook": "One earnings day turned $1,000 in Meta into $736",
   "status": "scheduled",
-  "doc_row": false
+  "doc_row": true
  }
 ]
