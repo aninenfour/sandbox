@@ -26,7 +26,7 @@ body{width:1600px;height:900px;overflow:hidden;font-family:'Inter Tight',sans-se
 h1{font-weight:900;font-size:${footer ? 70 : 80}px;letter-spacing:-1.5px;line-height:1.02;margin-top:${footer ? 18 : 22}px}
 h2{font-weight:800;font-size:${footer ? 38 : 44}px;letter-spacing:-1px;line-height:1.1;margin-top:10px}
 .sub{font-weight:600;font-size:${footer ? 22 : 25}px;margin-top:${footer ? 16 : 20}px;opacity:.9}
-.rows{margin-top:${footer ? 18 : 26}px;display:flex;flex-direction:column;gap:8px;background:${dark ? 'rgba(255,255,255,.06)' : 'rgba(255,255,255,.55)'};border:1px solid ${dark ? 'rgba(184,242,106,.25)' : 'transparent'};border-radius:14px;padding:14px 24px}
+.rows{margin-top:${footer ? 18 : 26}px;display:flex;flex-direction:column;gap:8px;background:${dark ? 'rgba(16,20,17,.94)' : 'rgba(255,255,255,.75)'};border:1px solid ${dark ? 'rgba(184,242,106,.25)' : 'transparent'};border-radius:14px;padding:14px 24px}
 .r{display:flex;gap:18px;align-items:baseline;font-size:${footer ? 17 : 19}px}
 .r b{font-weight:700;width:210px;text-align:right;color:${dark ? '#B8F26A' : '#1F3A12'}}
 .r code{font-family:'JetBrains Mono';font-weight:700;letter-spacing:.3px}

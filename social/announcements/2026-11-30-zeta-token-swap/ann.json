@@ -1,0 +1,11 @@
+{
+  "slug": "zeta-token-swap",
+  "tag": "Token Swap",
+  "title": "ZetaChain (ZETA) Token Swap",
+  "title2": "Migrating from ZetaChain to Solana",
+  "sub": "Swap ratio 1:1 · Automatic, no action needed · Trading not affected",
+  "rows": [
+    ["Deposits & withdrawals", "Suspended"],
+    ["New contract (Solana)", "BdpN5F9DQwm3rFbzT3xJiCLeUbjQHUphLCKEKfYPtnaK"]
+  ]
+}
