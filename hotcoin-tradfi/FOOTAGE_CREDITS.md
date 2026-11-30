@@ -297,3 +297,7 @@ All archival footage is public domain. It was found via movingimagearchive.com, 
 - **Facts:** SQUID, Nov 1 2021, ~$2,861 to ~$0.003 within minutes, holders unable to sell (Benzinga, Cointelegraph); price path in the bubble is simplified.
   AnubisDAO, Oct 29 2021, ~$60M ETH raised, liquidity removed ~20 h into a 24 h sale (The Block, Decrypt); funds later moved via Tornado Cash (Cointelegraph, 2023).
   OneCoin founder: last seen flying Sofia to Athens, Oct 25 2017; alleged $4B+ fraud; FBI Ten Most Wanted (June 2022). No likeness used (silhouette).
+
+## What to Watch: Athena background (social/daily/bg/athena-*.jpg), from Nov 30 2026
+- **Art:** halftone Athena bust from the background set by designer @alimdesigner_ (shared by the owner, Nov 30 2026), recoloured to ink/green duotone by `scratchpad recolor` (gradient map #07090A > #14260F > #4F8A35 > #7EC25A > #D9F7B0).
+  Licence/source of the underlying photo: still to be confirmed with the designer.
