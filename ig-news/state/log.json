@@ -2873,5 +2873,56 @@
   "title": "MEME REACT slot left empty",
   "status": "skipped",
   "note": "07:40 run Nov 30: no big mood news (BTC ~$59.9K, +0.9% 24h; the ETF record is already the 10:00 news). PLAYBOOK 7d."
+ },
+ {
+  "id": "2026-12-01-academy-earnings-day",
+  "type": "academy",
+  "slot": "2026-12-01T19:00:00+08:00",
+  "title": "Stocks 101: One earnings day turned $1,000 in Meta into $736 (Feb 2 2022 $323.00 -> Feb 3 $237.76, -26.4%; Q1 2022 guide $27-29B vs ~$30.1B expected, Q4 sales +20% to $33.67B); Meta's 4 biggest one-day moves since 2021 all the day after earnings (-26.4% Feb 3 2022, -24.6% Oct 27 2022, +23.3% Feb 2 2023, +20.3% Feb 2 2024); Marvell reports Dec 1: +32% May 26 2023, -20% Mar 6 2025; Nvidia +24% May 25 2023; Netflix -35% Apr 20 2022",
+  "score": null,
+  "variant": "b",
+  "layouts": [
+   "nhero",
+   "tslide-bars",
+   "nchart",
+   "ngrid"
+  ],
+  "sources": [
+   "Yahoo Finance chart API + Nasdaq.com historical daily closes (META, MRVL, NFLX; max diff 0.002%)",
+   "Meta Q4 2021 release (Feb 2 2022); TipRanks + Business Insider (guide below ~$30.1B consensus); NPR + Bloomberg/BNN (-26%)",
+   "Marvell: SiliconANGLE (+32% May 26 2023), Reuters via ThePrint (-19.8% Mar 6 2025), Marvell IR (Q3 FY2027 results Dec 1 2026)",
+   "Nvidia: Bloomberg/BNN (+24%, May 25 2023), AP/NY1 ($11B guide vs $7.2B)",
+   "Netflix: CNBC + S&P Global (-35%, Apr 20 2022)"
+  ],
+  "channels": {
+   "instagram": "2026-12-01T19:00",
+   "facebook": "2026-12-01T19:00",
+   "tiktok_photo": "2026-12-01T19:02",
+   "ig_story": "2026-12-01T19:05",
+   "x_research": "2026-12-01T20:30"
+  },
+  "media_commit": "2bb72c9458941dc468985db1e2fe55d72c6f6420",
+  "status": "scheduled",
+  "w49_experiment": {
+   "nchart": true,
+   "cover_result_number": true
+  },
+  "note": "15:40 run Nov 30. Calendar topic 'Stocks 101: what moves a stock on earnings day (ngrid: 4 famous earnings moves)' kept, tied to Marvell's Dec 1 report. W49 experiment: chapter 2 is an nchart (Meta daily closes Sep 2021-Nov 25 2026, 3 marks on earnings days), cover states the result in money ('$1000 in Meta into $736', no comma so the hook lint passes). Variant b after Nov 30 a. Meta $ market-cap loss not used (sources say $200B-$252B). Cover: Zuckerberg F8 2019 (Commons, Anthony Quintano, CC BY 2.0), right side of the blue backdrop extended so the Meta badge (size 330) stays off the face. Commons API rate-limited (429); upload.wikimedia 960/1280 px thumbnails worked. 0 render warnings; all 4 slides + Story looked at. All 5 channels checked in list_publer_posts. Publer IDs: IG 6b0d4d45ae875fbe648dbc96, FB 6b0d4e2fae875fbe648dc0a8, TikTok 6b0d4e8cae875fbe648dc286, Story 6b0d4e97f4dd2ff6a541ab8e, X Research 6b0d4ed8f4dd2ff6a541ac5d."
+ },
+ {
+  "id": "2026-12-01-dotmatrix-pending",
+  "type": "dotmatrix",
+  "slot": "2026-12-01T16:00:00+08:00",
+  "title": "DOT MATRIX #3 due Tue Dec 1 16:00 (last: Nov 29) - not in Publer as of Nov 30 15:40 run",
+  "status": "skipped",
+  "note": "Not built by the Nov 30 15:40 run: PLAYBOOK 7e assigns it to the 07:40 run of Dec 1 (slot 16:00). Left for that run; do not reuse the Nov 29 clock/bull/phone subjects."
+ },
+ {
+  "id": "2026-12-01-memereact-pending",
+  "type": "reel-memereact",
+  "slot": "2026-12-01T12:30:00+08:00",
+  "title": "MEME REACT due Tue Dec 1 12:30 (calendar: Cyber Monday 'sale' joke on the biggest crypto/stock drop of the month, live pick) - not in Publer as of Nov 30 15:40 run",
+  "status": "skipped",
+  "note": "Not built by the Nov 30 15:40 run: calendar marks it a live pick (needs Nov 30 closes for 'biggest drop of the month'), so it is left for the Dec 1 07:40 run (slot 12:30, IG Reel + TikTok). Meme rule: no repeat of crying Ronaldo or last week's cutouts."
  }
 ]

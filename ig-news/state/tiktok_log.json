@@ -676,5 +676,14 @@
   "hook": "$5.39B pulled out of Bitcoin ETFs in November. Worst month ever",
   "status": "scheduled",
   "doc_row": true
+ },
+ {
+  "id": "2026-12-01-academy-earnings-day",
+  "slot": "2026-12-01T19:02:00+08:00",
+  "format": "photo",
+  "topic": "Academy: Stocks 101, earnings day moves (Meta, Marvell)",
+  "hook": "One earnings day turned $1,000 in Meta into $736",
+  "status": "scheduled",
+  "doc_row": false
  }
 ]
