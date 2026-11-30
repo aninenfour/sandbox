@@ -1,0 +1,130 @@
+{
+ "type": "news",
+ "style": "v2",
+ "date": "DEC 1",
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "cover.jpg",
+   "photo_pos": "50% 22%",
+   "tag": "BREAKING",
+   "badge": {
+    "src": "BTC.svg",
+    "pos": "tr",
+    "fit": "70%",
+    "bg": "#fff",
+    "size": 150
+   },
+   "headline": "{Strategy is out of MSCI.} Saylor still bought [$71.5M] BTC"
+  },
+  {
+   "kind": "nrows",
+   "tag": "WHAT HAPPENED",
+   "title": "Dropped after Monday's close",
+   "rows": [
+    {
+     "emoji": "📉",
+     "l": "Indexes it left",
+     "sub": "MSCI USA, World and All Country",
+     "v": "3",
+     "neg": true
+    },
+    {
+     "emoji": "🏦",
+     "l": "Shares index funds hold",
+     "sub": "about 3.1%, Strategy's estimate",
+     "v": "13M"
+    },
+    {
+     "emoji": "📜",
+     "l": "Why",
+     "sub": "new rule for firms that mostly hold assets, like a fund",
+     "v": "Rule"
+    },
+    {
+     "logo": "BTC.svg",
+     "l": "Bought last week",
+     "sub": "at $59,842 each, Nov 23 to 29",
+     "v": "1,195 BTC",
+     "pos": true
+    }
+   ],
+   "text": [
+    "Not delisted: MSTR still trades on Nasdaq, and nothing forces it to sell Bitcoin."
+   ],
+   "source": "Decrypt Nov 30 (MSCI review: deletion from MSCI USA after Nov 30 close, also World + ACWI; ~13M shares / 3.1% per Strategy; non-operating company rule; 1,195 BTC at $59,842 Nov 23-29, SEC filing); Cointelegraph Nov 30 (removal at Monday's close; 1,195 BTC, $71.5M, avg $59,842); Bitcoin Magazine / investingLive (MSCI USA as of Nov 30 close; 13M shares ~3.1%)"
+  },
+  {
+   "kind": "ngrid",
+   "title": "His Bitcoin is underwater",
+   "text": "852,500 BTC, bought at $75,424 on average. Bitcoin is near $59.7K.",
+   "pill": "-$13.4B",
+   "pill_neg": true,
+   "cells": [
+    {
+     "photo": "saylor2.jpg",
+     "photo_pos": "60% 20%",
+     "place": "bottom",
+     "label": "Strategy paid",
+     "value": "$64.3B"
+    },
+    {
+     "photo": "btcpile.jpg",
+     "photo_pos": "50% 55%",
+     "logo": "BTC.svg",
+     "label": "Worth today, Dec 1",
+     "value": "$50.9B",
+     "neg": true
+    }
+   ],
+   "source": "Decrypt + The Block Nov 30: 852,500 BTC for $64.30B, avg $75,424; value 852,500 x $59,650 (Coinbase $59,638 / Bitstamp $59,674, Dec 1 07:43 UTC+8) = $50.85B; loss $13.45B (The Block ~$13.5B, Decrypt ~$13.6B at their prices)"
+  },
+  {
+   "kind": "nbars",
+   "tag": "WHY IT MATTERS",
+   "title": "The stock is near its low",
+   "bars": [
+    {
+     "l": "MSTR, 52-week high",
+     "v": 198.4,
+     "txt": "$198.40"
+    },
+    {
+     "l": "MSTR, Nov 30 close",
+     "v": 79.55,
+     "txt": "$79.55",
+     "hi": true,
+     "neg": true
+    },
+    {
+     "l": "MSTR, 52-week low",
+     "v": 70.37,
+     "txt": "$70.37"
+    }
+   ],
+   "text": [
+    "Strategy buys Bitcoin by selling new shares.",
+    "A cheaper stock means {less Bitcoin} for every share it sells."
+   ],
+   "source": "Yahoo Finance MSTR daily (Nov 30 close $79.55; 52w high $198.40, low $70.37); Decrypt Nov 30 (52-week range $70.37-$198.40; Friday close $81.62, ~2% lower premarket Monday); Cointelegraph Nov 30 premarket $79.65; Nasdaq.com Nov 25 low $70.37"
+  },
+  {
+   "kind": "end"
+  }
+ ],
+ "sources": [
+  "Decrypt, Nov 30 2026: Strategy buys $71.5M in Bitcoin as it faces removal from MSCI indexes (1,195 BTC Nov 23-29 at $59,842; 852,500 BTC for $64.30B, avg $75,424; deletion from MSCI USA after Nov 30 close, also MSCI World/ACWI; ~13M shares, 3.1%, per Strategy; not delisted, no forced BTC sale; MSTR 52w $70.37-$198.40)",
+  "Cointelegraph, Nov 30 2026: Strategy buys 1,195 Bitcoin ahead of MSCI index removal (Monday's close; $71.5M; 852,500 BTC; SEC filing)",
+  "The Block, Nov 30 2026: holdings 852,500 BTC, cost ~$64.3B, avg $75,424, ~$13.5B paper loss",
+  "Bitcoin Magazine / investingLive: MSCI removes Strategy from MSCI USA as of Nov 30 close; ~13M shares (~3.1%) per Strategy",
+  "Yahoo Finance MSTR daily closes (Nov 30 $79.55), Nasdaq.com historical (Nov 25 low $70.37)",
+  "Coinbase spot $59,638 + Bitstamp $59,674, Dec 1 2026 07:43 UTC+8"
+ ],
+ "photo_credits": [
+  "Michael Saylor (CPAC): Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0",
+  "Michael Saylor at Bitcoin 2025, Las Vegas: Gage Skidmore / Wikimedia Commons, CC BY-SA 2.0",
+  "Gold bitcoins: Erling Løken Andersen / Unsplash (u-Vs48LiFss)",
+  "Dollar bills: Giorgio Trovato / Unsplash (WyxqQpyFNk8)",
+  "BTC logo: assets/logos/BTC.svg"
+ ]
+}
