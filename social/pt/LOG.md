@@ -96,6 +96,7 @@
 | 30/11 | 16:37 | Learn EN (Research X) | TRON/TRC20 English copy, en_US link in reply | scheduled |
 | 30/11 | 16:48 | Learn EN (Facebook) | TRON/TRC20 English copy, link in post | scheduled |
 | 30/11 | 20:13 | Banger text + poll | ChatGPT faz 4 anos (30/11/2022): já chegou na liberdade financeira? | scheduled |
+| 30/11 | 21:37 | Event LAUNCH (KV) | Desafio Spot #25 com Ronaldinho: 300.000 USDT, até 14/12 12:59 (link in reply) | scheduled |
 
 ## Queued ideas (not scheduled yet)
 - Thu 19/11: Earn prazo fixo exclusivo launch (key visual from official banner, cut done), Wall Street Earnings last day (ends 12:59), Futures loss protection last call evening (ends 20/11 07:00).
@@ -161,3 +162,4 @@
 - 30/11 07:43 check 1 + WEEKLY REVIEW (23/11 to 30/11). Publer: 100 published posts on PT in 7 days (team + ours). Engagement is very low across the board: best posts reached 2 engagements (GM Foz, team GIF meme), then scams Learn, Spot #24 last call, ARX placar at 1. Zero: team DELL earnings, PIEVERSE tricampeão placar, Agenda 29/11. No format clearly wins at this volume; GM photos and memes edge ahead. Actions: keep our share at 4 to 5/day, keep GM daily, drop extra placar framing (bi/tricampeão) and keep Agenda but test text-only next Sunday. Learn: use text-only when the article image is a third-party screenshot (TRON today).
 - NEW 30/11: 9th Anniversary kicks off (30/11 05:00 to 30/12 05:00 Brasília; Early Bird to 07/12 05:00). Team posted the launch video 03:17, so we cover the Early Bird angle only (text, 11:17). events.json updated. Spot #24 ends 12:59 today (last call done 29/11). Placar at check 2.
 - 30/11 owner feedback: wants MORE content and engagement. English Learn copies to FB + Research resume (TRON today). New lane: 2 to 3 banger text posts a day; non-competitor brand logos and famous faces allowed in news-style posts (runbook section 2). Our share now 6 to 8/day. Nvidia duplicate: owner says it doesn't matter, closed.
+- 30/11 checks 2+3: worker restarts delayed both. NEW Spot All-Round #25 (01/12 00:00 to 14/12 23:59 UTC+8 = 30/11 13:00 to 14/12 12:59 Brasília), key visual kv_1130.mjs, posted 21:37. Placar NOT posted today: RAIN (12:09) and RIVER (16:14) renders were ready but scheduling slipped past the slot; data was stale by 20:49 (BTC back to -0.2%), so skipped. Ours today: GM, Early Bird, Learn TRON (+EN to Research/FB), ChatGPT poll, Spot #25 = 5.
