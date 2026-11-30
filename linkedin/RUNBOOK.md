@@ -9,7 +9,7 @@ Publer: workspace "hotcoin", LinkedIn account "Hotcoin (LinkedIn)". All times Be
    what LinkedIn published yesterday (get_post_insights / analyze_recent_performance for impressions, reactions,
    comments, reposts). Update the tracker: Status (Published / Failed), Link, metrics, notes.
 2. Plan today from the weekly calendar in STRATEGY.md section 4 and the "Next up" list in LOG.md: 2 posts on weekdays
-   (13:00 Asia, 22:30 Europe/US), an event post at 18:00 on Mon/Wed/Fri, 1 light post Saturday, rest Sunday, videos
+   (13:00 Asia, 21:00 Europe/US since Nov 30), max one event post a week at 18:00 (week 2 rules in STRATEGY.md), 1 light post Saturday, rest Sunday, videos
    Mon/Wed/Fri alternating how-to and archive, plus a "Hiring, then and now" episode every 3 days (owner, Nov 28).
    Never repeat a layout or theme used in the last 7 days.
 3. Events: pull live campaigns from our own recent Publer posts (exact reward names, end dates, links). Chinese links
