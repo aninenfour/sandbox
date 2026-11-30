@@ -139,5 +139,19 @@
       "Facebook",
       "Telegram"
     ]
+  },
+  {
+    "date": "2026-11-30",
+    "time": "15:20 UTC+8 (late: worker restart missed ~13:56), Telegram 15:22",
+    "slugs": [
+      "spot-all-round-challenge-24",
+      "tradfi-0-fee-carnival"
+    ],
+    "layout": "grain-lime",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ]
   }
 ]
