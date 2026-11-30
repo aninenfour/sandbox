@@ -90,6 +90,9 @@
 | 29/11 | 13:43 | Placar do dia (led bg) | $ARX Arcium +13,8% x $BTC +1,0% (24h até 12:07) | scheduled |
 | 29/11 | 15:23 | Learn do dia | 7 golpes cripto e sinais de alerta (pt_PT link in reply), PT only | scheduled |
 | 29/11 | 19:41 | Event LAST CALL (text) | Desafio Spot #24 termina seg 30/11 12:59 (link in reply) | scheduled |
+| 30/11 | 08:53 | GM | Teatro Amazonas, Manaus: linha pelo parapeito do balcão até a coluna | scheduled |
+| 30/11 | 11:17 | Event (text) | 9º aniversário Early Bird: 19/9 USDT, pool 20.000 USDT, até 07/12 05:00 (link in reply) | scheduled |
+| 30/11 | 16:23 | Learn do dia (text) | TRON/TRC20: US$ 91,2 bi USDT, 98,5% (DefiLlama 30/11), pt_PT link in reply | scheduled |
 
 ## Queued ideas (not scheduled yet)
 - Thu 19/11: Earn prazo fixo exclusivo launch (key visual from official banner, cut done), Wall Street Earnings last day (ends 12:59), Futures loss protection last call evening (ends 20/11 07:00).
@@ -152,3 +155,5 @@
 - 29/11 07:43 check 1: no new announcements. Spot #24 page re-read: ends 30/11 23:59 UTC+8 = 12:59 Brasília, no sold-out note. Learn: 6 new articles mapped (scams, TRON, crypto vs stocks, ETH vs SOL, SHIB, Pizza Day); scams posted today. Team posted a GIF meme 06:43, so no meme from us. BLS payroll 04/12 08:30 ET = 10:30 verified on bls.gov. Ours today: 4 (GM, Agenda, Learn, last call) + 1 team.
 - 29/11 12:07 check 2: no new announcements. Placar ARX Arcium (CoinGecko arcium +14.0%), led background, 13:43. Skipped KOR, GNR (no CoinGecko match). Ours today: 5 (cap reached).
 - 29/11 16:13 check 3: no new announcements. Spot #24 page unchanged (ends 30/11 23:59 UTC+8 = 12:59 Brasília, no sold-out/early-end): last call 19:41 stays. Daily cap reached (5 ours), no extra evening post. Nothing closes before 08:00 Mon. Mon 30: weekly full review at check 1, GM, Spot #24 ends 12:59.
+- 30/11 07:43 check 1 + WEEKLY REVIEW (23/11 to 30/11). Publer: 100 published posts on PT in 7 days (team + ours). Engagement is very low across the board: best posts reached 2 engagements (GM Foz, team GIF meme), then scams Learn, Spot #24 last call, ARX placar at 1. Zero: team DELL earnings, PIEVERSE tricampeão placar, Agenda 29/11. No format clearly wins at this volume; GM photos and memes edge ahead. Actions: keep our share at 4 to 5/day, keep GM daily, drop extra placar framing (bi/tricampeão) and keep Agenda but test text-only next Sunday. Learn: use text-only when the article image is a third-party screenshot (TRON today).
+- NEW 30/11: 9th Anniversary kicks off (30/11 05:00 to 30/12 05:00 Brasília; Early Bird to 07/12 05:00). Team posted the launch video 03:17, so we cover the Early Bird angle only (text, 11:17). events.json updated. Spot #24 ends 12:59 today (last call done 29/11). Placar at check 2.

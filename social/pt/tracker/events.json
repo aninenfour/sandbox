@@ -111,12 +111,21 @@
   },
   {
    "id": "anniversary9",
-   "pt": "9º aniversário Hotcoin x Ronaldinho (teaser)",
-   "start": "2026-11-27T00:00:00+08:00",
-   "end": "2026-12-31T23:59:00+08:00",
-   "url": "https://www.hotcoin.com/en_US/announcement/9th-anniversary-is-coming/",
-   "hook": "6.000.000 USDT, campeonato até 4.000.000 USDT, BTC/Rolex/Porsche; datas ainda não publicadas (end = placeholder)",
-   "reward_type": "TBD"
+   "pt": "9º aniversário Hotcoin x Ronaldinho",
+   "start": "2026-11-30T08:00:00+00:00",
+   "end": "2026-12-30T08:00:00+00:00",
+   "url": "https://www.hotcoin.com/en_US/announcement/9th-anniversary-kicks-off/",
+   "hook": "6.000.000 USDT no total; Campeonato 4.000.000 USDT (Solo + Equipe, futuros); Sorteio BTC/Rolex/Porsche; Career Recap; Trading Arena (Earn APR boost). Inscrição via Join Now. Team posted launch video 30/11 03:17.",
+   "reward_type": "USDT + prêmios físicos (detalhes por sub-evento na página da campanha)"
+  },
+  {
+   "id": "anniversary9-earlybird",
+   "pt": "9º aniversário: Early Bird",
+   "start": "2026-11-30T08:00:00+00:00",
+   "end": "2026-12-07T08:00:00+00:00",
+   "url": "https://www.hotcoin.com/en_US/announcement/9th-anniversary-kicks-off/",
+   "hook": "Pool 20.000 USDT por ordem de chegada: 19 USDT novos, 9 USDT antigos",
+   "reward_type": "USDT"
   }
  ]
 }
