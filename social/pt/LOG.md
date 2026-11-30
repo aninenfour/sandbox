@@ -93,6 +93,9 @@
 | 30/11 | 08:53 | GM | Teatro Amazonas, Manaus: linha pelo parapeito do balcão até a coluna | scheduled |
 | 30/11 | 11:17 | Event (text) | 9º aniversário Early Bird: 19/9 USDT, pool 20.000 USDT, até 07/12 05:00 (link in reply) | scheduled |
 | 30/11 | 16:23 | Learn do dia (text) | TRON/TRC20: US$ 91,2 bi USDT, 98,5% (DefiLlama 30/11), pt_PT link in reply | scheduled |
+| 30/11 | 16:37 | Learn EN (Research X) | TRON/TRC20 English copy, en_US link in reply | scheduled |
+| 30/11 | 16:48 | Learn EN (Facebook) | TRON/TRC20 English copy, link in post | scheduled |
+| 30/11 | 20:13 | Banger text + poll | ChatGPT faz 4 anos (30/11/2022): já chegou na liberdade financeira? | scheduled |
 
 ## Queued ideas (not scheduled yet)
 - Thu 19/11: Earn prazo fixo exclusivo launch (key visual from official banner, cut done), Wall Street Earnings last day (ends 12:59), Futures loss protection last call evening (ends 20/11 07:00).
@@ -157,3 +160,4 @@
 - 29/11 16:13 check 3: no new announcements. Spot #24 page unchanged (ends 30/11 23:59 UTC+8 = 12:59 Brasília, no sold-out/early-end): last call 19:41 stays. Daily cap reached (5 ours), no extra evening post. Nothing closes before 08:00 Mon. Mon 30: weekly full review at check 1, GM, Spot #24 ends 12:59.
 - 30/11 07:43 check 1 + WEEKLY REVIEW (23/11 to 30/11). Publer: 100 published posts on PT in 7 days (team + ours). Engagement is very low across the board: best posts reached 2 engagements (GM Foz, team GIF meme), then scams Learn, Spot #24 last call, ARX placar at 1. Zero: team DELL earnings, PIEVERSE tricampeão placar, Agenda 29/11. No format clearly wins at this volume; GM photos and memes edge ahead. Actions: keep our share at 4 to 5/day, keep GM daily, drop extra placar framing (bi/tricampeão) and keep Agenda but test text-only next Sunday. Learn: use text-only when the article image is a third-party screenshot (TRON today).
 - NEW 30/11: 9th Anniversary kicks off (30/11 05:00 to 30/12 05:00 Brasília; Early Bird to 07/12 05:00). Team posted the launch video 03:17, so we cover the Early Bird angle only (text, 11:17). events.json updated. Spot #24 ends 12:59 today (last call done 29/11). Placar at check 2.
+- 30/11 owner feedback: wants MORE content and engagement. English Learn copies to FB + Research resume (TRON today). New lane: 2 to 3 banger text posts a day; non-competitor brand logos and famous faces allowed in news-style posts (runbook section 2). Our share now 6 to 8/day. Nvidia duplicate: owner says it doesn't matter, closed.
