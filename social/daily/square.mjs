@@ -8,6 +8,7 @@
 // What to Watch (watch.py rotates these five, never one of the last two posted days):
 //   sq-watch (list, white rows) · sq-watch-ink (black hairline watchlist) · sq-watch-bento (hero + 2x2 cards)
 //   sq-watch-board (lime page, split-flap departure board) · sq-watch-paper (editorial front page)
+//   sq-watch-athena-a (halftone Athena in brand green, split layout; b/c are unused alternatives)
 //   node social/daily/square.mjs [names...]
 import {createRequire} from 'module';
 import {spawn} from 'child_process';
@@ -511,22 +512,22 @@ const ATH_BASE = `body{background:#07090A;color:#F2F4EF}
 .pill{background:#0B0E11cc;color:#C9CDD2;border:1px solid #ffffff1f}
 .ft{position:relative;display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-weight:700;font-size:15px;letter-spacing:2px;color:#9AA39A}`;
 
-// A "split": Athena holds the left, title and a compact watchlist in a dark column on the right
+// A "split" (owner pick, Nov 30, with B's title + lime TODAY tag): Athena holds the left, title and a compact watchlist on the right
 const W_ATH_A = () => `${HEAD}${SERIF}<style>${ATH_BASE}
 .bg{position:absolute;inset:0;background:url(${ATH_W}) -150px 60px/auto 1020px no-repeat}
 .fade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,#07090Acc 40%,#07090A 47%),linear-gradient(180deg,#07090A 0%,transparent 12%)}
 .s{padding:60px 52px 48px 440px}
 .head img{height:38px}
 .head h1{font-size:54px;line-height:1.02;margin-top:30px}
-.head h1 em{display:block;font-family:'Instrument Serif';font-style:italic;font-weight:400;font-size:84px;color:#B8F26A;letter-spacing:-1px;margin-top:2px}
-.pill{margin-top:16px;font-size:16px}
+.head h1 .t5{margin-left:0;margin-top:14px;font-size:50px}
+.pill{margin-top:20px;font-size:16px}
 .list{flex:1;display:flex;flex-direction:column;margin-top:22px;border-top:1.5px solid #ffffff22}
 .r{flex:1;display:flex;align-items:center;gap:16px;border-bottom:1.5px solid #ffffff22}
 .r .sym{font-size:24px}.r .why{font-size:16.5px}
 .r .px{width:140px}.r .px b{font-size:20px}.r .px span{font-size:16px}
 .ft{margin-top:18px;font-size:13px}
 </style></head><body><div class="bg"></div><div class="fade"></div><div class="s">
-<div class="head"><img src="/hotcoin-tradfi/public/brand/logo-official-white.png"><h1>What to Watch<em>today</em></h1><div class="pill"><span class="dot"></span>${D.window}</div></div>
+<div class="head"><img src="/hotcoin-tradfi/public/brand/logo-official-white.png"><h1>What to Watch<br><span class="t5">TODAY</span></h1><div class="pill"><span class="dot"></span>${D.window}</div></div>
 <div class="list">${(D.items || []).map((g, i) => athRow(g, i, {logo: 58, sym: 24})).join('')}</div>
 <div class="ft"><span>${D.date} · CRYPTO + TRADFI</span><span>HOTCOIN.COM</span></div>
 </div></body></html>`;

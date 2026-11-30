@@ -14,7 +14,7 @@ picks.json (written by the run after its news research, see RUNBOOK.md):
 Checks every symbol against Hotcoin's live ticker (exits non-zero if one is missing), takes live price and
 24h change, renders the poster (square.mjs sq-watch) and writes three captions next to picks.json:
   x.txt (with @handles), facebook.txt, linkedin.txt and telegram.txt (no @handles). Each carries one Hotcoin page link.
-The poster style rotates through TEMPLATES (--template list|ink|bento|board|paper to force one); the image is always
+The poster style rotates through TEMPLATES (--template list|ink|bento|board|paper|athena to force one); the image is always
 sq-watch.png and the style is saved as "template" in data.json.
 """
 import datetime as dt, glob, json, os, random, re, subprocess, sys
@@ -39,8 +39,9 @@ TRADFI = {
 }
 TZ = live.TZ
 # Five poster styles rotate so the morning post doesn't look the same every day (owner, Nov 26 2026).
-# 'auto' picks at random, never a style used on either of the last two posted days.
-TEMPLATES = {'list': 'sq-watch', 'ink': 'sq-watch-ink', 'bento': 'sq-watch-bento', 'board': 'sq-watch-board', 'paper': 'sq-watch-paper'}
+# 'auto' picks at random, never a style used on either of the last two posted days; the newest style (last in TEMPLATES) debuts first.
+TEMPLATES = {'list': 'sq-watch', 'ink': 'sq-watch-ink', 'bento': 'sq-watch-bento', 'board': 'sq-watch-board', 'paper': 'sq-watch-paper',
+             'athena': 'sq-watch-athena-a'}  # athena: halftone bust in brand green (owner, Nov 30 2026)
 TG_MAX = 1024  # Telegram photo caption limit
 LIGHT = ((0, 4351), (8192, 8205), (8208, 8223), (8242, 8247))
 
@@ -75,6 +76,16 @@ def pick_template(out, want):
                 recent.append('list')
         if len(recent) == 2:
             break
+    posted = set()
+    for d in glob.glob(os.path.join(live.HERE, 'watch', '20*')):
+        if os.path.basename(d) < here and os.path.exists(os.path.join(d, 'published.json')):
+            try:
+                posted.add(json.load(open(os.path.join(d, 'data.json'))).get('template', 'list'))
+            except Exception:
+                pass
+    newest = list(TEMPLATES)[-1]
+    if newest not in posted:  # the most recently added style goes out on its first day
+        return newest
     return random.choice([t for t in TEMPLATES if t not in recent])
 
 

@@ -9,7 +9,7 @@ Two posts a day, fully automatic (the owner approved the format on Nov 3, 2026):
 
 Both go to **X (with @handles) and Facebook (no @handles)** through `publish.py`. **What to Watch also goes to Telegram** ("Hotcoin Announcements" channel, owner Nov 26, 2026): `watch.py` writes `telegram.txt` and `publish.py` adds Telegram automatically when that file is there. The evening Top 5 stays X + Facebook.
 
-**What to Watch rotates five poster styles** (owner, Nov 26, 2026: "otherwise images are always the same"): `list` (white rows), `ink` (black hairline watchlist), `bento` (dark hero card + 2x2 cards), `board` (lime page, split-flap departure board), `paper` (editorial front page). `watch.py` picks one at random, never a style used on either of the last two posted days (`--template <name>` forces one). The image is always `sq-watch.png`; the style is saved as `template` in `data.json`.
+**What to Watch rotates six poster styles** (owner, Nov 26, 2026: "otherwise images are always the same"): `list` (white rows), `ink` (black hairline watchlist), `bento` (dark hero card + 2x2 cards), `board` (lime page, split-flap departure board), `paper` (editorial front page), `athena` (halftone Athena bust in brand green, split layout; added Nov 30, 2026). `watch.py` picks one at random, never a style used on either of the last two posted days; the newest style (last in `TEMPLATES`) goes out first if it has never been posted (`--template <name>` forces one). The image is always `sq-watch.png`; the style is saved as `template` in `data.json`.
 
 **LinkedIn is paused** (owner, Nov 19, 2026): no Top 5, What to Watch or similar updates on LinkedIn until the team decides a new LinkedIn strategy. `publish.py` refuses `linkedin`.
 
