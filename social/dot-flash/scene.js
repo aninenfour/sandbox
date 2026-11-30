@@ -100,11 +100,36 @@ const streaks = (() => { const n = 160, geo = new THREE.BufferGeometry(), pos = 
 scene.add(new THREE.HemisphereLight(C('#ff5a2a'), C('#0a1a08'), .45));
 const fireKey = new THREE.PointLight(C('#ff7a2a'), 10, 14, 1.4); fireKey.position.set(-1.5, 1.6, -1.2); scene.add(fireKey);
 const fireBack = new THREE.PointLight(C('#ff3a10'), 22, 16, 1.4); fireBack.position.set(1.8, 2.2, -2.5); scene.add(fireBack);
-const auraLight = new THREE.PointLight(C('#7EC25A'), 10, 3, 1.5); scene.add(auraLight);
+const auraLight = new THREE.PointLight(C('#7EC25A'), 10, 1.6, 2); scene.add(auraLight);
 
 // ---------- the dot: charging, brow down, eye locked ----------
 const dot = createDot(THREE, {style: 'board'}); dot.root.scale.setScalar(.5); scene.add(dot.root);
-dot.feet.forEach((f) => { f.visible = false; }); dot.gloves.forEach((g) => { g.visible = false; });
+dot.feet.forEach((f) => { f.visible = false; });
+
+// ---------- brutal kit: tattered black cape (green-burning edges) and a greatsword (meme exception: gloves) ----------
+const CAPE_W = 20, CAPE_L = 30;
+const capeAlpha = (() => { const c = canvas(256, 512), g = c.getContext('2d'); seed = 77; g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 512);
+  g.fillStyle = '#000'; g.beginPath(); g.moveTo(0, 512); for (let x = 0; x <= 256; x += 8) g.lineTo(x, 400 + rnd() * 112); g.lineTo(256, 512); g.closePath(); g.fill(); // ragged hem (v = 1 end)
+  for (let i = 0; i < 16; i++) { g.beginPath(); g.ellipse(rnd() * 256, 200 + rnd() * 260, 4 + rnd() * 12, 6 + rnd() * 22, rnd() * 3, 0, 7); g.fill(); } // holes and tears
+  const t = new THREE.CanvasTexture(c); return t; })();
+const cape = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, CAPE_W, CAPE_L), new THREE.MeshStandardMaterial({color: '#050607', roughness: .9, metalness: 0, side: THREE.DoubleSide, alphaMap: capeAlpha, alphaTest: .5}));
+cape.castShadow = true; cape.frustumCulled = false; scene.add(cape);
+const capeFire = []; for (let i = 0; i < 7; i++) capeFire.push(flame({green: true, w: .35, h: .55, amt: .6, cape: (i + .5) / 7 - .5}));
+const sword = new THREE.Group(); scene.add(sword); sword.scale.setScalar(1.25);
+{ const s = new THREE.Shape(); const L = 1.35, b = .085; s.moveTo(-b, 0); s.lineTo(b, 0); s.lineTo(b * .8, L * .82); s.lineTo(0, L); s.lineTo(-b * .8, L * .82); s.closePath();
+  const steel = new THREE.MeshStandardMaterial({color: '#3a3f44', metalness: 1, roughness: .28});
+  const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(s, {depth: .02, bevelEnabled: true, bevelThickness: .012, bevelSize: .022, bevelSegments: 2}), steel); blade.position.z = -.01; sword.add(blade);
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(.035, L * .78).translate(0, L * .4, 0), new THREE.MeshBasicMaterial({color: new THREE.Color(1.6, 4.2, 1.0), side: THREE.DoubleSide})); glow.position.z = .035; sword.add(glow);
+  const glow2 = glow.clone(); glow2.position.z = -.035; sword.add(glow2);
+  const dark = new THREE.MeshStandardMaterial({color: '#15181b', metalness: .6, roughness: .4});
+  const guard = new THREE.Mesh(new THREE.BoxGeometry(.42, .06, .08), dark); sword.add(guard);
+  for (const sx of [-1, 1]) { const tip = new THREE.Mesh(new THREE.SphereGeometry(.045, 12, 10), dark); tip.position.x = sx * .22; sword.add(tip); }
+  const grip = new THREE.Mesh(new THREE.CylinderGeometry(.03, .032, .26, 12), new THREE.MeshStandardMaterial({color: '#2a1d14', roughness: .8})); grip.position.y = -.15; sword.add(grip);
+  const pommel = new THREE.Mesh(new THREE.SphereGeometry(.055, 16, 12), dark); pommel.position.y = -.3; sword.add(pommel);
+  sword.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
+const sparks = (() => { const n = 70, geo = new THREE.BufferGeometry(), pos = new Float32Array(n * 6), base = []; seed = 91; for (let i = 0; i < n; i++) base.push([rnd(), rnd() * TAU, .15 + rnd() * .6, rnd() * .5]);
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const l = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({color: new THREE.Color(4, 2.4, .7), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false})); l.frustumCulled = false; scene.add(l); return {l, base, pos}; })();
 
 function update(t) {
   const p = per(t), ph = p / LOOP, k = ph; // k: cross-fade weight for the looping flame noise
@@ -113,7 +138,10 @@ function update(t) {
   dot.root.position.set(x, y + .06 * bob, 0); dot.root.rotation.z = SLOPE;
   dot.yaw.rotation.set(0, .55, 0);
   dot.body.rotation.set(.12, 0, -.18 - .04 * Math.sin(ph * TAU * 4)); const sq = 1 - .07 * (1 - bob); dot.body.scale.set(1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq)); dot.body.position.y = sq;
-  dot.setEye(.62, .55, .05, .55); dot.setBrow(-1.1, -.35);
+  dot.setEye(.5, .55, .05, .75); dot.setBrow(-1.5, -.45); // murder brow
+  // gloves: right fist on the sword grip, left fist clenched forward
+  dot.setGlove(1, V(1.25, .55, .75), new THREE.Euler(0, 0, -1.2), 1.0, 1); dot.setGlove(0, V(.35, -.05, 1.35), new THREE.Euler(-.2, .2, .9), 1.0, 1); // left fist low and forward, clear of the eye
+  dot.root.updateMatrixWorld(true);
   const dc = dot.root.position.clone().add(V(0, .5, 0));
   // world scrolls left at a speed that wraps every card exactly once per loop
   const sh = (ph * SPAN);
@@ -121,12 +149,31 @@ function update(t) {
   flames.forEach((f) => {
     let pos, w = f.w, h = f.h * (1 + .12 * Math.sin(p * TAU / LOOP * 3 + f.ph));
     if (f.scroll) { let xx = f.x0 - sh; xx = ((xx + SPAN / 2) % SPAN + SPAN) % SPAN - SPAN / 2; pos = V(xx, groundY(xx) - .05, f.z); }
-    else if (f.green) { const a = f.a + ph * TAU; pos = dc.clone().add(V(Math.cos(a) * .28 - .3, -.48 + .05 * Math.sin(a * 2), Math.sin(a) * .25 - .12)); h *= 1 + .3 * Math.sin(ph * TAU * 4 + f.a); } // aura streams back, away from the charge
-    else return;
+    else if (f.green && f.cape === undefined) { const a = f.a + ph * TAU; pos = dc.clone().add(V(Math.cos(a) * .22 - .12, -.5 + .05 * Math.sin(a * 2), Math.sin(a) * .2 + .1)); h *= .8 + .25 * Math.sin(ph * TAU * 4 + f.a); } // aura streams back, away from the charge
+    else return; // cape fire and arrow trails are placed elsewhere
     f.m.position.copy(pos); f.m.scale.set(w, h, 1); f.m.quaternion.copy(camera.quaternion);
     f.m.material.uniforms.time.value = p + f.ph; f.m.material.uniforms.k.value = k; f.m.material.uniforms.amt.value = f.amt;
   });
-  halo.position.copy(dc).add(V(-.05, .05, -.15)); halo.scale.setScalar(2.6 + .25 * Math.sin(ph * TAU * 4)); halo.quaternion.copy(camera.quaternion);
+  // sword: grip in the right fist, blade forward and down, the tip dragging on the burning ground
+  const grip = dot.gloves[1].localToWorld(V(0, .3, 0)), D = V(1, -.36, .28).normalize();
+  sword.position.copy(grip).addScaledVector(D, .02); sword.quaternion.setFromUnitVectors(V(0, 1, 0), D); sword.rotateY(.4 + .05 * Math.sin(ph * TAU * 4));
+  const tipP = V(0, 1.35, 0).applyMatrix4(sword.matrixWorld.compose(sword.position, sword.quaternion, sword.scale));
+  sparks.base.forEach(([q, a, sp, d], i) => { const age = (ph * 4 + q) % 1, o = V(-.9 - Math.cos(a) * .3, .4 + Math.sin(a) * .5, (Math.random() - .5) * 0 + Math.sin(a * 2) * .3).normalize().multiplyScalar(sp * age * 1.6);
+    const p0 = tipP.clone().add(o), p1 = p0.clone().add(o.clone().normalize().multiplyScalar(-.06 - .1 * (1 - age))); sparks.pos.set([p0.x, Math.max(p0.y, groundY(p0.x) + .01), p0.z, p1.x, Math.max(p1.y, groundY(p1.x) + .01), p1.z], i * 6); });
+  sparks.l.geometry.attributes.position.needsUpdate = true;
+  // cape: pinned across the back of the shoulders, streaming back in the wind of the charge, waves loop with the GIF
+  { const fwd = V(Math.sin(.55), 0, Math.cos(.55)), side = V().crossVectors(V(0, 1, 0), fwd).normalize(), top = dc.clone().add(V(0, .32, 0)).addScaledVector(fwd, -.3);
+    const WAX = side.clone().multiplyScalar(.35).add(V(0, .94, 0)).normalize(), DIR = V(-1, .12, -.65).normalize();
+    const pa = cape.geometry.attributes.position, uv = cape.geometry.attributes.uv;
+    for (let k = 0; k < pa.count; k++) { const u = uv.getX(k) - .5, v = 1 - uv.getY(k);
+      const wave = Math.sin(v * 5.5 - ph * TAU * 3 + u * 2.2) * v, flap = Math.sin(v * 3.5 - ph * TAU * 2 + u * 3) * v;
+      const p = top.clone().addScaledVector(WAX, u * (1.0 + .95 * v)).addScaledVector(DIR, 2.15 * v).addScaledVector(side, .32 * wave).add(V(0, .12 * flap, 0)); // a vertical, billowing flag behind him
+      pa.setXYZ(k, p.x, p.y, p.z); }
+    pa.needsUpdate = true; cape.geometry.computeVertexNormals();
+    capeFire.forEach((f) => { const u = f.cape, p = top.clone().addScaledVector(WAX, u * 1.95).addScaledVector(DIR, 2.05).addScaledVector(side, .32 * Math.sin(5.5 - ph * TAU * 3 + u * 2.2)).add(V(0, .12 * Math.sin(3.5 - ph * TAU * 2 + u * 3), 0));
+      f.m.position.copy(p).add(V(0, -.1, 0)); f.m.scale.set(f.w, f.h * (1 + .3 * Math.sin(ph * TAU * 4 + u * 9)), 1); f.m.quaternion.copy(camera.quaternion);
+      f.m.material.uniforms.time.value = p.x + f.ph + per(t); f.m.material.uniforms.k.value = k; f.m.material.uniforms.amt.value = f.amt; }); }
+  halo.position.copy(dc).add(V(-.05, .05, -.15)); halo.scale.setScalar(1.75 + .15 * Math.sin(ph * TAU * 4)); halo.quaternion.copy(camera.quaternion);
   auraLight.position.copy(dc).add(V(.4, .2, .8)); auraLight.intensity = 10 + 3 * Math.sin(ph * TAU * 8);
   // arrows: each falls the same distance once per loop (staggered), with a burning trail behind
   const DIST = 9;
@@ -140,7 +187,7 @@ function update(t) {
   fireKey.intensity = 10 * (1 + .25 * Math.sin(ph * TAU * 6)); fireBack.intensity = 22 * (1 + .3 * Math.sin(ph * TAU * 5 + 1));
 }
 function shot(t) { const ph = per(t) / LOOP, shake = V(.025 * Math.sin(ph * TAU * 8), .02 * Math.sin(ph * TAU * 6 + 1), 0);
-  return {pos: V(-.75, .32, 3.05).add(shake), look: V(.4, 1.0, -.5), roll: -.22, fov: 44}; } // low heroic angle, strong dutch tilt
+  return {pos: V(-.45, .3, 3.45).add(shake), look: V(.35, .95, -.4), roll: -.22, fov: 46}; } // low heroic angle, strong dutch tilt, room for the cape and the sword
 
 // ---------- rendering: accumulated sub-frames, bloom, deep-fried grade, strobe ----------
 const rtOpt = {type: THREE.HalfFloatType};
