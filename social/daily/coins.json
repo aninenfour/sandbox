@@ -675,5 +675,12 @@
   "twitter": "binance",
   "image": "https://coin-images.coingecko.com/coins/images/102174771/large/korub.png?1784798671",
   "logo": "korub"
+ },
+ "LIGHT": {
+  "id": "bitlight",
+  "name": "Bitlight",
+  "twitter": "BitlightLabs",
+  "image": "https://coin-images.coingecko.com/coins/images/69521/large/bitlight.png?1758861901",
+  "logo": "light"
  }
 }

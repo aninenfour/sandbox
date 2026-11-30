@@ -1,0 +1,59 @@
+{
+ "window": "24H to Nov 30 22:04 (UTC+8)",
+ "date": "NOV 30",
+ "day": "2026-11-30",
+ "template": "orbit",
+ "gainers": [
+  {
+   "sym": "RAIN",
+   "name": "Rain",
+   "ch": 34.7,
+   "vol": 325232.0,
+   "handle": "@rain__protocol",
+   "logo": "rain",
+   "bg": "#111300",
+   "glow": "#e5fe00"
+  },
+  {
+   "sym": "MARSCOIN",
+   "name": "MarsCoin",
+   "ch": 22.54,
+   "vol": 502161.52,
+   "handle": "@MarsCoin7777",
+   "logo": "marscoin",
+   "bg": "#fffcb1",
+   "glow": "#770d00"
+  },
+  {
+   "sym": "URNA",
+   "name": "",
+   "ch": 16.88,
+   "vol": 283075.62,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "RE",
+   "name": "",
+   "ch": 15.64,
+   "vol": 648979.24,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "LIGHT",
+   "name": "Bitlight",
+   "ch": 13.47,
+   "vol": 264432.69,
+   "handle": "@BitlightLabs",
+   "logo": "light",
+   "bg": "#000000",
+   "glow": "#ff5309"
+  }
+ ],
+ "link": "📊 $RAIN live price and chart: https://www.hotcoin.com/en_US/price/rain/"
+}
