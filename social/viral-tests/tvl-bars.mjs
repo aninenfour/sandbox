@@ -1,6 +1,6 @@
 // Industry-data post: DeFi TVL by chain, ranked bars (white data-post style).
-// Source: DefiLlama api.llama.fi/v2/chains, pulled 2026-11-29 ~08:08 UTC (data/chains.json).
-// Share = chain TVL / sum of all 426 chains on DefiLlama. BSC left out (competitor-run chain, CLAUDE.md rule).
+// Source: DefiLlama api.llama.fi/v2/chains, pulled 2026-11-30 ~08:10 UTC (data/chains.json).
+// Share = chain TVL / sum of all 283 chains with TVL on DefiLlama. BSC left out (competitor-run chain, CLAUDE.md rule).
 // Logos: CoinGecko images via each chain's gecko_id; chains without a gecko_id get no logo.
 import fs from 'fs'; import path from 'path'; import {createRequire} from 'module';
 const require = createRequire(import.meta.url); const {chromium} = require(process.env.PW_PATH || 'playwright');
