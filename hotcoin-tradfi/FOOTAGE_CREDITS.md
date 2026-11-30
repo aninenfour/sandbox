@@ -391,3 +391,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - PT meme 27/11: Distracted Boyfriend template (imgflip, stock photo by Antonio Guillem), real meme template per owner rule 15/11.
 - PT GM 28/11 (Arcos da Lapa, Rio): Simone Dinoia, Unsplash yn3cGswqcaA, Unsplash License. Mono + grain, lime line along the aqueduct to the tram.
 - PT GM 29/11 (Foz do Iguaçu, Brazilian-side walkway): Victor Rutka, Unsplash 8G4KKv3LFgc, Unsplash License. Mono + grain, lime line along the walkway deck to its tip.
+- PT GM 30/11 (Teatro Amazonas, Manaus, interior): Mila Zanforlin, Unsplash Dm0X2XtyUcU, Unsplash License. Tight crop of upper tiers (no audience), mono + grain, lime line along the balcony rail.
