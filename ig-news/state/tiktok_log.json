@@ -666,7 +666,7 @@
   "topic": "IN COMMON: Steve Jobs and Winston Churchill",
   "hook": "Steve Jobs and Winston Churchill have the same story",
   "status": "scheduled",
-  "doc_row": false
+  "doc_row": true
  },
  {
   "id": "2026-11-30-btc-etf-record-outflows",
