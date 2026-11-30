@@ -36,7 +36,11 @@ subs.sort((a, b) => a[0] - b[0]);
 for (let i = 0; i < subs.length; i++) { subs[i][1] = Math.min(subs[i][1] + 0.4, subs[i + 1] ? subs[i + 1][0] - 0.02 : clipLen); }
 const flags = EP.flags.map(([s, txt]) => [toOut(s), txt]);
 const DUR = clipLen + EP.endDur;
-const CFG = {...EP.card, flags, subs, clipEnd: clipLen, dur: DUR,
+// optional end-card background: one still from the film (e.g. the episode's main character)
+let endBg = null;
+if (EP.card.end.bgAt !== undefined) { execFileSync(FF, ['-loglevel', 'error', '-y', '-ss', String(EP.card.end.bgAt), '-i', SRC, '-frames:v', '1', '-q:v', '2', `${WORK}/endbg.jpg`]);
+  endBg = 'data:image/jpeg;base64,' + fs.readFileSync(`${WORK}/endbg.jpg`).toString('base64'); }
+const CFG = {...EP.card, flags, subs, endBg, endDurS: EP.endDur, clipEnd: clipLen, dur: DUR,
   logo: 'data:image/png;base64,' + fs.readFileSync(`${ROOT}/hotcoin-tradfi/public/brand/logo-official-black.png`).toString('base64'),
   logoW: 'data:image/png;base64,' + fs.readFileSync(`${ROOT}/hotcoin-tradfi/public/brand/logo-official-white.png`).toString('base64')};
 fs.writeFileSync(`${WORK}/subs.json`, JSON.stringify(subs, null, 1));

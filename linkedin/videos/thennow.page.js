@@ -5,7 +5,7 @@ const PAPER = '#F3F0E8', INK = '#0B0E11', MUTE = 'rgba(11,14,17,.55)', RED = '#E
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = t => 1 - Math.pow(1 - clamp(t), 3);
 const back = t => { t = clamp(t); const s = 1.7; return 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2); };
 let LOGO, LOGOW; const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; });
-window.build = async () => { LOGO = await load(CFG.logo); LOGOW = await load(CFG.logoW); };
+let ENDBG; window.build = async () => { LOGO = await load(CFG.logo); LOGOW = await load(CFG.logoW); if (CFG.endBg) ENDBG = await load(CFG.endBg); };
 function txt(s, X, Y, font, col, a = 1, align = 'left') { if (a <= 0) return; x.save(); x.globalAlpha = a; x.font = font; x.fillStyle = col; x.textAlign = align; x.textBaseline = 'middle'; x.fillText(s, X, Y); x.restore(); }
 function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
 function wrap(s, font, maxW) { x.font = font; if (x.measureText(s).width <= maxW) return [s]; const w = s.split(' '); let best = null; // balanced two-line split
@@ -53,8 +53,23 @@ window.draw = (t, frame) => {
       const sh = k > 0 && k < 1 ? Math.sin(t * 80) * 4 * (1 - k) : 0;
       txt(s, 156 + sh, y + 1, '700 33px "Inter Tight"', k > 0 ? '#FFFFFF' : 'rgba(243,240,232,.38)'); });
   }
+  // end card, photo version (owner, Nov 30): the episode's character full-bleed, title + 3 checks, nothing else
+  if (t > E && ENDBG) { const u = t - E, en = CFG.end, a = ease(u / 0.3);
+    x.fillStyle = '#07090A'; x.fillRect(0, 0, W, H);
+    x.save(); x.globalAlpha = a; const z = 1.06 + 0.05 * clamp(u / CFG.endDurS), h = H * z, w = h * ENDBG.width / ENDBG.height, fx = en.bgX ?? 0.45;
+    x.filter = 'saturate(.9) contrast(1.05)'; x.drawImage(ENDBG, W / 2 - w * fx, (H - h) / 2 + (en.bgY ?? 60), w, h); x.filter = 'none';
+    let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(7,9,10,.88)'); g.addColorStop(.28, 'rgba(7,9,10,.25)'); g.addColorStop(.55, 'rgba(7,9,10,.15)'); g.addColorStop(.78, 'rgba(7,9,10,.85)'); g.addColorStop(1, 'rgba(7,9,10,.95)');
+    x.fillStyle = g; x.fillRect(0, 0, W, H); x.restore();
+    if (a > 0) { x.globalAlpha = a; x.drawImage(LOGOW, 64, 58, 38 * LOGOW.width / LOGOW.height, 38); txt(CFG.kicker, W - 64, 78, '700 20px "JetBrains Mono"', 'rgba(243,240,232,.7)', 1, 'right'); x.globalAlpha = 1; }
+    const hl = (s, y, col, d, sz) => { const k = ease((u - d) / 0.4); txt(s, 64, y + (1 - k) * 24, `800 ${sz}px "Inter Tight"`, col, k); };
+    hl(en.h1, 190, '#FFFFFF', 0.3, 76); hl(en.h2, 276, LIME, 0.45, 76);
+    en.tips.forEach((s, i) => { const d = 0.9 + i * 0.4, k = back((u - d) / 0.4), y = 1000 + i * 104;
+      if (k <= 0) return; x.save(); x.globalAlpha = clamp((u - d) / 0.2); x.translate(64, y); x.scale(k, k);
+      x.fillStyle = 'rgba(11,14,17,.78)'; rr(0, -44, 952, 88, 18); x.fill(); x.restore();
+      tick(64 + 54, y, 34, LIME, (u - d - 0.15) / 0.4); txt(s, 64 + 96, y + 1, '700 38px "Inter Tight"', '#FFFFFF', clamp((u - d) / 0.25)); });
+  }
   // end card
-  if (t > E) { const u = t - E, a = ease(u / 0.3); const en = CFG.end;
+  if (t > E && !ENDBG) { const u = t - E, a = ease(u / 0.3); const en = CFG.end;
     x.save(); x.globalAlpha = a; x.fillStyle = PAPER; x.fillRect(0, 0, W, H); x.restore();
     if (a > 0) {
       x.globalAlpha = a; x.drawImage(LOGO, 64, 58, 38 * LOGO.width / LOGO.height, 38); txt(CFG.kicker, W - 64, 78, '700 20px "JetBrains Mono"', MUTE, 1, 'right'); x.globalAlpha = 1;

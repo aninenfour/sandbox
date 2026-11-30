@@ -35,7 +35,7 @@
       "Complains, never fixes"
     ]
   ],
-  "endDur": 7.6,
+  "endDur": 6.5,
   "card": {
     "kicker": "HIRING, THEN AND NOW · EP 2",
     "head1": "Meet Walter, 1949.",
@@ -44,19 +44,14 @@
     "end": {
       "h1": "Don't be Walter in 2026.",
       "h2": "Be this instead:",
-      "sub": "OUR TAKE, FROM THE OTHER SIDE OF THE TABLE",
       "tips": [
         "Ask for feedback before you get it",
         "Finish the work, then check the clock",
         "Bring a fix with every complaint"
       ],
-      "roles": [
-        "BD · Growth · Operations · Product",
-        "Customer service · Translation",
-        "Internships too. Most roles are remote."
-      ],
-      "cta1": "Apply on Moledao or DM us",
-      "cta2": "moledao.io/companies/hotcoin/jobs"
+      "bgAt": 546.0,
+      "bgX": 0.45,
+      "bgY": 40
     }
   },
   "sub_fix": {

@@ -137,7 +137,8 @@ Publer free plan allows up to 12 LinkedIn page posts per day, so all options fit
   liked a funny but realistic interview skit from a recruiter page. We don't repost other people's videos; we use
   public-domain 1940s/50s workplace films (Prelinger Archives) and add our own scorecard, advice and open roles.
 - Format: linkedin/videos/thennow.mjs + episodes/epN.json. Off-white paper, film window with year chip, burned
-  subtitles, live "red flags" scorecard, end card with 3 tips and the hiring panel (Moledao link, DM us). 35 to 45 s.
+  subtitles, live "red flags" scorecard. End card (owner, Nov 30): the episode's character as a full-bleed still
+  (end.bgAt), title + 3 checks only. No hiring panel or Moledao link in the video; the roles line lives in the caption.
 - Cadence (owner, Nov 28): one episode every 3 days, first one Nov 28 21:00. Default slot 21:00 Beijing (Europe
   afternoon, US morning, when careers posts travel); never within 3 h of another LinkedIn post.
 - Ep 1: How to Keep a Job (1949) interview. Next: the clock-watcher (same film), Office Etiquette (1950) first-job

@@ -22,7 +22,7 @@ Publer: workspace "hotcoin", LinkedIn account "Hotcoin (LinkedIn)". All times Be
    - "Hiring, then and now" episode every 3 days (next dates in LOG.md "Next up"): pick a scene from a public-domain
      film in linkedin/videos/src/pd (Prelinger, CC public domain mark; download + transcribe with
      news-clip/transcribe.py if missing), write linkedin/videos/episodes/epN.json (segments, 3 red flags, 3 tips,
-     roles from the latest Moledao scan), run node linkedin/videos/thennow.mjs <ep.json>, check stills, credit the
+     end.bgAt = a strong still of the main character; end card is title + 3 checks only, no hiring panel), run node linkedin/videos/thennow.mjs <ep.json>, check stills, credit the
      film in FOOTAGE_CREDITS.md. Caption: hook, the 3 flags, 3 tips, roles + Moledao link + "DM us", question,
      film credit, 10 to 12 hashtags. Slot: 21:00 by default; if the day already has a post within 3 h, use 18:00
      or 13:00 and drop that day's static post (max 3 LinkedIn posts a day, at least 3 h apart).
