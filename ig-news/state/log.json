@@ -2810,5 +2810,25 @@
   "media_commit": "c8bdfe9694b2a076a1cc6d11947f40bb1609d70b",
   "status": "scheduled",
   "note": "15:40 run Nov 29. Calendar topic 'Crypto 101: AI tokens, what they are' adapted to the ChatGPT 4th anniversary (on-this-day rule) and the AI-coin round trip. Variant a after Nov 28 b. Cover: Sam Altman Nov 2022 (Commons, CC BY 2.0; weekly preview uses a different Altman photo) + real OpenAI symbol badge. Render launch-day price had only one source (Coin Metrics), so Render appears only in the drop-from-top cell (2 sources). Chapter photos first hidden (free space < 200 px): copy shortened to one line each, re-rendered, no WARNING lines."
+ },
+ {
+  "id": "2026-11-30-incommon-jobs-churchill",
+  "type": "reel-incommon",
+  "look": "v2",
+  "slot": "2026-11-30T21:30:00+08:00",
+  "title": "IN COMMON #1: Steve Jobs and Winston Churchill, both pushed out, both called back; AAPL -82% then ~3,100x",
+  "status": "scheduled",
+  "platforms": [
+   "ig_reel",
+   "fb_reel",
+   "ig_story(21:35)",
+   "tiktok",
+   "x_main(story_x45.mp4)"
+  ],
+  "media": "research/2026-W48/incommon_v2/ @189600e",
+  "sources": [
+   "see research/2026-W48/incommon/NOTES.md facts table (2+ sources each)"
+  ],
+  "note": "Owner approved v2 Nov 30. First of the Mon/Fri IN COMMON slot."
  }
 ]
