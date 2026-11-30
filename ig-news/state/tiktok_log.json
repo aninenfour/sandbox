@@ -667,5 +667,14 @@
   "hook": "Steve Jobs and Winston Churchill have the same story",
   "status": "scheduled",
   "doc_row": false
+ },
+ {
+  "id": "2026-11-30-btc-etf-record-outflows",
+  "slot": "2026-11-30T10:02:00+08:00",
+  "format": "photo",
+  "topic": "News: Bitcoin ETFs record November outflows",
+  "hook": "$5.39B pulled out of Bitcoin ETFs in November. Worst month ever",
+  "status": "scheduled",
+  "doc_row": false
  }
 ]

@@ -2697,7 +2697,7 @@
   "type": "weekly",
   "slot": "2026-11-29T19:00:00+08:00",
   "title": "What's on this week Nov 30-Dec 6: ChatGPT turns 4, ISM Tue/Thu, CrowdStrike + Salesforce results, Hotcoin delistings Thu, US jobs report Fri 21:30",
-  "status": "scheduled",
+  "status": "published",
   "platforms": [
    "ig",
    "fb",
@@ -2715,7 +2715,8 @@
   ],
   "note": "Cover: Sam Altman (TechCrunch, Commons CC BY 2.0; Commons API rate-limited, credit from file page knowledge). Day photos Unsplash: Levart_Photographer, TruckRun, Markus Spiske, Wei Liang, Eric Prouzet. Media commit d2c0a2c.",
   "commit": "d2c0a2c",
-  "doc_row": true
+  "doc_row": true,
+  "ig_url": "https://www.instagram.com/p/DgUrJ3rCuR8/"
  },
  {
   "id": "2026-11-29-dotmatrix-clock",
@@ -2809,7 +2810,7 @@
   },
   "media_commit": "c8bdfe9694b2a076a1cc6d11947f40bb1609d70b",
   "status": "scheduled",
-  "note": "15:40 run Nov 29. Calendar topic 'Crypto 101: AI tokens, what they are' adapted to the ChatGPT 4th anniversary (on-this-day rule) and the AI-coin round trip. Variant a after Nov 28 b. Cover: Sam Altman Nov 2022 (Commons, CC BY 2.0; weekly preview uses a different Altman photo) + real OpenAI symbol badge. Render launch-day price had only one source (Coin Metrics), so Render appears only in the drop-from-top cell (2 sources). Chapter photos first hidden (free space < 200 px): copy shortened to one line each, re-rendered, no WARNING lines."
+  "note": "15:40 run Nov 29. Calendar topic 'Crypto 101: AI tokens, what they are' adapted to the ChatGPT 4th anniversary (on-this-day rule) and the AI-coin round trip. Variant a after Nov 28 b. Cover: Sam Altman Nov 2022 (Commons, CC BY 2.0; weekly preview uses a different Altman photo) + real OpenAI symbol badge. Render launch-day price had only one source (Coin Metrics), so Render appears only in the drop-from-top cell (2 sources). Chapter photos first hidden (free space < 200 px): copy shortened to one line each, re-rendered, no WARNING lines. | Nov 30 07:40 run: Publer had ONLY the IG feed post (19:00); FB, TikTok, Story and X Research were missing (likely lost to the Nov 29 Publer timeouts; nothing in drafts either). Not rebuilt: the same committed media (c8bdfe9) was scheduled on the missing channels: FB 19:00, TikTok photo 19:02 (tt/01-04), IG Story 19:05, X Research 20:30 (01-04). All 5 checked in list_publer_posts."
  },
  {
   "id": "2026-11-30-incommon-jobs-churchill",
@@ -2830,5 +2831,46 @@
    "see research/2026-W48/incommon/NOTES.md facts table (2+ sources each)"
   ],
   "note": "Owner approved v2 Nov 30. First of the Mon/Fri IN COMMON slot."
+ },
+ {
+  "id": "2026-11-30-btc-etf-record-outflows",
+  "type": "news",
+  "slot": "2026-11-30T10:00:00+08:00",
+  "title": "US spot Bitcoin ETFs: record month, $5.39B net outflows Nov 1-25 (beats June 2026 $4.51B); 8 straight outflow sessions through Nov 27; total assets $76.2B vs >$100B in Oct; 2026 YTD about -$5B after +$35.2B (2024) and +$21.4B (2025)",
+  "score": 10,
+  "status": "scheduled",
+  "layouts": [
+   "nhero",
+   "nbig",
+   "ngrid",
+   "nphoto"
+  ],
+  "ngrid_used": true,
+  "nquote_used": false,
+  "nquote_note": "Not used: flow-data story, no well-known person's claim (analyst quotes only in single outlets).",
+  "platforms": [
+   "ig 10:00",
+   "fb 10:00",
+   "tiktok_photo(10:02, tt/01-04)",
+   "ig_story(10:05)",
+   "x_research(11:00, 01-04)"
+  ],
+  "sources": [
+   "The Block Nov 26 2026 ($5.39B through Nov 25, record; 7th straight day)",
+   "Cointelegraph Nov 26 2026 (Farside: $5.39B; June record $4.51B; MSBT +$114.1M)",
+   "Decrypt Nov 29 2026 (Decrypt tracker + SoSoValue: ~$5.5B with Friday, 8 sessions, $76.2B AUM, YTD ~-$5B, 2024/2025 inflows)",
+   "CoinTurk Nov 29 2026 (SoSoValue figures)",
+   "CoinGecko Nov 30 BTC $59,867"
+  ],
+  "media_commit": "7f916e1b2f13add3ce3f52eb2df983cf76a698cd",
+  "note": "07:40 run Mon Nov 30. Score 10/12 (hook 3, relevance 3, fresh 3, visual 1: no face fits market-wide flow data, NYSE photo + BTC logo badge). Not covered by any Hotcoin channel in 48h (Publer search 'ETF' Nov 28-30). Headline $5.4B = $5.39B through Nov 25 (The Block + Farside); Decrypt's ~$5.5B incl. Friday is one tracker only. Slide 2 shows the old record ($4.51B) so the cover number is not repeated. AUM and yearly flows: SoSoValue (primary data) via Decrypt + CoinTurk. Other candidates: AI vs cryptography rumours / disclosure group (8, no clear fact), CZ vs Netflix (8, low trader relevance), YZi Labs robotics (7), Massachusetts crypto ATMs (6). render.py: one collision fixed, no WARNING. Photos: Irvin Liang, Maria Lin Kim, Maxim Hopman, Shutter Speed / Unsplash."
+ },
+ {
+  "id": "2026-11-30-memereact-skip",
+  "type": "reel-memereact",
+  "slot": "2026-11-30T12:30:00+08:00",
+  "title": "MEME REACT slot left empty",
+  "status": "skipped",
+  "note": "07:40 run Nov 30: no big mood news (BTC ~$59.9K, +0.9% 24h; the ETF record is already the 10:00 news). PLAYBOOK 7d."
  }
 ]
