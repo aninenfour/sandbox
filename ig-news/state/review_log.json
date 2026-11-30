@@ -516,5 +516,21 @@
   ],
   "owner_decision": "Team story Reels with a person + a year out-reach every desk format (Internet Archive IG 3,245). More of them in the 12:30 slot? Academy is the weakest IG format; nchart test runs this week.",
   "skipped": false
+ },
+ {
+  "date": "2026-12-01",
+  "time_utc": "2026-11-30T22:55Z",
+  "looked_at": "Publer published/failed/scheduled Nov 29-Dec 1 (all channels), IG + FB insights Nov 22-30; renders: Dec 1 earnings-day Academy 4 slides + Story (nhero/tslide/nchart/ngrid), IN COMMON Jobs+Churchill cover + IG/TikTok thumbs. ETF news and AI-coins Academy were checked yesterday.",
+  "metrics_summary": "IG 7 days: team story Reels lead again (Internet Archive 3,245 / 4 shares, Poyais 676, Hetty Green 413), then 'Tired of winning' meme 269, turkey MEME REACT 167, Andresen 166, Bezos WHAT IF 144, Hotcoin101 S/R Reel 130 with 6 comments. Desk carousels stay low: death-cross news 32, DCA Academy 22, weekly preview 22; ChatGPT tier list Reel 69 at ~2 days (weak). FB: meme 237, bull/bear 221, Andresen 215, Koch 192, Musk WHAT IF 153. Nov 30 posts (ETF news, AI coins Academy, IN COMMON) not synced yet: too early.",
+  "findings": [
+   "4a: IN COMMON Jobs+Churchill published on every channel: X main 21:30, IG Reel 21:31, FB Reel 21:31, TikTok 21:35, IG Story 21:36. Failed posts Nov 29-Dec 1: only the known ETF news IG feed post 6b0ccd8c30f2f352003f0ea7 (Nov 30 10:00, no reason). ETF news went out on FB 10:02, IG Story 10:05, TikTok 10:07, X Research 11:00. No new IG feed failure, so no pattern to look for (AI coins IG carousel published fine at 19:01).",
+   "4b: Dec 1 still Scheduled: Academy earnings-day IG + FB 19:00, TikTok 19:02, IG Story 19:05, X Research 20:30 (no CTA).",
+   "Earnings-day Academy renders: no clipping, faces clear (Zuckerberg cover, badge clear of face), nchart callouts readable, Story fine. Slide 4 ngrid: the red -35% sits on the red NETFLIX sign in the photo; still readable. Tested a different crop in scratch (photo_pos 50% 100%): no effect because the photo is landscape in a portrait cell; not worth a change, post left as scheduled. Title 'Marvell reports Dec 1' crosses the cell seam, readable.",
+   "Hooks: earnings cover 'ONE EARNINGS DAY TURNED $1000 IN META INTO $736' follows W49 rule 3 (result number in a plain sentence), clear; only nit: cover writes $1000, caption $1,000. IN COMMON cover question was rendered before the W49 'line 2 promises the payoff' rule; captions already promise the chart ending. Closing questions are one-tap (Up or down? 🟢/🔴).",
+   "No em dashes in Dec 1 copy; X Research post has no CTA."
+  ],
+  "changes": [],
+  "owner_decision": "Same as yesterday: team people-plus-a-year story Reels out-reach every desk format on IG (3,245 / 676 / 413 vs desk carousels 22-32). Shift one desk slot to that format? Owner's call.",
+  "skipped": true
  }
 ]
