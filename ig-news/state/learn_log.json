@@ -87,5 +87,20 @@
   ],
   "experiment": "nquote on every news post where a person made a claim (target 4/7); judge Nov 30 on IG reach+saves and TikTok photo reach vs W47 news (IG 41, TT 384); keep at +25% reach or 2x saves",
   "last_experiment_result": "ngrid: KEEP for news (IG avg 41 vs 29, +41%), OPTIONAL for Academy (25.4 vs 21, +21%, under 30% bar); 0 shares either way"
+ },
+ {
+  "week": "2026-W49",
+  "patterns": [
+   "a real person + a dated moment wins on IG, TikTok and FB: team story Reels IG 3,245/675/412, FB 198/192; face news Trump 77/482, Nvidia 54/497",
+   "same template every day sinks: 4 WHAT IFs flat at IG 124-144 / TT 109; Academy with 5 identical 'How to X in 3 numbers' covers fell to IG ~19.5 (from 25)",
+   "dated/seasonal hooks beat timeless stats: turkey MEME REACT IG 166 vs Netflix 19; theirs: dated-event hooks 23x median, '12 weeks left in 2026' 631x"
+  ],
+  "shipped": [
+   "nchart full-bleed price chart slide (news2.py, render.py), PLAYBOOK §4/§6; before/after research/2026-W49/before_after.jpg",
+   "W49 hooks (date leads WHAT IF, IN COMMON promises the payoff, Academy cover = result number) + 'the big number is the news' rule in STYLE_NOTES",
+   "calendar to Dec 28: owner's Nov 30 21:30 rotation, 8 IN COMMON pairs, 8 WHAT IF topics, results Nov 23-30, Formats/Week totals rows"
+  ],
+  "experiment": "nchart for one chapter on 5 of 6 Academy posts (+ result-number covers) and on 2 of 7 news with a price history; judge Dec 7 on Academy IG reach (base ~19.5) + TikTok photo reach (base ~160) + saves; keep at +30% reach or 3+ saves",
+  "last_experiment_result": "CHANGE nquote: optional rotation layout, no target. 3/6 news; IG avg 51 vs 41 (+24%, under 25% bar), TikTok 366 vs 384 (-5%), 0 saves; best news was the Trump dinner without nquote (77/482)"
  }
 ]

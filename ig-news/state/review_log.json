@@ -501,5 +501,20 @@
   ],
   "owner_decision": "DOT MATRIX #1 after ~30 h: IG 80 / TT 91 / FB 220, 0 shares anywhere; below MEME REACT on IG/TT (165/251) but above WHAT IF on TT/FB. One more post (#2 Sun 16:00) before judging; decide after #2 whether the current cadence (next one Tue Dec 1) stays. Academy/tier covers: the TikTok result-number line keeps beating the IG cover (5 in a row), still waiting on your call from Nov 28.",
   "skipped": false
+ },
+ {
+  "date": "2026-11-30",
+  "metrics_summary": "Ran inside the W49 weekly learning run (numbers in research/2026-W49/notes.md). Today's posts are scheduled, not live: too early to judge.",
+  "findings": [
+   "News 10:00 'Bitcoin ETFs record November outflows' (5 slides + Story): no clipped text, no face covered, photos sharp, CTA fine. Slide 2 shows the OLD record $4.51B as the giant number while the news and the cover say $5.4B; the reader sees the loser first.",
+   "News hook '$5.4B PULLED FROM BITCOIN ETFS. WORST MONTH EVER': clear, number + stakes, fine.",
+   "Academy 19:00 AI coins (4 slides + Story): no render issues. Slide 3 bottom line ends on a colon ('Down since:'), reads unfinished; slide 4 is the white bar card + filler coin photo the W49 style review flags. Cover hook 'ChatGPT turns 4. AI coin FET went 51x then -96%' is clear.",
+   "Stories (news + Academy): tag matches type, text readable."
+  ],
+  "changes": [
+   "STYLE_NOTES: 'the big number is the news' rule (nbig/nchart/ngrid: new value big, old one in the label) with the Nov 30 ETF before/after. Rule only; the scheduled post was not touched (no factual error)."
+  ],
+  "owner_decision": "Team story Reels with a person + a year out-reach every desk format (Internet Archive IG 3,245). More of them in the 12:30 slot? Academy is the weakest IG format; nchart test runs this week.",
+  "skipped": false
  }
 ]

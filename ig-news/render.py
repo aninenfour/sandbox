@@ -218,7 +218,7 @@ def main():
                 if x['kind'] == 'tslide': x.setdefault('layout', spec['variant'])
         N = len(spec['slides'])  # counter + number follow the real position; no 'Swipe' on the last slide
         for k, x in enumerate(spec['slides'], 1):
-            if x['kind'] in ('tslide', 'ngrid'):  # ngrid = visual-first photo grid (W46), usable as an Academy chapter
+            if x['kind'] in ('tslide', 'ngrid', 'nchart'):  # ngrid (W46) and nchart (W49) are usable as Academy chapters
                 x['of'] = f'{k}/{N}'; x['num'] = f'{k:02d}'; x['_last'] = (k == N)
     # Hook lint (daily review Nov 26): STYLE_NOTES "if it needs a comma, it's too long" + PLAYBOOK §4 "<= 10 words".
     # The Nov 24 dividends and Nov 26 holiday Academy covers both shipped "How to X, in 3 numbers".

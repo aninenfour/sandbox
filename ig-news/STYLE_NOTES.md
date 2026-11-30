@@ -72,6 +72,35 @@ Newest rules win over older ones and over PLAYBOOK.md wording where they conflic
      Before: "Crypto fear hit 10 out of 100. Time to buy?". After: "How to read the fear index in 3 numbers".
   All three: spoken words, no slogans, no em dashes, numbers verified, answered with past data only.
 
+## WEEKLY LEARNING W49 (Nov 30): people + a date travel, same-every-day templates sink
+- **Our numbers, Nov 23-29.** The team's people-with-a-date story Reels led every channel: Internet Archive pays staff in
+  Bitcoin (2013) IG 3,245 (4 shares) / TikTok 507; Poyais IG 675; Andresen FB 198. Our WHAT IFs sat flat at IG 124-144, TikTok
+  109. News held on TikTok photo mode (avg 367, faces on top: Nvidia 497, Trump 482). Academy fell to IG 16-25 (avg ~19.5, was
+  25) after 5 of 6 covers used the same "How to X in 3 numbers" line and every post had the same 4 slides.
+- **New slide kind `nchart` (full-bleed price chart, style review W49).** Before: a white card with a small line or two grey
+  bars, empty paper under it (death cross "12% vs <4%", AI coins FET line). After: the real price line fills a dark slide edge
+  to edge with a glow, pinned callouts ("TOP, OCT 6 2025 $124.8K"), the 50/200-day lines with a "<4% APART" bracket, a live
+  price tag on the right axis and the real logo. Before/after: research/2026-W49/before_after.jpg. PLAYBOOK §4 has the spec
+  and rotation (max one per post, next to ngrid / nquote).
+- **Hooks for next week (W49 viral check, Nov 22-29 outliers: Tryvolume money board, ContentScout finance top posts, YouTube scan):**
+  1. **The date is the hook** ("There are 12 weeks left in 2026" 631x its account's usual; Fidelity "The truth about Black
+     Friday and retail stocks" 156x; dated-event hooks median 23x; ours: Thanksgiving turkey MEME REACT IG 166 vs Netflix 19).
+     WHAT IF: when the purchase has an anniversary this week, the date leads in spoken words.
+     Before: "BILL GATES PAID $30.8M / FOR AN OLD NOTEBOOK" After: "THIS WEEK IN 1994, / GATES PAID $30.8M FOR A NOTEBOOK."
+  2. **Promise the payoff, keep the answer for the end** (countdown "watch till the end" format, median 10x on 11 accounts;
+     "would you take the money?" 3M; Tilbury holds the receipt to the end). IN COMMON: the question stays, the second line
+     says what you get, never the twist itself.
+     Before: "What do Steve Jobs and Winston Churchill have in common?" After: line 2 "Same twist. Wait for the chart."
+  3. **The result number in a plain sentence beats "How to X in 3 numbers"** ("If I was going to invest my first $100 again"
+     1.6M; "POV: someone invested $100 every month in GoPro" 1.5M; our TikTok result lines beat the IG cover 5 posts in a row).
+     Academy cover = what happened to real money, said out loud; the "how to" goes on slide 2.
+     Before: "HOW TO BUY BITCOIN $100 A MONTH IN 3 NUMBERS" After: "$100 A MONTH IN BITCOIN SINCE 2021: NOW $8,402"
+  All three: spoken, no slogans, no em dashes, past data only, numbers verified with two sources.
+- **The big number is the news (daily review Nov 30).** On `nbig` / `nchart` / ngrid the largest number on the slide is the
+  new value, the old one goes in the label. The Nov 30 ETF slide 2 put "THE OLD RECORD $4.51B" in giant type while the news
+  (and the cover) is $5.4B. Before: big "$4.51B", kicker "THE OLD RECORD". After: big "$5.39B", label "November, to Nov 25. Old record:
+  $4.51B (June)".
+
 ## Hooks (cover headline + caption first line)
 - **CLEAR FIRST (owner, Oct 28).** A stranger must understand the cover with no other slide: name the thing + the result/number in plain words. Riddles and teasers that hide the answer are banned.
   - Bad: "$1,000 since 2020. Who won?" · "Is this the end?" · "Robinhood just did something wild"
@@ -108,6 +137,8 @@ Examples (before → better):
   Before: "Microsoft: +50% since June". After: "+50% since June. Can Microsoft keep it?", with the slides answering from history (past earnings-week moves, distance to the record).
 
 ## Changelog
+- 2026-11-30 (daily review): rule "the big number is the news" (nbig/nchart/ngrid show the new value big, the old one in the label); the Nov 30 ETF slide 2 showed the old record $4.51B in giant type. Rule only; the scheduled post was not touched.
+- 2026-11-30 (weekly learning W49): `nchart` full-bleed price chart slide (news2.py, render.py counts it as an Academy chapter) replaces white-card nbars/nbig and Academy line cards; W49 hooks (date leads, promise the payoff, result number beats "How to X in 3 numbers"). Before/after: research/2026-W49/before_after.jpg.
 - 2026-11-29 (daily review): reel.py `--square` (X cut of tier-list Reels) now re-places the frame-style photo card and text for 1080x1080. The card/text were positioned for 1920 px, so frame 0 of the X video showed only a cropped photo with no TIER LIST pill or hook (Nov 7, Nov 14, Nov 28 X posts). Before/after: research/2026-W48/square_hook_before_after.jpg; tested by re-rendering the ChatGPT tier list into scratch (published post not touched).
 - 2026-11-28 (daily review): render.py prints `WARNING slide N nquote:` when a "WHAT THE DATA SAYS" number repeats a value on another slide (check, ngrid cell, nbars, nbig). Nvidia (Nov 26) showed $290M on 3 slides, Musk/SpaceX (Nov 27) $1.7T and $118T on slides 2 and 3. Warning only; PLAYBOOK §4 nquote. Before/after: research/2026-W48/nquote_repeat_before_after.jpg.
 - 2026-11-27 (daily review): line chart marks (`tslide` visual `line`, `marks`): the label now sits above the line wherever it crosses the label's width, with a white halo, and the right-hand scale no longer repeats a min/max that a mark already names (BTC discount Academy: line through "$15.8K low" plus a stray "$15,787"). extra_templates.py; before/after: research/2026-W48/line_mark_label_before_after.jpg.

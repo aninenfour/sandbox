@@ -18,6 +18,11 @@ Slide kinds (pick a different graphic for slides 2 and 3, and don't repeat yeste
   nquote  PEOPLE-FIRST quote slide (weekly style review W48): full-bleed photo of the person, their real words in a big
           speech bubble pointing at them, a name pill, and a dark "what the data says" band with 1-2 numbers that check
           the claim. Replaces the white rows card when the story is someone's claim, promise or denial.
+  nchart  FULL-BLEED PRICE CHART (weekly style review W49, owner: "too minimal"): dark slide, the real daily-close line
+          fills the slide edge to edge with a glow + gradient area, optional extra lines (moving averages), pinned
+          callouts on the line (dot + leader + glass pill with label and number), a gap bracket between two lines, a
+          live price tag on the right axis, the real coin/company logo, title on top and one line under it.
+          Replaces the white-card nbars/nbig (news) and the white-card line chart (Academy chapter). News AND Academy.
 """
 import base64, html as H, pathlib, re
 
@@ -161,7 +166,41 @@ CSS = """
 
 def css(green=GREEN):
     return CSS % {'arch': _font('Archivo.ttf'), 'man': _font('Manrope.ttf'), 'paper': PAPER, 'ink': INK,
-                  'green': GREEN, 'green_d': GREEN_D, 'red': RED}
+                  'green': GREEN, 'green_d': GREEN_D, 'red': RED} + NCHART_CSS
+
+
+# nchart (weekly style review W49): full-bleed glowing price chart with pinned callouts. Plain CSS (no % formatting).
+NCHART_CSS = '''
+.v2.n2-cs{background:#0B0E11}
+.v2.n2-cs:before{display:none}
+.v2 .n2-cbg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(14px) saturate(1.15) brightness(.5);z-index:0}
+.v2 .n2-cglow{position:absolute;inset:0;z-index:0;background:radial-gradient(900px 700px at 85% 40%,rgba(126,194,90,.18),transparent 65%),linear-gradient(180deg,rgba(11,14,17,.55),rgba(11,14,17,.15) 30%,rgba(11,14,17,.2) 70%,rgba(11,14,17,.92))}
+.v2 .n2-cs.neg .n2-cglow{background:radial-gradient(900px 700px at 85% 55%,rgba(229,50,45,.16),transparent 65%),linear-gradient(180deg,rgba(11,14,17,.55),rgba(11,14,17,.15) 30%,rgba(11,14,17,.2) 70%,rgba(11,14,17,.92))}
+.v2 .n2-ch{position:absolute;left:56px;right:56px;top:118px;z-index:4}
+.v2 .n2-ch .n2-ttl{color:#fff;margin-top:16px}
+.v2 .n2-ch .n2-ttl .g,.v2 .n2-ch .n2-ttl .n2-g{color:#9BE07A}
+.v2 .n2-ch .n2-ttl .n2-hl{color:#0B0E11}
+.v2 .n2-ch.lg{right:200px}
+.v2 .n2-clg{position:absolute;right:52px;top:112px;width:124px;height:124px;border-radius:50%;background:#fff center/64% no-repeat;border:5px solid #7EC25A;box-shadow:0 14px 40px rgba(0,0,0,.45);z-index:4}
+.v2 .n2-csvg{position:absolute;left:0;top:0;z-index:2}
+.v2 .n2-cm{position:absolute;z-index:4;background:rgba(14,20,24,.78);border:2px solid rgba(255,255,255,.18);border-radius:26px;padding:14px 24px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45);white-space:nowrap}
+.v2 .n2-cm .n2-cml{font-family:'Archivo';font-weight:800;font-stretch:112%;font-size:21px;letter-spacing:.1em;color:rgba(255,255,255,.72);text-transform:uppercase}
+.v2 .n2-cm .n2-cmv{font-family:'Archivo';font-weight:900;font-stretch:110%;font-size:54px;letter-spacing:-.03em;line-height:1.04;color:#fff}
+.v2 .n2-cm .n2-cmv.neg{color:#FF6A62}.v2 .n2-cm .n2-cmv.pos{color:#8FDA66}
+.v2 .n2-cpt{position:absolute;right:0;z-index:4;font-family:'Archivo';font-weight:900;font-stretch:108%;font-size:34px;letter-spacing:-.02em;color:#0B0E11;background:#7EC25A;padding:10px 26px 10px 30px;border-radius:14px 0 0 14px;box-shadow:0 10px 30px rgba(0,0,0,.4);white-space:nowrap}
+.v2 .n2-cpt small{display:block;font-family:'Manrope';font-weight:800;font-size:19px;letter-spacing:.06em;opacity:.75;margin-bottom:-2px}
+.v2 .n2-cpt.neg{background:#E5322D;color:#fff}
+.v2 .n2-cx{position:absolute;z-index:3;font-size:22px;font-weight:700;color:rgba(255,255,255,.55);transform:translateX(-50%);white-space:nowrap}
+.v2 .n2-cy{position:absolute;left:56px;z-index:3;font-size:21px;font-weight:700;color:rgba(255,255,255,.42)}
+.v2 .n2-cleg{position:absolute;right:56px;z-index:4;display:flex;gap:30px;justify-content:flex-end}
+.v2 .n2-cll{display:flex;align-items:center;gap:12px;font-family:'Archivo';font-weight:800;font-stretch:108%;font-size:23px;letter-spacing:.04em;color:rgba(255,255,255,.85);white-space:nowrap}
+.v2 .n2-cll i{display:inline-block;width:44px;height:0}
+.v2 .n2-cbk{position:absolute;z-index:4;font-family:'Archivo';font-weight:900;font-stretch:108%;font-size:40px;letter-spacing:-.02em;color:#0B0E11;background:#fff;border-radius:18px;padding:8px 20px;box-shadow:0 12px 30px rgba(0,0,0,.45);white-space:nowrap}
+.v2 .n2-cbk small{display:block;font-family:'Manrope';font-weight:800;font-size:18px;letter-spacing:.06em;color:#4a564d;margin-top:-2px}
+.v2 .n2-ct{position:absolute;left:64px;right:64px;z-index:4;color:#fff;font-size:36px;font-weight:700;line-height:1.3}
+.v2 .n2-ct .n2-hl{color:#0B0E11}
+.v2 .n2-ct .n2-g{color:#9BE07A}.v2 .n2-ct .n2-r{color:#FF6A62}
+'''
 
 
 def kinds(G):
@@ -325,7 +364,101 @@ def kinds(G):
                 f'<div class="n2-hlogo" style="font-size:32px;top:34px;left:40px"><img src="{G["SYM"]}" style="width:44px;height:44px">Hotcoin</div>'
                 f'{quote}{who}{band}<div class="n2-hft"><div>@hotcoinex</div>{sw}</div></div>')
 
-    return {'nhero': nhero, 'ncover': ncover, 'nbars': nbars, 'nbig': nbig, 'nrows': nrows, 'nphoto': nphoto, 'ngrid': ngrid, 'nquote': nquote}
+    def nchart(s, base):  # full-bleed price chart (weekly style review W49)
+        # spec: series [values] (daily/weekly closes, oldest first), dates [labels spread evenly on the x axis],
+        # lines [{v:[...same length, None ok], label, color?, dash?}], marks [{i, label, v, neg?|pos?, at?: above|below,
+        # align?: l|c|r}], bracket {i, a, b, label, sub?} (a/b = line index, 0 = main series), head {label?, v}, neg (red
+        # line), logo (real logo file), photo (blurred backdrop), log (log scale), tag, title, text (one line), chart_top/h.
+        v = [float(x) for x in s['series']]; n = len(v)
+        extra = s.get('lines', [])
+        allv = v + [float(x) for L in extra for x in L['v'] if x is not None]
+        import math
+        f = (lambda x: math.log(x)) if s.get('log') else (lambda x: x)
+        lo, hi = min(map(f, allv)), max(map(f, allv)); pad = (hi - lo) * .08 or 1; lo -= pad * .4; hi += pad
+        CT = s.get('chart_top', 360); CH = s.get('chart_h', 760 if s.get('text') else 860)
+        X0, X1, Y0, Y1 = 40, 880, CT + 40, CT + CH - 70
+        X = lambda i: X0 + (X1 - X0) * i / (n - 1)
+        Y = lambda x: Y1 - (Y1 - Y0) * (f(x) - lo) / (hi - lo)
+        neg = s.get('neg', v[-1] < v[0] * .7)
+        col = RED if neg else GREEN; glowc = '#FF6A62' if neg else '#9BE07A'
+        pts = [(X(i), Y(x)) for i, x in enumerate(v)]
+        d = 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts)
+        area = d + f' L{pts[-1][0]:.1f},{CT + CH} L{pts[0][0]:.1f},{CT + CH} Z'
+        grid = ''
+        for k in range(4):  # faint horizontal guides + value labels (left, inside the chart)
+            gy = Y0 + (Y1 - Y0) * k / 3
+            grid += f'<line x1="0" x2="1080" y1="{gy:.0f}" y2="{gy:.0f}" stroke="rgba(255,255,255,.09)" stroke-width="2" stroke-dasharray="4 10"/>'
+        svg_lines = ''; html = ''; legend = ''
+        for L in extra:  # moving averages etc.: thinner, white/grey, dashed, labelled at their right end
+            c = L.get('color', 'rgba(255,255,255,.85)')
+            seg = [(X(i), Y(float(x))) for i, x in enumerate(L['v']) if x is not None]
+            if len(seg) < 2: continue
+            dd = 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in seg)
+            dash = ' stroke-dasharray="14 10"' if L.get('dash') else ''
+            svg_lines += f'<path d="{dd}" fill="none" stroke="{c}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"{dash}/>'
+            if L.get('label'):  # legend chip under the title (end labels collided with the price tag)
+                legend += (f'<span class="n2-cll"><i style="border-top:5px {"dashed" if L.get("dash") else "solid"} {c}"></i>'
+                           f'{H.escape(L["label"])}</span>')
+        if legend:
+            html += f'<div class="n2-cleg" style="top:{CT - 10}px">{legend}</div>'
+        bk = ''
+        if s.get('bracket'):  # vertical gap bracket between two lines at index i
+            b = s['bracket']; i = b['i']; series = [v] + [L['v'] for L in extra]
+            ya, yb = Y(float(series[b['a']][i])), Y(float(series[b['b']][i])); bx = X(i)
+            t, u = min(ya, yb), max(ya, yb)
+            bk = (f'<path d="M{bx - 16:.0f},{t:.0f} L{bx:.0f},{t:.0f} L{bx:.0f},{u:.0f} L{bx - 16:.0f},{u:.0f}" fill="none" stroke="#fff" stroke-width="4"/>')
+            html += (f'<div class="n2-cbk" style="right:{1080 - bx + 34:.0f}px;top:{(t + u) / 2 - 34:.0f}px">{H.escape(b["label"])}'
+                     + (f'<small>{H.escape(b["sub"])}</small>' if b.get('sub') else '') + '</div>')
+        mk = ''
+        for m in s.get('marks', []):  # pinned callouts: dot on the line, leader, glass pill
+            i = m['i']; px, py = pts[i]
+            above = m.get('at', 'above') == 'above'
+            ly = py - m.get('lead', 70) if above else py + m.get('lead', 70)
+            mk += (f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{px:.1f}" y2="{ly:.1f}" stroke="rgba(255,255,255,.6)" stroke-width="3"/>'
+                   f'<circle cx="{px:.1f}" cy="{py:.1f}" r="13" fill="#0B0E11" stroke="#fff" stroke-width="5"/>')
+            al = m.get('align') or ('l' if px < 260 else ('r' if px > 820 else 'c'))
+            hx = {'l': f'left:{max(24, px - 40):.0f}px', 'r': f'right:{max(24, 1080 - px - 40):.0f}px',
+                  'c': f'left:{px:.0f}px;transform:translateX(-50%)'}[al]
+            vy = f'bottom:{1350 - ly:.0f}px' if above else f'top:{ly:.0f}px'
+            cl = ' neg' if m.get('neg') else (' pos' if m.get('pos') else '')
+            html += (f'<div class="n2-cm" style="{hx};{vy}"><div class="n2-cml">{H.escape(m.get("label", ""))}</div>'
+                     f'<div class="n2-cmv{cl}">{H.escape(m["v"])}</div></div>')
+        hx, hy = pts[-1]
+        head = (f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="34" fill="{glowc}" opacity=".18"/><circle cx="{hx:.1f}" cy="{hy:.1f}" r="22" fill="{glowc}" opacity=".3"/>'
+                f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="12" fill="#fff"/><line x1="{hx:.1f}" x2="1080" y1="{hy:.1f}" y2="{hy:.1f}" stroke="{glowc}" stroke-width="3" stroke-dasharray="3 7"/>')
+        if s.get('head'):
+            h = s['head']
+            html += (f'<div class="n2-cpt{" neg" if neg else ""}" style="top:{hy - 36 - (14 if h.get("label") else 0):.0f}px">'
+                     + (f'<small>{H.escape(h["label"])}</small>' if h.get('label') else '') + f'{H.escape(h["v"])}</div>')
+        for k, lab in enumerate(s.get('dates', [])):  # x axis labels, spread evenly
+            nd = len(s['dates']); xx = X0 + (X1 - X0) * k / max(1, nd - 1)
+            xx = min(max(xx, 90), X1 - 20)
+            html += f'<div class="n2-cx" style="left:{xx:.0f}px;top:{CT + CH - 44}px">{H.escape(lab)}</div>'
+        svg = (f'<svg class="n2-csvg" width="1080" height="1350" viewBox="0 0 1080 1350"><defs>'
+               f'<linearGradient id="ca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{col}" stop-opacity=".42"/>'
+               f'<stop offset=".75" stop-color="{col}" stop-opacity=".04"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient>'
+               f'<filter id="cg" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter></defs>'
+               f'{grid}<path d="{area}" fill="url(#ca)"/>{svg_lines}'
+               f'<path d="{d}" fill="none" stroke="{glowc}" stroke-width="16" opacity=".55" filter="url(#cg)" stroke-linejoin="round"/>'
+               f'<path d="{d}" fill="none" stroke="{glowc}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+               f'{bk}{mk}{head}</svg>')
+        bg = (f'<div class="n2-cbg" style="background-image:url({uri(s["photo"], base)});background-position:{s.get("photo_pos", "center")}"></div>'
+              if s.get('photo') else '')
+        lg = f'<div class="n2-clg" style="background-image:url({uri(s["logo"], base)});background-color:{s.get("logo_bg", "#fff")}"></div>' if s.get('logo') else ''
+        tag = f'<div class="n2-tagc">{H.escape(s["tag"])}</div>' if s.get('tag') else ''
+        num = f'<span style="color:#7EC25A">{H.escape(s["num"])}</span> ' if s.get('num') and s.get('show_num') else ''
+        ttl = (f'<div class="n2-ch{" lg" if lg else ""}">{tag}<div class="n2-ttl" style="font-size:{s.get("size", 60)}px">{num}{mark(s.get("title", ""))}</div></div>')
+        txt = ''
+        if s.get('text'):
+            t = s['text'] if isinstance(s['text'], str) else ' '.join(s['text'])
+            txt = f'<div class="n2-ct fitv2" data-bottom="1262" style="top:{CT + CH + 6}px">{mark(t)}</div>'
+        last = s.get('_last')
+        sw = '' if last else '<div>Swipe<span class="n2-ar"></span></div>'
+        return (f'<div class="slide v2 n2-cs{" neg" if neg else ""}">{bg}<div class="n2-cglow"></div>'
+                f'<div class="n2-hlogo" style="font-size:32px;top:34px;left:40px"><img src="{G["SYM"]}" style="width:44px;height:44px">Hotcoin</div>'
+                f'{lg}{ttl}{svg}{html}{txt}<div class="n2-hft"><div>@hotcoinex</div>{sw}</div></div>')
+
+    return {'nhero': nhero, 'ncover': ncover, 'nbars': nbars, 'nbig': nbig, 'nrows': nrows, 'nphoto': nphoto, 'ngrid': ngrid, 'nquote': nquote, 'nchart': nchart}
 
 
 # Academy / weekly slides keep their layouts but get the v2 fonts when post.json has "style": "v2".
@@ -381,7 +514,7 @@ ACADEMY_JS = """
 }
 """
 
-KINDS_V2 = {"nhero", "ncover", "nbars", "nbig", "nrows", "nphoto", "ngrid", "nquote"}
+KINDS_V2 = {"nhero", "ncover", "nbars", "nbig", "nrows", "nphoto", "ngrid", "nquote", "nchart"}
 
 FIT_JS = """
 () => {
@@ -416,6 +549,7 @@ CHECK_JS = """
   const sel = ['.n2-hlogo','.n2-badge','.n2-htag','.n2-hhl','.n2-hft','.n2-brand','.n2-chip','.n2-tagc','.n2-ttl','.n2-lines','.n2-sc','.n2-ins','.n2-k','.n2-dp','.n2-n','.n2-lb',
     '.n2-card','.n2-bigc','.n2-pf','.n2-ov','.n2-ft','.n2-bv','.n2-bl','.n2-rl','.n2-rv',
     '.n2-gl','.n2-gv','.n2-gp','.n2-gh','.n2-gt','.n2-glg','.n2-qb','.n2-qn','.n2-qk',
+    '.n2-ch','.n2-clg','.n2-cm','.n2-cpt','.n2-cbk','.n2-cleg','.n2-ct','.n2-cx',
     '.tch','.thl','.tsub','.thero','.tnum','.ttl','.tbody','.vis','.foot'].join(',');
   const ok = [['n2-sc','n2-cph'],['n2-ins','n2-cph'],['n2-sc','n2-ins']];  // meant to sit on top of each other
   const els = [...document.querySelectorAll(sel)].filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e);
@@ -430,7 +564,7 @@ CHECK_JS = """
     const w = Math.min(r.right, q.right) - Math.max(r.left, q.left), h = Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top);
     if (w > 4 && h > 4) out.push(`${name(a)} overlaps ${name(b)} (${Math.round(w)}x${Math.round(h)}px)`);
   }
-  for (const e of document.querySelectorAll('.n2-qv,.n2-gv,.n2-k,.n2-n,.n2-bv,.n2-rv,.n2-v,.n2-dp,.n2-chip,.n2-tagc'))
+  for (const e of document.querySelectorAll('.n2-cmv,.n2-qv,.n2-gv,.n2-k,.n2-n,.n2-bv,.n2-rv,.n2-v,.n2-dp,.n2-chip,.n2-tagc'))
     if (e.scrollWidth > e.clientWidth + 2) out.push(`${name(e)} text is cut off ("${e.textContent.trim().slice(0, 30)}")`);
   for (const e of els.filter(e => !['thero', 'n2-ins', 'n2-badge'].includes(name(e)))) {
     const r = e.getBoundingClientRect(); if (r.right > 1082 || r.left < -2) out.push(`${name(e)} runs off the slide edge`); }

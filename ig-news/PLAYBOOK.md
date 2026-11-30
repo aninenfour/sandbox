@@ -66,6 +66,17 @@ Every number, date, name and quote must match **two independent sources** (or on
   **Check band adds, never previews (daily review Nov 28):** its 1-2 numbers must not repeat a value shown on another slide
   (Nvidia: $290M on 3 slides; Musk: $1.7T and $118T on slides 2 and 3). Pick a number that tests the quote itself;
   render.py prints `WARNING slide N nquote:` on a repeat.
+- **`nchart` = full-bleed price chart slide (weekly style review W49, owner: past style fixes "too minimal").** Dark slide, the
+  real daily (or weekly) closes drawn edge to edge as a glowing line with a gradient area, the story photo blurred behind it,
+  the real coin/company logo top right, tag + short title on top, ONE spoken line under the chart. Extras: `lines` (moving
+  averages, legend chips), `marks` (dot + leader + glass pill on the line: "TOP, OCT 6 2025 / $124.8K"), `bracket` (gap between
+  two lines: "<4% APART"), `head` (price tag on the right axis: "NOV 27 / $59.8K"), `neg` (red line), `log`.
+  Spec: `{kind:"nchart", tag, title, series:[closes], dates:["Sep 2025","Mar 2026","Nov 2026"], photo, logo, marks:[{i, label, v,
+  neg?|pos?, at?: above|below, lead?}], lines:[{v, label, color?, dash?}], bracket:{i, a, b, label, sub?}, head:{label, v}, text}`.
+  Example + before/after: `posts/_test-nchart/post.json`, `research/2026-W49/before_after.jpg`.
+  **Rotation (W49):** it replaces the white-card `nbars`/`nbig` when the news has a price history (a coin, a stock, ETF assets),
+  and the white-card `line` tslide as one Academy chapter (it gets the page number like ngrid). Max ONE nchart per post, next to
+  ngrid / nquote, so 3 layouts stay in rotation. Real closes only (two sources, as always); marks name real points; 2-3 marks max.
 - **No source line on the slides (owner, Oct 29).** Keep `source` in post.json for the log, and put sources in the first comment / caption.
 - **Collision check (owner, Oct 29):** render.py prints `WARNING slide N collision: ...` for overlapping boxes, cut-off text and anything off the slide edge. A post with any warning is not finished: shorten the text or change the layout, re-render, and only schedule when render.py prints no WARNING lines. Still look at the contact sheet yourself.
 Voice: confident, plain English, slightly provocative hook, no hype words ("moon", "huge"), no price predictions, no trading advice.
@@ -91,7 +102,7 @@ Covers: one strong photo of a face (crop to eyes in the top third) plus 1–2 ci
 
 ## 6. Tutorial: Hotcoin Academy (light paper style, 6–8 slides)
 **v2 (Oct 29): add `"style": "v2"` to post.json.** Same slide kinds, new fonts, and on every chapter slide the chart/visual sits **on top** (right under the title) and grows to fill the slide; 1–2 short paragraphs go under it (≤ 40 words). Cover title = the result in plain words (see STYLE_NOTES hooks), e.g. "Bitcoin turned $1,000 into <hl2>$8,648.</hl2>", never a riddle like "$1,000 since 2020. Who won?".
-Visual-first chapter (W46): one of the 3 chapters can be an `ngrid` slide (it counts toward the 4 slides and gets the page number). Topics rotate across: coin/stock deep dive (what it is, tokenomics, chart, holders), on-chain data (stablecoin supply, ETF flows, exchange reserves, fees), how-to (read a funding rate, what an unlock does, how ETFs work), history (a famous cycle, hack or launch), investment explainer (DCA vs lump sum, with real historical numbers). Tie to the week's news where possible.
+Visual-first chapter (W46): one of the 3 chapters can be an `ngrid` slide (it counts toward the 4 slides and gets the page number). W49: a chart chapter should be an `nchart` (full-bleed price chart, §4) instead of the white-card `line` tslide; keep one tslide so 2+ layouts rotate. Topics rotate across: coin/stock deep dive (what it is, tokenomics, chart, holders), on-chain data (stablecoin supply, ETF flows, exchange reserves, fees), how-to (read a funding rate, what an unlock does, how ETFs work), history (a famous cycle, hack or launch), investment explainer (DCA vs lump sum, with real historical numbers). Tie to the week's news where possible.
 Slide kinds: `tcover` (title with `<span class='hl2'>word</span>` highlight, `sub`, `hero` image, `chapters` list) → `tslide` ×4–6 (`num`, `of`, `title`, `paras`, one `visual`) → `end`.
 Visuals: `line` (series + labels + marks), `bars` (+/− values), `donut`, `table`, `timeline`, `stats`, `image`. **At least 3 slides with a data visual, all from real data.** Free sources (no key):
 - Prices/history: `https://api.coingecko.com/api/v3/coins/<id>/market_chart?vs_currency=usd&days=365&interval=daily`
