@@ -1,0 +1,73 @@
+{
+ "date": "NOV 30",
+ "dow": "MON",
+ "template": "athena",
+ "window": "Prices at Nov 30 11:42 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Back above $60K, up about 1.8% in the last 24h",
+   "last": 60337.83,
+   "ch": 1.78,
+   "vol": 790483670.89,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "HYPE",
+   "name": "Hyperliquid",
+   "kind": "crypto",
+   "handle": "@HyperliquidX",
+   "why": "Top major mover on Hotcoin, up about 7% in 24h",
+   "last": 67.101,
+   "ch": 7.37,
+   "vol": 7369754.72,
+   "logo": "hype",
+   "bg": "#072722",
+   "glow": "#96fce4"
+  },
+  {
+   "sym": "AMZNB",
+   "name": "Amazon",
+   "kind": "tradfi",
+   "handle": "@amazon",
+   "why": "Cyber Monday today, US online holiday sales in focus",
+   "last": 257.81,
+   "ch": 1.12,
+   "vol": 666381.88,
+   "logo": "amznb",
+   "bg": "#fe5300",
+   "glow": "#fe5300"
+  },
+  {
+   "sym": "SPYB",
+   "name": "S&P 500 ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "Last US trading day of November",
+   "last": 733.3,
+   "ch": 0.39,
+   "vol": 643833.89,
+   "logo": "spyb",
+   "bg": "#fcfcfc",
+   "glow": "#f8ab25"
+  },
+  {
+   "sym": "MRVLB",
+   "name": "Marvell",
+   "kind": "tradfi",
+   "handle": "@MarvellTech",
+   "why": "Q3 results Tue Dec 1 after the US close",
+   "last": 144.71,
+   "ch": 2.63,
+   "vol": 654223.76,
+   "logo": "mrvlb",
+   "bg": "#13171a",
+   "glow": "#ffb22d"
+  }
+ ]
+}

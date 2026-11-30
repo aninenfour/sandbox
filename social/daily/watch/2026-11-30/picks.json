@@ -1,0 +1,7 @@
+{"items": [
+ {"sym": "BTC", "kind": "crypto", "handle": "", "why": "Back above $60K, up about 1.8% in the last 24h"},
+ {"sym": "HYPE", "kind": "crypto", "why": "Top major mover on Hotcoin, up about 7% in 24h"},
+ {"sym": "AMZNB", "kind": "tradfi", "why": "Cyber Monday today, US online holiday sales in focus"},
+ {"sym": "SPYB", "kind": "tradfi", "why": "Last US trading day of November"},
+ {"sym": "MRVLB", "kind": "tradfi", "why": "Q3 results Tue Dec 1 after the US close"}
+]}
