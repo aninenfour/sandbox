@@ -532,5 +532,21 @@
   "changes": [],
   "owner_decision": "Same as yesterday: team people-plus-a-year story Reels out-reach every desk format on IG (3,245 / 676 / 413 vs desk carousels 22-32). Shift one desk slot to that format? Owner's call.",
   "skipped": true
+ },
+ {
+  "date": "2026-12-02",
+  "time_utc": "2026-12-01T22:58Z",
+  "looked_at": "Publer IG + FB insights Nov 24-Dec 1 (all posts by reach, IG photo/carousel posts), scheduled posts Dec 2-3; renders since the last review: Dec 1 Strategy/MSCI news 5 slides + Story, DOT MATRIX #3 contact sheet, Dec 2 Bitcoin 2017 top Academy 4 slides + Story. Meme React not judged (owner posts memes by hand from Dec 1).",
+  "metrics_summary": "IG 7 days: team story Reels lead (Poyais 679, salad oil 170 at ~1 day), then Andresen 167, turkey meme 167, Bezos WHAT IF 146, bow tie 136, Hotcoin101 S/R 135 (6 comments, 11% ER), DOT MATRIX gm 131. IN COMMON Jobs+Churchill 117 IG / 200 FB (format stopped). Desk carousels stay low: Binance 64, Nvidia 56, SpaceX 37, ETF 36, death cross 34, AI coins Academy 31, week ahead 23, PCE Academy 26; Strategy/MSCI news 29 at <24 h but 3 likes + 1 comment (13.8% ER, best of the news week; too early). FB: meme 242, salad oil 225, bull/bear 221, Andresen 217, Churchill 200, Koch 192.",
+  "findings": [
+   "Strategy/MSCI news: no clipping, Saylor's face clear on cover and slide 3, badge clear of face; slide 3 reads paid $64.3B, -$13.4B, worth $50.9B in order; nbars puts the $79.55 close in red between the 52w high and low, readable. CTA card and Story fine.",
+   "Bitcoin 2017 top Academy (W49 nchart + result cover): nchart callouts and dashed 2017-top line readable, ngrid -83/-94/-90% clear, slide 4 bar card + hourglass photo strip (the W49 'filler strip' note again, but the owner's Nov 12 'no empty space' rule asks for a photo; left to the W49 judgement on Dec 7). Story fine.",
+   "DOT MATRIX #3: subjects read clearly, text within safe zone, end card fine.",
+   "Hooks: MSCI cover 'STRATEGY IS OUT OF MSCI. SAYLOR STILL BOUGHT $71.5M BTC' is clear, only 'MSCI' is jargon for a stranger (simpler: 'Strategy got kicked out of big stock indexes. Saylor still bought $71.5M BTC'). Academy cover '$1000 AT BITCOIN'S 2017 TOP WAS $166 A YEAR LATER' is a plain result sentence; caption '$1,000' (cover drops the comma on purpose for the hook lint). Closing questions one-tap.",
+   "Copy: no em dashes in desk posts; X Research post has no CTA. FYI: the team's own Hotcoin main X ADP post (Dec 2 20:00, not a desk post) contains an em dash; not touched."
+  ],
+  "changes": [],
+  "owner_decision": "Still open from Nov 30: people-plus-a-year story Reels out-reach every desk format on IG (Poyais 679 vs desk carousels 23-64). With IN COMMON stopped, use the freed Mon/Fri 21:30 slots for those?",
+  "skipped": true
  }
 ]
