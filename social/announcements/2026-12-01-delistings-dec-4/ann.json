@@ -1,0 +1,11 @@
+{
+  "slug": "delistings-dec-4",
+  "tag": "Delisting Notice",
+  "title": "Spot Delistings on Dec 4",
+  "title2": "5 trading pairs will be removed",
+  "sub": "All times UTC+8",
+  "cards": [
+    {"head": "Spot pairs", "items": ["RAIN/USDT", "PIEVERSE/USDT", "NXPC/USDT", "TRADOOR/USDT", "RAVE/USDT"],
+     "rows": [["Deposits suspended", "Dec 3 · 16:00"], ["Trading stops", "Dec 4 · 16:00"], ["Withdrawals until", "Jan 3, 2027 · 16:00"]]}
+  ]
+}
