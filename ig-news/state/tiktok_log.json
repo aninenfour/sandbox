@@ -697,7 +697,7 @@
   "topic": "News: Strategy dropped from MSCI, still buys BTC",
   "hook": "Strategy got dropped from MSCI, and Saylor still bought $71.5M of Bitcoin",
   "status": "scheduled",
-  "doc_row": false
+  "doc_row": true
  },
  {
   "id": "2026-12-01-memereact-cyber-monday",
@@ -706,7 +706,7 @@
   "topic": "MEME REACT: Cyber Monday, ETH 26% off",
   "hook": "Cyber Monday deal: my ETH is 26% off",
   "status": "scheduled",
-  "doc_row": false
+  "doc_row": true
  },
  {
   "id": "2026-12-01-dotmatrix-coffee",
@@ -715,6 +715,6 @@
   "topic": "DOT MATRIX #3 (brand motion)",
   "hook": "Ethereum never takes a weekend",
   "status": "scheduled",
-  "doc_row": false
+  "doc_row": true
  }
 ]

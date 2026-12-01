@@ -2927,7 +2927,7 @@
   ],
   "music": "Mixkit 162 'Minimal Techno 01' by Alejandro Magaña (A. M.), from 0.0 s (Mixkit free licence; mp3 not committed, gitignored)",
   "media_commit": "aebd71d66292727c95f5fd8e9de5ab658b7f604a",
-  "doc_row": false,
+  "doc_row": true,
   "note": "07:40 run Dec 1 (PLAYBOOK 7e, last Nov 29). New subjects vs #1/#2: ETH logo (assets/logos/ETH.svg rendered to PNG, real file), coffee cup (Dani / Unsplash ZLqxSzvVr7I, rembg isnet), man with phone (Emmanuel Ikwuegbu / Unsplash 81fRHbVliQI, rembg u2net_human_seg, top 55%), candle chart seed 11. Frame 0 = lit ETH + line; contact sheets, safezones and TikTok end frame (symbol + Hotcoin, no CTA) checked. Next DOT MATRIX: Thu Dec 3 16:00."
  },
  {
@@ -2943,7 +2943,7 @@
    "tiktok video 12:30"
   ],
   "tg_pending": true,
-  "doc_row": false,
+  "doc_row": true,
   "sources": [
    "Coinbase ETH-USD/BTC-USD daily closes Oct 31 + Nov 30 2026 (2,252.66 -> 1,664.07; 77,423.98 -> 59,588.51)",
    "Bitstamp ethusd/btcusd daily closes (2,251.89 -> ~1,665.31; 77,429.98 -> ~59,682.60)",
@@ -2987,6 +2987,6 @@
   ],
   "media_commit": "0f9af7d9843e393a47452f5c295552146fc1dfdd",
   "note": "07:40 run Tue Dec 1. Score 12/12 (hook 3, relevance 3, fresh 3: removal effective after Mon close, visual 3: Saylor face). Not covered by any Hotcoin channel in 48h (Publer search 'MSCI'/'Strategy' Nov 29-Dec 1); last desk MSCI post Oct 17 (proposal stage). Other candidates: BTC worst month since Jun 2022 (-25%, 9, but a price recap: goes to the 12:30 MEME REACT instead), Anthropic cryptography result (8, facts still forming), Trump Media $883.5M debt paid with BTC-backed loan (8), Binance SAFU out of BTC (7, competitor). MSTR Nov 30 close $79.55 from Yahoo only (Cointelegraph premarket $79.65, Decrypt ~2% below $81.62) - close to the cross-check. render.py: no WARNING. Badge shrunk to 150 px to keep it off the face. Photos: Gage Skidmore / Commons (CC BY-SA 3.0 cover; CC BY-SA 2.0 Bitcoin 2025), Erling Loken Andersen / Unsplash (u-Vs48LiFss).",
-  "doc_row": false
+  "doc_row": true
  }
 ]
