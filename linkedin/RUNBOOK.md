@@ -42,6 +42,11 @@ Publer: workspace "hotcoin", LinkedIn account "Hotcoin (LinkedIn)". All times Be
   carousel (never reuse last week's cover).
 - Plan the week in LOG.md "Next up".
 
+## Caption gotcha (Dec 1)
+The Data Desk carousel failed twice in Publer with no error text and went live once the caption used a plain "-"
+instead of the unicode minus "−" and dropped the "⏸️" emoji. Use plain ASCII minus signs in LinkedIn captions and test
+new emoji sparingly. Graphics can keep the proper minus sign.
+
 ## Quality bar (every post)
 No em dashes. Hook in the first two lines. One hero per cover. Faces and real photos welcome. True numbers with a date.
 Risk line on futures, Earn and price posts. Reply to comments within the day.
