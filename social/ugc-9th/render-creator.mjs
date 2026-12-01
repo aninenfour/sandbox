@@ -37,7 +37,7 @@ if (V === 'L') {
   .label{position:absolute;left:72px;top:168px;background:#fff;padding:12px 20px;font-weight:900;font-size:34px;letter-spacing:.5px}
   h1{position:absolute;left:66px;top:236px;font-weight:900;font-size:168px;line-height:.9;letter-spacing:-6px}
   body.zh h1{letter-spacing:0;font-size:156px;line-height:1.02}
-  .who{position:absolute;left:478px;top:478px;width:784px;height:1008px;background:url(${WOMAN}) center/contain no-repeat}
+  .who{position:absolute;left:500px;top:600px;width:600px;height:771px;background:url(${MAN}) center/contain no-repeat}
   .rw{position:absolute;left:72px;top:830px;width:420px}
   .rw .w{font-weight:900;font-size:62px;line-height:1}
   .rw .a{font-weight:900;font-size:230px;line-height:.82;letter-spacing:-10px;margin-top:8px}
@@ -64,8 +64,8 @@ if (V === 'L') {
   .rwd i{font-style:normal;color:${LIME}}
   .cards{position:absolute;left:66px;top:760px;display:flex;gap:24px}
   .card{width:300px;height:533px;border-radius:34px;overflow:hidden;position:relative;border:8px solid #fff}
-  .c1{background:#ECEFF1 url(${WOMAN}) 50% 100%/170% auto no-repeat;transform:translateY(14px)}
-  .c3{background:#ECEFF1 url(${MAN}) 50% 100%/170% auto no-repeat;transform:translateY(-10px)}
+  .c1{background:#ECEFF1 url(${WOMAN}) 8% 0%/165% auto no-repeat;transform:translateY(14px)}
+  .c3{background:#ECEFF1 url(${MAN}) 50% 0%/150% auto no-repeat;transform:translateY(-10px)}
   .c2{background:${LIME};display:flex;flex-direction:column;align-items:center;justify-content:center;color:${INK}}
   .c2 b{font-weight:900;font-size:340px;line-height:.8;letter-spacing:-10px}
   .c2 span{margin-top:26px;width:92px;height:92px;border-radius:50%;background:${INK};display:flex;align-items:center;justify-content:center}
