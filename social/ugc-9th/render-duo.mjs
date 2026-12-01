@@ -1,5 +1,6 @@
 // Hotcoin 9th Anniversary UGC poster with the owner's own creator photo (duo in green hoodies with a 9 balloon, Dec 1, 2026).
-// Photo supplied by the owner (assets/user/duo-balloon.jpg); third-party laptop logo painted out; cut out with rembg BiRefNet.
+// Photo supplied by the owner (assets/user/duo-balloon.jpg); laptop logo painted out; cut out with rembg (isnet), table restored
+// from the photo (assets/user/duo-table-cut.png) with the ring-light and box bases cleaned off the tabletop.
 // Layered lime background (gradient, glow, light bands, halftone, ink panel, floating dots), big bold text, no small print.
 // Reward: 30 USDT in futures trial vouchers, first 50 valid videos.
 // Run: PW_PATH=$(npm root -g)/playwright node social/ugc-9th/render-duo.mjs [en|zh]
@@ -33,16 +34,16 @@ body{width:1080px;height:1350px;font-family:'Inter Tight','Noto Sans SC',sans-se
 .panel2{position:absolute;inset:0;background:${DOT};clip-path:polygon(100% 53.6%,100% 56%,62% 100%,59.8% 100%)}
 .dot{position:absolute;border-radius:50%}
 .glow{position:absolute;left:190px;top:700px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,0) 65%)}
-.who{position:absolute;left:-14px;top:376px;width:1108px;height:1108px;background:url(${A('assets/user/duo-balloon-cut.png')}) center/contain no-repeat;filter:drop-shadow(0 24px 40px rgba(0,0,0,.25))}
+.who{position:absolute;left:-14px;top:262px;width:1108px;height:1108px;background:url(${A('assets/user/duo-table-cut.png')}) center/contain no-repeat;filter:drop-shadow(0 24px 40px rgba(0,0,0,.25))}
 .logo{position:absolute;left:72px;top:68px;height:44px}
-.col{position:absolute;left:470px;top:150px;width:560px}
+.col{position:absolute;left:470px;top:112px;width:560px}
 .label{display:inline-block;background:#fff;padding:11px 18px;font-weight:900;font-size:30px;letter-spacing:.5px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-h1{margin-top:18px;font-weight:900;font-size:122px;line-height:.9;letter-spacing:-4.5px}
+h1{margin-top:16px;font-weight:900;font-size:114px;line-height:.9;letter-spacing:-4px}
 body.zh h1{letter-spacing:0;font-size:116px;line-height:1.02}
-.win{margin-top:30px;font-weight:900;font-size:96px;line-height:.9;letter-spacing:-3px}
+.win{margin-top:24px;font-weight:900;font-size:88px;line-height:.9;letter-spacing:-3px}
 .win small{font-size:44px;letter-spacing:-1px;margin-left:4px}
 .rw{margin-top:10px;font-weight:900;font-size:31px;letter-spacing:-.5px}
-.first{display:inline-block;margin-top:20px;background:${INK};color:${LIME};font-weight:900;font-size:28px;padding:12px 22px;border-radius:99px}
+.first{display:inline-block;margin-top:16px;background:${INK};color:${LIME};font-weight:900;font-size:28px;padding:12px 22px;border-radius:99px}
 </style></head><body class="${LANG}">
 <div class="bands"></div><div class="tone"></div>
 <div class="panel2"></div><div class="panel"></div>
