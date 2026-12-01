@@ -11,6 +11,14 @@ Newest rules win over older ones and over PLAYBOOK.md wording where they conflic
 - Don't touch posts that are already scheduled or published.
 - Done Oct 29: news v2 (news2.py) + Academy v2. See PLAYBOOK §4/§6. Before/after: research/2026-W44/style-revision-before-after.jpg.
 
+## OWNER FEEDBACK, Dec 1 (mandatory)
+- **IN COMMON is stopped.** No more parallel-story "What do X and Y have in common?" Reels.
+- **TIERLIST_V2 (the old tier list "sucks", full redo):**
+  - Title must be complete and self-explanatory, e.g. "10 assets ranked by return since ChatGPT launched (Nov 2022 to Nov 2026)", not a cryptic pill like "4 years since ChatGPT".
+  - Minimal, clean look: white / very light background, the real Hotcoin logo as a faint watermark (low opacity), dark text, tier colours kept but flat and clean.
+  - Faster, smoother motion: each asset appears big in the CENTRE (real logo + name + its number), holds briefly, then glides smoothly into its tier row; then the next one. Eased motion, no hard cuts, no slideshow cross-fades.
+  - Reference for rhythm: the owner's screenshot of the Nov 28 X post (old look) is the "don't".
+
 ## OWNER FEEDBACK, Nov 12 (mandatory)
 - **No empty space on Academy slides.** We are a visual account: every chapter slide that has room left gets a related photo
   (`"photo"`, `"photo_cap"` on a tslide). The renderer only shows it when there is >= 200 px free.
