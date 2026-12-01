@@ -2987,6 +2987,14 @@
   ],
   "media_commit": "0f9af7d9843e393a47452f5c295552146fc1dfdd",
   "note": "07:40 run Tue Dec 1. Score 12/12 (hook 3, relevance 3, fresh 3: removal effective after Mon close, visual 3: Saylor face). Not covered by any Hotcoin channel in 48h (Publer search 'MSCI'/'Strategy' Nov 29-Dec 1); last desk MSCI post Oct 17 (proposal stage). Other candidates: BTC worst month since Jun 2022 (-25%, 9, but a price recap: goes to the 12:30 MEME REACT instead), Anthropic cryptography result (8, facts still forming), Trump Media $883.5M debt paid with BTC-backed loan (8), Binance SAFU out of BTC (7, competitor). MSTR Nov 30 close $79.55 from Yahoo only (Cointelegraph premarket $79.65, Decrypt ~2% below $81.62) - close to the cross-check. render.py: no WARNING. Badge shrunk to 150 px to keep it off the face. Photos: Gage Skidmore / Commons (CC BY-SA 3.0 cover; CC BY-SA 2.0 Bitcoin 2025), Erling Loken Andersen / Unsplash (u-Vs48LiFss).",
-  "doc_row": true
+  "doc_row": true,
+  "fact_check": {
+   "item": "MSTR Nov 30 2026 close $79.55",
+   "checked": "2026-12-01 15:40 run (UTC+8)",
+   "second_source": "Nasdaq.com historical quotes API (api.nasdaq.com/api/quote/MSTR/historical): 11/30/2026 Close/Last $79.55 (open $77.875, high $82.18, low $77.26, vol 51,313,500)",
+   "first_source": "Yahoo Finance chart API $79.55",
+   "result": "match (difference $0.00)",
+   "note": "Nasdaq also confirms Nov 25 low $70.37 and Nov 27 close $81.62. Published post not edited."
+  }
  }
 ]
