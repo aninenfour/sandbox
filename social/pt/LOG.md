@@ -99,9 +99,11 @@
 | 30/11 | 21:37 | Event LAUNCH (KV) | Desafio Spot #25 com Ronaldinho: 300.000 USDT, até 14/12 12:59 (link in reply) | scheduled |
 | 01/12 | 08:47 | GM | Recife: linha sobe a torre da igreja até o relógio | scheduled |
 | 01/12 | 10:23 | Banger poll | 1º de dezembro, faltam 30 dias: como tá a meta cripto? | scheduled |
+| 01/12 | 13:29 | Placar (led bg) | $RIVER +48,6% x $BTC +3,2% (24h até 12:07), 2º dia seguido, voz humana | scheduled |
 | 01/12 | 14:53 | Meme (real template) | Two Buttons: comprar o dip x esperar cair mais | scheduled |
 | 01/12 | 16:41 | Learn do dia | Cripto x ações (official Hotcoin graphic), pt_PT link in reply. EN: Research 16:57, FB 17:08 | scheduled |
 | 01/12 | 19:37 | Banger text | US$ 100 em BTC no lançamento do ChatGPT viraram ~US$ 357 (17.164 x 61.267) | scheduled |
+| 01/12 | 21:43 | Event LAUNCH (KV) | P2P de dezembro com Ronaldinho: até 100 por compras + até 200 por convites, Futures Trial Funds, até 12/12 20:59 | scheduled |
 
 ## Queued ideas (not scheduled yet)
 - Thu 19/11: Earn prazo fixo exclusivo launch (key visual from official banner, cut done), Wall Street Earnings last day (ends 12:59), Futures loss protection last call evening (ends 20/11 07:00).
@@ -170,3 +172,4 @@
 - 30/11 checks 2+3: worker restarts delayed both. NEW Spot All-Round #25 (01/12 00:00 to 14/12 23:59 UTC+8 = 30/11 13:00 to 14/12 12:59 Brasília), key visual kv_1130.mjs, posted 21:37. Placar NOT posted today: RAIN (12:09) and RIVER (16:14) renders were ready but scheduling slipped past the slot; data was stale by 20:49 (BTC back to -0.2%), so skipped. Ours today: GM, Early Bird, Learn TRON (+EN to Research/FB), ChatGPT poll, Spot #25 = 5.
 - 01/12 07:44 check 1: no new announcements, no new Learn articles. First day of the banger lane (2 text posts) + our meme (last ours 27/11). Placar at check 2 => 6 ours. Note: worker restarts cancel parallel Publer calls; submit posts one at a time.
 - 01/12 owner shared poseljacob 'train a model to tweet better' (Inkling-2-Mini LoRA). Model itself not usable here (English-only, 26B MoE run on Tinker, no pt-BR). Took the measured human-vs-AI style findings into runbook 'Voz humana' rules. Rewrote today's 16:41 Learn and 19:37 banger captions in that style.
+- 01/12 12:07 check 2: NEW December P2P Rewards (01/12 17:00 to 12/12 20:59 Brasília, all rewards Futures Trial Funds) -> launch KV 21:43 (kv_1201.mjs). Placar RIVER (CoinGecko river +49.5%) 13:29. Ours today: 7.
