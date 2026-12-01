@@ -41,7 +41,7 @@ body{width:1200px;height:630px;overflow:hidden;position:relative;background:${bg
 </style>`;
 const zh = (l) => l === 'cn';
 
-const BG = (n, pos = 'center', size = 'cover') => `<div style="position:absolute;inset:0;background:url(/social/og/ai/${n}.jpg) ${pos}/${size} no-repeat"></div>`;
+const BG = (n, pos = 'center', size = 'cover') => `<div style="position:absolute;inset:0;background:url(/social/og/ai/${process.env.OG_SMOOTH ? "smooth/" : ""}${n}.jpg) ${pos}/${size} no-repeat"></div>`;
 const S = {
   // 1. Hand: a hand offering a sphere of lime light; quiet serif line
   hand: (t, l) => `${HEAD('#07090A')}<style>
