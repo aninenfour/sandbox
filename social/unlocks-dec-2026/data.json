@@ -1,0 +1,635 @@
+{
+ "days": {
+  "1": {
+   "total": 15180000.0,
+   "top": [
+    [
+     "SUI",
+     8490000.0
+    ],
+    [
+     "EIGEN",
+     3740000.0
+    ],
+    [
+     "GPS",
+     1410000.0
+    ]
+   ],
+   "more": 8
+  },
+  "2": {
+   "total": 155480000.0,
+   "top": [
+    [
+     "BTW",
+     151430000.0
+    ],
+    [
+     "ENA",
+     4030000.0
+    ],
+    [
+     "NAVX",
+     21880.0
+    ]
+   ],
+   "more": 0
+  },
+  "3": {
+   "total": 5630000.0,
+   "top": [
+    [
+     "ICNT",
+     5530000.0
+    ],
+    [
+     "ACE",
+     64790.0
+    ],
+    [
+     "GFAL",
+     15740.0
+    ]
+   ],
+   "more": 3
+  },
+  "4": {
+   "total": 829130.0,
+   "top": [
+    [
+     "MMT",
+     680090.0
+    ],
+    [
+     "BB",
+     148300.0
+    ],
+    [
+     "NYAN",
+     737.01
+    ]
+   ],
+   "more": 0
+  },
+  "5": {
+   "total": 9700000.0,
+   "top": [
+    [
+     "ENA",
+     9300000.0
+    ],
+    [
+     "OPN",
+     337260.0
+    ],
+    [
+     "MLK",
+     55230.0
+    ]
+   ],
+   "more": 2
+  },
+  "6": {
+   "total": 687960000.0,
+   "top": [
+    [
+     "HYPE",
+     650630000.0
+    ],
+    [
+     "GRAM",
+     35790000.0
+    ],
+    [
+     "KAIO",
+     1530000.0
+    ]
+   ],
+   "more": 3
+  },
+  "7": {
+   "total": 530260.0,
+   "top": [
+    [
+     "KGEN",
+     383650.0
+    ],
+    [
+     "IN",
+     123980.0
+    ],
+    [
+     "WMTX",
+     12940.0
+    ]
+   ],
+   "more": 1
+  },
+  "8": {
+   "total": 1180000.0,
+   "top": [
+    [
+     "SXT",
+     671360.0
+    ],
+    [
+     "PUFFER",
+     343790.0
+    ],
+    [
+     "ACE",
+     149570.0
+    ]
+   ],
+   "more": 1
+  },
+  "9": {
+   "total": 10400000.0,
+   "top": [
+    [
+     "WET",
+     9210000.0
+    ],
+    [
+     "MOVE",
+     765290.0
+    ],
+    [
+     "IOTA",
+     386460.0
+    ]
+   ],
+   "more": 2
+  },
+  "10": {
+   "total": 2400000.0,
+   "top": [
+    [
+     "BABY",
+     1260000.0
+    ],
+    [
+     "LINEA",
+     772750.0
+    ],
+    [
+     "ME",
+     344400.0
+    ]
+   ],
+   "more": 4
+  },
+  "11": {
+   "total": 3810000.0,
+   "top": [
+    [
+     "APT",
+     1710000.0
+    ],
+    [
+     "IO",
+     1260000.0
+    ],
+    [
+     "W",
+     445660.0
+    ]
+   ],
+   "more": 4
+  },
+  "12": {
+   "total": 77290000.0,
+   "top": [
+    [
+     "M",
+     43480000.0
+    ],
+    [
+     "UB",
+     32380000.0
+    ],
+    [
+     "ESP",
+     1420000.0
+    ]
+   ],
+   "more": 2
+  },
+  "13": {
+   "total": 1050000.0,
+   "top": [
+    [
+     "CHEEL",
+     907950.0
+    ],
+    [
+     "GAL",
+     144970.0
+    ],
+    [
+     "FORT",
+     939.39
+    ]
+   ],
+   "more": 1
+  },
+  "14": {
+   "total": 148620000.0,
+   "top": [
+    [
+     "PIEVERSE",
+     139330000.0
+    ],
+    [
+     "YZY",
+     8570000.0
+    ],
+    [
+     "KII",
+     622280.0
+    ]
+   ],
+   "more": 1
+  },
+  "15": {
+   "total": 15620000.0,
+   "top": [
+    [
+     "CONX",
+     7990000.0
+    ],
+    [
+     "STRK",
+     3710000.0
+    ],
+    [
+     "SEI",
+     2070000.0
+    ]
+   ],
+   "more": 6
+  },
+  "16": {
+   "total": 56030000.0,
+   "top": [
+    [
+     "CRO",
+     45850000.0
+    ],
+    [
+     "ARB",
+     10150000.0
+    ],
+    [
+     "NAVX",
+     21880.0
+    ]
+   ],
+   "more": 1
+  },
+  "17": {
+   "total": 4930000.0,
+   "top": [
+    [
+     "O",
+     1580000.0
+    ],
+    [
+     "ERA",
+     1490000.0
+    ],
+    [
+     "ZK",
+     1000000.0
+    ]
+   ],
+   "more": 5
+  },
+  "18": {
+   "total": 813120.0,
+   "top": [
+    [
+     "BMT",
+     317850.0
+    ],
+    [
+     "KAT",
+     241700.0
+    ],
+    [
+     "AURORA",
+     129620.0
+    ]
+   ],
+   "more": 5
+  },
+  "19": {
+   "total": 384540.0,
+   "top": [
+    [
+     "PIXEL",
+     263890.0
+    ],
+    [
+     "ZKJ",
+     89650.0
+    ],
+    [
+     "MMX",
+     31000.0
+    ]
+   ],
+   "more": 1
+  },
+  "20": {
+   "total": 33860000.0,
+   "top": [
+    [
+     "ZRO",
+     26310000.0
+    ],
+    [
+     "LISTA",
+     3230000.0
+    ],
+    [
+     "KAITO",
+     2530000.0
+    ]
+   ],
+   "more": 5
+  },
+  "21": {
+   "total": 95110.0,
+   "top": [
+    [
+     "DMC",
+     95110.0
+    ]
+   ],
+   "more": 0
+  },
+  "22": {
+   "total": 4090000.0,
+   "top": [
+    [
+     "MBG",
+     2440000.0
+    ],
+    [
+     "ID",
+     1330000.0
+    ],
+    [
+     "LMTS",
+     317420.0
+    ]
+   ],
+   "more": 2
+  },
+  "23": {
+   "total": 5450000.0,
+   "top": [
+    [
+     "SOON",
+     3330000.0
+    ],
+    [
+     "MET",
+     1130000.0
+    ],
+    [
+     "IOTA",
+     386460.0
+    ]
+   ],
+   "more": 7
+  },
+  "24": {
+   "total": 18760000.0,
+   "top": [
+    [
+     "MON",
+     9040000.0
+    ],
+    [
+     "SOSO",
+     7980000.0
+    ],
+    [
+     "NIL",
+     798320.0
+    ]
+   ],
+   "more": 6
+  },
+  "25": {
+   "total": 21590000.0,
+   "top": [
+    [
+     "XPL",
+     10460000.0
+    ],
+    [
+     "COAI",
+     3350000.0
+    ],
+    [
+     "H",
+     2250000.0
+    ]
+   ],
+   "more": 9
+  },
+  "26": {
+   "total": 1350000.0,
+   "top": [
+    [
+     "SAHARA",
+     684430.0
+    ],
+    [
+     "MIRA",
+     419800.0
+    ],
+    [
+     "FOGO",
+     244420.0
+    ]
+   ],
+   "more": 2
+  },
+  "27": {
+   "total": 3240000.0,
+   "top": [
+    [
+     "KNTQ",
+     3170000.0
+    ],
+    [
+     "YGG",
+     71230.0
+    ],
+    [
+     "FORT",
+     939.39
+    ]
+   ],
+   "more": 0
+  },
+  "28": {
+   "total": 1770000.0,
+   "top": [
+    [
+     "STX",
+     1090000.0
+    ],
+    [
+     "SIGN",
+     431310.0
+    ],
+    [
+     "TREE",
+     179630.0
+    ]
+   ],
+   "more": 4
+  },
+  "29": {
+   "total": 28920000.0,
+   "top": [
+    [
+     "FF",
+     19040000.0
+    ],
+    [
+     "CARDS",
+     9470000.0
+    ],
+    [
+     "TREE",
+     282200.0
+    ]
+   ],
+   "more": 4
+  },
+  "30": {
+   "total": 6160000.0,
+   "top": [
+    [
+     "KMNO",
+     5230000.0
+    ],
+    [
+     "ZORA",
+     688320.0
+    ],
+    [
+     "REZ",
+     200090.0
+    ]
+   ],
+   "more": 3
+  },
+  "31": {
+   "total": 214490000.0,
+   "top": [
+    [
+     "HBAR",
+     198500000.0
+    ],
+    [
+     "KCS",
+     15050000.0
+    ],
+    [
+     "FLOCK",
+     445830.0
+    ]
+   ],
+   "more": 6
+  }
+ },
+ "logos": {
+  "ACE": "ACE.png",
+  "APT": "APT.png",
+  "ARB": "ARB.jpg",
+  "AURORA": "AURORA.jpeg",
+  "BABY": "BABY.png",
+  "BMT": "BMT.png",
+  "BTW": "BTW.png",
+  "CARDS": "CARDS.jpeg",
+  "CHEEL": "CHEEL.png",
+  "COAI": "COAI.png",
+  "CONX": "CONX.png",
+  "CRO": "CRO.png",
+  "EIGEN": "EIGEN.jpg",
+  "ENA": "ENA.png",
+  "ERA": "ERA.png",
+  "ESP": "ESP.jpg",
+  "FF": "FF.png",
+  "FLOCK": "FLOCK.png",
+  "FOGO": "FOGO.png",
+  "FORT": "FORT.png",
+  "GFAL": "GFAL.png",
+  "GPS": "GPS.png",
+  "GRAM": "GRAM.png",
+  "H": "H.png",
+  "HBAR": "HBAR.png",
+  "HYPE": "HYPE.jpg",
+  "ICNT": "ICNT.png",
+  "ID": "ID.png",
+  "IN": "IN.jpg",
+  "IO": "IO.png",
+  "IOTA": "IOTA.png",
+  "KAIO": "KAIO.png",
+  "KAITO": "KAITO.jpg",
+  "KAT": "KAT.png",
+  "KCS": "KCS.png",
+  "KGEN": "KGEN.png",
+  "KII": "KII.jpg",
+  "KMNO": "KMNO.png",
+  "KNTQ": "KNTQ.png",
+  "LINEA": "LINEA.jpeg",
+  "LISTA": "LISTA.png",
+  "LMTS": "LMTS.png",
+  "M": "M.png",
+  "MBG": "MBG.png",
+  "ME": "ME.png",
+  "MET": "MET.png",
+  "MIRA": "MIRA.png",
+  "MLK": "MLK.png",
+  "MMT": "MMT.png",
+  "MON": "MON.png",
+  "MOVE": "MOVE.png",
+  "NAVX": "NAVX.png",
+  "NIL": "NIL.jpg",
+  "NYAN": "NYAN.jpeg",
+  "OPN": "OPN.jpg",
+  "PIEVERSE": "PIEVERSE.png",
+  "PIXEL": "PIXEL.png",
+  "PUFFER": "PUFFER.png",
+  "REZ": "REZ.png",
+  "SAHARA": "SAHARA.png",
+  "SEI": "SEI.png",
+  "SIGN": "SIGN.jpg",
+  "SOON": "SOON.png",
+  "SOSO": "SOSO.jpg",
+  "STRK": "STRK.png",
+  "STX": "STX.png",
+  "SUI": "SUI.png",
+  "SXT": "SXT.jpg",
+  "UB": "UB.png",
+  "W": "W.png",
+  "WET": "WET.jpg",
+  "WMTX": "WMTX.png",
+  "XPL": "XPL.png",
+  "YGG": "YGG.png",
+  "YZY": "YZY.png",
+  "ZK": "ZK.png",
+  "ZKJ": "ZKJ.png",
+  "ZORA": "ZORA.jpg",
+  "ZRO": "ZRO.jpeg"
+ }
+}
