@@ -1,5 +1,7 @@
 # Hotcoin 9th Anniversary UGC: post copy (#Hotcoin9)
-Link: rules doc (form link inside) https://docs.google.com/document/d/1FNI4BDFH6z2jfWFMCe5FxkrFE8x2sdgWIFhgg7knSkU/edit
+Form: https://forms.gle/1CD67bYwSYnoaMzu7
+Rules doc: https://docs.google.com/document/d/1FNI4BDFH6z2jfWFMCe5FxkrFE8x2sdgWIFhgg7knSkU/edit
+[link] below = the form link.
 
 ## X (EN)
 Hotcoin turns 9. Celebrate with us 🎉
@@ -61,3 +63,27 @@ Hotcoin 九周年，和我们一起庆祝 🎉
 ## X 首条回复（中文）
 我们也在招募视频创作者加入 Hotcoin 团队。还不是用户？在 hotcoinv5.com 注册后也欢迎投稿。
 活动时间：2026年12月3日至14日（UTC+8）。合约交易风险较高，不构成投资建议。
+
+## Telegram (Tiếng Việt), poster: hotcoin-9th-ugc-guy-zoom-B-vi.jpg
+Hotcoin tròn 9 tuổi. Cùng chúng tôi ăn mừng 🎉
+
+Quay một video dọc ngắn và chia sẻ:
+→ lời chúc mừng sinh nhật Hotcoin 9 tuổi
+→ câu chuyện của bạn với Hotcoin
+→ Hotcoin có ý nghĩa gì với bạn
+Trong video cần có số 9: viết ra, vẽ hoặc giơ lên. Không bắt buộc lộ mặt.
+
+🎁 30 USDT voucher trải nghiệm Futures cho mỗi video hợp lệ trong 50 video đầu tiên
+➕ Thêm 20 USDT voucher trải nghiệm Futures cho video sáng tạo và rõ ràng nhất
+
+Cách tham gia:
+1. Quay video dọc 9:16, dài 15 đến 60 giây
+2. Tải video lên Google Drive, Dropbox, iCloud hoặc OneDrive và bật quyền "Bất kỳ ai có liên kết đều xem được"
+3. Gửi UID Hotcoin và link video qua form: https://forms.gle/1CD67bYwSYnoaMzu7
+
+Thời gian: 3 đến 14/12/2026 (UTC+8)
+
+Chúng tôi cũng đang tìm nhà sáng tạo video gia nhập đội ngũ Hotcoin. Chưa có tài khoản? Đăng ký tại hotcoin.com và gửi video nhé.
+
+Giao dịch Futures có rủi ro cao.
+#Hotcoin9
