@@ -369,3 +369,6 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
   currency printing, hands with banknotes, $1 bill used as the paper plane texture.
 - Sound effects (paper flips, book placements, cloth swishes, coins, soft impacts, wood taps): Kenney "RPG Audio" and
   "Impact Sounds" by Kenney Vleugels (kenney.nl), CC0 1.0. Music in the video is original (score.py).
+
+## 9th anniversary UGC poster (social/ugc-9th)
+- assets/bg-hand-9.jpg: AI generated with fal (fal-ai/flux/schnell), Dec 1, 2026. Lime foil 9 balloon filmed on a phone by an anonymous hand; no real person identifiable, no logos.
