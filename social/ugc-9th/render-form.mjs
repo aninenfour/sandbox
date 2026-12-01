@@ -32,7 +32,7 @@ const Q = [
   ['Hotcoin UID', 'Find it in your Hotcoin profile. New to Hotcoin? Sign up at hotcoin.com first.', 'text', true],
   ['Name or nickname', '', 'text', true],
   ['X or Telegram handle', 'For example @yourname. We use it to contact winners.', 'text', true],
-  ['Link to your public post', 'Your X, TikTok or Instagram post with #ShowUsYour9 and the Hotcoin tag.', 'text', true],
+  ['Link to your public post', 'Your X, TikTok or Instagram post with #Hotcoin9 and the Hotcoin tag.', 'text', true],
   ['Upload your video', 'Vertical 9:16, 15 to 60 seconds, MP4 or MOV. 1 file, max 1 GB.', 'upload', true],
   ['What is your video about?', '', ['My 9th anniversary wish', 'My Hotcoin story', 'What Hotcoin means to me', 'Other:'], true],
   ['Video language', 'For example English, Portuguese, Vietnamese.', 'text', false],

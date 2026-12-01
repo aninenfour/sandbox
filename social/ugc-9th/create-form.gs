@@ -29,7 +29,7 @@ function createHotcoin9Form() {
   form.addTextItem().setTitle('Name or nickname').setRequired(true);
   form.addTextItem().setTitle('X or Telegram handle').setRequired(true).setHelpText('For example @yourname. We use it to contact winners.');
   form.addTextItem().setTitle('Link to your public post').setRequired(true)
-    .setHelpText('Your X, TikTok or Instagram post with #ShowUsYour9 and the Hotcoin tag.')
+    .setHelpText('Your X, TikTok or Instagram post with #Hotcoin9 and the Hotcoin tag.')
     .setValidation(FormApp.createTextValidation().requireTextIsUrl().setHelpText('Paste the full link').build());
   // >>> Add the "Upload your video" file upload question here (see step 1 above).
   form.addMultipleChoiceItem().setTitle('What is your video about?').setRequired(true)
