@@ -4,7 +4,7 @@
 // Layouts are our own; the grain pattern is inspired by a reference, not copied. Title + headline only, no italics.
 // Logo: official PNGs only (white wordmark on dark, black on lime/white). Fonts: Inter Tight + JetBrains Mono (Google, display=block).
 // Sources for numbers: Birdeye bot estimate via BeInCrypto (Nov 2026); campaign terms from Hotcoin's published campaign posts;
-// PoR snapshot Oct 29, 2026 10:00 UTC+8 (hotcoin.com reserve page); BTC Nov 1 to Nov 25: CoinGecko ($77,499 to $59,138).
+// PoR snapshot Oct 29, 2026 10:00 UTC+8 (hotcoin.com reserve page); BTC November 2026 (final, Dec 1): BTC/USDT monthly open 77,582.02, close 59,612.76 (Nov 30 23:59 UTC), -23.16%, public exchange klines.
 // Photos: Unsplash, credited in hotcoin-tradfi/FOOTAGE_CREDITS.md. TOKEN2049 fact: held at Marina Bay Sands, Oct 7 to 8, 2026 (TOKEN2049 press release, Aug 2026).
 // Run: node linkedin/covers/render.mjs [id,id]   -> linkedin/covers/out/<id>.png (2160x2700)
 import fs from 'fs'; import path from 'path'; import {createRequire} from 'module';
@@ -41,8 +41,8 @@ const COVERS = [
    obj: {n: 'scale', x: 330, y: 560, w: 760}, candles: [[90, 760, 110, .85], [170, 850, 70, .7]], swipe: true},
   {id: 'mon-tradfi', theme: 'dark', v: 1, title: 'TradFi 0 Fee Carnival · ends Dec 4', head: '<b class="ch">100%</b><br>of fees back',
    obj: {n: 'terminal', x: 470, y: 600, w: 640, rot: 10}, candles: [[110, 880, 110, .85], [190, 960, 70, .7]], swipe: false},
-  {id: 'tue-datadesk', theme: 'white', v: 0, title: 'Bitcoin in November', head: '<b class="red">−23.7%</b>',
-   sub: '$77,499 to $59,138 · Nov 1 to 25 preview', obj: null,
+  {id: 'tue-datadesk', theme: 'white', v: 0, title: 'Bitcoin in November', head: '<b class="red">−23.2%</b>',
+   sub: '$77,582 to $59,613 · worst month since June 2022', obj: null,
    candles: [[560, 640, 160, 1.5, '#E5484D'], [660, 760, 140, 1.5, '#E5484D'], [760, 700, 110, 1.5, '#17A86B'], [860, 860, 170, 1.5, '#E5484D'], [960, 980, 120, 1.5, '#E5484D']], swipe: true},
   {id: 'tue-reserves', theme: 'dark', v: 0, title: 'For every 1 BTC users hold, we hold', head: '<b class="ch">1.05</b> BTC',
    obj: {n: 'vault', x: 300, y: 640, w: 760, disc: '105%'}, candles: [[100, 820, 110, .85], [180, 900, 70, .7]], swipe: false},

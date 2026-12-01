@@ -9,6 +9,12 @@
 //  - funding (Nov 30): illustrative worked example, no live rates. Math: 10,000 x 0.01% = 1 USDT per settlement, x3 a day
 //    = 3, x30 = 90 USDT; at 0.10%: 10 per settlement, 30 a day, 900 in 30 days = 9% of the position. Intervals and
 //    rates vary by contract (see the contract page countdown); positive funding: longs pay shorts, negative: shorts pay longs.
+//  - datadesk (Dec 1): BTC/ETH/SOL/XRP/DOGE monthly open/close Nov 2026, USDT pairs, public exchange klines (UTC months):
+//    BTC 77,582.02 -> 59,612.76 (-23.16%), intraday low 55,130; ETH 2,255.65 -> 1,665.49 (-26.16%); SOL 95.54 -> 72.57 (-24.04%);
+//    XRP 1.2519 -> 0.943 (-24.67%); DOGE 0.07562 -> 0.05933 (-21.54%). BTC Oct -7.22%. Monthly drops of 23%+ since Aug 2017:
+//    2018-01 -25.01, 2018-03 -32.94, 2018-11 -36.55, 2020-03 -24.79, 2021-05 -35.43, 2022-06 -37.29. Stablecoins (DefiLlama
+//    stablecoincharts/all, peggedUSD): Sep 1 298.85B, Oct 1 303.15B, Nov 1 295.92B, Nov 30 280.42B. BTC dominance 57.6%
+//    (CoinGecko /global, Dec 1 00:45 UTC).
 //  - hiring: moledao.io/companies/hotcoin/jobs/ (21 listings, 16 distinct roles), pulled Nov 26, 2026.
 // Run: node linkedin/carousels/slides.mjs <deck>   -> linkedin/carousels/out/<deck>/NN.png + <deck>.pdf
 import fs from 'fs'; import path from 'path'; import {createRequire} from 'module'; import {execFileSync} from 'child_process';
@@ -98,7 +104,35 @@ body{width:1080px;height:1350px;background:#FFFFFF;color:#0B0E11;font-family:'In
 const JOBS = JSON.parse(fs.readFileSync(`${DIR}/hotcoin-jobs.json`, 'utf8'));
 const jobRows = (ids) => ids.map(id => { const j = JOBS.find(x => x.key === id); return `<div class="job"><div><div class="r">${j.en}</div><div class="zh">${j.zh}</div></div><div><div class="p">${j.pay || 'Pay on request'}</div><div class="w">${j.where}</div></div></div>`; }).join('');
 
+const BTC_NOV = [77582, 78354, 76816, 77454, 80504, 76088, 75844, 75868, 74851, 75368, 73796, 74015, 71460, 68314, 64150, 65351, 64883, 64947, 63068, 61987, 58952, 60216, 61271, 61271, 59832, 60458, 60577, 59923, 59373, 60013, 59613]; // daily closes Oct 31 to Nov 30, 2026 (UTC)
+const lineChart = (vals, lo, hi) => { const W = 936, H = 640, x = i => i / (vals.length - 1) * W, y = v => H - (v - lo) / (hi - lo) * H;
+  const d = vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+  return `<svg viewBox="-10 -30 956 720" style="width:100%;margin-top:50px">
+    ${[60000, 70000, 80000].map(g => `<line x1="0" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="#E4E7EA" stroke-width="2"/><text x="0" y="${y(g) - 10}" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096">$${g / 1000}K</text>`).join('')}
+    <path d="${d} L${W} ${H} L0 ${H} Z" fill="rgba(229,72,77,.08)"/><path d="${d}" fill="none" stroke="#E5484D" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="0" cy="${y(vals[0])}" r="10" fill="#0B0E11"/><circle cx="${W}" cy="${y(vals[vals.length - 1])}" r="10" fill="#E5484D"/>
+    <text x="${W}" y="${H + 50}" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096">NOV 30</text><text x="0" y="${H + 50}" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096">NOV 1</text></svg>`; };
+const DROPS = [['Jan 2018', 25.01], ['Mar 2018', 32.94], ['Nov 2018', 36.55], ['Mar 2020', 24.79], ['May 2021', 35.43], ['Jun 2022', 37.29], ['Nov 2026', 23.16]];
 const DECKS = {
+  datadesk: {cover: `${ROOT}/linkedin/covers/out/tue-datadesk.png`, white: true, slides: [
+    `<div class="k">November 2026 · Bitcoin</div><div class="h">From $77,582<br>to $59,613.</div><div class="s">Lowest trade: <b style="color:#0B0E11">$55,130</b>. The second red month in a row (October: −7.2%).</div>${lineChart(BTC_NOV, 55000, 82000)}`,
+    `<div class="k">Bitcoin's monthly drops of 23%+</div><div class="h">Worst month since<br>June 2022.</div>
+     <div style="margin-top:44px">${DROPS.map(([m, v]) => `<div style="display:grid;grid-template-columns:190px 1fr 140px;align-items:center;gap:20px;padding:22px 0"><div style="font-family:'JetBrains Mono';font-weight:700;font-size:28px;color:${m === 'Nov 2026' ? '#E5484D' : '#5B6168'}">${m}</div><div style="height:58px;border-radius:10px;width:${v / 37.29 * 100}%;background:${m === 'Nov 2026' ? '#E5484D' : '#D5D9DD'}"></div><div style="font-family:'JetBrains Mono';font-weight:700;font-size:30px;text-align:right;color:${m === 'Nov 2026' ? '#E5484D' : '#0B0E11'}">−${v.toFixed(1)}%</div></div>`).join('')}</div>
+     <div class="s" style="margin-top:auto">Since August 2017, only 6 months fell harder. Monthly candles, UTC.</div>`,
+    `<div class="k">November 2026 · the rest of the board</div><div class="h">Altcoins fell<br>harder.</div>
+     <div class="tbl"><div class="tr" style="padding:40px 0"><div class="a">Ethereum · $2,256 to $1,665</div><div class="b r">−26.2%</div></div>
+     <div class="tr" style="padding:40px 0"><div class="a">XRP · $1.25 to $0.94</div><div class="b r">−24.7%</div></div>
+     <div class="tr" style="padding:40px 0"><div class="a">Solana · $95.54 to $72.57</div><div class="b r">−24.0%</div></div>
+     <div class="tr" style="padding:40px 0"><div class="a">Bitcoin · $77,582 to $59,613</div><div class="b r">−23.2%</div></div>
+     <div class="tr" style="padding:40px 0"><div class="a">Dogecoin · $0.076 to $0.059</div><div class="b r">−21.5%</div></div></div>
+     <div class="s" style="margin-top:auto">Bitcoin dominance on Dec 1: <b style="color:#0B0E11">57.6%</b> of the whole crypto market.</div>`,
+    `<div class="k">Stablecoin supply · November</div><div class="num r" style="font-size:190px;margin-top:20px">−$15.5B</div><div class="h" style="font-size:60px">down to $280.4B. The second monthly drop in a row.</div>
+     <div style="display:flex;align-items:flex-end;gap:34px;height:470px;margin-top:60px">${[['Sep 1', 298.85], ['Oct 1', 303.15], ['Nov 1', 295.92], ['Nov 30', 280.42]].map(([d, v], i) => `<div style="flex:1;text-align:center"><div style="font-family:'JetBrains Mono';font-weight:700;font-size:26px;color:${i === 3 ? '#E5484D' : '#0B0E11'}">$${v.toFixed(1)}B</div><div style="height:${(v - 250) / 55 * 360}px;margin-top:10px;border-radius:10px;background:${i === 3 ? '#E5484D' : '#D5D9DD'}"></div><div style="font-family:'JetBrains Mono';font-weight:700;font-size:22px;color:#5B6168;margin-top:12px">${d}</div></div>`).join('')}</div>`,
+    `<div class="k">What it tells us</div><div class="h" style="font-size:70px">Prices fell, and the stablecoin pile shrank with them.</div><div class="s">That usually means some money left crypto, instead of waiting on the sidelines for a bounce.</div>
+     <div class="tbl"><div class="tr"><div class="a">Bitcoin, November</div><div class="b r">−23.2%</div></div><div class="tr"><div class="a">Stablecoin supply</div><div class="b r">−$15.5B</div></div><div class="tr"><div class="a">Bitcoin dominance, Dec 1</div><div class="b">57.6%</div></div></div>
+     <div style="margin-top:auto"><div class="h" style="font-size:60px">Follow Hotcoin for the<br><span class="g">Data Desk</span> every month.</div></div>`,
+  ]},
+
   funding: {cover: `${ROOT}/linkedin/covers/out/mon-funding.png`, white: true, slides: [
     `<div class="k">The basics</div><div class="h">Perpetual futures<br>never expire.</div><div class="s">So something has to keep their price close to the real (spot) price. That something is funding: a small payment between traders, at set times.</div>
      <svg viewBox="0 0 936 420" style="margin-top:auto;width:100%">

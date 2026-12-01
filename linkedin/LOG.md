@@ -29,11 +29,14 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   Scheduled today: 13:00 funding rate carousel (white data style, 6 slides), 18:00 TradFi 0 Fee Carnival,
   22:30 archive part 2. Tue Dec 1 18:00: hiring ep 2.
 
+- Dec 1: 13:00 Data Desk "November 2026 in numbers" scheduled (BTC -23.2% to $59,613, worst month since Jun 2022;
+  ETH -26.2%; stablecoins -$15.5B to $280.4B; dominance 57.6%). Cover numbers updated from the Nov 25 preview.
+  18:00 hiring ep 2 (re-cut with the photo end card the owner asked for).
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - "Hiring, then and now" episodes (every 3 days): ep 2 Tue Dec 1 18:00 (the clock-watcher, How to Keep a Job 1949,
   ~6:05 to 6:40), ep 3 Fri Dec 4 13:00 in place of that day's static post (Office Etiquette 1950: first-job mistakes,
   "Experience: none"), ep 4 Mon Dec 7, ep 5 Thu Dec 10. Transcripts in linkedin/videos/src/pd/*.txt.
-- Tue Dec 1: 13:00 Data Desk "November in numbers" (final month data). 18:00 hiring ep 2 (scheduled). Proof of
-  reserves moves to Wed Dec 2 21:00 (check for a snapshot newer than Oct 29), keeping 3 h between posts.
+- Wed Dec 2: 21:00 proof of reserves (check for a snapshot newer than Oct 29; cover tue-reserves).
 - Thu Dec 3: "8 teams behind every exchange" carousel, last 2 slides = the 13 current roles with pay ranges (new
   cover, Moledao link, DM us). Week 2 rules in STRATEGY.md: evening slot 21:00, max one event post a week.
