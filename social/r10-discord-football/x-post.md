@@ -18,7 +18,7 @@ Join 👉 https://discord.gg/hotcoin
 Come watch the matches live and bet on your favourite player 🟩
 
 🟢 Win +3 · 🟡 Draw +1 · 🔴 Loss -3
-10-minute matches, daily deadline 23:00 UTC. No-show = win for your opponent.
+10-minute matches, daily deadline 23:00 UTC. Opponent no-show = automatic win for you.
 Use your Discord name as your team name.
 
 Join 👉 https://discord.gg/hotcoin
