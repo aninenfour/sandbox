@@ -1,0 +1,73 @@
+{
+ "date": "DEC 1",
+ "dow": "TUE",
+ "template": "paper",
+ "window": "Prices at Dec 1 11:42 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "US ISM factory data for November at 23:00 UTC+8 today",
+   "last": 60494.59,
+   "ch": 0.25,
+   "vol": 877042102.63,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "NEAR",
+   "name": "NEAR Protocol",
+   "kind": "crypto",
+   "handle": "@nearprotocol",
+   "why": "Top major mover on Hotcoin, up about 10% in 24h",
+   "last": 3.288,
+   "ch": 10.18,
+   "vol": 1595638.91,
+   "logo": "near",
+   "bg": "#00ec97",
+   "glow": "#00ec97"
+  },
+  {
+   "sym": "ZEC",
+   "name": "Zcash",
+   "kind": "crypto",
+   "handle": "@zcash",
+   "why": "Up about 10% in 24h on Hotcoin",
+   "last": 846.87,
+   "ch": 9.86,
+   "vol": 1302472.58,
+   "logo": "zec",
+   "bg": "#f4b728",
+   "glow": "#f4b728"
+  },
+  {
+   "sym": "MRVLB",
+   "name": "Marvell",
+   "kind": "tradfi",
+   "handle": "@MarvellTech",
+   "why": "Q3 results today after the US close, call 05:30 UTC+8",
+   "last": 148.69,
+   "ch": 2.75,
+   "vol": 698902.29,
+   "logo": "mrvlb",
+   "bg": "#13171a",
+   "glow": "#ffb22d"
+  },
+  {
+   "sym": "SPYB",
+   "name": "S&P 500 ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "First US trading day of December, ISM PMI at 23:00",
+   "last": 734.83,
+   "ch": 0.2,
+   "vol": 678828.56,
+   "logo": "spyb",
+   "bg": "#fcfcfc",
+   "glow": "#f8ab25"
+  }
+ ]
+}

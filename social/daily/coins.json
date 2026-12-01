@@ -682,5 +682,12 @@
   "twitter": "BitlightLabs",
   "image": "https://coin-images.coingecko.com/coins/images/69521/large/bitlight.png?1758861901",
   "logo": "light"
+ },
+ "NEAR": {
+  "id": "near",
+  "name": "NEAR Protocol",
+  "twitter": "nearprotocol",
+  "image": "https://coin-images.coingecko.com/coins/images/10365/large/near.jpg?1696510367",
+  "logo": "near"
  }
 }

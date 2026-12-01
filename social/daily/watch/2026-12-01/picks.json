@@ -1,0 +1,7 @@
+{"items": [
+ {"sym": "BTC", "kind": "crypto", "handle": "", "why": "US ISM factory data for November at 23:00 UTC+8 today"},
+ {"sym": "NEAR", "kind": "crypto", "why": "Top major mover on Hotcoin, up about 10% in 24h"},
+ {"sym": "ZEC", "kind": "crypto", "why": "Up about 10% in 24h on Hotcoin"},
+ {"sym": "MRVLB", "kind": "tradfi", "why": "Q3 results today after the US close, call 05:30 UTC+8"},
+ {"sym": "SPYB", "kind": "tradfi", "why": "First US trading day of December, ISM PMI at 23:00"}
+]}
