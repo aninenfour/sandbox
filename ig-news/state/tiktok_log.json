@@ -726,6 +726,6 @@
   "topic": "Academy: Money History, Bitcoin's 2017 top to the 2018 low",
   "hook": "$1,000 at Bitcoin's 2017 top was $166 a year later",
   "status": "scheduled",
-  "doc_row": false
+  "doc_row": true
  }
 ]
