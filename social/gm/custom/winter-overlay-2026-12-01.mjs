@@ -1,6 +1,6 @@
 // GM Dec 1: user's own photo of a snowy hooded-coder statue (plaque + QR retouched out), 4:5 crop.
 // Full-frame lines: a price line sliding down into "winter" to a node at the laptop, then forking into
-// HIGHER? (green) and DEEPER? (red). Illustrative only, no real data.
+// REBOUND? (green) and DEEPER? (red). Illustrative only, no real data.
 // Usage: PW_PATH=... node winter-overlay-2026-12-01.mjs base.jpg out.png
 import fs from 'fs'; import {createRequire} from 'module';
 const require = createRequire(import.meta.url); const {chromium} = require(process.env.PW_PATH);
@@ -22,9 +22,8 @@ body{margin:0;width:1080px;height:1350px;position:relative;overflow:hidden}</sty
  <circle cx="${nx}" cy="${ny}" r="15" fill="${INK}" stroke="#fff" stroke-width="5"/>
  <circle cx="1010" cy="150" r="12" fill="${G}" stroke="#fff" stroke-width="4"/><circle cx="1010" cy="880" r="12" fill="${R}" stroke="#fff" stroke-width="4"/>
 </svg>
-${label(1040, 70, 'HIGHER?', G)}${label(1040, 912, 'DEEPER?', R)}
+${label(1040, 70, 'REBOUND?', G)}${label(1040, 912, 'DEEPER?', R)}
 <div style="position:absolute;left:34px;top:1150px;font:800 52px/1.02 'Inter Tight';letter-spacing:-1.5px;color:${INK}">What will<br>winter bring?</div>
-<div style="position:absolute;left:36px;top:1100px;background:${G};color:${INK};font:700 22px 'JetBrains Mono';letter-spacing:2px;padding:5px 11px 4px;border-radius:3px">GM</div>
 </body></html>`;
 const br = await chromium.launch(); const p = await br.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:2});
 await p.setContent(html,{waitUntil:'networkidle'}); await p.waitForTimeout(400);
