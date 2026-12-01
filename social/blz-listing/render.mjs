@@ -30,7 +30,8 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'I
 .logo{position:absolute;left:60px;top:58px;height:38px}
 .tag{position:absolute;right:60px;top:56px;font:800 19px 'JetBrains Mono';letter-spacing:4px;color:#0B0E11;background:#B8F26A;padding:10px 18px;border-radius:99px}
 .coin{position:absolute;left:50%;top:128px;width:480px;height:480px;margin-left:-240px;border-radius:50%;
- box-shadow:0 0 0 10px #B8F26A,0 0 0 22px rgba(184,242,106,.22),0 0 140px 40px rgba(64,140,255,.55),0 40px 80px rgba(0,0,0,.6)}
+ box-shadow:0 0 0 10px #B8F26A,0 0 0 22px rgba(184,242,106,.22)}
+.halo{position:absolute;left:50%;top:368px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(70,145,255,.55) 0%,rgba(40,100,230,.28) 34%,rgba(20,60,160,0) 62%)}
 .coin img{display:block;width:480px;height:480px}
 .spark{position:absolute;width:18px;height:18px;background:#B8F26A;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .k{position:absolute;left:0;right:0;top:652px;text-align:center;font:800 22px 'JetBrains Mono';letter-spacing:6px;color:#B8F26A}
@@ -54,7 +55,7 @@ h1 span{color:#9cc4ff}
 <div class="rays"></div><div class="dots"></div>${paws}
 <img class="logo" src="${f(BRAND + 'logo-official-white.png')}">
 <p class="tag">NEW LISTING</p>
-<div class="coin"><img src="${f(DIR + 'blz-coin.png')}"></div>
+<div class="halo"></div><div class="coin"><img src="${f(DIR + 'blz-coin.png')}"></div>
 <div class="spark" style="left:250px;top:178px"></div><div class="spark" style="left:800px;top:518px;transform:scale(1.4)"></div><div class="spark" style="left:820px;top:150px;transform:scale(.8)"></div><div class="spark" style="left:226px;top:538px;transform:scale(.7)"></div>
 <p class="k">SPOT TRADING · TUE, DEC 1</p>
 <h1>$BLZ<span>/USDT</span></h1>
