@@ -1,37 +1,30 @@
-// GM Dec 1: user's own photo of a snowy hooded-coder statue (plaque + QR retouched out), 4:5 crop,
-// with a frosted HUD panel: price line drifting down into "winter", then forking into two dashed scenarios.
-// Illustrative only, no real data. Usage: PW_PATH=... node winter-overlay-2026-12-01.mjs base.jpg out.png
+// GM Dec 1: user's own photo of a snowy hooded-coder statue (plaque + QR retouched out), 4:5 crop.
+// Full-frame lines: a price line sliding down into "winter" to a node at the laptop, then forking into
+// HIGHER? (green) and DEEPER? (red). Illustrative only, no real data.
+// Usage: PW_PATH=... node winter-overlay-2026-12-01.mjs base.jpg out.png
 import fs from 'fs'; import {createRequire} from 'module';
 const require = createRequire(import.meta.url); const {chromium} = require(process.env.PW_PATH);
 const [src, dst] = process.argv.slice(2);
 const bg = 'data:image/jpeg;base64,' + fs.readFileSync(src).toString('base64');
 const G = '#7EC25A', R = '#F6465D', INK = '#0B0E11';
-// panel box (css px) and chart inside it
-const PX = 616, PY = 64, PW = 420, PH = 250;
-const pts = [[24,70],[60,62],[92,84],[120,76],[152,104],[180,98],[206,128],[236,122],[262,150]];
+const pts = [[-10,150],[70,128],[140,196],[205,176],[275,262],[340,238],[410,330],[470,306],[540,388],[600,372],[690,452]];
+const [nx, ny] = pts[pts.length-1];
 const line = pts.map((p,i)=>(i?'L':'M')+p.join(',')).join(' ');
-const [ex, ey] = pts[pts.length-1];
-const html = `<!doctype html><html><head><style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=block');
-body{margin:0;width:1080px;height:1350px;position:relative;overflow:hidden}.m{font-family:'JetBrains Mono'}</style></head><body>
+const up = `M${nx},${ny} C${nx+120},${ny-40} ${nx+200},${ny-200} 1010,150`;
+const dn = `M${nx},${ny} C${nx+120},${ny+60} ${nx+220},${ny+300} 1010,880`;
+const stroke = (d, c, dash) => `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/><path d="${d}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+const label = (x, y, t, c) => `<div style="position:absolute;right:${1080 - x}px;top:${y}px;background:${c};color:${c === R ? '#fff' : INK};font:700 30px 'JetBrains Mono';letter-spacing:2px;padding:8px 14px 6px;border-radius:4px">${t}</div>`;
+const html = `<!doctype html><html><head><style>@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@700&display=block');
+body{margin:0;width:1080px;height:1350px;position:relative;overflow:hidden}</style></head><body>
 <img src="${bg}" style="position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover">
-<div style="position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:14px;background:rgba(11,14,17,.62);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18)">
- <div class="m" style="position:absolute;left:24px;top:18px;font-size:15px;letter-spacing:3px;color:rgba(255,255,255,.75)">MARKET MOOD</div>
- <div class="m" style="position:absolute;right:20px;top:14px;background:${G};color:${INK};font-weight:700;font-size:17px;letter-spacing:2px;padding:4px 10px 3px;border-radius:3px">GM</div>
- <svg width="${PW}" height="${PH}" style="position:absolute;inset:0">
-  ${[90,140,190].map(y=>`<line x1="20" x2="${PW-20}" y1="${y}" y2="${y}" stroke="#fff" stroke-opacity=".12" stroke-dasharray="3 6"/>`).join('')}
-  <path d="${line}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2.6" stroke-linejoin="round"/>
-  <path d="M${ex},${ey} C${ex+50},${ey-10} ${ex+80},${ey-60} ${PW-40},96" fill="none" stroke="${G}" stroke-width="2.6" stroke-dasharray="7 6"/>
-  <path d="M${ex},${ey} C${ex+50},${ey+6} ${ex+80},${ey+40} ${PW-40},214" fill="none" stroke="${R}" stroke-width="2.6" stroke-dasharray="7 6"/>
-  <circle cx="${ex}" cy="${ey}" r="6" fill="#fff"/><circle cx="${ex}" cy="${ey}" r="14" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
-  <circle cx="${PW-40}" cy="96" r="5" fill="${G}"/><circle cx="${PW-40}" cy="214" r="5" fill="${R}"/>
-  <text x="${PW-52}" y="88" text-anchor="end" font-family="JetBrains Mono" font-size="15" fill="${G}" letter-spacing="1">SPRING?</text>
-  <text x="${PW-52}" y="236" text-anchor="end" font-family="JetBrains Mono" font-size="15" fill="${R}" letter-spacing="1">DEEPER?</text>
- </svg>
-</div>
-<svg width="1080" height="1350" style="position:absolute;inset:0;pointer-events:none">
- <line x1="${PX+ex}" y1="${PY+PH}" x2="${PX+ex}" y2="404" stroke="#fff" stroke-opacity=".85" stroke-width="1.5" stroke-dasharray="4 5"/>
- <circle cx="${PX+ex}" cy="408" r="4" fill="#fff"/>
+<svg width="1080" height="1350" style="position:absolute;inset:0">
+ ${stroke(line, INK)}${stroke(up, G, '18 14')}${stroke(dn, R, '18 14')}
+ <circle cx="${nx}" cy="${ny}" r="15" fill="${INK}" stroke="#fff" stroke-width="5"/>
+ <circle cx="1010" cy="150" r="12" fill="${G}" stroke="#fff" stroke-width="4"/><circle cx="1010" cy="880" r="12" fill="${R}" stroke="#fff" stroke-width="4"/>
 </svg>
+${label(1040, 70, 'HIGHER?', G)}${label(1040, 912, 'DEEPER?', R)}
+<div style="position:absolute;left:34px;top:1150px;font:800 52px/1.02 'Inter Tight';letter-spacing:-1.5px;color:${INK}">What will<br>winter bring?</div>
+<div style="position:absolute;left:36px;top:1100px;background:${G};color:${INK};font:700 22px 'JetBrains Mono';letter-spacing:2px;padding:5px 11px 4px;border-radius:3px">GM</div>
 </body></html>`;
 const br = await chromium.launch(); const p = await br.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:2});
 await p.setContent(html,{waitUntil:'networkidle'}); await p.waitForTimeout(400);
