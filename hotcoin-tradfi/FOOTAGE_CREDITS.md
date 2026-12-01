@@ -378,3 +378,5 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 ## Daily GM photos (`social/gm/`)
 Photo days use AI-generated images (fal, ByteDance Seedream v4, prompts in `social/gm/prompts.json`), no real people's faces,
 no third-party brands. The Hotcoin symbol is composited from the official brand file, never generated. The Unsplash monstera above was a one-off test and is not used.
+
+- 2026-12-01 GM: snowy hooded-coder statue (public sculpture, Vienna), photo supplied by the Hotcoin team. Plaque and QR code retouched out (third-party branding); overlay from `social/gm/custom/winter-overlay-2026-12-01.mjs`.
