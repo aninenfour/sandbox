@@ -1,0 +1,89 @@
+{
+ "title": [
+  "10 assets ranked by return",
+  "since ChatGPT launched"
+ ],
+ "sub": "Nov 30, 2022 to Nov 27, 2026",
+ "hint": "Who made S tier?",
+ "music": "303",
+ "tiers": [
+  "S",
+  "A",
+  "B",
+  "C",
+  "D"
+ ],
+ "source_post": "2026-11-28-reel-tier-chatgpt",
+ "items": [
+  {
+   "name": "S&P 500",
+   "tier": "D",
+   "logo": "SPY.png",
+   "mult": "1.8x",
+   "detail": "4,080 to 7,297"
+  },
+  {
+   "name": "Microsoft",
+   "tier": "C",
+   "logo": "MSFT.png",
+   "mult": "1.9x",
+   "detail": "$255 to $493"
+  },
+  {
+   "name": "Tesla",
+   "tier": "C",
+   "logo": "TSLA.png",
+   "mult": "2.1x",
+   "detail": "$195 to $400"
+  },
+  {
+   "name": "Gold",
+   "tier": "C",
+   "logo": "XAUT.svg",
+   "mult": "2.1x",
+   "detail": "$1,746 to $3,640 an ounce"
+  },
+  {
+   "name": "Apple",
+   "tier": "B",
+   "logo": "AAPL.png",
+   "mult": "2.4x",
+   "detail": "$148 to $359"
+  },
+  {
+   "name": "Amazon",
+   "tier": "B",
+   "logo": "AMZN.png",
+   "mult": "2.6x",
+   "detail": "$96.54 to $254"
+  },
+  {
+   "name": "Google",
+   "tier": "B",
+   "logo": "GOOGL.png",
+   "mult": "2.7x",
+   "detail": "$101 to $275"
+  },
+  {
+   "name": "Bitcoin",
+   "tier": "A",
+   "logo": "BTC.svg",
+   "mult": "3.5x",
+   "detail": "$17,169 to $59,710"
+  },
+  {
+   "name": "Meta",
+   "tier": "A",
+   "logo": "META.png",
+   "mult": "5.3x",
+   "detail": "$118 to $629"
+  },
+  {
+   "name": "Nvidia",
+   "tier": "S",
+   "logo": "NVDA.png",
+   "mult": "8.9x",
+   "detail": "$16.92 to $150"
+  }
+ ]
+}
