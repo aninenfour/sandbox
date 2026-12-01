@@ -20,6 +20,7 @@ const T = {
 const L = V === 'A'
   ? {h: T.hA, hs: 132, ht: 226, win: 474, guyTop: 610, gl: 60, gw: 1201, ball: 'left:790px;top:150px;width:262px;height:422px'}
   : {h: T.hB, hs: 112, ht: 222, win: 566, guyTop: 690, gl: 118, gw: 1147, ball: 'left:836px;top:236px;width:220px;height:355px'};
+if (LANG === 'zh') Object.assign(L, V === 'A' ? {win: 522, guyTop: 655} : {win: 592, guyTop: 712});
 const INK = '#0B0E11', LIME = '#B8F26A', DOT = '#7EC25A';
 const dots = [[110, 860, 18, '#fff'], [40, 1000, 12, INK], [60, 1250, 16, DOT], [700, 150, 14, '#fff']];
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>

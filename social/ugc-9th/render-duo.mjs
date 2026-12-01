@@ -3,7 +3,8 @@
 // from the photo (assets/user/duo-table-cut.png) with the ring-light and box bases cleaned off the tabletop.
 // Layered lime background (gradient, glow, light bands, halftone, ink panel, floating dots), big bold text, no small print.
 // Reward: 30 USDT in futures trial vouchers, first 50 valid videos.
-// Run: PW_PATH=$(npm root -g)/playwright node social/ugc-9th/render-duo.mjs [en|zh]
+// A: "SHOW US YOUR 9!"  B: "CELEBRATE 9 WITH HOTCOIN".
+// Run: PW_PATH=$(npm root -g)/playwright node social/ugc-9th/render-duo.mjs [en|zh] [A|B]
 import {createRequire} from 'module';
 import fs from 'fs';
 import path from 'path';
@@ -13,9 +14,10 @@ const {chromium} = require(process.env.PW_PATH || 'playwright');
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const A = (f) => 'file://' + path.resolve(DIR, f);
 const LANG = process.argv[2] || 'en';
+const V = (process.argv[3] || 'A').toUpperCase();
 const T = {
-  en: {label: '9TH ANNIVERSARY', h1: 'SHOW US<br>YOUR 9!', win: 'WIN', unit: 'USDT', rw: 'IN FUTURES TRIAL VOUCHERS', first: 'FIRST 50 VIDEOS'},
-  zh: {label: '九周年', h1: '晒出<br>你的 9！', win: '赢', unit: 'USDT', rw: '合约体验券', first: '前 50 条视频'},
+  en: {label: '9TH ANNIVERSARY', h1: 'SHOW US<br>YOUR 9!', h1B: 'CELEBRATE<br>9 WITH<br>HOTCOIN', win: 'WIN', unit: 'USDT', rw: 'IN FUTURES TRIAL VOUCHERS', first: 'FIRST 50 VIDEOS'},
+  zh: {label: '九周年', h1: '晒出<br>你的 9！', h1B: '和 Hotcoin<br>一起庆祝<br>九周年', win: '赢', unit: 'USDT', rw: '合约体验券', first: '前 50 条视频'},
 }[LANG];
 const INK = '#0B0E11', LIME = '#B8F26A', DOT = '#7EC25A';
 const dots = [[1000, 120, 26, DOT], [940, 700, 14, '#fff'], [430, 140, 14, INK], [60, 600, 18, '#fff'], [30, 900, 12, DOT], [1010, 520, 12, INK]];
@@ -44,25 +46,30 @@ body.zh h1{letter-spacing:0;font-size:116px;line-height:1.02}
 .win small{font-size:44px;letter-spacing:-1px;margin-left:4px}
 .rw{margin-top:10px;font-weight:900;font-size:31px;letter-spacing:-.5px}
 .first{display:inline-block;margin-top:16px;background:${INK};color:${LIME};font-weight:900;font-size:28px;padding:12px 22px;border-radius:99px}
-</style></head><body class="${LANG}">
+body.B .col{top:70px}
+body.B h1{font-size:100px;letter-spacing:-3.5px}
+body.B .win{margin-top:20px;font-size:80px}
+body.B .win small{font-size:40px}
+body.B .first{margin-top:14px}
+</style></head><body class="${LANG} ${V}">
 <div class="bands"></div><div class="tone"></div>
 <div class="panel2"></div><div class="panel"></div>
 <div class="glow"></div>
 ${dots.map(([x, y, r, c]) => `<div class="dot" style="left:${x}px;top:${y}px;width:${r}px;height:${r}px;background:${c}"></div>`).join('')}
 <div class="who"></div>
 <img class="logo" src="${A('../../hotcoin-tradfi/public/brand/logo-official-black.png')}">
-<div class="col"><div class="label">${T.label}</div><h1>${T.h1}</h1>
+<div class="col"><div class="label">${T.label}</div><h1>${V === 'B' ? T.h1B : T.h1}</h1>
 <div class="win">${T.win} 30<small>${T.unit}</small></div><div class="rw">${T.rw}</div><div class="first">${T.first}</div></div>
 </body></html>`;
 const out = path.join(DIR, 'out');
 fs.mkdirSync(out, {recursive: true});
-const f = path.join(out, `_duo-${LANG}.html`);
+const f = path.join(out, `_duo-${LANG}-${V}.html`);
 fs.writeFileSync(f, html);
 const b = await chromium.launch();
 const pg = await b.newPage({viewport: {width: 1080, height: 1350}, deviceScaleFactor: 2});
 await pg.goto('file://' + f);
 await pg.waitForTimeout(1800);
-await pg.screenshot({path: path.join(out, `poster-duo-${LANG}.png`)});
+await pg.screenshot({path: path.join(out, `poster-duo-${LANG}${V === 'B' ? '-B' : ''}.png`)});
 await b.close();
 fs.unlinkSync(f);
-console.log('done', LANG);
+console.log('done', LANG, V);
