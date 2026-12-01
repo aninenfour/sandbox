@@ -696,8 +696,9 @@
   "format": "photo",
   "topic": "News: Strategy dropped from MSCI, still buys BTC",
   "hook": "Strategy got dropped from MSCI, and Saylor still bought $71.5M of Bitcoin",
-  "status": "scheduled",
-  "doc_row": true
+  "status": "published",
+  "doc_row": true,
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7714150312013090069"
  },
  {
   "id": "2026-12-01-memereact-cyber-monday",
@@ -705,8 +706,9 @@
   "format": "video",
   "topic": "MEME REACT: Cyber Monday, ETH 26% off",
   "hook": "Cyber Monday deal: my ETH is 26% off",
-  "status": "scheduled",
-  "doc_row": true
+  "status": "published",
+  "doc_row": true,
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7714188395148299540"
  },
  {
   "id": "2026-12-01-dotmatrix-coffee",
@@ -716,5 +718,14 @@
   "hook": "Ethereum never takes a weekend",
   "status": "scheduled",
   "doc_row": true
+ },
+ {
+  "id": "2026-12-02-academy-btc-2017-top",
+  "slot": "2026-12-02T19:02:00+08:00",
+  "format": "photo",
+  "topic": "Academy: Money History, Bitcoin's 2017 top to the 2018 low",
+  "hook": "$1,000 at Bitcoin's 2017 top was $166 a year later",
+  "status": "scheduled",
+  "doc_row": false
  }
 ]

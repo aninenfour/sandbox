@@ -2935,7 +2935,7 @@
   "type": "reel-memereact",
   "slot": "2026-12-01T12:30:00+08:00",
   "title": "MEME REACT (Cyber Monday): 'CYBER MONDAY DEAL: MY ETH IS 26% OFF.' ETH $2,253 -> $1,664 (Oct 31 -> Nov 30 close, -26%), BTC $77.4K -> $59.6K (-23%); Michael B. Jordan agreeing sadly",
-  "status": "scheduled",
+  "status": "published",
   "meme": "agreeing sadly (Michael B. Jordan)",
   "music": "Mixkit 150 A Blue Day (from 1.0 s)",
   "channels": [
@@ -2950,7 +2950,8 @@
    "Decrypt Nov 30: BTC down more than 23% in November"
   ],
   "media_commit": "b8e7910516ed4313bc41c847f5a8ae4665c326b4",
-  "note": "07:40 run Dec 1, calendar pick (Cyber Monday 'sale' joke on the month's biggest drop). ETH was the biggest November drop of the majors checked (SOL -23.9%, XRP -24.5%, BTC -23%, DOGE -21.4%, Bitstamp). Mood: sad/funny. New meme (not Ronaldo/IShowSpeed/Nick Young); no speech bubble this time, joke in the title (owner Nov 26: vary). Title fixed after first render (26% / OFF split over 2 lines); meme scaled 0.62 so it clears the stats. Face partly in the bottom safe zone like earlier MEME REACTs; title + numbers clear. 14.4 s, -14.3 LUFS. Frame 0 = graphic + face."
+  "note": "07:40 run Dec 1, calendar pick (Cyber Monday 'sale' joke on the month's biggest drop). ETH was the biggest November drop of the majors checked (SOL -23.9%, XRP -24.5%, BTC -23%, DOGE -21.4%, Bitstamp). Mood: sad/funny. New meme (not Ronaldo/IShowSpeed/Nick Young); no speech bubble this time, joke in the title (owner Nov 26: vary). Title fixed after first render (26% / OFF split over 2 lines); meme scaled 0.62 so it clears the stats. Face partly in the bottom safe zone like earlier MEME REACTs; title + numbers clear. 14.4 s, -14.3 LUFS. Frame 0 = graphic + face.",
+  "ig_url": "https://www.instagram.com/reel/DgZIFNcRJmD/"
  },
  {
   "id": "2026-12-01-strategy-msci",
@@ -2958,7 +2959,7 @@
   "slot": "2026-12-01T10:00:00+08:00",
   "title": "Strategy is out of MSCI (MSCI USA/World/ACWI after Nov 30 close; ~13M shares, 3.1%, held by index funds per Strategy); still bought 1,195 BTC for $71.5M at $59,842 (Nov 23-29); 852,500 BTC cost $64.3B (avg $75,424), worth ~$50.9B at ~$59.65K Dec 1 (-$13.4B); MSTR $79.55 Nov 30 close vs 52w $198.40/$70.37",
   "score": 12,
-  "status": "scheduled",
+  "status": "published",
   "layouts": [
    "nhero",
    "nrows",
@@ -2995,6 +2996,55 @@
    "first_source": "Yahoo Finance chart API $79.55",
    "result": "match (difference $0.00)",
    "note": "Nasdaq also confirms Nov 25 low $70.37 and Nov 27 close $81.62. Published post not edited."
-  }
+  },
+  "ig_url": "https://www.instagram.com/p/DgY28B6iu0E/"
+ },
+ {
+  "id": "2026-12-01-reel-skip",
+  "type": "reel",
+  "slot": "2026-12-01T21:30:00+08:00",
+  "title": "21:30 Reel slot left empty (Tuesday: no story Reel; IN COMMON stopped Dec 1, WHAT IF is Wed + Sun)",
+  "status": "skipped",
+  "note": "15:40 run Dec 1 per brief + PLAYBOOK 7b/7f."
+ },
+ {
+  "id": "2026-12-02-academy-btc-2017-top",
+  "type": "academy",
+  "slot": "2026-12-02T19:00:00+08:00",
+  "title": "Money History: $1000 at Bitcoin's 2017 top was $166 a year later (top close Dec 16 2017 $19,497 Yahoo/CMC, $19,188 Bitstamp -> low Dec 15 2018 $3,237 / $3,180, -83.4% both); ETH -94% (Jan 13 -> Dec 14/15 2018), XRP -90% (Jan 7 -> Sep 11 2018, Bitstamp + Coin Metrics); first close above the 2017 top Nov 30 2020 ($19,626 Yahoo, $19,664 CM, $19,700 Bitstamp): 364 days top to low, 716 low to record, 1,080 top to record; latest top close Oct 6 2025, 422 days before Dec 2 2026",
+  "score": null,
+  "variant": "a",
+  "layouts": [
+   "nhero",
+   "nchart",
+   "ngrid",
+   "tslide-bars"
+  ],
+  "sources": [
+   "Yahoo Finance chart API BTC-USD / ETH-USD / XRP-USD (CoinMarketCap data)",
+   "Bitstamp OHLC API daily closes (btcusd, ethusd, xrpusd)",
+   "Coin Metrics community API PriceUSD (btc, eth, xrp); Yahoo vs CM max daily diff 5% over Jul 2017-Nov 2020",
+   "Oct 6 2025 top close $124,753: log entry 2026-11-27-academy-bitcoin-discount"
+  ],
+  "channels": {
+   "instagram": "2026-12-02T19:00",
+   "facebook": "2026-12-02T19:00",
+   "tiktok_photo": "2026-12-02T19:02",
+   "ig_story": "2026-12-02T19:05",
+   "x_research": "2026-12-02T20:30"
+  },
+  "media_commit": "81f3f31f7a635f94ee6c7eae708f6dbf0538df41",
+  "status": "scheduled",
+  "w49_experiment": {
+   "nchart": true,
+   "cover_result_number": true
+  },
+  "note": "15:40 run Dec 1. Calendar topic 'Money History: the 2017 Bitcoin top to the 2018 low, as ngrid then/now (W49: chart chapter as nchart)'. Variant a after Dec 1 b. Exactly 4 slides, no CTA. Chapter 1 nchart (Yahoo BTC daily closes Jul 1 2017-Nov 30 2020, every 4th day + key days, 313 points; marks top/low, dashed 2017-top line, head Nov 30 2020 $19.6K); chapter 2 ngrid BTC/ETH/XRP from top to 2018 low; chapter 3 tslide bars (days). Cover hook = result in money, '$1000' without comma for the hook lint; date hook in caption (Nov 30 2020 record, 6 years ago this week). XRP: Yahoo/CMC says -92% (top $3.38), Bitstamp + Coin Metrics -90%: used -90%. Cover face: unnamed man on phone (Unsplash), no real person implied. 0 render warnings after moving the top mark (collided with the title, then with the low pill); all 4 slides + Story looked at. All 5 channels checked in list_publer_posts. Publer IDs: IG 6b0e8e9330f2f3520043c6ef, FB 6b0ea451ae875fbe6491bbfb, TikTok 6b0ea495f4dd2ff6a5459ab0, Story 6b0ea4afae875fbe6491bd0e, X Research 6b0ea4c3ae875fbe6491bd64.",
+  "photo_credits": [
+   "Amirali Parsa / Unsplash (664eGz6v0sg)",
+   "Kanchanara / Unsplash (rhm7H8X5J98, 7E3QGntO66M, 7cmA9ZL5dDk, 0kRsP5iRZI4)",
+   "Aron Visuals / Unsplash (BXOXnQ26B7o)"
+  ],
+  "doc_row": false
  }
 ]
