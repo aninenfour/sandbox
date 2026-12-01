@@ -77,17 +77,24 @@ def posted_days(out):
                 pass
 
 
+LAYOUTS = ['split', 'hero', 'tiles', 'panel']  # gallery layouts (owner, Dec 1 2026: "play with pattern, not same everyday")
+
+
 def pick_bg(out):
-    """Least recently posted background of the set: no image repeats until all 17 have run."""
-    last = {}
+    """Least recently posted background of the set (no image repeats until all 17 have run), in a layout
+    not used on either of the last two posted days."""
+    last, recent = {}, []
     for i, data in enumerate(posted_days(out)):
+        if i < 2:
+            recent.append((data.get('bg') or {}).get('layout') or ('split' if data.get('template') == 'athena' else None))
         b = (data.get('bg') or {}).get('id') or ('04' if data.get('template') == 'athena' else None)  # Nov 30 Athena = bg 04
         if b and b not in last:
             last[b] = i
     fresh = [k for k in bgset.SET if k not in last]
     k = random.choice(fresh) if fresh else max(last, key=last.get)
     side, _, x = bgset.SET[k]
-    return {'id': k, 'side': side, 'x': x}
+    ok = ['split', 'panel'] if k in bgset.LOW else LAYOUTS
+    return {'id': k, 'side': side, 'x': x, 'layout': random.choice([l for l in ok if l not in recent] or ok)}
 
 
 def pick_template(out, want):

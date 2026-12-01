@@ -9,7 +9,7 @@
 //   sq-watch (list, white rows) · sq-watch-ink (black hairline watchlist) · sq-watch-bento (hero + 2x2 cards)
 //   sq-watch-board (lime page, split-flap departure board) · sq-watch-paper (editorial front page)
 //   sq-watch-athena-a (halftone Athena in brand green, split layout; b/c are unused alternatives)
-//   sq-watch-gallery (default since Dec 1 2026: Athena split layout on one of 17 designer backgrounds, bg/set, bgset.py)
+//   sq-watch-gallery (default since Dec 1 2026: one of 17 designer backgrounds x 4 layouts split/hero/tiles/panel; bg/set, bgset.py)
 //   node social/daily/square.mjs [names...]
 import {createRequire} from 'module';
 import {spawn} from 'child_process';
@@ -574,30 +574,80 @@ const W_ATH_C = () => `${HEAD}${SERIF}<style>${ATH_BASE}
 <div class="ft"><span>CRYPTO + TRADFI · 24H CHANGE</span><span>HOTCOIN.COM</span></div>
 </body></html>`;
 
-// Gallery: the Athena split layout on one of the designer's 17 backgrounds (bg/set/green, see bgset.py), rotating daily.
-// D.bg = {id, side: 'l'|'r' (where the subject sits), x: px offset of the image from that edge}; the list takes the other side.
+// Gallery: one of the designer's 17 backgrounds (bg/set/green, see bgset.py) in one of four layouts; both rotate daily.
+// D.bg = {id, side: 'l'|'r' (where the subject sits), x: px offset from that edge, layout: split|hero|tiles|panel}.
+const GAL_LOGO = '<img src="/hotcoin-tradfi/public/brand/logo-official-white.png">';
 const W_GAL = () => {
-  const b = D.bg || {id: '04', side: 'l', x: -150}, L = b.side !== 'r';
-  const pos = L ? `left ${b.x}px top 0` : `right ${b.x}px top 0`;
-  const fade = L ? 'linear-gradient(90deg,transparent 30%,#07090Acc 40%,#07090A 47%)' : 'linear-gradient(270deg,transparent 30%,#07090Acc 40%,#07090A 47%)';
-  return `${HEAD}${SERIF}<style>${ATH_BASE}
-.bg{position:absolute;inset:0;background:url(/social/daily/bg/set/green/${b.id}.jpg) ${pos}/auto 1080px no-repeat}
-.fade{position:absolute;inset:0;background:${fade},linear-gradient(180deg,#07090A 0%,transparent 12%),linear-gradient(0deg,#07090Acc 0%,transparent 10%)}
+  const b = D.bg || {id: '04', side: 'l', x: -150, layout: 'split'}, L = b.side !== 'r', lay = b.layout || 'split';
+  const url = `/social/daily/bg/set/green/${b.id}.jpg`;
+  const edge = (h) => `url(${url}) ${L ? 'left' : 'right'} ${b.x}px top 0/auto ${h}px no-repeat`;
+  const away = L ? 90 : 270;  // gradient direction from the subject towards the text
+  const rows = (o) => (D.items || []).map((g, i) => athRow(g, i, o)).join('');
+  const pill = `<div class="pill"><span class="dot"></span>${D.window}</div>`;
+  const css = {
+    // subject holds one side, title and hairline list on the other (Nov 30 Athena look)
+    split: `.bg{position:absolute;inset:0;background:${edge(1080)}}
+.fade{position:absolute;inset:0;background:linear-gradient(${away}deg,transparent 30%,#07090Acc 40%,#07090A 47%),linear-gradient(180deg,#07090A 0%,transparent 12%),linear-gradient(0deg,#07090Acc 0%,transparent 10%)}
 .s{padding:${L ? '60px 52px 48px 440px' : '60px 440px 48px 52px'}}
-.head img{height:38px}
-.head h1{font-size:54px;line-height:1.02;margin-top:30px}
-.head h1 .t5{margin-left:0;margin-top:14px;font-size:50px}
+.head img{height:38px}.head h1{font-size:54px;line-height:1.02;margin-top:30px}.head h1 .t5{margin-left:0;margin-top:14px;font-size:50px}
 .pill{margin-top:20px;font-size:16px}
 .list{flex:1;display:flex;flex-direction:column;margin-top:22px;border-top:1.5px solid #ffffff22}
 .r{flex:1;display:flex;align-items:center;gap:16px;border-bottom:1.5px solid #ffffff22}
-.r .sym{font-size:24px}.r .why{font-size:16.5px}
-.r .px{width:auto;min-width:140px}.r .px b{font-size:20px}.r .px span{font-size:16px}
-.ft{margin-top:18px;font-size:13px}
-</style></head><body><div class="bg"></div><div class="fade"></div><div class="s">
-<div class="head"><img src="/hotcoin-tradfi/public/brand/logo-official-white.png"><h1>What to Watch<br><span class="t5">TODAY</span></h1><div class="pill"><span class="dot"></span>${D.window}</div></div>
-<div class="list">${(D.items || []).map((g, i) => athRow(g, i, {logo: 58, sym: 24})).join('')}</div>
-<div class="ft"><span>${D.date} · CRYPTO + TRADFI</span><span>HOTCOIN.COM</span></div>
-</div></body></html>`;
+.r .sym{font-size:24px}.r .why{font-size:16.5px}.r .px{width:auto;min-width:140px}.r .px b{font-size:20px}.r .px span{font-size:16px}
+.ft{margin-top:18px;font-size:13px}`,
+    // image across the top, title beside the subject, five frosted cards below
+    hero: `.bg{position:absolute;inset:0 0 auto 0;height:720px;background:${edge(720)}}
+.fade{position:absolute;inset:0;background:linear-gradient(${away}deg,transparent 35%,#07090A99 55%,#07090Acc 70%),linear-gradient(180deg,transparent 28%,#07090Acc 46%,#07090A 60%)}
+.head{position:absolute;top:60px;${L ? 'left:470px;right:40px' : 'left:56px;right:454px'}}
+.head img{height:38px}.head h1{font-size:54px;line-height:1;margin-top:32px;white-space:nowrap}.head h1 .t5{margin-left:0;margin-top:14px;font-size:52px}
+.pill{margin-top:20px;font-size:15px}
+.list{position:absolute;left:56px;right:56px;top:440px;bottom:90px;display:flex;flex-direction:column;gap:10px}
+.r{flex:1;display:flex;align-items:center;gap:20px;border-radius:20px;background:#0E1311d9;border:1.5px solid #7EC25A33;padding:0 26px 0 16px;backdrop-filter:blur(8px)}
+.r .sym{font-size:27px}.r .nm{font-size:15px}.r .why{font-size:18.5px}.r .px{width:auto;min-width:180px}.r .px b{font-size:24px}.r .px span{font-size:18px}
+.ft{position:absolute;left:56px;right:56px;bottom:44px}`,
+    // image fills the top, serif title over it, five tall tiles side by side at the bottom
+    tiles: `.bg{position:absolute;inset:0;background:${edge(1080)}}
+.fade{position:absolute;inset:0;background:linear-gradient(${away}deg,transparent 30%,#07090Ab3 55%,#07090Ae6 75%),linear-gradient(180deg,transparent 35%,#07090Acc 56%,#07090A 66%)}
+.head{position:absolute;top:56px;${L ? 'left:440px;right:56px' : 'left:56px;right:440px'}}
+.head img{height:36px}
+.kick{font-family:'JetBrains Mono';font-weight:800;font-size:15px;letter-spacing:4px;color:#B8F26A;margin-top:40px}
+.head h1{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-size:112px;line-height:.9;letter-spacing:-2px;margin-top:10px}
+.pill{margin-top:20px;font-size:15px}
+.tl{position:absolute;left:44px;right:44px;top:650px;bottom:84px;display:flex;gap:12px}
+.t{flex:1;min-width:0;border-radius:22px;background:#0E1311e6;border:1.5px solid #7EC25A38;padding:22px 16px 18px;display:flex;flex-direction:column}
+.t .top{display:flex;align-items:center;justify-content:space-between}
+.t .n{font-family:'JetBrains Mono';font-weight:800;font-size:15px;color:#7EC25A}
+.t .k{font-family:'JetBrains Mono';font-weight:800;font-size:10px;letter-spacing:2px;border-radius:999px;padding:3px 8px;color:#B8F26A;border:1.5px solid #B8F26A66}
+.t .k.tradfi{color:#DDE3DA;border-color:#ffffff40}
+.t .sym{font-family:Unbounded;font-weight:900;letter-spacing:-.5px;margin-top:16px;white-space:nowrap}
+.t .p{font-family:Unbounded;font-weight:800;font-size:20px;margin-top:6px;white-space:nowrap}
+.t .c{font-family:'JetBrains Mono';font-weight:800;font-size:17px;margin-top:4px}
+.t .why{font-size:17px;line-height:1.3;color:#D3D9CF;font-weight:500;margin-top:auto;padding-top:14px;border-top:1.5px solid #ffffff1c;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.ft{position:absolute;left:44px;right:44px;bottom:40px}`,
+    // full-bleed image, a frosted ink card floating on the far side from the subject
+    panel: `.bg{position:absolute;inset:0;background:${edge(1080)}}
+.fade{position:absolute;inset:0;background:linear-gradient(${away}deg,transparent 40%,#07090A66 70%),linear-gradient(0deg,#07090A99,transparent 30%)}
+.card{position:absolute;top:44px;bottom:44px;${L ? 'right:44px' : 'left:44px'};width:640px;border-radius:30px;background:#0A0D0Ce0;border:1.5px solid #7EC25A40;backdrop-filter:blur(14px);padding:44px 40px 30px;display:flex;flex-direction:column;box-shadow:0 30px 80px #000a}
+.head img{height:34px}.head h1{font-size:50px;line-height:1.02;margin-top:26px}.head h1 .t5{margin-left:14px;font-size:44px}
+.pill{margin-top:18px;font-size:15px}
+.list{flex:1;display:flex;flex-direction:column;margin-top:22px;border-top:1.5px solid #ffffff22}
+.r{flex:1;display:flex;align-items:center;gap:16px;border-bottom:1.5px solid #ffffff1a}
+.r .sym{font-size:24px}.r .why{font-size:16.5px}.r .px{width:auto;min-width:140px}.r .px b{font-size:20px}.r .px span{font-size:16px}
+.ft{margin-top:16px;font-size:13px}`,
+  }[lay];
+  const body = {
+    split: `<div class="s"><div class="head">${GAL_LOGO}<h1>What to Watch<br><span class="t5">TODAY</span></h1>${pill}</div>
+<div class="list">${rows({logo: 58, sym: 24})}</div><div class="ft"><span>${D.date} · CRYPTO + TRADFI</span><span>HOTCOIN.COM</span></div></div>`,
+    hero: `<div class="head">${GAL_LOGO}<h1>What to Watch<br><span class="t5">TODAY</span></h1>${pill}</div>
+<div class="list">${rows({logo: 66, sym: 27, name: true})}</div><div class="ft"><span>${D.date} · CRYPTO + TRADFI · 24H</span><span>HOTCOIN.COM</span></div>`,
+    tiles: `<div class="head">${GAL_LOGO}<div class="kick">WHAT TO WATCH · ${D.date}</div><h1>Today's<br>watchlist</h1>${pill}</div>
+<div class="tl">${(D.items || []).map((g, i) => `<div class="t"><div class="top">${bezel(g, 58, 'steel')}<span class="k ${g.kind}">${kindLabel(g)}</span></div>
+<div class="sym" style="font-size:${Math.min(26, symSize(g, 26))}px">${g.sym}</div><div class="p">${wprice(g.last)}</div><div class="c">${wchg(g.ch, '#2DBD85', '#F6465D')}</div>
+<div class="why">${g.why}</div></div>`).join('')}</div><div class="ft"><span>CRYPTO + TRADFI · 24H CHANGE</span><span>HOTCOIN.COM</span></div>`,
+    panel: `<div class="card"><div class="head">${GAL_LOGO}<h1>What to Watch <span class="t5">TODAY</span></h1>${pill}</div>
+<div class="list">${rows({logo: 56, sym: 24})}</div><div class="ft"><span>${D.date} · CRYPTO + TRADFI</span><span>HOTCOIN.COM</span></div></div>`,
+  }[lay];
+  return `${HEAD}${SERIF}<style>${ATH_BASE}\n${css}</style></head><body><div class="bg"></div><div class="fade"></div>${body}</body></html>`;
 };
 
 const PAGES = {'sq-watch-gallery': W_GAL, 'sq-watch-athena-a': W_ATH_A, 'sq-watch-athena-b': W_ATH_B, 'sq-watch-athena-c': W_ATH_C, 'sq-orbit': ORBIT, 'sq-race': RACE, 'sq-watch': WATCH, 'sq-watch-ink': W_INK, 'sq-watch-bento': W_BENTO, 'sq-watch-board': W_BOARD, 'sq-watch-paper': W_PAPER, 'sq-white': () => POD(false), 'sq-black': () => POD(true), 'sq-mark': MARK, 'sq-cards': CARDS, 'sq-top1': TOP1};

@@ -23,6 +23,8 @@ SET = {
     '13': ('l', 'medusa', 0), '14': ('l', 'sounion temple', 0), '15': ('r', 'parthenon', 0), '16': ('r', 'hill temple', 0),
     '17': ('r', 'winged victory', -200),
 }
+# Subject sits low in the frame: the top-image layouts (hero, tiles) would cover it, so these only get split or panel.
+LOW = {'02', '03', '10', '14', '16'}
 
 
 def lut():
