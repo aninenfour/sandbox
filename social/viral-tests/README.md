@@ -18,3 +18,4 @@ The flowchart was used once as a GM (Nov 29); from now on these formats are for 
 | Date | Format | Topic | Channels |
 |---|---|---|---|
 | 2026-11-28 | 2x2 quadrant | Top 22 coins: 1Y change vs distance from ATH (CoinGecko) | X, FB, LinkedIn, TG |
+| 2026-12-01 | Paired diverging bars (white data post) | BTC November vs December returns 2014 to 2026, "5 of 5" red Nov then red Dec (CMC monthly) | X, FB, LinkedIn, TG (posted ~18:41, late: worker restarts) |
