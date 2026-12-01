@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-01-dotmatrix-coffee",
+  "out_dir": "ig-news/media/2026-12-01-dotmatrix-coffee",
+  "music": {
+    "path": "ig-news/assets/music/162.mp3",
+    "start": 0.0,
+    "credit": "Music: \"Minimal Techno 01\" by Alejandro Magaña (A. M.) (Mixkit, Mixkit Stock Music Free License)"
+  },
+  "scenes": [
+    {"subject": {"type": "photo", "cutout": "ig-news/posts/2026-12-01-dotmatrix-coffee/eth.png", "equalize": 0.8, "floor": 0.2},
+     "text": "Ethereum never\ntakes a weekend", "accent": "weekend", "dur": 2.6},
+    {"subject": {"type": "photo", "cutout": "ig-news/posts/2026-12-01-dotmatrix-coffee/coffee.png", "equalize": 0.6, "floor": 0.18},
+     "text": "Check the market\nwith your coffee", "accent": "coffee", "dur": 2.4, "reveal": "sparkle"},
+    {"subject": {"type": "photo", "cutout": "ig-news/posts/2026-12-01-dotmatrix-coffee/man.png", "crop": [0, 0, 1, 0.55], "fade": 0.14, "equalize": 0.6, "floor": 0.2},
+     "text": "Buy in seconds,\nfrom anywhere", "accent": "seconds,", "dur": 2.4, "reveal": "scan_tb"},
+    {"subject": {"type": "chart", "seed": 11},
+     "text": "Green or red,\nwatch it live", "accent": "live", "dur": 2.4, "reveal": "scan_lr"},
+    {"end": true, "text": "Trade crypto\non Hotcoin", "accent": "Hotcoin", "pill": "Download Hotcoin", "dur": 3.2, "reveal": "ripple"}
+  ]
+}
