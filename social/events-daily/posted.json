@@ -153,5 +153,15 @@
       "Facebook",
       "Telegram"
     ]
+  },
+  {
+    "date": "2026-12-01",
+    "time": "not posted (skipped by user: team posted a dedicated Spot #25 announcement at 13:52; worker restart had delayed the carousel)",
+    "slugs": [
+      "tradfi-0-fee-carnival",
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "grain-dark",
+    "channels": []
   }
 ]

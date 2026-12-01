@@ -13,8 +13,9 @@ for slug in sys.argv[1:]:
     diff = cv2.morphologyEx(diff, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     m = m | diff
     m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
-    h, w = m.shape; ff = m.copy(); msk = np.zeros((h + 2, w + 2), np.uint8)
-    cv2.floodFill(ff, msk, (0, 0), 255)
+    h, w = m.shape; ff = cv2.copyMakeBorder(m, 1, 1, 1, 1, cv2.BORDER_CONSTANT, value=0)  # pad: background touching ANY edge is not a hole
+    msk = np.zeros((h + 4, w + 4), np.uint8)
+    cv2.floodFill(ff, msk, (0, 0), 255); ff = ff[1:-1, 1:-1]
     m = m | cv2.bitwise_not(ff)                       # fill holes
     m = cv2.GaussianBlur(m, (0, 0), 1.5)
     rgba = np.dstack([np.array(im), m]); out = Image.fromarray(rgba, 'RGBA'); out = out.crop(out.getbbox())
