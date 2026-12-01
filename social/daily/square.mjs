@@ -9,6 +9,7 @@
 //   sq-watch (list, white rows) · sq-watch-ink (black hairline watchlist) · sq-watch-bento (hero + 2x2 cards)
 //   sq-watch-board (lime page, split-flap departure board) · sq-watch-paper (editorial front page)
 //   sq-watch-athena-a (halftone Athena in brand green, split layout; b/c are unused alternatives)
+//   sq-watch-gallery (default since Dec 1 2026: Athena split layout on one of 17 designer backgrounds, bg/set, bgset.py)
 //   node social/daily/square.mjs [names...]
 import {createRequire} from 'module';
 import {spawn} from 'child_process';
@@ -573,7 +574,33 @@ const W_ATH_C = () => `${HEAD}${SERIF}<style>${ATH_BASE}
 <div class="ft"><span>CRYPTO + TRADFI · 24H CHANGE</span><span>HOTCOIN.COM</span></div>
 </body></html>`;
 
-const PAGES = {'sq-watch-athena-a': W_ATH_A, 'sq-watch-athena-b': W_ATH_B, 'sq-watch-athena-c': W_ATH_C, 'sq-orbit': ORBIT, 'sq-race': RACE, 'sq-watch': WATCH, 'sq-watch-ink': W_INK, 'sq-watch-bento': W_BENTO, 'sq-watch-board': W_BOARD, 'sq-watch-paper': W_PAPER, 'sq-white': () => POD(false), 'sq-black': () => POD(true), 'sq-mark': MARK, 'sq-cards': CARDS, 'sq-top1': TOP1};
+// Gallery: the Athena split layout on one of the designer's 17 backgrounds (bg/set/green, see bgset.py), rotating daily.
+// D.bg = {id, side: 'l'|'r' (where the subject sits), x: px offset of the image from that edge}; the list takes the other side.
+const W_GAL = () => {
+  const b = D.bg || {id: '04', side: 'l', x: -150}, L = b.side !== 'r';
+  const pos = L ? `left ${b.x}px top 0` : `right ${b.x}px top 0`;
+  const fade = L ? 'linear-gradient(90deg,transparent 30%,#07090Acc 40%,#07090A 47%)' : 'linear-gradient(270deg,transparent 30%,#07090Acc 40%,#07090A 47%)';
+  return `${HEAD}${SERIF}<style>${ATH_BASE}
+.bg{position:absolute;inset:0;background:url(/social/daily/bg/set/green/${b.id}.jpg) ${pos}/auto 1080px no-repeat}
+.fade{position:absolute;inset:0;background:${fade},linear-gradient(180deg,#07090A 0%,transparent 12%),linear-gradient(0deg,#07090Acc 0%,transparent 10%)}
+.s{padding:${L ? '60px 52px 48px 440px' : '60px 440px 48px 52px'}}
+.head img{height:38px}
+.head h1{font-size:54px;line-height:1.02;margin-top:30px}
+.head h1 .t5{margin-left:0;margin-top:14px;font-size:50px}
+.pill{margin-top:20px;font-size:16px}
+.list{flex:1;display:flex;flex-direction:column;margin-top:22px;border-top:1.5px solid #ffffff22}
+.r{flex:1;display:flex;align-items:center;gap:16px;border-bottom:1.5px solid #ffffff22}
+.r .sym{font-size:24px}.r .why{font-size:16.5px}
+.r .px{width:auto;min-width:140px}.r .px b{font-size:20px}.r .px span{font-size:16px}
+.ft{margin-top:18px;font-size:13px}
+</style></head><body><div class="bg"></div><div class="fade"></div><div class="s">
+<div class="head"><img src="/hotcoin-tradfi/public/brand/logo-official-white.png"><h1>What to Watch<br><span class="t5">TODAY</span></h1><div class="pill"><span class="dot"></span>${D.window}</div></div>
+<div class="list">${(D.items || []).map((g, i) => athRow(g, i, {logo: 58, sym: 24})).join('')}</div>
+<div class="ft"><span>${D.date} · CRYPTO + TRADFI</span><span>HOTCOIN.COM</span></div>
+</div></body></html>`;
+};
+
+const PAGES = {'sq-watch-gallery': W_GAL, 'sq-watch-athena-a': W_ATH_A, 'sq-watch-athena-b': W_ATH_B, 'sq-watch-athena-c': W_ATH_C, 'sq-orbit': ORBIT, 'sq-race': RACE, 'sq-watch': WATCH, 'sq-watch-ink': W_INK, 'sq-watch-bento': W_BENTO, 'sq-watch-board': W_BOARD, 'sq-watch-paper': W_PAPER, 'sq-white': () => POD(false), 'sq-black': () => POD(true), 'sq-mark': MARK, 'sq-cards': CARDS, 'sq-top1': TOP1};
 const want = process.argv.slice(2);
 fs.mkdirSync(DIR + '/build', {recursive: true});
 const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1', '--directory', ROOT], {stdio: 'ignore'});

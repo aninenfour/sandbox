@@ -14,12 +14,13 @@ picks.json (written by the run after its news research, see RUNBOOK.md):
 Checks every symbol against Hotcoin's live ticker (exits non-zero if one is missing), takes live price and
 24h change, renders the poster (square.mjs sq-watch) and writes three captions next to picks.json:
   x.txt (with @handles), facebook.txt, linkedin.txt and telegram.txt (no @handles). Each carries one Hotcoin page link.
-The poster style rotates through TEMPLATES (--template list|ink|bento|board|paper|athena to force one); the image is always
+The poster style rotates through TEMPLATES (--template list|ink|bento|board|paper|athena|gallery to force one); the image is always
 sq-watch.png and the style is saved as "template" in data.json.
 """
 import datetime as dt, glob, json, os, random, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bgset  # noqa: E402  (the gallery background set)
 import links  # noqa: E402  (one Hotcoin page link per post: Converter here)
 import live  # noqa: E402  (reuses ticker, CoinGecko resolve, logo + colour helpers)
 
@@ -41,7 +42,10 @@ TZ = live.TZ
 # Five poster styles rotate so the morning post doesn't look the same every day (owner, Nov 26 2026).
 # 'auto' picks at random, never a style used on either of the last two posted days; the newest style (last in TEMPLATES) debuts first.
 TEMPLATES = {'list': 'sq-watch', 'ink': 'sq-watch-ink', 'bento': 'sq-watch-bento', 'board': 'sq-watch-board', 'paper': 'sq-watch-paper',
-             'athena': 'sq-watch-athena-a'}  # athena: halftone bust in brand green (owner, Nov 30 2026)
+             'athena': 'sq-watch-athena-a',  # athena: halftone bust in brand green (owner, Nov 30 2026)
+             'gallery': 'sq-watch-gallery'}  # the designer's 17 backgrounds, one per day (owner, Dec 1 2026)
+# Since Dec 1 2026 every post uses 'gallery' (owner asked where the custom backgrounds went); the other styles stay for --template.
+DEFAULT = 'gallery'
 TG_MAX = 1024  # Telegram photo caption limit
 LIGHT = ((0, 4351), (8192, 8205), (8208, 8223), (8242, 8247))
 
@@ -63,9 +67,34 @@ def base(sym):
     return sym[:-1] if sym.endswith('B') and sym[:-1] in TRADFI else sym
 
 
+def posted_days(out):
+    here = os.path.basename(out)
+    for d in sorted(glob.glob(os.path.join(live.HERE, 'watch', '20*')), reverse=True):
+        if os.path.basename(d) < here and os.path.exists(os.path.join(d, 'published.json')):
+            try:
+                yield json.load(open(os.path.join(d, 'data.json')))
+            except Exception:
+                pass
+
+
+def pick_bg(out):
+    """Least recently posted background of the set: no image repeats until all 17 have run."""
+    last = {}
+    for i, data in enumerate(posted_days(out)):
+        b = (data.get('bg') or {}).get('id') or ('04' if data.get('template') == 'athena' else None)  # Nov 30 Athena = bg 04
+        if b and b not in last:
+            last[b] = i
+    fresh = [k for k in bgset.SET if k not in last]
+    k = random.choice(fresh) if fresh else max(last, key=last.get)
+    side, _, x = bgset.SET[k]
+    return {'id': k, 'side': side, 'x': x}
+
+
 def pick_template(out, want):
     if want != 'auto':
         return want
+    if DEFAULT:
+        return DEFAULT
     here = os.path.basename(out)
     recent = []
     for d in sorted(glob.glob(os.path.join(live.HERE, 'watch', '20*')), reverse=True):
@@ -133,6 +162,8 @@ def main():
     tpl = pick_template(out, want)
     data = {'date': now.strftime('%b %-d').upper(), 'dow': now.strftime('%a').upper(), 'template': tpl,
             'window': f'Prices at {now.strftime("%b %-d %H:%M")} (UTC+8)', 'items': items}
+    if tpl == 'gallery':
+        data['bg'] = pick_bg(out)
     json.dump(data, open(os.path.join(out, 'data.json'), 'w'), indent=1, ensure_ascii=False)
     page = TEMPLATES[tpl]
     subprocess.run(['node', os.path.join(live.HERE, 'square.mjs'), page], check=True,

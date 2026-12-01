@@ -301,3 +301,7 @@ All archival footage is public domain. It was found via movingimagearchive.com, 
 ## What to Watch: Athena background (social/daily/bg/athena-*.jpg), from Nov 30 2026
 - **Art:** halftone Athena bust from the background set by designer @alimdesigner_ (shared by the owner, Nov 30 2026), recoloured to ink/green duotone by `scratchpad recolor` (gradient map #07090A > #14260F > #4F8A35 > #7EC25A > #D9F7B0).
   Licence/source of the underlying photo: still to be confirmed with the designer.
+
+## What to Watch: gallery backgrounds (social/daily/bg/set/), from Dec 1 2026
+- **Art:** 17 halftone classical backgrounds (caryatids, aqueduct, arch, Athena, colonnade, colossus foot, Colosseum, Ionic column, draped statue, horse frieze, bronze horse, Pantheon dome, Medusa, Sounion, Parthenon, hill temple, Winged Victory) from the set by designer @alimdesigner_, shared by the owner (Nov 30 and Dec 1 2026). Originals in `bg/set/orig/`, brand ink/green recolour in `bg/set/green/` (`social/daily/bgset.py`).
+  Licence/source of the underlying photos: still to be confirmed with the designer.
