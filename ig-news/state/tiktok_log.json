@@ -647,8 +647,9 @@
   "format": "video",
   "topic": "DOT MATRIX #2 (clock, gold, one account)",
   "hook": "3 a.m. and the crypto market is still open",
-  "status": "scheduled",
-  "doc_row": true
+  "status": "published",
+  "doc_row": true,
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7713500431544077569"
  },
  {
   "id": "2026-11-30-academy-ai-coins",
@@ -656,8 +657,9 @@
   "format": "photo",
   "topic": "Academy: ChatGPT turns 4, AI coins (FET 51x then -96%)",
   "hook": "ChatGPT turns 4. AI coin FET went 51x, then -96%",
-  "status": "scheduled",
-  "doc_row": true
+  "status": "published",
+  "doc_row": true,
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7713918729771388166"
  },
  {
   "id": "2026-11-30-incommon-jobs-churchill",
@@ -665,8 +667,9 @@
   "format": "video",
   "topic": "IN COMMON: Steve Jobs and Winston Churchill",
   "hook": "Steve Jobs and Winston Churchill have the same story",
-  "status": "scheduled",
-  "doc_row": true
+  "status": "published",
+  "doc_row": true,
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7713956449118031124"
  },
  {
   "id": "2026-11-30-btc-etf-record-outflows",
@@ -674,8 +677,9 @@
   "format": "photo",
   "topic": "News: Bitcoin ETFs record November outflows",
   "hook": "$5.39B pulled out of Bitcoin ETFs in November. Worst month ever",
-  "status": "scheduled",
-  "doc_row": true
+  "status": "published",
+  "doc_row": true,
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7713779111440764166"
  },
  {
   "id": "2026-12-01-academy-earnings-day",
@@ -685,5 +689,32 @@
   "hook": "One earnings day turned $1,000 in Meta into $736",
   "status": "scheduled",
   "doc_row": true
+ },
+ {
+  "id": "2026-12-01-strategy-msci",
+  "slot": "2026-12-01T10:02:00+08:00",
+  "format": "photo",
+  "topic": "News: Strategy dropped from MSCI, still buys BTC",
+  "hook": "Strategy got dropped from MSCI, and Saylor still bought $71.5M of Bitcoin",
+  "status": "scheduled",
+  "doc_row": false
+ },
+ {
+  "id": "2026-12-01-memereact-cyber-monday",
+  "slot": "2026-12-01T12:30:00+08:00",
+  "format": "video",
+  "topic": "MEME REACT: Cyber Monday, ETH 26% off",
+  "hook": "Cyber Monday deal: my ETH is 26% off",
+  "status": "scheduled",
+  "doc_row": false
+ },
+ {
+  "id": "2026-12-01-dotmatrix-coffee",
+  "slot": "2026-12-01T16:00:00+08:00",
+  "format": "video",
+  "topic": "DOT MATRIX #3 (brand motion)",
+  "hook": "Ethereum never takes a weekend",
+  "status": "scheduled",
+  "doc_row": false
  }
 ]
