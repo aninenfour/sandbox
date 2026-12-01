@@ -18,10 +18,10 @@ const T = {
   zh: {label: '九周年', hA: '晒出<br>你的 9！', hB: '和 Hotcoin<br>一起庆祝<br>九周年', win: '赢 30 USDT', rw: '合约体验券', first: '前 50 条视频'},
 }[LANG];
 const L = V === 'A'
-  ? {h: T.hA, hs: 132, ht: 226, win: 474, guyTop: 712, ball: 'left:782px;top:166px;width:276px;height:445px'}
-  : {h: T.hB, hs: 112, ht: 222, win: 566, guyTop: 798, ball: 'left:820px;top:240px;width:235px;height:379px'};
+  ? {h: T.hA, hs: 132, ht: 226, win: 474, guyTop: 610, gl: 60, gw: 1201, ball: 'left:790px;top:150px;width:262px;height:422px'}
+  : {h: T.hB, hs: 112, ht: 222, win: 566, guyTop: 690, gl: 118, gw: 1147, ball: 'left:836px;top:236px;width:220px;height:355px'};
 const INK = '#0B0E11', LIME = '#B8F26A', DOT = '#7EC25A';
-const dots = [[190, 900, 18, '#fff'], [70, 1060, 12, INK], [430, 1240, 16, DOT], [700, 150, 14, '#fff'], [620, 700, 12, DOT], [40, 760, 10, DOT]];
+const dots = [[110, 860, 18, '#fff'], [40, 1000, 12, INK], [60, 1250, 16, DOT], [700, 150, 14, '#fff']];
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=Noto+Sans+SC:wght@700;900&display=block');
 *{margin:0;padding:0;box-sizing:border-box}
@@ -36,9 +36,9 @@ body{width:1080px;height:1350px;font-family:'Inter Tight','Noto Sans SC',sans-se
 .panel{position:absolute;inset:0;background:linear-gradient(200deg,#1A2025,${INK} 60%);clip-path:polygon(66% 0,100% 0,100% 66%)}
 .panel2{position:absolute;inset:0;background:${DOT};clip-path:polygon(63.6% 0,66% 0,100% 66%,100% 69%)}
 .dot{position:absolute;border-radius:50%}
-.glow{position:absolute;left:380px;top:${L.guyTop - 40}px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,0) 65%)}
+.glow{position:absolute;left:${L.gl + 300}px;top:${L.guyTop - 40}px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,0) 65%)}
 .ball{position:absolute;${L.ball};background:url(${A('assets/user/guy-only-balloon.png')}) center/contain no-repeat;filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))}
-.guy{position:absolute;left:356px;top:${L.guyTop}px;width:792px;height:1858px;background:url(${A('assets/user/guy-only.png')}) left top/100% auto no-repeat;filter:drop-shadow(0 18px 30px rgba(0,0,0,.22))}
+.guy{position:absolute;left:${L.gl}px;top:${L.guyTop}px;width:${L.gw}px;height:2900px;background:url(${A('assets/user/guy-only.png')}) left top/100% auto no-repeat;filter:drop-shadow(0 18px 30px rgba(0,0,0,.22))}
 .logo{position:absolute;left:72px;top:68px;height:44px}
 .label{position:absolute;left:72px;top:160px;background:#fff;padding:11px 18px;font-weight:900;font-size:32px;letter-spacing:.5px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
 h1{position:absolute;left:66px;top:${L.ht}px;font-weight:900;font-size:${L.hs}px;line-height:.9;letter-spacing:-5px}
