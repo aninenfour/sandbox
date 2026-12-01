@@ -129,7 +129,7 @@ scarfEndMat.map.wrapS = scarfEndMat.map.wrapT = THREE.ClampToEdgeWrapping;
 // cool half-lidded "alpha" first, then the squinting "he's enjoying it" grin.
 const DOT_R = .42, lerp = (a, b, k) => a + (b - a) * k;
 const D = createDot(THREE, {style: 'board'});
-D.gloves.forEach((g) => { g.visible = false; }); D.feet.forEach((f) => { f.visible = false; });
+D.feet.forEach((f) => { f.visible = false; }); // gloves stay: white cartoon gloves floating free of the body, as in Dot Club
 const hero = D.root; scene.add(hero); hero.scale.setScalar(DOT_R);
 const BODY_Y = 1.8; // body centre in unit space: floats above the sneakers
 D.body.position.y = BODY_Y;
@@ -232,11 +232,14 @@ const shoes = [-1, 1].map((sd) => { const g = sneaker(); hero.add(g); return g; 
 
 // ---------- timing: the reference track (~104 bpm, first beat at 0.511 s) and its cut points ----------
 const BPM = 104, BEAT0 = .511, SWITCH = 10.3; // before SWITCH he plays alpha, after it he's lost in it
-const CUTS = [0, 2.9, 5.2, 7.467, 9.9, 11.7, 13.133, 15.033, 17.25]; // measured from the reference reel (scene detection)
+const CUTS = [0, 2.9, 5.2, 7.467, 9.9, 11.7, 13.133, 15.0]; // reference cuts (scene detection); the video ends with the music
 const shotIdx = (t) => { let i = 0; while (i < CUTS.length - 2 && t >= CUTS[i + 1]) i++; return i; };
 const beatsAt = (t) => (t - BEAT0) * BPM / 60;
+const seg = (v, a, b) => cl((v - a) / (b - a)), ease = (v) => { v = cl(v); return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
 const env = (t, t0, decay) => t < t0 ? 0 : Math.exp(-(t - t0) / decay); // hit envelope
 const win = (t, a, b, r = .15) => sm((t - a) / r) * (1 - sm((t - b) / r));
+// choreography on the beat grid (b = beats since the first beat). Cuts: 4.14, 8.13, 12.06, 16.28, 19.4, 21.88, 25.1
+const MOVES = {spin1: [10.0, 11.0], moon: [12.06, 14.6], faceCam: [14.6, 15.1], turnBack: [19.55, 20.05], whip: [20.7, 21.1], spin2: [23.0, 24.0], final: [24.35, 24.75]};
 // one foot over a 2-beat cycle, kicking on beat 0: [phase, out, lift, toeYaw, roll, heelPitch, forward]
 const KICK = [[0, .6, .3, .55, .35, .35, 0], [.5, .1, .06, .1, 0, 0, 0], [1, -.1, 0, -.5, -.08, 0, 0], [1.5, .1, .06, .1, 0, 0, 0], [2, .6, .3, .55, .35, .35, 0]];
 const CROSS = [[0, -.38, .12, -.3, -.05, .15, .16], [.5, .05, .05, .05, 0, 0, .04], [1, -.1, 0, -.45, -.08, 0, 0], [1.5, .05, .05, .05, 0, 0, .04], [2, -.38, .12, -.3, -.05, .15, .16]]; // the cross-step (ref ~4.4 to 5.0 s)
@@ -244,27 +247,73 @@ const TAP = [[0, .06, .07, .15, 0, .45, 0], [.5, .01, 0, 0, 0, 0, 0], [1, 0, 0, 
 function keyAt(keys, ph) { ph = ((ph % 2) + 2) % 2; let i = 0; while (ph > keys[i + 1][0]) i++;
   const a = keys[i], b = keys[i + 1], k = sm((ph - a[0]) / (b[0] - a[0])); return a.map((v, j) => lerp(v, b[j], k)); }
 const mixK = (a, b, w) => a.map((v, j) => lerp(v, b[j], w));
+// moonwalk: each beat one foot slides back flat while the other sits on its toe, planted; the body glides backwards
+const MW_A = .22, SHOE_L = .145 * 2.9;
+function moonFoot(b, i) { const k = Math.floor(b - MOVES.moon[0]), f = b - MOVES.moon[0] - k, slide = (k + i) % 2 === 0;
+  const z = slide ? lerp(MW_A, -MW_A, f) : lerp(-MW_A, MW_A, f), pop = sm(f / .18);
+  const pitch = slide ? .55 * (1 - pop) : .55 * pop; // the sliding foot drops flat, the other pops up onto its toe
+  return {z, pitch, y: SHOE_L * Math.sin(pitch)}; }
+// gloves: named poses in root space (body centre at y = BODY_Y), blended by window weights. [x, y, z, rx, ry, rz, curl] for the right glove (sd = +1)
+const GP = {
+  clasp: [.3, 1.02, .98, -.35, 0, .75, .55],   // paws together at the belly, like the rat
+  cross: [-.22, 1.08, 1.06, -.2, 0, 1.45, .75],  // arms crossed (alpha)
+  out: [1.65, 1.85, .1, 0, 0, -1.35, .05],       // flung out for the spins
+  up: [1.02, 2.45, .55, -.1, 0, -.3, .2],        // hands up, waving (bliss)
+  roof: [.95, 2.7, .15, -1.2, 0, -1.2, .1],      // raise the roof, palms up
+  wide: [1.5, 2.3, .55, -.3, 0, -.85, .05],      // final ta-da
+};
+function gloveGoal(name, sd) { const g = GP[name]; return [sd * g[0], g[1], g[2], g[3], sd * g[4], sd * g[5], g[6]]; }
+function poseGloves(t, b) {
+  const intro = 1 - sm(seg(b, 3.9, 4.3)), preSwitch = win(b, 16.2, 16.97, .12), alphaX = Math.max(intro, preSwitch);
+  const spinW = Math.max(win(b, 9.7, 11.3, .25), win(b, 22.7, 24.3, .25)), mw = win(b, 12.0, MOVES.moon[1] + .1, .2);
+  const upW = win(b, 16.97, 19.45, .2), roofW = win(b, 19.5, 21.15, .2), wideW = sm(seg(b, MOVES.final[0], MOVES.final[1]));
+  const pump = Math.exp(-((b % 1 + 1) % 1) * 5);
+  [0, 1].forEach((i) => { const sd = i ? 1 : -1;
+    let p = gloveGoal('clasp', sd); p[1] += .07 * pump; p[2] += .04 * pump;
+    const blend = (q, w) => { p = p.map((v, j) => lerp(v, q[j], w)); };
+    const cr = gloveGoal('cross', sd); if (i === 0) { cr[1] += .14; cr[2] += .05; } blend(cr, alphaX);
+    blend(gloveGoal('out', sd), spinW);
+    { // moonwalk: right glove on the hat brim, left arm trailing low behind
+      const mj = i ? [.2, BODY_Y + .9, .55, -1.25, 0, .3, .55] : [-1.35, 1.45, -.45, .3, 0, 1.9, .1]; blend(mj, mw); }
+    const u = gloveGoal('up', sd); u[0] += .12 * Math.sin(Math.PI * b + i); u[5] += .35 * Math.sin(Math.PI * b + i); blend(u, upW);
+    const r = gloveGoal('roof', sd); r[1] += .22 * pump; blend(r, roofW);
+    blend(gloveGoal('wide', sd), wideW);
+    D.setGlove(i, V(p[0], p[1], p[2]), new THREE.Euler(p[3], p[4], p[5]), p[6], .8);
+  });
+}
 function pose(t) {
-  const beats = beatsAt(t), side = Math.sin(beats * Math.PI), bounce = Math.pow(Math.abs(Math.cos(beats * Math.PI)), 1.5);
-  const dance = sm((t - 2.86) / .08) * (1 - .7 * sm((t - 15.2) / .6)), cross = win(beats, 6.45, 8.1, .35), joy = sm((t - SWITCH) / .25);
+  const beats = beatsAt(t), b = beats, side = Math.sin(beats * Math.PI), bounce = Math.pow(Math.abs(Math.cos(beats * Math.PI)), 1.5);
+  const dance = sm((t - 2.86) / .08) * (1 - sm(seg(b, MOVES.final[0], MOVES.final[1] + .3))), cross = win(beats, 6.45, 8.1, .35), joy = sm((t - SWITCH) / .25);
+  const mw = (b >= MOVES.moon[0] - .02 && b < MOVES.moon[1]) ? 1 : 0;
+  // facing: spins, the back turn and whip, the moonwalk profile (perpendicular to shot 4's camera), then a turn toward camera
+  let yaw = -.08;
+  yaw += 2 * Math.PI * ease(seg(b, ...MOVES.spin1)) + 2 * Math.PI * ease(seg(b, ...MOVES.spin2));
+  yaw += Math.PI * sm(seg(b, ...MOVES.turnBack)) + Math.PI * ease(seg(b, ...MOVES.whip));
+  hero.position.set(0, 0, 0);
+  if (b >= MOVES.moon[0] - .02 && b < 16.28) { const PROF = 2.18, k = sm(seg(b, ...MOVES.faceCam));
+    yaw = lerp(PROF, 1.25, k);
+    const back = V(-Math.sin(PROF), 0, -Math.cos(PROF)), d = (Math.min(b, MOVES.moon[1]) - MOVES.moon[0]) * 2 * MW_A * DOT_R;
+    hero.position.copy(back.multiplyScalar(d - .25)); }
+  hero.rotation.y = yaw;
   shoes.forEach((g, i) => { const sd = i ? 1 : -1, ph = beats - (i ? 0 : 1);
     const k = mixK(keyAt(TAP, ph), mixK(keyAt(KICK, ph), keyAt(CROSS, ph), cross), dance);
-    g.position.set(sd * (.44 + k[1]), k[2], .12 + k[6]); g.rotation.set(-k[5], sd * k[3], -sd * k[4]); });
-  // body floats over the shoes: leans away from the kick, dips on the "and"; idle breathing before the drop
-  const amp = lerp(.25, 1, dance) * lerp(1, 1.15, joy);
-  D.body.position.set(-.12 * side * amp, BODY_Y - .1 * bounce * amp + .03 * Math.sin(t * 2.2) * (1 - dance), 0);
-  D.body.rotation.set(lerp(-.08, .05, joy), -.08 * side * amp, .14 * side * amp);
-  hero.rotation.y = -.08;
-  // the eye. 0-2 s asleep (cold open), opens into the alpha stare; side-eye at the end of the high wide; at SWITCH he melts
-  // into closed-eye bliss with the brow up; pops open smug on the worm's-eye shot and again before the card
+    g.position.set(sd * (.44 + k[1]), k[2], .12 + k[6]); g.rotation.set(-k[5], sd * k[3], -sd * k[4]);
+    if (mw) { const m = moonFoot(b, i); g.position.set(sd * .38, m.y, .12 + m.z); g.rotation.set(m.pitch, 0, 0); } });
+  // body floats over the shoes: leans away from the kick, dips on the "and"; idle breathing before the drop; smooth glide on the moonwalk
+  const amp = lerp(.25, 1, dance) * lerp(1, 1.15, joy) * (1 - .85 * mw);
+  D.body.position.set(-.12 * side * amp, BODY_Y - .1 * bounce * amp + .03 * Math.sin(t * 2.2) * (1 - dance) - .05 * mw, 0);
+  D.body.rotation.set(lerp(-.08, .05, joy) + .12 * mw, -.08 * side * amp, .14 * side * amp + .25 * win(b, ...MOVES.final, .2));
+  poseGloves(t, b);
+  // the eye. 0-2 s asleep (cold open), opens into the alpha stare; side-eye at the end of the moonwalk; at SWITCH he melts
+  // into closed-eye bliss with the brow up; pops open smug after the whip and again for the final pose
   let open = .62, lx = 0, ly = -.05, sq = 0, browR = -.7, browT = .18;
   open = lerp(.04, open, sm((t - 1.95) / .45));
   if (t > 2.45 && t < 2.75) { open += .25 * Math.sin((t - 2.45) / .3 * Math.PI); } // the flash-open
-  lx = -.55 * win(t, 8.9, 9.85, .12); // side-eye to camera
-  const bliss = joy * (1 - win(t, 12.15, 12.95, .1) - win(t, 14.35, 15.03, .1));
-  const smug = joy - bliss;
+  lx = .6 * win(b, 14.75, 16.28, .2); // side-eye to camera
+  const smugW = Math.max(win(b, 21.0, 21.9, .1), sm(seg(b, 24.2, 24.5)));
+  const bliss = joy * (1 - smugW), smug = joy * smugW;
   open = lerp(open, .1 + .06 * bounce, bliss); sq = lerp(sq, .7, bliss); browR = lerp(browR, 1.1 + .25 * bounce, bliss); browT = lerp(browT, -.12 * side, bliss); ly = lerp(ly, .12, bliss);
-  open = lerp(open, .86, smug); sq = lerp(sq, .55, smug); browR = lerp(browR, .5, smug); ly = lerp(ly, -.35, smug * win(t, 12, 13.1, .1)); browT = lerp(browT, -.25, smug);
+  open = lerp(open, .86, smug); sq = lerp(sq, .55, smug); browR = lerp(browR, .5, smug); ly = lerp(ly, -.3, smug * win(b, 21, 21.9, .1)); browT = lerp(browT, -.25, smug);
   D.setEye(open, lx, ly, sq); D.setBrow(browR, browT);
   hat.rotation.set(-.4 - .08 * bounce * amp, 0, -.22 + .06 * side * amp);
 }
@@ -407,7 +456,7 @@ async function buildBillboard() {
   const tex = await new THREE.TextureLoader().loadAsync('/hotcoin-tradfi/public/brand/logo-official-white.png'); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 16;
   const bt = billboardTower, bw = 11, bh = bw * 328 / 2005;
   const panel = new THREE.Mesh(new THREE.BoxGeometry(bw + 1.2, bh + 1, .4), new THREE.MeshStandardMaterial({color: C('#07090A'), roughness: .5})); panel.position.set(bt.x, bt.top + 1.2 + bh / 2 + .5, bt.z); scene.add(panel);
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshBasicMaterial({map: tex, transparent: true, color: C('#ffffff').multiplyScalar(2.4)})); face.position.set(bt.x, panel.position.y, bt.z + .21); scene.add(face);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshBasicMaterial({map: tex, transparent: true, fog: false, color: C('#ffffff').multiplyScalar(1.8)})); face.position.set(bt.x, panel.position.y, bt.z + .21); scene.add(face);
   for (const sx of [-1, 1]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(.3, 1.4, .3), panel.material); leg.position.set(bt.x + sx * bw * .35, bt.top + .7, bt.z); scene.add(leg); }
 }
 
@@ -424,11 +473,11 @@ function shot(t) {
       s = {pos: L(V(.7, 5.2, 13), V(.04, .86, 1.5), k), look: L(V(0, 1.6, -3), V(0, .8, 0), Math.min(1, k * 1.25)), focus: L(V(0, .8, 0), face, k), fov: lerp(44, 30, k), ap: .012, roll: lerp(.14, 0, k)}; break; }
     case 1: s = {pos: L(V(.3, .62, 4.7), V(.12, .6, 4.35)), look: V(0, .74, 0), focus: V(0, .62, .2), fov: 38, ap: .02, roll: -.02}; break; // wide shuffle
     case 2: s = {pos: L(V(-1.35, .36, 1.95), V(-1.18, .38, 1.78)), look: V(.06, .7, 0), focus: V(0, .62, .2), fov: 36 * (1 - punch(t, .07)), ap: .026, roll: -.06}; break; // low 3/4 by the tree
-    case 3: s = {pos: L(V(2.3, 1.95, 3.25), V(2.0, 1.75, 3.0)), look: V(0, .55, 0), focus: V(0, .55, .2), fov: 38, ap: .02, roll: .04}; break; // high wide, side-eye
+    case 3: s = {pos: L(V(2.3, 1.7, 3.4), V(2.05, 1.55, 3.15)), look: V(0, .6, .05), focus: V(0, .55, .2), fov: 38, ap: .02, roll: .04}; break; // high wide, side-eye
     case 4: s = {pos: bw.clone().add(L(V(0, .1, 3.0), V(0, .08, 2.45))), look: bw.clone().add(V(0, .04, 0)), focus: face, fov: 30 * (1 - .16 * env(t, SWITCH, .18)), ap: .012, roll: .02 * Math.sin(t * 3)}; // the switch
       s.pos.add(shake(t, .012 * env(t, SWITCH, .35))); break;
     case 5: s = {pos: L(V(.4, .07, 2.0), V(.3, .07, 1.85)).add(shake(t, .006 + .012 * punch(t, 1))), look: V(0, .82, 0), focus: V(0, .6, .2), fov: 52 * (1 - punch(t, .06)), ap: .012, roll: .1}; break; // worm's eye hero
-    default: { const k = cl((t - CUTS[6]) / (CUTS[8] - CUTS[6])); // tree orbit, then it holds under the card
+    default: { const k = cl((t - CUTS[6]) / (CUTS[7] - CUTS[6])); // tree orbit to the last hit
       s = {pos: L(V(-1.1, .76, 3.3), V(-.45, .7, 3.5), sm(k)), look: V(.45, .85, -.6), focus: V(0, .65, .2), fov: 40 - 3 * sm(k), ap: .02, roll: .02}; }
   }
   s.sh = 3.2; return s;
@@ -443,8 +492,7 @@ function fx(t) {
   const green = Math.max(.45 * env(t, 2.5, .18), .7 * env(t, SWITCH, .22));
   const split = Math.max(1.1 * env(t, 2.5, .25), 1.6 * env(t, SWITCH, .4), .5 * onBeat * win(t, 11.7, 13.133, .02), .35 * onBeat * win(t, 5.2, 7.467, .02));
   const fry = Math.max(env(t, SWITCH, .7), .4 * win(t, 11.7, 13.133, .02) * (.6 + .4 * onBeat));
-  const dim = sm((t - 15.033) / .3);
-  return {flash, green, split, fry, dim, logo: sm((t - 15.15) / .35)};
+  return {flash: Math.max(flash, .55 * env(t, 13.133 + 0, .06), .5 * env(t, BEAT0 + 20.7 * 60 / BPM, .07)), green, split, fry, dim: 0};
 }
 
 // ================= rendering (accumulation, as in dot-town) =================
@@ -524,14 +572,10 @@ function renderFrame(t, spp = SPP) {
   renderer.setRenderTarget(null);
   grade.uniforms.seed.value = (frameNo++ % 97) * 1.37 + t;
   const f = fx(t); grade.uniforms.uFlash.value = f.flash; grade.uniforms.uGreen.value = f.green; grade.uniforms.uSplit.value = f.split; grade.uniforms.uFry.value = f.fry; grade.uniforms.uDim.value = f.dim;
-  logoEl.style.opacity = f.logo.toFixed(3); logoEl.style.transform = `translate(-50%, -50%) scale(${(1.06 - .06 * f.logo).toFixed(4)})`;
   post.render();
 }
 
-const logoEl = document.createElement('img'); logoEl.src = '/hotcoin-tradfi/public/brand/logo-official-white.png';
-Object.assign(logoEl.style, {position: 'fixed', left: '50%', top: '50%', width: '64%', opacity: '0', transform: 'translate(-50%, -50%)', pointerEvents: 'none'});
-document.body.appendChild(logoEl);
-await Promise.all([buildBillboard(), buildOrnaments(), logoEl.decode()]);
+await Promise.all([buildBillboard(), buildOrnaments()]);
 renderFrame(0, 1);
 window.setT = (t) => { renderFrame(t); return true; };
 window.DBG = {THREE, renderer, scene, camera, hero, D, shoes, renderFrame, MAT, pose};

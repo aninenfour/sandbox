@@ -15,7 +15,7 @@ const require = createRequire(path.join(ROOT, 'social/dot-3d/package.json'));
 let pw; try { pw = require('playwright'); } catch { pw = require(path.join(execSync('npm root -g').toString().trim(), 'playwright')); }
 const MODE = process.argv[2] || 'stills', FMT = process.argv[3] || '45';
 const [W, H] = FMT === '916' ? [1080, 1920] : [1080, 1350], SUF = FMT === '916' ? '-916' : '';
-const FPS = +process.env.FPS || 30, DUR = +process.env.DUR || 17.25, SPP = +process.env.SPP || 32;
+const FPS = +process.env.FPS || 30, DUR = +process.env.DUR || 15, SPP = +process.env.SPP || 32;
 const FFMPEG = fs.existsSync('/usr/bin/ffmpeg') ? '/usr/bin/ffmpeg' : 'ffmpeg';
 const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json'};
 const server = http.createServer((req, res) => {
