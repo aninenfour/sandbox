@@ -376,3 +376,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - assets/creator-woman.png, assets/creator-man.png: AI generated people with fal (fal-ai/flux/schnell, upscaled with fal-ai/recraft/upscale/crisp), Dec 1, 2026. Anonymous AI models, not real persons; cut out with rembg.
 - Creator images re-generated Dec 1, 2026 (fal FLUX schnell + Recraft crisp upscale): phones show their backs; clothing recoloured to the Hotcoin dot green #7EC25A; a third-party logo on one phone back was painted out.
 - assets/creator-boy.png, assets/creator-girl.png: AI generated people with fal (flux/schnell + recraft crisp upscale), Dec 1, 2026. Anonymous AI models, not real persons; hoodies recoloured to dot green #7EC25A.
+- assets/user/*.jpg: creator photos supplied by the owner (self-generated), Dec 1, 2026. duo-balloon: third-party laptop logo painted out, cut out with rembg (isnet-general-use).
