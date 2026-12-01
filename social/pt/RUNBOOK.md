@@ -40,6 +40,8 @@ Read `LOG.md` (what ran, what is queued) before planning.
 - **Atualização rápida** (text only, new 23/11): when Hotcoin changes a time or status (delays, relists, pool sold out), post a 3-line text update with the link in the reply. Best performer of week 2 among our posts.
 - **Text posts / polls**: city rivalry, quick questions, Sunday-night humour.
 
+- Submit Publer posts one call at a time (01/12: a worker restart cancelled a batch of parallel calls; only the first went through). If a check runs late and the Placar data is more than ~4h old by posting time, skip it rather than post stale numbers.
+
 ## 3. Data rules
 - Every number verified at posting time; put the data time in the caption ("24h até 12:07, Brasília").
 - Top coin: `curl -s https://api.hotcoinfin.com/v1/market/ticker` → USDT pairs with amount > 200k, sort by `change`. Logo from CoinGecko only (`/api/v3/search?query=`). Skip leveraged ETF tokens (SOXSB, SQQQB...), tokenized stocks (symbols ending in B, e.g. NVDAB) and anything unclear: Placar is crypto only (23/11: on Mondays the stock tokens show odd 24h moves after the weekend).

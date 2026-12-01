@@ -97,6 +97,11 @@
 | 30/11 | 16:48 | Learn EN (Facebook) | TRON/TRC20 English copy, link in post | scheduled |
 | 30/11 | 20:13 | Banger text + poll | ChatGPT faz 4 anos (30/11/2022): já chegou na liberdade financeira? | scheduled |
 | 30/11 | 21:37 | Event LAUNCH (KV) | Desafio Spot #25 com Ronaldinho: 300.000 USDT, até 14/12 12:59 (link in reply) | scheduled |
+| 01/12 | 08:47 | GM | Recife: linha sobe a torre da igreja até o relógio | scheduled |
+| 01/12 | 10:23 | Banger poll | 1º de dezembro, faltam 30 dias: como tá a meta cripto? | scheduled |
+| 01/12 | 14:53 | Meme (real template) | Two Buttons: comprar o dip x esperar cair mais | scheduled |
+| 01/12 | 16:41 | Learn do dia | Cripto x ações (official Hotcoin graphic), pt_PT link in reply. EN: Research 16:57, FB 17:08 | scheduled |
+| 01/12 | 19:37 | Banger text | US$ 100 em BTC no lançamento do ChatGPT viraram ~US$ 357 (17.164 x 61.267) | scheduled |
 
 ## Queued ideas (not scheduled yet)
 - Thu 19/11: Earn prazo fixo exclusivo launch (key visual from official banner, cut done), Wall Street Earnings last day (ends 12:59), Futures loss protection last call evening (ends 20/11 07:00).
@@ -163,3 +168,4 @@
 - NEW 30/11: 9th Anniversary kicks off (30/11 05:00 to 30/12 05:00 Brasília; Early Bird to 07/12 05:00). Team posted the launch video 03:17, so we cover the Early Bird angle only (text, 11:17). events.json updated. Spot #24 ends 12:59 today (last call done 29/11). Placar at check 2.
 - 30/11 owner feedback: wants MORE content and engagement. English Learn copies to FB + Research resume (TRON today). New lane: 2 to 3 banger text posts a day; non-competitor brand logos and famous faces allowed in news-style posts (runbook section 2). Our share now 6 to 8/day. Nvidia duplicate: owner says it doesn't matter, closed.
 - 30/11 checks 2+3: worker restarts delayed both. NEW Spot All-Round #25 (01/12 00:00 to 14/12 23:59 UTC+8 = 30/11 13:00 to 14/12 12:59 Brasília), key visual kv_1130.mjs, posted 21:37. Placar NOT posted today: RAIN (12:09) and RIVER (16:14) renders were ready but scheduling slipped past the slot; data was stale by 20:49 (BTC back to -0.2%), so skipped. Ours today: GM, Early Bird, Learn TRON (+EN to Research/FB), ChatGPT poll, Spot #25 = 5.
+- 01/12 07:44 check 1: no new announcements, no new Learn articles. First day of the banger lane (2 text posts) + our meme (last ours 27/11). Placar at check 2 => 6 ours. Note: worker restarts cancel parallel Publer calls; submit posts one at a time.
