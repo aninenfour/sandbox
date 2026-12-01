@@ -1,0 +1,23 @@
+{
+ "twitter": {
+  "state": "published",
+  "link": "https://x.com/1065817584396713984/status/2127765952691343635",
+  "id": "6b0ed41430f2f35200450481",
+  "error": null,
+  "verified_full_text": true
+ },
+ "facebook": {
+  "state": "published",
+  "link": "https://www.facebook.com/107965200554050_1684713236780777",
+  "id": "6b0ed42d30f2f352004504c7",
+  "error": null
+ },
+ "telegram": {
+  "state": "published",
+  "link": "https://t.me/c/2399913285/6121",
+  "id": "6b0ed4a930f2f35200450664",
+  "error": null,
+  "via": "Publer MCP, media_url of FB post image (tmp URL, no thumb_ prefix)"
+ },
+ "note": "BLZ is Bluzo (Hotcoin price page bluzo-blz); CBRSB/BEB tokenized stocks untagged; LinkedIn paused per runbook"
+}

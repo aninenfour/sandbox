@@ -1,0 +1,59 @@
+{
+ "window": "24H to Dec 1 22:04 (UTC+8)",
+ "date": "DEC 1",
+ "day": "2026-12-01",
+ "template": "race",
+ "gainers": [
+  {
+   "sym": "BLZ",
+   "name": "Bluzo",
+   "ch": 75.6,
+   "vol": 149996.92,
+   "handle": "@Bluzo_Token",
+   "logo": "blz",
+   "bg": "#021543",
+   "glow": "#00194f"
+  },
+  {
+   "sym": "RIVER",
+   "name": "River",
+   "ch": 62.78,
+   "vol": 272566.81,
+   "handle": "@RiverdotInc",
+   "logo": "river",
+   "bg": "#000000",
+   "glow": "#248afe"
+  },
+  {
+   "sym": "JCT",
+   "name": "Janction",
+   "ch": 27.37,
+   "vol": 403887.89,
+   "handle": "@JANCTION_Global",
+   "logo": "jct",
+   "bg": "#000001",
+   "glow": "#e9a16f"
+  },
+  {
+   "sym": "CBRSB",
+   "name": "Cerebras (bStocks Tokenized Stock)",
+   "ch": 24.86,
+   "vol": 735058.8,
+   "handle": "",
+   "logo": "cbrsb",
+   "bg": "#ffffff",
+   "glow": "#f8ab25"
+  },
+  {
+   "sym": "BEB",
+   "name": "Bloom Energy (bStocks Tokenized Stock)",
+   "ch": 23.99,
+   "vol": 735634.0,
+   "handle": "",
+   "logo": "beb",
+   "bg": "#14171a",
+   "glow": "#f7aa24"
+  }
+ ],
+ "link": "📊 $BLZ live price and chart: https://www.hotcoin.com/en_US/price/bluzo-blz/"
+}

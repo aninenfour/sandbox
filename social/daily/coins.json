@@ -689,5 +689,26 @@
   "twitter": "nearprotocol",
   "image": "https://coin-images.coingecko.com/coins/images/10365/large/near.jpg?1696510367",
   "logo": "near"
+ },
+ "BLZ": {
+  "id": "bluzo",
+  "name": "Bluzo",
+  "twitter": "Bluzo_Token",
+  "image": "https://coin-images.coingecko.com/coins/images/102179747/large/IMG_1933.jpeg?1792939647",
+  "logo": "blz"
+ },
+ "RIVER": {
+  "id": "river",
+  "name": "River",
+  "twitter": "RiverdotInc",
+  "image": "https://coin-images.coingecko.com/coins/images/69318/large/river-token.png?1758523089",
+  "logo": "river"
+ },
+ "BEB": {
+  "id": "bloom-energy-bstocks-tokenized-stock",
+  "name": "Bloom Energy (bStocks Tokenized Stock)",
+  "twitter": "binance",
+  "image": "https://coin-images.coingecko.com/coins/images/102175187/large/BEB.png?1785457021",
+  "logo": "beb"
  }
 }
