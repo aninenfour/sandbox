@@ -1,10 +1,9 @@
 // Hotcoin 9th Anniversary UGC video challenge: builds the submission Google Form in your Drive.
 // How to use: open https://script.google.com, New project, paste this file, press Run (createHotcoin9Form), allow access.
-// The form link prints in the Execution log. Then in the form editor:
-//   1. Add the video upload question (Apps Script cannot create upload questions): click + after question 4,
-//      choose "File upload", title "Upload your video", allow only Video, max 1 file, max size 1 GB, Required.
-//   2. Customize theme (palette icon): Header image = form-header.jpg, Color = #7EC25A, Font = Basic.
-//   3. Send > link icon > shorten URL, and send the link to Claude for the docs.
+// The form link prints in the Execution log. Entrants share a cloud link to their video (no Google sign-in needed).
+// Then in the form editor:
+//   1. Customize theme (palette icon): Header image = form-header.jpg, Color = #7EC25A, Font = Basic.
+//   2. Send > link icon > shorten URL, and send the link to Claude for the docs.
 // Rules doc: https://docs.google.com/document/d/1FNI4BDFH6z2jfWFMCe5FxkrFE8x2sdgWIFhgg7knSkU/edit
 
 function createHotcoin9Form() {
@@ -18,7 +17,6 @@ function createHotcoin9Form() {
     'We are also looking for video creators to join our team. New to Hotcoin? Submit anyway.\n\n' +
     'Futures trading is high risk.');
   form.setCollectEmail(true);
-  form.setLimitOneResponsePerUser(true);
   form.setAllowResponseEdits(false);
   form.setProgressBar(false);
   form.setConfirmationMessage('Thank you! We review entries in the order received. Valid entries get their futures trial vouchers on their Hotcoin UID within 7 working days.');
@@ -28,10 +26,12 @@ function createHotcoin9Form() {
     .setValidation(FormApp.createTextValidation().requireWholeNumber().setHelpText('Numbers only').build());
   form.addTextItem().setTitle('Name or nickname').setRequired(true);
   form.addTextItem().setTitle('X or Telegram handle').setRequired(true).setHelpText('For example @yourname. We use it to contact winners.');
-  form.addTextItem().setTitle('Link to your public post').setRequired(true)
-    .setHelpText('Your X, TikTok or Instagram post with #Hotcoin9 and the Hotcoin tag.')
+  form.addTextItem().setTitle('Link to your video').setRequired(true)
+    .setHelpText('Upload your video to Google Drive, Dropbox, iCloud or OneDrive and paste the link here. Set sharing to "Anyone with the link can view". Vertical 9:16, 15 to 60 seconds.')
     .setValidation(FormApp.createTextValidation().requireTextIsUrl().setHelpText('Paste the full link').build());
-  // >>> Add the "Upload your video" file upload question here (see step 1 above).
+  form.addTextItem().setTitle('Link to your public post (optional)')
+    .setHelpText('Posted it on X, TikTok or Instagram with #Hotcoin9? Paste the link.')
+    .setValidation(FormApp.createTextValidation().requireTextIsUrl().setHelpText('Paste the full link').build());
   form.addMultipleChoiceItem().setTitle('What is your video about?').setRequired(true)
     .setChoiceValues(['My 9th anniversary wish', 'My Hotcoin story', 'What Hotcoin means to me'])
     .showOtherOption(true);

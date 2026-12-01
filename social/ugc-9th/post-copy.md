@@ -17,7 +17,9 @@ Join 👇
 ## X first reply (EN)
 We're also looking for video creators to join the Hotcoin team. New to Hotcoin? Submit anyway.
 
-Dec 3 to 14, 2026 (UTC+8). Futures trading is high risk.
+Dec 3 to 14, 2026 (UTC+8).
+
+Futures trading is high risk.
 
 ## Instagram / Facebook / Telegram (EN)
 Hotcoin turns 9. Celebrate with us 🎉
@@ -33,8 +35,8 @@ Show a 9 in it. Face on camera is welcome, not required.
 
 How to join:
 1. Film: vertical 9:16, 15 to 60 seconds
-2. Post it publicly with #Hotcoin9 and tag Hotcoin
-3. Submit your Hotcoin UID, post link and video through the form
+2. Upload it to Google Drive, Dropbox, iCloud or OneDrive (anyone with the link can view)
+3. Submit your Hotcoin UID and video link through the form
 
 Dec 3 to 14, 2026 (UTC+8). Rules and form: [link]
 

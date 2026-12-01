@@ -32,8 +32,8 @@ const Q = [
   ['Hotcoin UID', 'Find it in your Hotcoin profile. New to Hotcoin? Sign up at hotcoin.com first.', 'text', true],
   ['Name or nickname', '', 'text', true],
   ['X or Telegram handle', 'For example @yourname. We use it to contact winners.', 'text', true],
-  ['Link to your public post', 'Your X, TikTok or Instagram post with #Hotcoin9 and the Hotcoin tag.', 'text', true],
-  ['Upload your video', 'Vertical 9:16, 15 to 60 seconds, MP4 or MOV. 1 file, max 1 GB.', 'upload', true],
+  ['Link to your video', 'Upload your video to Google Drive, Dropbox, iCloud or OneDrive and paste the link here. Set sharing to "Anyone with the link can view". Vertical 9:16, 15 to 60 seconds.', 'text', true],
+  ['Link to your public post (optional)', 'Posted it on X, TikTok or Instagram with #Hotcoin9? Paste the link.', 'text', false],
   ['What is your video about?', '', ['My 9th anniversary wish', 'My Hotcoin story', 'What Hotcoin means to me', 'Other:'], true],
   ['Video language', 'For example English, Portuguese, Vietnamese.', 'text', false],
   ['Would you like to create videos with Hotcoin?', '', ['Yes, full-time', 'Yes, part-time or freelance', 'Not right now'], true],
@@ -75,7 +75,6 @@ body{width:900px;background:#EEF6E4;font-family:Roboto,sans-serif;color:#202124;
 <p>Dec 3 to 14, 2026 (UTC+8). One entry per person and per UID. Full rules: <u style="color:#1A73E8">docs.google.com/document/d/1FNI4…</u></p>
 <p>We are also looking for video creators to join our team. New to Hotcoin? Submit anyway.</p>
 <p>Futures trading is high risk.</p>
-<div class="acc">Sign in to Google to save your progress and upload files. Email is collected.</div>
 <div class="req">* Indicates required question</div></div>
 <div class="card"><div class="qt">Email <b>*</b></div><div class="line">Your email</div></div>
 ${Q.map(card).join('')}
