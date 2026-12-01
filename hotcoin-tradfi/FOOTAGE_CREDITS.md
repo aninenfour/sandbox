@@ -373,3 +373,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 ## 9th anniversary UGC poster (social/ugc-9th)
 - assets/bg-hand-9.jpg: AI generated with fal (fal-ai/flux/schnell), Dec 1, 2026. Lime foil 9 balloon filmed on a phone by an anonymous hand; no real person identifiable, no logos.
 - assets/bg-white-9.jpg: AI generated with fal (fal-ai/flux/schnell), Dec 1, 2026. Lime foil 9 balloon filmed on a phone by an anonymous hand on white; background lifted to pure white, balloon string removed.
+- assets/creator-woman.png, assets/creator-man.png: AI generated people with fal (fal-ai/flux/schnell, upscaled with fal-ai/recraft/upscale/crisp), Dec 1, 2026. Anonymous AI models, not real persons; cut out with rembg.
