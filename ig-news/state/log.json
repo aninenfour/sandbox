@@ -3090,5 +3090,22 @@
    "NYSE with flags: David Vives / Unsplash (xnzSgqyP8Hs)",
    "NYSE facade: Maxim Klimashin / Unsplash (1QSXCd0LHVs)"
   ]
+ },
+ {
+  "id": "2026-12-02-buffett-lunch-square-repost",
+  "type": "reel-whatif-v2-square",
+  "slot": "2026-12-02T13:10:00+08:00",
+  "status": "scheduled",
+  "title": "Buffett lunch WHAT IF reel, 1:1 square cut, reposted after Buffett's death (owner request)",
+  "platforms": [
+   "x_main",
+   "linkedin",
+   "telegram"
+  ],
+  "media": "ig-news/media/2026-11-23-whatif-buffett-lunch-btc/story_sq.mp4 (commit 19e5fca)",
+  "sources": [
+   "BTC spot Dec 2 ~12:25 UTC+8: Coinbase $60,104, Kraken $60,076; $4.57M at May 31 2019 close $8,574.50 = ~$32.0M"
+  ],
+  "note": "Square made from the no-CTA 9:16 frames with an eased crop per scene (face on top, text lower). Video numbers are as of Nov 23 ($32.7M); captions use today's ~$32M."
  }
 ]
