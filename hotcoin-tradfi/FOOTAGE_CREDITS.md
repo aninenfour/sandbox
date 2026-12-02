@@ -380,3 +380,4 @@ Photo days use AI-generated images (fal, ByteDance Seedream v4, prompts in `soci
 no third-party brands. The Hotcoin symbol is composited from the official brand file, never generated. The Unsplash monstera above was a one-off test and is not used.
 
 - 2026-12-01 GM: snowy hooded-coder statue (public sculpture, Vienna), photo supplied by the Hotcoin team. Plaque and QR code retouched out (third-party branding); overlay from `social/gm/custom/winter-overlay-2026-12-01.mjs`.
+- 2026-12-02 GM: classical statue halftone image, supplied by the Hotcoin team (source not stated); recoloured + overlay via `social/gm/custom/olympus-2026-12-02.mjs`.
