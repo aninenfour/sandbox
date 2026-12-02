@@ -163,5 +163,19 @@
     ],
     "layout": "grain-dark",
     "channels": []
+  },
+  {
+    "date": "2026-12-02",
+    "time": "13:48 UTC+8 (scheduled), Telegram 13:50",
+    "slugs": [
+      "tradfi-0-fee-carnival",
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "grain-lime",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ]
   }
 ]
