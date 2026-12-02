@@ -14,9 +14,24 @@ The flowchart was used once as a GM (Nov 29); from now on these formats are for 
   ranked bars, heatmap grid, timeline, "then vs now" comparison, map, etc.
 - Scripts: data-posts.mjs (table + quadrant), flowchart.mjs. Outputs in out/ (gitignored). Log each post in posted.md.
 
+## Template (owner, Dec 2: "much much better, from now on this is the template")
+Reference: `stable-waffle-art.mjs` and `posted-img/preview-waffle-art.jpg`. Every industry-data post uses this frame,
+whatever the chart type (bars, table, waffle, quadrant, heatmap...):
+- 1080x1350, dark (#07090A). Top half: one of the designer's 17 classical backgrounds, green set
+  (`social/daily/bg/set/green/NN.jpg`), height ~760px, with a dark fade toward the text side and into the panel.
+- Top-left: green mono kicker, huge white headline number, bold line, dim grey second line (the finding in plain words).
+- Data on a dark frosted panel (rgba(11,14,17,.72), blur, 22px radius, hairline border) from ~y 520 to ~110px above the bottom.
+  On dark: main series off-white #F2F0E8, second series dot green #7EC25A, then darker greens/greys; up #5FD38D, down #FF6B6B.
+- Footer: mono date bottom-left, white Hotcoin logo bottom-right.
+- Background rotation: a DIFFERENT background every day, no repeat until all 17 have run (log it in the Posted table,
+  `bg` column) and not the one What to Watch used the same day. Subject side per image is in `social/daily/bgset.py` (SET):
+  'r' images keep the text on the left; for 'l' images (01 caryatids, 04 athena, 05 colonnade, 08 column, 10 frieze,
+  13 medusa, 14 sounion) mirror the layout: text on the right, fade from the right.
+- Media host while fal has no credits: commit the final JPG to `posted-img/` and import the raw.githubusercontent.com URL.
+
 ## Posted
-| Date | Format | Topic | Channels |
-|---|---|---|---|
-| 2026-11-28 | 2x2 quadrant | Top 22 coins: 1Y change vs distance from ATH (CoinGecko) | X, FB, LinkedIn, TG |
-| 2026-12-01 | Paired diverging bars (white data post) | BTC November vs December returns 2014 to 2026, "5 of 5" red Nov then red Dec (CMC monthly) | X, FB, LinkedIn, TG (posted ~18:41, late: worker restarts) |
-| 2026-12-02 | 20x5 waffle + table (white data post) | USD stablecoin supply share: USDT+USDC 86 of 100, total -4.6% in 30d (DefiLlama) | X, FB, LinkedIn, TG |
+| Date | Format | Topic | Channels | bg |
+|---|---|---|---|---|
+| 2026-11-28 | 2x2 quadrant | Top 22 coins: 1Y change vs distance from ATH (CoinGecko) | X, FB, LinkedIn, TG | none (white) |
+| 2026-12-01 | Paired diverging bars (white data post) | BTC November vs December returns 2014 to 2026, "5 of 5" red Nov then red Dec (CMC monthly) | X, FB, LinkedIn, TG (posted ~18:41, late: worker restarts) | none (white) |
+| 2026-12-02 | 20x5 waffle + table (white data post) | USD stablecoin supply share: USDT+USDC 86 of 100, total -4.6% in 30d (DefiLlama) | X, FB, LinkedIn, TG | none (white) |

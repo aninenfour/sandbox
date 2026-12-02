@@ -34,7 +34,7 @@ body{margin:0;width:1080px;height:1350px;background:#07090A;font-family:'Inter T
 <div style="position:absolute;inset:0;background:linear-gradient(${SIDE === 'right' ? '90deg' : '270deg'},rgba(7,9,10,.92) 0%,rgba(7,9,10,.55) 55%,rgba(7,9,10,0) 85%)"></div>
 <div style="position:absolute;left:0;right:0;top:560px;height:220px;background:linear-gradient(180deg,rgba(7,9,10,0),#07090A)"></div>
 <div style="position:absolute;left:0;right:0;top:780px;bottom:0;background:#07090A"></div>
-<div style="position:absolute;left:64px;top:64px;width:620px">
+<div style="position:absolute;${SIDE === 'right' ? 'left' : 'right'}:64px;top:64px;width:620px;text-align:${SIDE === 'right' ? 'left' : 'right'}">
  <div class="m" style="font-size:18px;letter-spacing:3px;color:${G}">USD STABLECOIN SUPPLY</div>
  <div style="font-weight:800;font-size:150px;letter-spacing:-5px;line-height:.9;margin-top:18px">${Math.round(both)}<span style="font-size:72px;letter-spacing:-2px"> of 100</span></div>
  <div style="font-weight:700;font-size:38px;letter-spacing:-.8px;margin-top:16px;line-height:1.15">stablecoin dollars are<br>USDT or USDC.</div>
