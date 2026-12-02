@@ -1,0 +1,53 @@
+{
+ "look": "b2",
+ "person": "Mark Cuban",
+ "pronoun": "he",
+ "verb": "paid",
+ "amount": 40000000,
+ "amount_label": "$40M",
+ "object": "for a jet online",
+ "question": [
+  "What if he just bought",
+  "{Amazon} instead?"
+ ],
+ "object_logo": "gulfstream_round.png",
+ "object_label": "Gulfstream V jet",
+ "asset": {
+  "name": "Amazon",
+  "ticker": "AMZN",
+  "logo": "AMZN.png"
+ },
+ "date": "1999-10-01",
+ "fetch": true,
+ "result": {
+  "value": "$2.72B",
+  "mult": "68x",
+  "chip_text": "more than he paid"
+ },
+ "source": "AMZN daily closes, Oct 1 1999 to Dec 1 2026. Price only. Not financial advice.",
+ "bg": [
+  {
+   "src": "bg_jet.jpg",
+   "fx": 0.45
+  },
+  "bg_screens.jpg",
+  "bg_bokeh.jpg"
+ ],
+ "cutout": "cuban_cut_top.png",
+ "sources": [
+  "Purchase: Gulfstream V for $40M bought over the internet, Oct 1999, Guinness 'largest single e-commerce transaction' (Wikipedia Mark Cuban, citing Guinness; CNBC Sep 28 2018; Flight International Jan 11 2000: GV sold to Mark Cuban almost entirely via the Internet, valued at over $40M)",
+  "AMZN split-adjusted closes: Oct 1 1999 $3.8625 (Yahoo) / $3.86 (StatMuse); Dec 1 2026 $262.48 (Yahoo, Nasdaq). $40M / 3.8625 x 262.48 = $2.718B (68.0x). Low: Sep 28 2001 $0.2985 -> $3.09M (-92%)"
+ ],
+ "photo_credits": [
+  "Mark Cuban: Gage Skidmore, Wikimedia Commons, CC BY-SA 3.0",
+  "Gulfstream logo: Wikimedia Commons (Gulfstream Aerospace logo.svg)",
+  "Gulfstream jet at Aspen: David Syphers / Unsplash",
+  "Trading desk: Jakub Zerdzicki / Unsplash",
+  "Green bokeh: Amit Sen / Unsplash"
+ ],
+ "cutout_box": {
+  "x": 20,
+  "y": 290,
+  "w": 1040
+ }
+}
