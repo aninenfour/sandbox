@@ -394,3 +394,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - PT GM 30/11 (Teatro Amazonas, Manaus, interior): Mila Zanforlin, Unsplash Dm0X2XtyUcU, Unsplash License. Tight crop of upper tiers (no audience), mono + grain, lime line along the balcony rail.
 - PT GM 01/12 (church clock tower, Recife): thiago japyassu, Unsplash KgWG894uabU, Unsplash License. Mono + grain, lime line up the tower edge into the clock.
 - PT meme 01/12: Two Buttons template (Jake Clark, via imgflip 1g8my4), real meme template per owner rule 15/11, re-captioned.
+- PT GM 02/12 (street with Brazil flags and bunting): Lucas Moraes, Unsplash KU3CYNuaorQ, Unsplash License. Mono + grain, lime line along the flag string.
