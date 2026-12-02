@@ -52,6 +52,11 @@ Real human tweets vs AI-written ones, measured: humans average ~177 characters (
 
 - Submit Publer posts one call at a time (01/12: a worker restart cancelled a batch of parallel calls; only the first went through). If a check runs late and the Placar data is more than ~4h old by posting time, skip it rather than post stale numbers.
 
+### Template fixes (owner feedback 02/12)
+- **Event key visuals with a person (Ronaldinho etc.)**: use `keyVisualPerson()` from `kv_lib.mjs` (see `kv_preview_1202.mjs`). The cutout is big (about 600 px tall), stands on the bottom of the art zone and fades out under the headline. No glass panels or floating podium: the old `keyVisual()` made him small and floating. Keep the old layout only for object heroes (coins, trophies).
+- **Meme captions on images**: Anton, uppercase, white with a black outside stroke (`-webkit-text-stroke:10px #000; paint-order:stroke fill`), the classic meme look. Never stroke Inter Tight with text-shadow: it renders as stacked vector outlines and is unreadable.
+- **Vídeo legendado (new 02/12)**: adapt approved Hotcoin videos (IG/X reels, e.g. the Buffett 2018 clip) for PT with `video/video_pt.py`: square 1080x1080, no voice, pt-BR subtitles burned in on an ink band at the bottom (`--cover` hides any English captions), optional original music. Subtitles come from the source script/transcript translated by hand (`subs.json`). Caption follows the "voz humana" rules. Needs the source mp4: ask the owner for the file if it is not in the repo or Publer.
+
 ## 3. Data rules
 - Every number verified at posting time; put the data time in the caption ("24h até 12:07, Brasília").
 - Top coin: `curl -s https://api.hotcoinfin.com/v1/market/ticker` → USDT pairs with amount > 200k, sort by `change`. Logo from CoinGecko only (`/api/v3/search?query=`). Skip leveraged ETF tokens (SOXSB, SQQQB...), tokenized stocks (symbols ending in B, e.g. NVDAB) and anything unclear: Placar is crypto only (23/11: on Mondays the stock tokens show odd 24h moves after the weekend).
