@@ -3125,5 +3125,27 @@
    "Death: Berkshire release Dec 1 2026, CNBC, Reuters"
   ],
   "note": "Owner request: square, text lower. Rendered with news-clip/make.py (branch claude/pexels-pixabay-api-access-7iwjqa) plus a new 'square' format (W=H=1080, BOX_H=700); that branch was not pushed to."
+ },
+ {
+  "id": "2026-12-02-whatif-cuban-jet-amzn",
+  "type": "reel-whatif-b2",
+  "slot": "2026-12-02T21:30:00+08:00",
+  "title": "Mark Cuban paid $40M for a Gulfstream V online (Oct 1999, Guinness largest single e-commerce sale) vs $40M in Amazon on Oct 1 1999: $2.72B at the Dec 1 2026 close (68x; low $3.09M Sep 28 2001, -92%)",
+  "status": "scheduled",
+  "music": "Lo-Fi 04 (Lily J, Mixkit) #766",
+  "platforms": [
+   "ig_reel",
+   "fb_reel",
+   "ig_story(21:35, story.mp4 17.2 s)",
+   "tiktok(tiktok.mp4, no CTA)",
+   "x_main(story_x45.mp4, no CTA)"
+  ],
+  "sources": [
+   "Purchase: Wikipedia Mark Cuban (Guinness 'largest single e-commerce transaction', Gulfstream V, $40M over the internet, Oct 1999); CNBC Sep 28 2018 ($40M Gulfstream V over the internet, 1999); Flight International Jan 11 2000 (GV sold to Mark Cuban almost entirely via the Internet, over $40M)",
+   "AMZN Oct 1 1999 close $3.8625 split-adjusted (Yahoo) / $3.86 (StatMuse); Dec 1 2026 close $262.48 (Yahoo + Nasdaq API); $40M -> $2.718B (68.0x); low Sep 28 2001 $0.2985 = $3.09M"
+  ],
+  "note": "First production WHAT IF on the B2 template (whatif_b2.py). Topic from the calendar (Dec 2 21:30); chosen over a 4th Buffett post. Exact purchase day unknown (Oct 1999), so the Amazon buy uses the Oct 1 1999 close and the caption says so. Fixes before scheduling: cut-out cropped to head + collar (white shirt hid the hook text on the first render), Gulfstream wordmark enlarged in its round badge, source line shortened (cut off at the card edge). 17.2 s Reel, TikTok/X cuts 14.6 s. Thumbnail fill 22% (dark B2 look, face on frame 0). All 5 posts via commit-pinned media_url.",
+  "doc_row": false,
+  "media_commit": "bcb7d935b8dda7f84e3db75a622389e34c697cc9"
  }
 ]

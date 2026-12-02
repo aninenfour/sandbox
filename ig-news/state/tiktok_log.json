@@ -736,5 +736,14 @@
   "hook": "Warren Buffett has died at 96",
   "status": "published",
   "doc_row": true
+ },
+ {
+  "id": "2026-12-02-whatif-cuban-jet-amzn",
+  "slot": "2026-12-02T21:30:00+08:00",
+  "format": "video",
+  "topic": "WHAT IF B2: Mark Cuban's $40M jet vs Amazon",
+  "hook": "Mark Cuban paid $40M for a jet online",
+  "status": "scheduled",
+  "doc_row": false
  }
 ]
