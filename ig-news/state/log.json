@@ -3194,7 +3194,9 @@
   "title": "CHART LESSON #1: How to read Bitcoin's 50-month average (4 steps + so what): tops 14.2x / 4.0x / 2.3x the line, 2018 low held above, 2022 broke below, Nov 2026 close $59,613 under the line $64,233",
   "platforms": [
    "ig_reel 23:00 (v916.mp4, Publer 6b10017130f2f3520048abee)",
-   "tiktok 23:02 (v916_tiktok.mp4, no CTA, Publer 6b10017bf4dd2ff6a549ba29)"
+   "tiktok 23:02 (v916_tiktok.mp4, no CTA, Publer 6b10017bf4dd2ff6a549ba29)",
+   "x_research(v45_tiktok.mp4, 23:00)",
+   "telegram(v45.mp4, 23:00)"
   ],
   "media": "ig-news/media/2026-12-02-chartlesson-btc-50ma/ (commit 2fb1d4d)",
   "spec": "ig-news/chartlesson/lessons/2026-12-02-btc-50-month-average.json",
@@ -3204,6 +3206,6 @@
    "Check: Yahoo BTC-USD monthly Nov close 59,535.66, 50-month SMA 64,212.98; CoinGecko Dec 1 00:00 UTC 59,551.73",
    "Pre-Aug-2017 closes for the SMA: CoinMarketCap (hotcoin-tradfi data.ts), matched Yahoo within 0.2% for Sep 2014-Jul 2017"
   ],
-  "note": "Owner Dec 2: new series, every 3 days (next Dec 5, 17:30). Built from the BtcLesson idea (branch claude/pexels-pixabay-api-access-7iwjqa, not pushed to) as a new spec-driven 9:16 engine. 23:00 slot: tonight's 19:00/20:30/21:30 taken, 2 h from the team's 20:30. Covers in Publer checked = frame 0."
+  "note": "Owner Dec 2: new series, every 3 days (next Dec 5, 17:30). Built from the BtcLesson idea (branch claude/pexels-pixabay-api-access-7iwjqa, not pushed to) as a new spec-driven 9:16 engine. 23:00 slot: tonight's 19:00/20:30/21:30 taken, 2 h from the team's 20:30. Covers in Publer checked = frame 0. | 4:5 cuts added for Hotcoin Research X + Telegram (owner Dec 2), commit a4d0ce1."
  }
 ]
