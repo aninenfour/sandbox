@@ -104,6 +104,10 @@
 | 01/12 | 16:41 | Learn do dia | Cripto x ações (official Hotcoin graphic), pt_PT link in reply. EN: Research 16:57, FB 17:08 | scheduled |
 | 01/12 | 19:37 | Banger text | US$ 100 em BTC no lançamento do ChatGPT viraram ~US$ 357 (17.164 x 61.267) | scheduled |
 | 01/12 | 21:43 | Event LAUNCH (KV) | P2P de dezembro com Ronaldinho: até 100 por compras + até 200 por convites, Futures Trial Funds, até 12/12 20:59 | scheduled |
+| 02/12 | 08:41 | GM | Rua com bandeirinhas do Brasil: linha pelo varal de bandeiras | scheduled |
+| 02/12 | 10:47 | Banger text (news) | Buffett morreu aos 96 (Berkshire 01/12); US$ 1.000 em 1964 = ~US$ 61 mi (Berkshire 2025 letter: +6.099.294% vs S&P +46.061%) | scheduled |
+| 02/12 | 16:23 | Learn do dia | Ethereum x Solana (official cover), pt_PT link in reply. EN: Research 16:37, FB 16:48 | scheduled |
+| 02/12 | 19:43 | Banger poll | uma coisa por 10 anos: Bitcoin / Berkshire / Ouro / Imóvel | scheduled |
 
 ## Queued ideas (not scheduled yet)
 - Thu 19/11: Earn prazo fixo exclusivo launch (key visual from official banner, cut done), Wall Street Earnings last day (ends 12:59), Futures loss protection last call evening (ends 20/11 07:00).
@@ -174,3 +178,4 @@
 - 01/12 owner shared poseljacob 'train a model to tweet better' (Inkling-2-Mini LoRA). Model itself not usable here (English-only, 26B MoE run on Tinker, no pt-BR). Took the measured human-vs-AI style findings into runbook 'Voz humana' rules. Rewrote today's 16:41 Learn and 19:37 banger captions in that style.
 - 01/12 12:07 check 2: NEW December P2P Rewards (01/12 17:00 to 12/12 20:59 Brasília, all rewards Futures Trial Funds) -> launch KV 21:43 (kv_1201.mjs). Placar RIVER (CoinGecko river +49.5%) 13:29. Ours today: 7.
 - 01/12 16:13 check 3: no new announcements. Nothing closes tonight or before 08:00 Wed (next: Early Bird 07/12 05:00, TradFi taxa zero 04/12 12:59, P2P dez 12/12 20:59, Spot #25 14/12 12:59). Evening already has 19:37 banger + 21:43 P2P launch; cap reached (7). Wed: GM, Learn (ETH x SOL), banger(s), placar; TradFi taxa zero last call Thu evening.
+- 02/12 07:44 check 1: no new announcements, no new Learn. Buffett death verified on Berkshire's own release (dec0126.pdf: passed away 01/12/2026 at 96) and 2025 letter table (overall gain 1964-2025: BRK 6,099,294%, S&P 500 w/ dividends 46,061%). Team had not posted Buffett on PT. Placar at check 2. Owner asked for square PT-subtitled videos (Buffett first): video/video_pt.py ready, waiting for the source mp4.
