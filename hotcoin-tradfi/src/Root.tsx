@@ -1,5 +1,6 @@
 import React from 'react';
 import {Composition} from 'remotion';
+import {BtcCycle, BTC_DURATION, BTC_FPS} from './btccycle/BtcCycle';
 import {Film, DURATION} from './Film';
 import {AltA} from './alt/AltA';
 import {AltB} from './alt/AltB';
@@ -202,6 +203,7 @@ export const Root: React.FC = () => (
     <Composition id="StardropDNA" component={StardropDNA} durationInFrames={1} fps={30} width={1600} height={900} />
     <Composition id="UptoberSoFar" component={UptoberSoFar} durationInFrames={1} fps={30} width={1080} height={1350} />
     <Composition id="Referral-Carousel" component={Carousel} durationInFrames={1} fps={60} width={CAROUSEL_W} height={CAROUSEL_H} />
+    <Composition id="BtcCycle" component={BtcCycle} durationInFrames={BTC_DURATION} fps={BTC_FPS} width={1080} height={1350} />
     <Composition id="Meme-4x5" component={Meme} durationInFrames={MEME_DURATION} fps={60} width={1080} height={1350} />
   </>
 );
