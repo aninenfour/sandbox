@@ -19,11 +19,20 @@ ${grain}
 const B = `<!doctype html><html><head><style>${fonts}body{margin:0;width:1920px;height:1080px;position:relative;overflow:hidden;background:${INK}}</style></head><body>
 <img src="${img('duo-dark.png')}" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover">
 ${grain}
+${(() => {
+  const pts = []; let y = 820; for (let i = 0; i <= 26; i++) { const x = 40 + i * 44; y += (i % 4 === 1 ? 46 : -44) + (i > 18 ? -14 : 0); pts.push([x, Math.max(120, Math.min(980, y))]); }
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p.join(',')).join(' ');
+  const candles = pts.slice(1).map(([x, y], i) => { const up = pts[i][1] > y, top = Math.min(y, pts[i][1]), h = Math.max(8, Math.abs(y - pts[i][1]));
+    return `<line x1="${x - 22}" x2="${x - 22}" y1="${top - 22}" y2="${top + h + 22}" stroke="${up ? G : '#F6465D'}" stroke-opacity=".55" stroke-width="2"/><rect x="${x - 31}" y="${top}" width="18" height="${h}" fill="${up ? G : '#F6465D'}" fill-opacity=".55"/>`; }).join('');
+  const grid = [200, 360, 520, 680, 840, 1000].map(y => `<line x1="0" x2="1250" y1="${y}" y2="${y}" stroke="#fff" stroke-opacity=".09" stroke-dasharray="4 8"/>`).join('');
+  const [lx, ly] = pts[pts.length - 1];
+  return `<svg width="1920" height="1080" style="position:absolute;inset:0"><defs><linearGradient id="fade" x1="0" x2="1" y1="0" y2="0"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="m"><rect width="1300" height="1080" fill="url(#fade)"/></mask></defs>
+   <g mask="url(#m)">${grid}${candles}<path d="${line}" fill="none" stroke="${G}" stroke-width="3.5" stroke-linejoin="round"/></g></svg>`; })()}
 <svg width="1920" height="1080" style="position:absolute;inset:0">
  <path d="M300,330 C290,200 470,140 700,140 C930,140 1110,200 1100,330 C1090,450 930,500 700,500 C660,500 630,499 600,497 C800,520 1050,540 1280,560 C1000,560 760,540 560,492 C400,470 308,420 300,330 Z"
   fill="${PAPER}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
 </svg>
-<div style="position:absolute;left:300px;top:250px;width:800px;text-align:center;font:italic 400 150px/1 'Instrument Serif';color:${INK};white-space:nowrap">gm<span style="color:${G}">,</span> mortals<span style="color:${G}">.</span></div>
+<div style="position:absolute;left:300px;top:250px;width:800px;text-align:center;font:italic 400 150px/1 'Instrument Serif';color:${INK};white-space:nowrap">gm CT<span style="color:${G}">.</span></div>
 <img src="${logo('logo-official-white.png')}" style="position:absolute;left:110px;bottom:80px;height:34px;opacity:.9">
 </body></html>`;
 const br = await chromium.launch(); const p = await br.newPage({viewport: {width: 1920, height: 1080}, deviceScaleFactor: 2});
