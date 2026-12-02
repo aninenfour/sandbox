@@ -25,7 +25,8 @@
    "asset": "BTC/USDT",
    "interval": "1w",
    "idea": "RSI 14 lower panel, levels 30/70: past weekly RSI above 70 at tops, under 30 near lows, where it is now",
-   "panel": "rsi"
+   "panel": "rsi",
+   "spec_draft": "ig-news/chartlesson/lessons/2026-12-05-btc-rsi.json (engine-tested Dec 2; re-check numbers and copy on Dec 5)"
   },
   {
    "date": "2026-12-08",
