@@ -148,6 +148,7 @@ Examples (before → better):
   Before: "Microsoft: +50% since June". After: "+50% since June. Can Microsoft keep it?", with the slides answering from history (past earnings-week moves, distance to the record).
 
 ## Changelog
+- 2026-12-03 (daily review): CHART LESSON IG caption (PLAYBOOK §7g): line 1 is the "now" result ("Bitcoin closed November under its 50-month average 👇"), not the "How to read X, in 4 steps" promise the cover already makes, and it ends with a one-tap question like TikTok does ("Back above it by spring? Yes/No"). The Dec 2 IG caption had no question. Rule only; the published post was not touched.
 - 2026-12-02 (owner): CHART LESSON series (PLAYBOOK §7g): one chart lesson Reel every 3 days, IG + TikTok, 17:30. One plain, big topic on top for the whole video, the chart is the hero (white, real data, hand-drawn rings/arrows, zoom on "now"), 3-4 short steps + "so what", real Mixkit music kept quiet (-22 LUFS), never generated music.
 - 2026-11-30 (daily review): rule "the big number is the news" (nbig/nchart/ngrid show the new value big, the old one in the label); the Nov 30 ETF slide 2 showed the old record $4.51B in giant type. Rule only; the scheduled post was not touched.
 - 2026-11-30 (weekly learning W49): `nchart` full-bleed price chart slide (news2.py, render.py counts it as an Academy chapter) replaces white-card nbars/nbig and Academy line cards; W49 hooks (date leads, promise the payoff, result number beats "How to X in 3 numbers"). Before/after: research/2026-W49/before_after.jpg.

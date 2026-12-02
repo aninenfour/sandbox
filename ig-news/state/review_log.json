@@ -548,5 +548,26 @@
   "changes": [],
   "owner_decision": "Still open from Nov 30: people-plus-a-year story Reels out-reach every desk format on IG (Poyais 679 vs desk carousels 23-64). With IN COMMON stopped, use the freed Mon/Fri 21:30 slots for those?",
   "skipped": true
+ },
+ {
+  "date": "2026-12-03",
+  "time_utc": "2026-12-02T22:55Z",
+  "looked_at": "Publer IG + FB insights Nov 25-Dec 2 (by reach, plus all IG posts Nov 30-Dec 2), Dec 2 published list and failed posts Dec 1-3; renders since the last review: Buffett death news 5 slides + Story, Buffett 2018 crypto square video (frames every 4 s), WHAT IF B2 Cuban jet contact sheet + cover crop, CHART LESSON #1 contact sheet + step-4 frame, Dec 3 'One month left in 2026' Academy 4 slides + Story (queued). Bitcoin 2017 top Academy was checked yesterday.",
+  "metrics_summary": "IG 7 days: team story Reels still lead (Poyais 679, salad oil 181), then 'Tired of winning' meme 286 (4 comments), Andresen 169, turkey meme 167, Bezos WHAT IF 146, Hotcoin101 S/R 137 (6 comments, 11% ER), bow tie 136, DOT MATRIX gm 131, Buffett 2018 clip Reel 125 at <1 day. Desk carousels low: Strategy/MSCI 53, AI coins 39, Buffett death carousel 33 (<1 day, 2 likes + 1 save), earnings Academy 21; IN COMMON 118 (stopped). FB: meme 242, salad oil 228, bull/bear 221, Andresen 217, Churchill 202, Koch 192. Dec 2 evening posts (Academy 19:00, Cuban 21:30, CHART LESSON 23:00) published on every channel but not synced yet: too early.",
+  "findings": [
+   "All Dec 2 desk posts published: Buffett carousel IG/FB 11:40-11:41, Story 11:46, TikTok 11:47; Buffett clip X main/LinkedIn/Telegram 13:10; Cuban IG/FB Reel 21:32, X 21:31, TikTok + Story 21:36; CHART LESSON IG 23:04, TikTok 23:09, X Research + Telegram 23:03. Only new failed post Dec 1-3: the team's LinkedIn 'November 2026 in numbers' Data Desk post (Dec 1 14:30), not a desk post.",
+   "Buffett death carousel: faces clear, badge/tag clear of face, nchart and nquote readable, CTA card and Story fine. Its captions (11:40) and the 11:50 Reel captions have no respect line, but they went out before the owner's Dec 2 rule (STYLE_NOTES commit da87f71, 12:36 UTC+8); the 13:10 clip posts carry it. No 'RIP' anywhere.",
+   "Buffett 2018 square: text panel low as asked, subtitles readable, face never covered.",
+   "Cuban WHAT IF B2: hook, VS, count-up and end card clean. Nit: the round badge after the hook on frame 0 is the Gulfstream WORDMARK, so at that size it reads as a blank white dot (VS circle is readable). Next time pick a symbol mark for object_logo or omit it (object_initials). Not changed: one case so far.",
+   "CHART LESSON #1: every step readable, rings and labels clear, step 4 'Nov close $59.6K / the line: $64.2K' clear, so-what card and pill fine; key content inside safe zones.",
+   "Dec 3 Academy (queued): no clipping, BTC badge bleeds off the right edge by design, bars/chart/grid readable. Copy nit: slide 2 body opens with filler 'So, let's break it down.' (not a real error, post not touched).",
+   "Hooks: CHART LESSON IG caption line 1 'How to read Bitcoin's 50-month average, in 4 steps' repeats the cover and is the 'How to X, in N' pattern W49 retired; TikTok line 1 'Bitcoin closed November under its 50-month average' is the result and better. IG caption also had no closing question (TikTok had 'Back above it by spring? Yes/No'). Others clear: 'WARREN BUFFETT DIES AT 96', 'Mark Cuban paid $40M for a jet online', 'ONE MONTH LEFT IN 2026: STOCKS +8% AND BITCOIN -32%'.",
+   "Copy: no em dashes in desk captions; X posts (Cuban, CHART LESSON Research) have no CTA."
+  ],
+  "changes": [
+   "PLAYBOOK §7g Captions: IG line 1 = the 'now' result sentence + 👇 (not the 'How to read X, in N steps' promise), and a one-tap closing question about the chart. STYLE_NOTES changelog line. Applies from the Dec 5 lesson; published post not touched."
+  ],
+  "owner_decision": "None new (the Mon/Fri 21:30 person-and-year Reel question from Dec 2 is still open).",
+  "skipped": false
  }
 ]
