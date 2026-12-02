@@ -2905,19 +2905,20 @@
    "x_research": "2026-12-01T20:30"
   },
   "media_commit": "2bb72c9458941dc468985db1e2fe55d72c6f6420",
-  "status": "scheduled",
+  "status": "published",
   "w49_experiment": {
    "nchart": true,
    "cover_result_number": true
   },
-  "note": "15:40 run Nov 30. Calendar topic 'Stocks 101: what moves a stock on earnings day (ngrid: 4 famous earnings moves)' kept, tied to Marvell's Dec 1 report. W49 experiment: chapter 2 is an nchart (Meta daily closes Sep 2021-Nov 25 2026, 3 marks on earnings days), cover states the result in money ('$1000 in Meta into $736', no comma so the hook lint passes). Variant b after Nov 30 a. Meta $ market-cap loss not used (sources say $200B-$252B). Cover: Zuckerberg F8 2019 (Commons, Anthony Quintano, CC BY 2.0), right side of the blue backdrop extended so the Meta badge (size 330) stays off the face. Commons API rate-limited (429); upload.wikimedia 960/1280 px thumbnails worked. 0 render warnings; all 4 slides + Story looked at. All 5 channels checked in list_publer_posts. Publer IDs: IG 6b0d4d45ae875fbe648dbc96, FB 6b0d4e2fae875fbe648dc0a8, TikTok 6b0d4e8cae875fbe648dc286, Story 6b0d4e97f4dd2ff6a541ab8e, X Research 6b0d4ed8f4dd2ff6a541ac5d."
+  "note": "15:40 run Nov 30. Calendar topic 'Stocks 101: what moves a stock on earnings day (ngrid: 4 famous earnings moves)' kept, tied to Marvell's Dec 1 report. W49 experiment: chapter 2 is an nchart (Meta daily closes Sep 2021-Nov 25 2026, 3 marks on earnings days), cover states the result in money ('$1000 in Meta into $736', no comma so the hook lint passes). Variant b after Nov 30 a. Meta $ market-cap loss not used (sources say $200B-$252B). Cover: Zuckerberg F8 2019 (Commons, Anthony Quintano, CC BY 2.0), right side of the blue backdrop extended so the Meta badge (size 330) stays off the face. Commons API rate-limited (429); upload.wikimedia 960/1280 px thumbnails worked. 0 render warnings; all 4 slides + Story looked at. All 5 channels checked in list_publer_posts. Publer IDs: IG 6b0d4d45ae875fbe648dbc96, FB 6b0d4e2fae875fbe648dc0a8, TikTok 6b0d4e8cae875fbe648dc286, Story 6b0d4e97f4dd2ff6a541ab8e, X Research 6b0d4ed8f4dd2ff6a541ac5d.",
+  "ig_url": "https://www.instagram.com/p/DgZ0yeeCoE6/"
  },
  {
   "id": "2026-12-01-dotmatrix-coffee",
   "type": "dotmatrix",
   "slot": "2026-12-01T16:00:00+08:00",
   "title": "DOT MATRIX #3: Ethereum never takes a weekend / Check the market with your coffee / Buy in seconds, from anywhere / Green or red, watch it live / end card Trade crypto on Hotcoin + Download Hotcoin (13.0 s)",
-  "status": "scheduled",
+  "status": "published",
   "channels": [
    "ig_reel 16:00 (v916.mp4)",
    "tiktok 16:00 (v916_tiktok.mp4)",
@@ -2928,7 +2929,8 @@
   "music": "Mixkit 162 'Minimal Techno 01' by Alejandro Magaña (A. M.), from 0.0 s (Mixkit free licence; mp3 not committed, gitignored)",
   "media_commit": "aebd71d66292727c95f5fd8e9de5ab658b7f604a",
   "doc_row": true,
-  "note": "07:40 run Dec 1 (PLAYBOOK 7e, last Nov 29). New subjects vs #1/#2: ETH logo (assets/logos/ETH.svg rendered to PNG, real file), coffee cup (Dani / Unsplash ZLqxSzvVr7I, rembg isnet), man with phone (Emmanuel Ikwuegbu / Unsplash 81fRHbVliQI, rembg u2net_human_seg, top 55%), candle chart seed 11. Frame 0 = lit ETH + line; contact sheets, safezones and TikTok end frame (symbol + Hotcoin, no CTA) checked. Next DOT MATRIX: Thu Dec 3 16:00."
+  "note": "07:40 run Dec 1 (PLAYBOOK 7e, last Nov 29). New subjects vs #1/#2: ETH logo (assets/logos/ETH.svg rendered to PNG, real file), coffee cup (Dani / Unsplash ZLqxSzvVr7I, rembg isnet), man with phone (Emmanuel Ikwuegbu / Unsplash 81fRHbVliQI, rembg u2net_human_seg, top 55%), candle chart seed 11. Frame 0 = lit ETH + line; contact sheets, safezones and TikTok end frame (symbol + Hotcoin, no CTA) checked. Next DOT MATRIX: Thu Dec 3 16:00.",
+  "ig_url": "https://www.instagram.com/reel/DgZgStzpv83/"
  },
  {
   "id": "2026-12-01-memereact-cyber-monday",
@@ -3112,7 +3114,7 @@
   "id": "2026-12-02-buffett-crypto-2018-square",
   "type": "news-clip-square",
   "slot": "2026-12-02T13:10:00+08:00",
-  "status": "scheduled",
+  "status": "published",
   "title": "Buffett on crypto, Berkshire meeting May 5 2018 (team news-clip reel, 1:1 square cut, text panel low)",
   "platforms": [
    "x_main",
@@ -3124,7 +3126,11 @@
    "Footage archive.org youtube-tGmhFx_7w4I; quote 'It will come to a bad ending' from the clip's own subtitles",
    "Death: Berkshire release Dec 1 2026, CNBC, Reuters"
   ],
-  "note": "Owner request: square, text lower. Rendered with news-clip/make.py (branch claude/pexels-pixabay-api-access-7iwjqa) plus a new 'square' format (W=H=1080, BOX_H=700); that branch was not pushed to."
+  "note": "Owner request: square, text lower. Rendered with news-clip/make.py (branch claude/pexels-pixabay-api-access-7iwjqa) plus a new 'square' format (W=H=1080, BOX_H=700); that branch was not pushed to.",
+  "published_urls": {
+   "x": "https://x.com/1065817584396713984/status/2127993814501458390",
+   "linkedin": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533759530720219137"
+  }
  },
  {
   "id": "2026-12-02-whatif-cuban-jet-amzn",
@@ -3147,5 +3153,37 @@
   "note": "First production WHAT IF on the B2 template (whatif_b2.py). Topic from the calendar (Dec 2 21:30); chosen over a 4th Buffett post. Exact purchase day unknown (Oct 1999), so the Amazon buy uses the Oct 1 1999 close and the caption says so. Fixes before scheduling: cut-out cropped to head + collar (white shirt hid the hook text on the first render), Gulfstream wordmark enlarged in its round badge, source line shortened (cut off at the card edge). 17.2 s Reel, TikTok/X cuts 14.6 s. Thumbnail fill 22% (dark B2 look, face on frame 0). All 5 posts via commit-pinned media_url.",
   "doc_row": false,
   "media_commit": "bcb7d935b8dda7f84e3db75a622389e34c697cc9"
+ },
+ {
+  "id": "2026-12-03-academy-2026-scoreboard",
+  "type": "academy",
+  "slot": "2026-12-03T19:00:00+08:00",
+  "title": "Data Day: One month left in 2026: stocks +8%, Bitcoin -32%. $1,000 on Jan 1 -> Dec 1: S&P 500 $1,082, Nasdaq $1,067, gold $836, Bitcoin $681, Ethereum $560; BTC top close Jan 14 $96.9K, Dec 1 $59.6K (June low $58.5K); to end 2026 flat BTC needs +47%, gold +20%",
+  "status": "scheduled",
+  "variant": "b",
+  "layouts": [
+   "nhero",
+   "tslide-bars",
+   "nchart",
+   "ngrid"
+  ],
+  "platforms": [
+   "ig 19:00 (4 slides, no CTA)",
+   "fb 19:00",
+   "tiktok photo 19:02 (tt/ 1080x1350)",
+   "ig_story 19:05",
+   "x_research 20:30 (slides 01-04)"
+  ],
+  "sources": [
+   "S&P 500 Dec 31 2025 6,845.50 -> Dec 1 2026 7,404.20 (+8.2%), Yahoo ^GSPC; SPY 681.92 -> 739.05 (+8.4%) Yahoo + Nasdaq.com",
+   "Nasdaq Composite 23,241.99 -> 24,800.05 (+6.7%), Yahoo ^IXIC + Nasdaq.com",
+   "Gold (COMEX GC=F) $4,341.10 -> $3,627.70 (-16.4%), Yahoo; GLD 396.31 -> 330.62 (-16.6%)",
+   "Bitcoin $87,496 -> $59,625 (-31.9%) Bitstamp; Yahoo BTC-USD $87,509 -> $59,622 (-31.9%). 2026 top close Jan 14 $96,942 (Bitstamp) / $96,929 (Yahoo); low Jun 30 $58,526 / $58,559",
+   "Ethereum $2,966.62 -> $1,660.94 (-44.0%) Bitstamp; Yahoo ETH-USD $2,967.04 -> $1,661.65",
+   "Gain needed to finish flat = 1 / (1 + YTD) - 1: BTC +46.7%, gold +19.7%"
+  ],
+  "note": "Calendar topic (Dec 3 'Data Day: 2026 scoreboard update', last one Nov 12) adapted to the market: W49 date hook ('one month left') + result numbers. Grid 3 cells (an Unsplash 'ethereum' photo was an Ethereum Classic coin, dropped; ETH stays in the bars). nchart low mark removed after a collision with the text line. Variant b after Dec 2 variant a. Media commit 7593e409.",
+  "media_commit": "7593e409e0c8b778d8ff0d36b3f33b006c9267eb",
+  "doc_row": false
  }
 ]

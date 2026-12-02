@@ -687,8 +687,9 @@
   "format": "photo",
   "topic": "Academy: Stocks 101, earnings day moves (Meta, Marvell)",
   "hook": "One earnings day turned $1,000 in Meta into $736",
-  "status": "scheduled",
-  "doc_row": true
+  "status": "published",
+  "doc_row": true,
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7714289724994751764"
  },
  {
   "id": "2026-12-01-strategy-msci",
@@ -716,8 +717,9 @@
   "format": "video",
   "topic": "DOT MATRIX #3 (brand motion)",
   "hook": "Ethereum never takes a weekend",
-  "status": "scheduled",
-  "doc_row": true
+  "status": "published",
+  "doc_row": true,
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7714242692334554386"
  },
  {
   "id": "2026-12-02-academy-btc-2017-top",
@@ -735,7 +737,8 @@
   "topic": "News: Warren Buffett dies at 96",
   "hook": "Warren Buffett has died at 96",
   "status": "published",
-  "doc_row": true
+  "doc_row": true,
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7714547073449807124"
  },
  {
   "id": "2026-12-02-whatif-cuban-jet-amzn",
@@ -743,6 +746,15 @@
   "format": "video",
   "topic": "WHAT IF B2: Mark Cuban's $40M jet vs Amazon",
   "hook": "Mark Cuban paid $40M for a jet online",
+  "status": "scheduled",
+  "doc_row": false
+ },
+ {
+  "id": "2026-12-03-academy-2026-scoreboard",
+  "slot": "2026-12-03T19:02:00+08:00",
+  "format": "photo",
+  "topic": "Academy: 2026 scoreboard, one month left",
+  "hook": "$1,000 in Bitcoin on Jan 1 is $681 now",
   "status": "scheduled",
   "doc_row": false
  }
