@@ -1,0 +1,62 @@
+{
+ "type": "news",
+ "style": "v2",
+ "date": "DEC 3",
+ "sources": [
+  "NSA press release Dec 2 2026: 'NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect Nation' (via Decrypt, The Block, Cointelegraph, all Dec 2)",
+  "Decrypt Dec 2 2026 (Jose Antonio Lanz): AI companies privately disclosed discoveries; joint NSA/CISA/ONCD statement: advances 'do not present an immediate and widespread threat'; 'Adversaries are already collecting encrypted information to decrypt once the capabilities become available'",
+  "Cointelegraph Dec 2 2026: NSA urges quantum-resistant tech 'as soon as possible'; joint statement: AI models solved previously unsolved math problems, no 'immediate and widespread threat'; Glassnode ~6M BTC (30.2%) with visible public keys",
+  "The Block Dec 2 2026: NSA urges faster post-quantum shift (CNSA 2.0) as crypto weighs Anthropic's lattice research (Anthropic: no practical threat today); White House joint statement",
+  "Glassnode Insights, Measuring Bitcoin's Quantum-Exposed Supply: 6.04M BTC (30.2%) exposed, 13.99M BTC (69.8%) not exposed at rest; exchanges 1.66M BTC (8.3% of supply, ~40% of operationally exposed); 'not an immediate solvency warning'. Cross-check: Decrypt 'Nearly $500B in Bitcoin is exposed' (6.04M BTC)"
+ ],
+ "photo_credits": [
+  "NSA headquarters, Fort Meade, Maryland: U.S. government (NSA) / Wikimedia Commons, public domain",
+  "NSA seal: U.S. government / Wikimedia Commons, public domain",
+  "Server cables: Taylor Vick / Unsplash (M5tzZtFCOfs)",
+  "Bitcoin coins: Erling Loken Andersen / Unsplash (1lpKElkrN-Y)",
+  "Hand holding a bitcoin: Pierre Borthiry - Peiobty / Unsplash (8cPvVJw5AU0)"
+ ],
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "cover.jpg",
+   "photo_pos": "35% 60%",
+   "tag": "BREAKING",
+   "badge": {"src": "seal.png", "pos": "tr", "fit": "100%"},
+   "headline": "NSA tells the US to go [quantum-proof] {now}"
+  },
+  {
+   "kind": "nphoto",
+   "tag": "WHAT HAPPENED",
+   "title": "AI cracked new math first",
+   "photo": "servers.jpg",
+   "photo_pos": "50% 50%",
+   "overlay": "Switch to quantum-safe codes [now]",
+   "text": ["Dec 2: the NSA told US security systems to move to [quantum-resistant] encryption.", "AI labs privately shared new math finds. Officials: {no immediate threat}."],
+   "source": "NSA release Dec 2 via Decrypt, Cointelegraph, The Block"
+  },
+  {
+   "kind": "ngrid",
+   "title": "Bitcoin a quantum computer could target",
+   "text": "Glassnode count of all bitcoin mined so far.",
+   "pill": "30%",
+   "pill_neg": true,
+   "cells": [
+    {"photo": "btc_pile.jpg", "photo_pos": "50% 60%", "label": "Public key already on-chain", "value": "6.04M BTC", "neg": true},
+    {"photo": "btc_hand.jpg", "photo_pos": "50% 45%", "label": "Key still hidden", "value": "13.99M BTC"}
+   ],
+   "source": "Glassnode Insights (6.04M / 13.99M BTC, 30.2% / 69.8%); Decrypt cross-check"
+  },
+  {
+   "kind": "nbig",
+   "tag": "BY THE NUMBERS",
+   "title": "A big slice sits on exchanges",
+   "kicker": "EXPOSED BTC ON EXCHANGES",
+   "big": "1.66M",
+   "label": "8.3% of all bitcoin, mostly from reused addresses",
+   "text": ["No quantum computer can do this [today].", "Bitcoin developers are already exploring quantum-safe upgrades."],
+   "source": "Glassnode Insights; Decrypt Dec 2 (developers exploring quantum-resistant alternatives)"
+  },
+  {"kind": "end"}
+ ]
+}
