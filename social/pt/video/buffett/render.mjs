@@ -8,6 +8,7 @@
 // Footage (stills, Wikimedia Commons): Senior yearbook photo (public domain, Woodrow Wilson High School); "Warren Buffett at the 2015 SelectUSA
 //  Investment Summit" (public domain, US International Trade Administration); "Warren Buffett KU Visit" (Mark Hirschey, CC BY-SA 2.0).
 //  Obama Oval Office photo deliberately not used (politically neutral). No implied endorsement: tribute/news, Hotcoin logo small at the end only.
+// Music v2 (owner 02/12: real track, not generated): "Skyline" by Eugenio Mininni, Mixkit Stock Music Free License (commercial use OK, no attribution needed; the mp3 is not committed).
 // Run: PW_PATH=$(npm root -g)/playwright node social/pt/video/buffett/render.mjs   (writes frames, then ffmpeg in make.sh)
 import {createRequire} from 'module';
 import fs from 'fs';

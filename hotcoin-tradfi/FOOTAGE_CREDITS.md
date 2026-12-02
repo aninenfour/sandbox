@@ -397,4 +397,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - PT GM 02/12 (street with Brazil flags and bunting): Lucas Moraes, Unsplash KU3CYNuaorQ, Unsplash License. Mono + grain, lime line along the flag string.
 - PT video 02/12 (Buffett tribute, social/pt/video/buffett): Wikimedia Commons stills: "Warren Buffett's Senior Yearbook photo" (public domain, Woodrow Wilson High School);
   "Warren Buffett at the 2015 SelectUSA Investment Summit" (public domain, US International Trade Administration); "Warren Buffett KU Visit" (Mark Hirschey, CC BY-SA 2.0).
-  Chart data: Berkshire Hathaway 2025 annual letter. Music: original, social/pt/video/buffett/make_music.py.
+  Chart data: Berkshire Hathaway 2025 annual letter. Music: v1 original (make_music.py); v2 "Skyline" by Eugenio Mininni, Mixkit Stock Music Free License.
