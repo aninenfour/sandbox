@@ -7,12 +7,10 @@
 //   closes under the line since 2017: Jun, Aug to Dec 2022, Jan, Feb, Aug 2023 (9), then every close above from Sep 2023
 //   to May 2026; Jun 2026 (58,624.71 vs 59,277.54) and Nov 2026 (59,612.76 vs 64,233.11, -7.2%).
 //   Dec 2026 is month to date, so the line and the shading stop at Nov 2026.
-// Hand-drawn shapes: roughjs (MIT), seeded. Marker font: Caveat (OFL, @fontsource/caveat). Music: original, scripts/make-btclesson-music.py.
+// Hand-drawn shapes: roughjs (MIT), seeded. Music: original, scripts/make-btclesson-music.py.
 // 4:5, 1080x1350, 30 fps. Still: npx remotion still src/index.ts BtcLesson out/x.png --frame=800 --scale=2
 import '@fontsource/inter-tight/700.css';
 import '@fontsource/inter-tight/800.css';
-import '@fontsource/caveat/600.css';
-import '@fontsource/caveat/700.css';
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Audio, Img, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, Easing} from 'remotion';
 import rough from 'roughjs';
@@ -22,7 +20,7 @@ export const LESSON_FPS = 30;
 export const LESSON_DURATION = 1680;
 const INK = '#0B0E11', GREY = '#8A9096', GRID = '#F0F1F2', UPC = '#17A86B', DNC = '#E5484D', MAC = '#2F6BFF', LIME = '#B8F26A';
 const PEN_RED = '#D93036', PEN_BLUE = '#2456D6', PEN_GREEN = '#118A57';
-const SANS = '"Inter Tight", sans-serif', MONO = '"JetBrains Mono", monospace', HAND = 'Caveat, cursive';
+const SANS = '"Inter Tight", sans-serif', MONO = '"JetBrains Mono", monospace';
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const OUT = Easing.bezier(0.16, 1, 0.3, 1), DRAW = Easing.bezier(0.45, 0, 0.35, 1);
 const e = (f: number, a: number, b: number, ez = OUT) => interpolate(f, [a, b], [0, 1], {...cl, easing: ez});
@@ -53,13 +51,13 @@ const steps = [
     note: ['In 2018 the low held just above the line.', 'In 2022 price broke below it.']},
   {at: S.s4, kicker: 'STEP 4 OF 5', title: <>Where we are now</>,
     note: ['November closed at $59,613, under the line at $64,233.', 'June 2026 did too. Before that: only in 2022 and 2023.']},
-  {at: S.s5, kicker: 'STEP 5 OF 5', title: <>What it means</>, note: [] as string[]},
+  {at: S.s5, kicker: 'STEP 5 OF 5', title: <>So what does it mean?</>, note: [] as string[]},
 ];
 
 const useFonts = () => {
   const [h] = useState(() => delayRender('fonts'));
   useEffect(() => {
-    Promise.all(['800 56px "Inter Tight"', '700 30px "Inter Tight"', '700 20px "JetBrains Mono"', '700 44px Caveat', '600 44px Caveat'].map((s) => document.fonts.load(s)))
+    Promise.all(['800 56px "Inter Tight"', '700 30px "Inter Tight"', '700 20px "JetBrains Mono"'].map((s) => document.fonts.load(s)))
       .then(() => setTimeout(() => continueRender(h), 100));
   }, [h]);
 };
@@ -82,11 +80,11 @@ const RArrow: React.FC<DrawProps & {x1: number; y1: number; x2: number; y2: numb
   return <Strokes ds={ds} {...p} />;
 };
 
-// handwriting: wipes on left to right like a pen
-const Write: React.FC<{f: number; at: number; dur?: number; style?: React.CSSProperties; children: React.ReactNode; dim?: number}> = ({f, at, dur = 26, style, children, dim = 1}) => {
-  const p = e(f, at, at + dur, Easing.linear);
+// a line of text: fades and rises in
+const Write: React.FC<{f: number; at: number; dur?: number; style?: React.CSSProperties; children: React.ReactNode; dim?: number}> = ({f, at, style, children, dim = 1}) => {
+  const p = e(f, at, at + 16);
   if (p <= 0) return null;
-  return <div style={{position: 'absolute', clipPath: `inset(-20px ${(1 - p) * 100}% -20px -20px)`, opacity: dim, ...style}}>{children}</div>;
+  return <div style={{position: 'absolute', opacity: p * dim, transform: `translateY(${(1 - p) * 12}px)`, ...style}}>{children}</div>;
 };
 const Hi: React.FC<{children: React.ReactNode}> = ({children}) =>
   <span style={{background: `linear-gradient(transparent 52%, ${LIME} 52%, ${LIME} 92%, transparent 92%)`, padding: '0 4px'}}>{children}</span>;
@@ -95,7 +93,7 @@ const Hi: React.FC<{children: React.ReactNode}> = ({children}) =>
 const Lines: React.FC<{f: number; at: number; lines: React.ReactNode[]; lens: number[]; lh: number; style: React.CSSProperties}> = ({f, at, lines, lens, lh, style}) => {
   let t = at;
   return <>{lines.map((ln, i) => {
-    const dur = Math.max(14, Math.round(lens[i] * 0.9)); const start = t; t += dur + 4;
+    const dur = 16; const start = t; t += Math.max(24, Math.round(lens[i] * 0.55));
     return <div key={i} style={{position: 'relative', height: lh}}>
       <Write f={f} at={start} dur={dur} style={{left: 0, top: 0, whiteSpace: 'nowrap', ...style}}>{ln}</Write>
     </div>;
@@ -231,14 +229,14 @@ export const BtcLesson: React.FC = () => {
 
       {/* handwritten chart notes */}
       <div style={{opacity: fadeOld(S.s2) * (1 - e(f, S.s4, S.s4 + 16))}}>
-        <Write f={f} at={LINE_B + 26} style={{left: xAt(idx('2024-06')) - 140, top: yAt(9000) + 6, font: `700 40px ${HAND}`, color: PEN_BLUE, whiteSpace: 'nowrap'}}>50-month average</Write>
+        <Write f={f} at={LINE_B + 26} style={{left: xAt(idx('2024-06')) - 140, top: yAt(9000) + 6, font: `800 28px ${SANS}`, color: PEN_BLUE, whiteSpace: 'nowrap'}}>50-month average</Write>
       </div>
       {tops.map((t) => {
         const i = idx(t.m), x = Math.min(X1 - 230, Math.max(X0 + 4, xAt(i) - 90)), y = yAt(BTC[i][2]) - 92;
         return <div key={t.m} style={{opacity: fadeOld(S.s3)}}>
           <Write f={f} at={t.at + 18} style={{left: x, top: y, whiteSpace: 'nowrap'}}>
-            <div style={{font: `700 46px ${HAND}`, color: PEN_RED, lineHeight: 1}}>{t.x}</div>
-            <div style={{font: `600 28px ${HAND}`, color: INK, lineHeight: 1.05}}>{t.label}</div>
+            <div style={{font: `900 38px ${SANS}`, color: PEN_RED, lineHeight: 1, letterSpacing: -1}}>{t.x} the line</div>
+            <div style={{font: `700 21px ${SANS}`, color: INK, lineHeight: 1.3}}>{t.label}</div>
           </Write>
         </div>;
       })}
@@ -246,19 +244,19 @@ export const BtcLesson: React.FC = () => {
         const i = idx(l.m);
         return <div key={l.m} style={{opacity: fadeOld(S.s4)}}>
           <Write f={f} at={l.at + 20} style={{left: Math.max(X0 + 4, xAt(i) - 90), top: yAt(BTC[i][3]) + 34, whiteSpace: 'nowrap'}}>
-            <div style={{font: `700 34px ${HAND}`, color: INK, lineHeight: 1}}>{l.label}</div>
-            <div style={{font: `700 32px ${HAND}`, color: l.col, lineHeight: 1.05}}>{l.sub}</div>
+            <div style={{font: `800 23px ${SANS}`, color: INK, lineHeight: 1.1}}>{l.label}</div>
+            <div style={{font: `700 22px ${SANS}`, color: l.col, lineHeight: 1.25}}>{l.sub}</div>
           </Write>
         </div>;
       })}
       <div style={{opacity: fadeOld(S.s5)}}>
         <Write f={f} at={S.s4 + 236} style={{left: xAt(idx('2019-11')), top: yAt(1900) + 4, whiteSpace: 'nowrap'}}>
-          <div style={{font: `700 32px ${HAND}`, color: PEN_RED, lineHeight: 1}}>red = closed under the line</div>
+          <div style={{font: `800 22px ${SANS}`, color: PEN_RED, lineHeight: 1}}>red = closed under the line</div>
         </Write>
         <Write f={f} at={S.s4 + 120} style={{left: xAt(idx('2024-02')), top: yAt(15500), whiteSpace: 'nowrap'}}>
-          <div style={{font: `700 36px ${HAND}`, color: INK, lineHeight: 1}}>Nov close $59,613</div>
-          <div style={{font: `700 36px ${HAND}`, color: PEN_BLUE, lineHeight: 1.05}}>line $64,233</div>
-          <div style={{font: `700 32px ${HAND}`, color: PEN_RED, lineHeight: 1.1}}>June did too</div>
+          <div style={{font: `800 26px ${SANS}`, color: INK, lineHeight: 1.15}}>Nov close $59,613</div>
+          <div style={{font: `800 26px ${SANS}`, color: PEN_BLUE, lineHeight: 1.15}}>line $64,233</div>
+          <div style={{font: `700 22px ${SANS}`, color: PEN_RED, lineHeight: 1.3}}>June closed under it too</div>
         </Write>
       </div>
 
@@ -266,18 +264,18 @@ export const BtcLesson: React.FC = () => {
       {f >= S.s5 + 10 && (() => {
         const p = e(f, S.s5 + 10, S.s5 + 34);
         const items: [number, React.ReactNode[], number[]][] = [
-          [S.s5 + 50, [<>A close under the line has meant a <Hi>deep bear phase</Hi>,</>, <>not a top.</>], [52, 10]],
-          [S.s5 + 130, [<>2022-23: 9 monthly closes under it. Then BTC</>, <>stayed above it from Sep 2023 to May 2026.</>], [44, 42]],
-          [S.s5 + 220, [<>Level to watch: a <Hi>monthly close back above the line</Hi></>, <>(about $64K now).</>], [52, 17]],
+          [S.s5 + 40, [<>Since 2017, BTC closed under this line only twice:</>, <>the <Hi>2022-23 bear market</Hi>, and now.</>], [50, 36]],
+          [S.s5 + 120, [<>In 2022 the first close under it came in June.</>, <>The bottom ($15.5K) came <Hi>5 months later</Hi>.</>], [46, 40]],
+          [S.s5 + 200, [<>Signal to watch: a <Hi>monthly close back above</Hi></>, <>the line, about $64K right now.</>], [44, 31]],
         ];
         return <div style={{position: 'absolute', left: 70, right: 70, top: 440, padding: '40px 46px 34px', background: '#FFFDF4', borderRadius: 10,
           boxShadow: '0 2px 3px rgba(0,0,0,.12), 0 24px 60px rgba(0,0,0,.16)', transform: `rotate(-1deg) translateY(${(1 - p) * 30}px)`, opacity: p}}>
           {items.map(([at, lines, lens], i) => <div key={i} style={{display: 'flex', gap: 18, marginBottom: 22}}>
-            <div style={{font: `700 44px/1.12 ${HAND}`, color: PEN_GREEN, opacity: f >= at ? 1 : 0, width: 30}}>{i + 1}.</div>
-            <div style={{flex: 1}}><Lines f={f} at={at} lines={lines} lens={lens} lh={52} style={{font: `700 44px/1.12 ${HAND}`, color: INK}} /></div>
+            <div style={{font: `900 34px/1.25 ${SANS}`, color: PEN_GREEN, opacity: f >= at ? 1 : 0, width: 30}}>{i + 1}</div>
+            <div style={{flex: 1}}><Lines f={f} at={at} lines={lines} lens={lens} lh={46} style={{font: `700 33px/1.25 ${SANS}`, color: INK, letterSpacing: -0.3}} /></div>
           </div>)}
           <div style={{position: 'relative', height: 50}}>
-            <Write f={f} at={S.s5 + 300} dur={30} style={{left: 0, top: 0, font: `600 38px ${HAND}`, color: GREY, whiteSpace: 'nowrap'}}>Past patterns are not a promise.</Write>
+            <Write f={f} at={S.s5 + 290} dur={30} style={{left: 0, top: 0, font: `600 26px ${SANS}`, color: GREY, whiteSpace: 'nowrap'}}>Not a prediction. Just what the chart shows.</Write>
           </div>
         </div>;
       })()}
@@ -286,7 +284,7 @@ export const BtcLesson: React.FC = () => {
       {st.note.length > 0 && <div key={'n' + stepIdx} style={{position: 'absolute', left: 56, right: 56, top: 1110, display: 'flex', gap: 22}}>
         <div style={{width: 8, borderRadius: 4, background: LIME, opacity: stP}} />
         <div style={{flex: 1}}>
-          <Lines f={f} at={st.at + 22} lines={st.note} lens={st.note.map((x) => x.length)} lh={54} style={{font: `700 46px/1.12 ${HAND}`, color: INK}} />
+          <Lines f={f} at={st.at + 22} lines={st.note} lens={st.note.map((x) => x.length)} lh={46} style={{font: `600 33px/1.2 ${SANS}`, color: INK, letterSpacing: -0.3}} />
         </div>
       </div>}
       {f >= S.end && <div style={{position: 'absolute', left: 0, right: 0, top: 1150, display: 'flex', justifyContent: 'center', opacity: e(f, S.end, S.end + 16)}}>
