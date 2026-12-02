@@ -3046,5 +3046,49 @@
    "Aron Visuals / Unsplash (BXOXnQ26B7o)"
   ],
   "doc_row": true
+ },
+ {
+  "id": "2026-12-02-buffett-dies",
+  "type": "news",
+  "slot": "2026-12-02T11:40:00+08:00",
+  "title": "Warren Buffett dies at 96 (Berkshire release Dec 1, passed away peacefully); $1,000 in Berkshire 1964 -> ~$61M end-2025 (+6,099,294%) vs S&P 500 w/ dividends ~$462K (+46,061%), 132x; BRK-A never split, first $10K 1992, first $100K Oct 2006, $860,800 Nov 30 2026; 19.7%/yr 1965-2025; 'Bitcoin is probably rat poison squared' (CNBC May 5 2018): BTC $9.8K then, ~6x to $59.6K Nov 30",
+  "score": 11,
+  "status": "published",
+  "ig_url": "https://www.instagram.com/p/DgbnKN4Chy0/",
+  "layouts": [
+   "nhero",
+   "ngrid",
+   "nchart",
+   "nquote"
+  ],
+  "ngrid_used": true,
+  "nquote_used": true,
+  "nchart_used": true,
+  "platforms": [
+   "ig 11:40",
+   "fb 11:40",
+   "tiktok_photo(11:42, tt/01-04)",
+   "ig_story(11:45)",
+   "x_research(12:40, 01-04)"
+  ],
+  "note": "LATE: built at 07:40 for 10:00 but container restarts delayed scheduling until 11:23 (10:00 had passed); scheduled ~15 min out per coordinator. Score: hook 3, relevance 2, fresh 3, visual 3. MEME REACT skipped: a death is sombre, no respectful joke. Publer media ids 6b0f5cf6..6b0f5d00 (commit 8003fb8).",
+  "sources": [
+   "Berkshire Hathaway press release (Business Wire, Omaha, Dec 1 2026): Warren E. Buffett, Chairman Emeritus, passed away peacefully today at the age of 96",
+   "Yahoo News Dec 1 2026: Investing legend Warren Buffett dead at 96 (no cause given; Forbes $157.5B)",
+   "Investing.com Dec 1 2026: Buffett dies at 96 (Berkshire: passed away peacefully)",
+   "Bloomberg Dec 1 2026: Warren Buffett, Oracle to generations of investors, dies at 96",
+   "Berkshire 2025 annual letter, performance table: overall gain 1964-2025 6,099,294% (per-share market value) vs S&P 500 with dividends 46,061%; compounded 19.7% vs 10.5% (1965-2025). Cross-check 2024 letter 5,502,284% x 1.109 (2025) = consistent",
+   "Yahoo Finance BRK-A monthly closes 1985-2026; Nasdaq.com historical BRK.A Nov 30 2026 close $860,800.01 (Yahoo $860,800)",
+   "CNBC Oct 23 2006 / NBC: BRK-A first closed at $100,000 Oct 2006, $10,000 ~14 years earlier (1992); Yahoo monthly first >=10K Nov 1992, >=100K Oct 2006",
+   "CNBC May 5 2018 (Becky Quick) + Fortune May 7 2018 + CoinDesk: Buffett: Bitcoin is 'probably rat poison squared'",
+   "BTC close May 5 2018: Yahoo $9,858, Coin Metrics $9,796; Nov 30 2026: Yahoo $59,536, Coin Metrics $59,584 (~6x)"
+  ],
+  "photo_credits": [
+   "Warren Buffett (KU visit): Mark Hirschey / Wikimedia Commons, CC BY-SA 2.0",
+   "Warren Buffett at the Wall Street: Money Never Sleeps premiere, New York, 2010: Anthony Quintano / Wikimedia Commons, CC BY 4.0",
+   "Cash on a table: Celyn Kang / Unsplash (e-CrwdBNL7k)",
+   "NYSE with flags: David Vives / Unsplash (xnzSgqyP8Hs)",
+   "NYSE facade: Maxim Klimashin / Unsplash (1QSXCd0LHVs)"
+  ]
  }
 ]

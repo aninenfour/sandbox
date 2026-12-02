@@ -727,5 +727,14 @@
   "hook": "$1,000 at Bitcoin's 2017 top was $166 a year later",
   "status": "scheduled",
   "doc_row": true
+ },
+ {
+  "id": "2026-12-02-buffett-dies",
+  "slot": "2026-12-02T11:42:00+08:00",
+  "format": "photo",
+  "topic": "News: Warren Buffett dies at 96",
+  "hook": "Warren Buffett has died at 96",
+  "status": "published",
+  "doc_row": false
  }
 ]
