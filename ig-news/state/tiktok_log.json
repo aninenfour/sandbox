@@ -757,5 +757,15 @@
   "hook": "$1,000 in Bitcoin on Jan 1 is $681 now",
   "status": "scheduled",
   "doc_row": true
+ },
+ {
+  "id": "2026-12-02-chartlesson-btc-50ma",
+  "slot": "2026-12-02T23:02:00+08:00",
+  "format": "video",
+  "topic": "CHART LESSON #1: Bitcoin's 50-month average",
+  "hook": "Bitcoin closed November under its 50-month average",
+  "status": "scheduled",
+  "publer_id": "6b10017bf4dd2ff6a549ba29",
+  "doc_row": false
  }
 ]

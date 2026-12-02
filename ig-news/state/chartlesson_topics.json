@@ -1,16 +1,80 @@
 {
  "note": "CHART LESSON topic log (owner, Dec 2). One lesson every 3 days (Dec 2, 5, 8, 11, ...), 17:30 UTC+8 on IG Reel + TikTok (+2 min). A topic is never repeated: check 'done' before picking; take the first 'queue' item for the next date unless news makes another one clearly better (then move it, do not drop it). Each lesson = a different, clearly readable chart idea, real data (Binance + a second source).",
  "done": [
-  {"date": "2026-12-02", "slot": "23:00 (first one, owner asked for tonight)", "id": "2026-12-02-chartlesson-btc-50ma", "topic": "How to read Bitcoin's 50-month average", "asset": "BTC/USDT", "interval": "1M", "idea": "moving average (long-term trend line)", "spec": "ig-news/chartlesson/lessons/2026-12-02-btc-50-month-average.json"}
+  {
+   "date": "2026-12-02",
+   "slot": "23:00 (first one, owner asked for tonight)",
+   "id": "2026-12-02-chartlesson-btc-50ma",
+   "topic": "How to read Bitcoin's 50-month average",
+   "asset": "BTC/USDT",
+   "interval": "1M",
+   "idea": "moving average (long-term trend line)",
+   "spec": "ig-news/chartlesson/lessons/2026-12-02-btc-50-month-average.json",
+   "status": "scheduled",
+   "publer": {
+    "ig_reel": "6b10017130f2f3520048abee",
+    "tiktok": "6b10017bf4dd2ff6a549ba29"
+   },
+   "music": "Mixkit #27 Serene Moments"
+  }
  ],
  "queue": [
-  {"date": "2026-12-05", "topic": "How to read RSI: overbought and oversold", "asset": "BTC/USDT", "interval": "1w", "idea": "RSI 14 lower panel, levels 30/70: past weekly RSI above 70 at tops, under 30 near lows, where it is now", "panel": "rsi"},
-  {"date": "2026-12-08", "topic": "Support and resistance on the Bitcoin chart", "asset": "BTC/USDT", "interval": "1d", "idea": "hline marks at levels price reacted to several times (count the touches from data)"},
-  {"date": "2026-12-11", "topic": "How deep Bitcoin falls from its top", "asset": "BTC/USDT", "interval": "1w", "idea": "drawdown from all-time high, panel drawdown: 2018, 2022 and now"},
-  {"date": "2026-12-14", "topic": "Golden cross and death cross, explained", "asset": "BTC/USDT", "interval": "1d", "idea": "50-day and 200-day averages, dots at each cross"},
-  {"date": "2026-12-17", "topic": "Bitcoin's halving cycle on one chart", "asset": "BTC/USDT", "interval": "1M", "idea": "vband at the 2020 and 2024 halvings, months to each top"},
-  {"date": "2026-12-20", "topic": "What volume spikes tell you", "asset": "BTC/USDT", "interval": "1d", "idea": "volume panel, ring the biggest spikes and what price did next"},
-  {"date": "2026-12-23", "topic": "How to read the 200-day average", "asset": "ETH/USDT", "interval": "1d", "idea": "price above/below the 200-day line (use ETH so it is not a second BTC average lesson in a row)"},
-  {"date": "2026-12-26", "topic": "Bitcoin dominance: what share of crypto is BTC", "asset": "BTC dominance", "interval": "1w", "idea": "needs a free dominance history source (CoinGecko global has no history on the free API): check before the run, else swap with a queued topic"}
+  {
+   "date": "2026-12-05",
+   "topic": "How to read RSI: overbought and oversold",
+   "asset": "BTC/USDT",
+   "interval": "1w",
+   "idea": "RSI 14 lower panel, levels 30/70: past weekly RSI above 70 at tops, under 30 near lows, where it is now",
+   "panel": "rsi"
+  },
+  {
+   "date": "2026-12-08",
+   "topic": "Support and resistance on the Bitcoin chart",
+   "asset": "BTC/USDT",
+   "interval": "1d",
+   "idea": "hline marks at levels price reacted to several times (count the touches from data)"
+  },
+  {
+   "date": "2026-12-11",
+   "topic": "How deep Bitcoin falls from its top",
+   "asset": "BTC/USDT",
+   "interval": "1w",
+   "idea": "drawdown from all-time high, panel drawdown: 2018, 2022 and now"
+  },
+  {
+   "date": "2026-12-14",
+   "topic": "Golden cross and death cross, explained",
+   "asset": "BTC/USDT",
+   "interval": "1d",
+   "idea": "50-day and 200-day averages, dots at each cross"
+  },
+  {
+   "date": "2026-12-17",
+   "topic": "Bitcoin's halving cycle on one chart",
+   "asset": "BTC/USDT",
+   "interval": "1M",
+   "idea": "vband at the 2020 and 2024 halvings, months to each top"
+  },
+  {
+   "date": "2026-12-20",
+   "topic": "What volume spikes tell you",
+   "asset": "BTC/USDT",
+   "interval": "1d",
+   "idea": "volume panel, ring the biggest spikes and what price did next"
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "How to read the 200-day average",
+   "asset": "ETH/USDT",
+   "interval": "1d",
+   "idea": "price above/below the 200-day line (use ETH so it is not a second BTC average lesson in a row)"
+  },
+  {
+   "date": "2026-12-26",
+   "topic": "Bitcoin dominance: what share of crypto is BTC",
+   "asset": "BTC dominance",
+   "interval": "1w",
+   "idea": "needs a free dominance history source (CoinGecko global has no history on the free API): check before the run, else swap with a queued topic"
+  }
  ]
 }

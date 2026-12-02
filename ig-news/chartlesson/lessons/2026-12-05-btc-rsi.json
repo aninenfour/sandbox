@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-05-chartlesson-btc-rsi",
+  "draft": "Drafted Dec 2 to test the engine. The Dec 5 07:40 run re-fetches, re-checks every number and date (RSI moves every week) and edits the copy before building.",
+  "episode": 2,
+  "topic": "How to read [RSI]: overbought and oversold",
+  "asset": {"symbol": "BTCUSDT", "pair": "BTC/USDT", "name": "Bitcoin", "ticker": "BTC", "logo": "BTC.svg", "yahoo": "BTC-USD", "coingecko": "bitcoin"},
+  "interval": "1w",
+  "start": "2020-01-06",
+  "scale": "log",
+  "indicators": [],
+  "panel": {"id": "rsi", "type": "rsi", "period": 14, "levels": [30, 70], "label": "RSI 14", "color": "purple"},
+  "steps": [
+    {"title": "Weekly candles since 2020", "note": ["The purple line under the chart is RSI.", "It runs from 0 to 100."], "dur": 3.4},
+    {"title": "RSI measures how fast price moved", "note": ["Above 70 = overbought: a very fast climb.", "Under 30 = oversold: a very fast drop."],
+      "marks": [{"type": "panel_ring", "t": "2021-01-04", "color": "red", "text": "RSI {rsi@2021-01-04:0}"}, {"type": "panel_ring", "t": "2022-06-27", "color": "green", "text": "RSI {rsi@2022-06-27:0}"}], "dur": 7.5},
+    {"title": "Overbought can stay overbought", "note": ["Late 2020, RSI stayed above 80 for weeks.", "Price kept rising before the top."],
+      "marks": [{"type": "vband", "t": "2020-11-16", "t2": "2021-02-15", "color": "red", "text": "RSI above 80"}], "dur": 7.0},
+    {"title": "Where we are now", "focus": ["2025-01-06", null], "note": ["Feb 2026: weekly RSI fell under 30.", "Last week it was {rsi@2026-11-23:0}."],
+      "marks": [{"type": "vband", "t": "2026-02-02", "t2": "2026-03-02", "color": "green", "text": "under 30"}, {"type": "panel_ring", "t": "2026-11-23", "color": "red", "text": "now {rsi@2026-11-23:0}"}], "dur": 8.0}
+  ],
+  "sowhat": {
+    "title": "So what does it mean?",
+    "points": [
+      "RSI tells you how [stretched] a move is, not where price goes next.",
+      "Overbought and oversold can [last for weeks].",
+      "Use it with the trend, not alone."
+    ],
+    "footer": "Not a prediction. Just what the chart shows."
+  },
+  "cta": "Track $BTC live on Hotcoin"
+}

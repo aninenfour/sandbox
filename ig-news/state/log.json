@@ -3185,5 +3185,25 @@
   "note": "Calendar topic (Dec 3 'Data Day: 2026 scoreboard update', last one Nov 12) adapted to the market: W49 date hook ('one month left') + result numbers. Grid 3 cells (an Unsplash 'ethereum' photo was an Ethereum Classic coin, dropped; ETH stays in the bars). nchart low mark removed after a collision with the text line. Variant b after Dec 2 variant a. Media commit 7593e409.",
   "media_commit": "7593e409e0c8b778d8ff0d36b3f33b006c9267eb",
   "doc_row": true
+ },
+ {
+  "id": "2026-12-02-chartlesson-btc-50ma",
+  "type": "reel-chartlesson",
+  "slot": "2026-12-02T23:00:00+08:00",
+  "status": "scheduled",
+  "title": "CHART LESSON #1: How to read Bitcoin's 50-month average (4 steps + so what): tops 14.2x / 4.0x / 2.3x the line, 2018 low held above, 2022 broke below, Nov 2026 close $59,613 under the line $64,233",
+  "platforms": [
+   "ig_reel 23:00 (v916.mp4, Publer 6b10017130f2f3520048abee)",
+   "tiktok 23:02 (v916_tiktok.mp4, no CTA, Publer 6b10017bf4dd2ff6a549ba29)"
+  ],
+  "media": "ig-news/media/2026-12-02-chartlesson-btc-50ma/ (commit 2fb1d4d)",
+  "spec": "ig-news/chartlesson/lessons/2026-12-02-btc-50-month-average.json",
+  "music": "\"Serene Moments\" by Ahjay Stelino (Mixkit #27), -21.9 LUFS integrated, quiet bed",
+  "sources": [
+   "Binance BTC/USDT 1M (data-api.binance.vision): Nov 2026 close 59,612.76, 50-month SMA 64,233.11; closes under the SMA since Aug 2017: Jun, Aug-Dec 2022, Jan, Feb, Aug 2023, Jun 2026, Nov 2026",
+   "Check: Yahoo BTC-USD monthly Nov close 59,535.66, 50-month SMA 64,212.98; CoinGecko Dec 1 00:00 UTC 59,551.73",
+   "Pre-Aug-2017 closes for the SMA: CoinMarketCap (hotcoin-tradfi data.ts), matched Yahoo within 0.2% for Sep 2014-Jul 2017"
+  ],
+  "note": "Owner Dec 2: new series, every 3 days (next Dec 5, 17:30). Built from the BtcLesson idea (branch claude/pexels-pixabay-api-access-7iwjqa, not pushed to) as a new spec-driven 9:16 engine. 23:00 slot: tonight's 19:00/20:30/21:30 taken, 2 h from the team's 20:30. Covers in Publer checked = frame 0."
  }
 ]

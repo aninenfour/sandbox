@@ -87,7 +87,7 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
     return i < 0 ? N - 1 : i;
   };
   const hasPanel = !!spec.panel;
-  const PY1 = hasPanel ? 1110 : 1290, QY0 = 1140, QY1 = 1290;
+  const PY1 = hasPanel ? 1050 : 1290, QY0 = 1085, QY1 = 1290;
   const ser = (id: string, i: number) => data.series[id]?.[i] ?? null;
   const field = (name: string, i: number): number | null => {
     const r = rows[i];
@@ -134,7 +134,11 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
   // ---------- ticks ----------
   const tickVals: number[] = [];
   if (log) {
-    for (let p = -2; p <= 7; p++) for (const m of [1, 2, 5]) { const v = m * 10 ** p; const l = Math.log(v); if (l > yLo && l < yHi) tickVals.push(v); }
+    for (const ms of [[1, 2, 5], [1, 1.5, 2, 3, 5, 7], [1, 1.2, 1.4, 1.6, 1.8, 2, 2.5, 3, 4, 5, 6, 7, 8, 9]]) {   // finer steps when zoomed in
+      tickVals.length = 0;
+      for (let p = -2; p <= 7; p++) for (const m of ms) { const v = m * 10 ** p; const l = Math.log(v); if (l > yLo && l < yHi) tickVals.push(v); }
+      if (tickVals.length >= 4) break;
+    }
   } else {
     const rng = yHi - yLo, raw = rng / 5, mag = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((m) => m >= raw) || mag * 10;
     for (let v = Math.ceil(yLo / st) * st; v < yHi; v += st) tickVals.push(v);
@@ -180,6 +184,14 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
     return {pts, pen};
   };
 
+  // ---------- lower panel ----------
+  const pan = spec.panel;
+  const pVals = pan ? data.series[pan.id] : [];
+  let qLo = 0, qHi = 100;
+  if (pan && pan.type === 'volume') { qHi = 0; for (let i = Math.floor(d0); i <= Math.ceil(d1); i++) qHi = Math.max(qHi, pVals[i] ?? 0); qHi *= 1.1; }
+  if (pan && pan.type === 'drawdown') { qLo = Math.min(...(pVals.filter((v) => v != null) as number[])) * 1.08; qHi = 0; }
+  const qy = (v: number) => QY1 - (v - qLo) / (qHi - qLo) * (QY1 - QY0);
+
   // ---------- marks ----------
   const markVis = (k: number, m: Mark) => {          // current step = 1, previous step = dimmed, older = gone (unless keep)
     if (stepIdx < 0) return interpolate(f, [SW, SW + 14], [k === kNow ? 0.18 : m.keep ? 0.18 : 0, 0], cl);
@@ -191,7 +203,7 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
   };
   const markAt = (k: number, j: number, m: Mark) => starts[k] + sec(m.at ?? 1.0 + j * 1.7);
 
-  const svgMarks: React.ReactNode[] = [], htmlMarks: React.ReactNode[] = [];
+  const svgMarks: React.ReactNode[] = [], htmlMarks: React.ReactNode[] = [], panelMarks: React.ReactNode[] = [];
   spec.steps.forEach((st, k) => (st.marks || []).forEach((m, j) => {
     const vis = markVis(k, m);
     if (vis <= 0 || k > kNow) return;
@@ -270,18 +282,10 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
       svgMarks.push(<g key={key} opacity={vis}><Strokes ds={arrowPaths(xAt(idx(fr[0])), yAt(fr[1]), xAt(idx(to[0])), yAt(to[1]), false, seed)} p={p} color={col} /></g>);
     } else if (m.type === 'panel_ring' && hasPanel) {
       const v = ser(spec.panel!.id, i); if (v == null) return;
-      svgMarks.push(<g key={key} opacity={vis}><Strokes ds={ringPaths(x, qy(v), 70, 50, seed)} p={p} color={col} /></g>);
+      panelMarks.push(<g key={key} opacity={vis}><Strokes ds={ringPaths(x, qy(v), 70, 50, seed)} p={p} color={col} /></g>);
       if (m.text) htmlMarks.push(<Fade key={key + 'l'} p={tp * vis} style={{left: Math.max(X0, Math.min(X1 - 300, x - 150)), top: QY0 - 40, width: 300, textAlign: 'center', font: `800 26px ${SANS}`, color: col, textShadow: '0 0 6px #fff'}}>{m.text}</Fade>);
     }
   }));
-
-  // ---------- lower panel ----------
-  const pan = spec.panel;
-  const pVals = pan ? data.series[pan.id] : [];
-  let qLo = 0, qHi = 100;
-  if (pan && pan.type === 'volume') { qHi = 0; for (let i = Math.floor(d0); i <= Math.ceil(d1); i++) qHi = Math.max(qHi, pVals[i] ?? 0); qHi *= 1.1; }
-  if (pan && pan.type === 'drawdown') { qLo = Math.min(...(pVals.filter((v) => v != null) as number[])) * 1.08; qHi = 0; }
-  function qy(v: number) { return QY1 - (v - qLo) / (qHi - qLo) * (QY1 - QY0); }
 
   // ---------- header / step text ----------
   const accent = SERIES_COL[spec.indicators[0]?.color || 'blue'] || SERIES_COL.blue;
@@ -346,7 +350,7 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
           {svgMarks}
         </g>
         {pan && <g>
-          <rect x={X0} y={QY0} width={X1 - X0} height={QY1 - QY0} fill="#FAFBFC" />
+          <rect x={X0} y={QY0} width={X1 - X0} height={QY1 - QY0} fill="#F4F6F8" opacity={0.5} />
           {(pan.levels || []).map((lv) => <g key={lv}><line x1={X0} x2={X1} y1={qy(lv)} y2={qy(lv)} stroke={lv >= 50 ? DNC : UPC} strokeWidth={2} strokeDasharray="8 8" />
             <text x={X0 - 12} y={qy(lv) + 8} textAnchor="end" style={{font: `500 22px ${MONO}`, fill: GREY}}>{lv}</text></g>)}
           <g clipPath="url(#panel)">
@@ -354,6 +358,7 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
               ? rows.map((r, i) => inView(i) && pVals[i] != null ? <rect key={i} x={xAt(i) - STEP * 0.32} y={qy(pVals[i] as number)} width={STEP * 0.64} height={QY1 - qy(pVals[i] as number)} fill={r[4] >= r[1] ? UPC : DNC} opacity={i > LF ? 0.4 : 0.8} /> : null)
               : <polyline points={pVals.map((v, i) => (v != null && inView(i) && i <= LF ? `${xAt(i).toFixed(1)},${qy(v).toFixed(1)}` : null)).filter(Boolean).join(' ')} fill="none" stroke={SERIES_COL[pan.color || 'purple'] || SERIES_COL.purple} strokeWidth={3.5} strokeLinejoin="round" />}
           </g>
+          {panelMarks}
           <text x={X0 + 10} y={QY0 + 28} style={{font: `700 22px ${MONO}`, fill: GREY}}>{pan.label || pan.type.toUpperCase()}</text>
         </g>}
         {dimChart > 0 && <rect x={0} y={PY0 - 30} width={1080} height={1920 - PY0} fill="#FFFFFF" opacity={dimChart} />}
