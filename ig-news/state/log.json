@@ -3095,7 +3095,7 @@
   "id": "2026-12-02-buffett-lunch-square-repost",
   "type": "reel-whatif-v2-square",
   "slot": "2026-12-02T13:10:00+08:00",
-  "status": "scheduled",
+  "status": "draft (wrong video, owner wanted the 2018 speech clip; moved to draft, not deleted)",
   "title": "Buffett lunch WHAT IF reel, 1:1 square cut, reposted after Buffett's death (owner request)",
   "platforms": [
    "x_main",
@@ -3107,5 +3107,23 @@
    "BTC spot Dec 2 ~12:25 UTC+8: Coinbase $60,104, Kraken $60,076; $4.57M at May 31 2019 close $8,574.50 = ~$32.0M"
   ],
   "note": "Square made from the no-CTA 9:16 frames with an eased crop per scene (face on top, text lower). Video numbers are as of Nov 23 ($32.7M); captions use today's ~$32M."
+ },
+ {
+  "id": "2026-12-02-buffett-crypto-2018-square",
+  "type": "news-clip-square",
+  "slot": "2026-12-02T13:10:00+08:00",
+  "status": "scheduled",
+  "title": "Buffett on crypto, Berkshire meeting May 5 2018 (team news-clip reel, 1:1 square cut, text panel low)",
+  "platforms": [
+   "x_main",
+   "linkedin",
+   "telegram"
+  ],
+  "media": "ig-news/media/2026-12-02-buffett-crypto-2018-square/video_sq.mp4 (commit 36bd6ff)",
+  "sources": [
+   "Footage archive.org youtube-tGmhFx_7w4I; quote 'It will come to a bad ending' from the clip's own subtitles",
+   "Death: Berkshire release Dec 1 2026, CNBC, Reuters"
+  ],
+  "note": "Owner request: square, text lower. Rendered with news-clip/make.py (branch claude/pexels-pixabay-api-access-7iwjqa) plus a new 'square' format (W=H=1080, BOX_H=700); that branch was not pushed to."
  }
 ]
