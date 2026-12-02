@@ -19,3 +19,4 @@ The flowchart was used once as a GM (Nov 29); from now on these formats are for 
 |---|---|---|---|
 | 2026-11-28 | 2x2 quadrant | Top 22 coins: 1Y change vs distance from ATH (CoinGecko) | X, FB, LinkedIn, TG |
 | 2026-12-01 | Paired diverging bars (white data post) | BTC November vs December returns 2014 to 2026, "5 of 5" red Nov then red Dec (CMC monthly) | X, FB, LinkedIn, TG (posted ~18:41, late: worker restarts) |
+| 2026-12-02 | 20x5 waffle + table (white data post) | USD stablecoin supply share: USDT+USDC 86 of 100, total -4.6% in 30d (DefiLlama) | X, FB, LinkedIn, TG |
