@@ -3036,7 +3036,7 @@
    "x_research": "2026-12-02T20:30"
   },
   "media_commit": "81f3f31f7a635f94ee6c7eae708f6dbf0538df41",
-  "status": "scheduled",
+  "status": "published",
   "w49_experiment": {
    "nchart": true,
    "cover_result_number": true
@@ -3047,7 +3047,8 @@
    "Kanchanara / Unsplash (rhm7H8X5J98, 7E3QGntO66M, 7cmA9ZL5dDk, 0kRsP5iRZI4)",
    "Aron Visuals / Unsplash (BXOXnQ26B7o)"
   ],
-  "doc_row": true
+  "doc_row": true,
+  "ig_url": "https://www.instagram.com/p/DgcZgoYjmBS/"
  },
  {
   "id": "2026-12-02-buffett-dies",
@@ -3137,7 +3138,7 @@
   "type": "reel-whatif-b2",
   "slot": "2026-12-02T21:30:00+08:00",
   "title": "Mark Cuban paid $40M for a Gulfstream V online (Oct 1999, Guinness largest single e-commerce sale) vs $40M in Amazon on Oct 1 1999: $2.72B at the Dec 1 2026 close (68x; low $3.09M Sep 28 2001, -92%)",
-  "status": "scheduled",
+  "status": "published",
   "music": "Lo-Fi 04 (Lily J, Mixkit) #766",
   "platforms": [
    "ig_reel",
@@ -3152,7 +3153,8 @@
   ],
   "note": "First production WHAT IF on the B2 template (whatif_b2.py). Topic from the calendar (Dec 2 21:30); chosen over a 4th Buffett post. Exact purchase day unknown (Oct 1999), so the Amazon buy uses the Oct 1 1999 close and the caption says so. Fixes before scheduling: cut-out cropped to head + collar (white shirt hid the hook text on the first render), Gulfstream wordmark enlarged in its round badge, source line shortened (cut off at the card edge). 17.2 s Reel, TikTok/X cuts 14.6 s. Thumbnail fill 22% (dark B2 look, face on frame 0). All 5 posts via commit-pinned media_url.",
   "doc_row": true,
-  "media_commit": "bcb7d935b8dda7f84e3db75a622389e34c697cc9"
+  "media_commit": "bcb7d935b8dda7f84e3db75a622389e34c697cc9",
+  "ig_url": "https://www.instagram.com/reel/DgcqwH9A8YA/"
  },
  {
   "id": "2026-12-03-academy-2026-scoreboard",
@@ -3190,7 +3192,7 @@
   "id": "2026-12-02-chartlesson-btc-50ma",
   "type": "reel-chartlesson",
   "slot": "2026-12-02T23:00:00+08:00",
-  "status": "scheduled",
+  "status": "published",
   "title": "CHART LESSON #1: How to read Bitcoin's 50-month average (4 steps + so what): tops 14.2x / 4.0x / 2.3x the line, 2018 low held above, 2022 broke below, Nov 2026 close $59,613 under the line $64,233",
   "platforms": [
    "ig_reel 23:00 (v916.mp4, Publer 6b10017130f2f3520048abee)",
@@ -3206,7 +3208,8 @@
    "Check: Yahoo BTC-USD monthly Nov close 59,535.66, 50-month SMA 64,212.98; CoinGecko Dec 1 00:00 UTC 59,551.73",
    "Pre-Aug-2017 closes for the SMA: CoinMarketCap (hotcoin-tradfi data.ts), matched Yahoo within 0.2% for Sep 2014-Jul 2017"
   ],
-  "note": "Owner Dec 2: new series, every 3 days (next Dec 5, 17:30). Built from the BtcLesson idea (branch claude/pexels-pixabay-api-access-7iwjqa, not pushed to) as a new spec-driven 9:16 engine. 23:00 slot: tonight's 19:00/20:30/21:30 taken, 2 h from the team's 20:30. Covers in Publer checked = frame 0. | 4:5 cuts added for Hotcoin Research X + Telegram (owner Dec 2), commit a4d0ce1."
+  "note": "Owner Dec 2: new series, every 3 days (next Dec 5, 17:30). Built from the BtcLesson idea (branch claude/pexels-pixabay-api-access-7iwjqa, not pushed to) as a new spec-driven 9:16 engine. 23:00 slot: tonight's 19:00/20:30/21:30 taken, 2 h from the team's 20:30. Covers in Publer checked = frame 0. | 4:5 cuts added for Hotcoin Research X + Telegram (owner Dec 2), commit a4d0ce1.",
+  "ig_url": "https://www.instagram.com/reel/Dgc1UdmNO4B/"
  },
  {
   "id": "2026-12-03-nsa-quantum",
@@ -3244,5 +3247,36 @@
    "Hand holding a bitcoin: Pierre Borthiry - Peiobty / Unsplash (8cPvVJw5AU0)"
   ],
   "note": "07:40 run Dec 3. Score: hook 3, relevance 2, fresh 3, visual 2. Other candidates: California AG sues Kalshi (9, Kalshi covered Nov 22), Binance CEO apology for $6.3B hack (competitor, hack covered Nov 24), S. Korea delays crypto tax to 2029 (9), ApeCoin exploit (8, single token, NFT art). Balaji 'go post-quantum immediately' quote only in The Block, so no nquote. Media commit 2eb95f82; Publer media 6b10adc4..6b10adcd. Render: no WARNING."
+ },
+ {
+  "id": "2026-12-03-dotmatrix-laptop",
+  "type": "dotmatrix",
+  "slot": "2026-12-03T16:00:00+08:00",
+  "title": "DOT MATRIX #4: Bitcoin to Solana, one app / Set your price, then walk away / Same market, every time zone / Zoom in on the move / end card Trade crypto on Hotcoin + Download Hotcoin (13.0 s)",
+  "status": "scheduled",
+  "channels": [
+   "ig_reel 16:00 (v916.mp4)",
+   "tiktok 16:00 (v916_tiktok.mp4)",
+   "fb video 16:00 (v169.mp4)",
+   "x Hotcoin 16:00 (v169.mp4)",
+   "telegram 16:00 (v169.mp4)"
+  ],
+  "music": "Mixkit 124 'Techno Fest Vibes' by Alejandro Magaña (A. M.), from 0.0 s (Mixkit free licence; mp3 gitignored)",
+  "media_commit": "76fa9f3a2f1dffb1866d6fc76b42e7b1d9eb2712",
+  "doc_row": false,
+  "photo_credits": [
+   "Man with laptop: Andrew Valdivia / Unsplash (2uE2yhyTFrQ), rembg u2net_human_seg",
+   "Desk globe: CHUTTERSNAP / Unsplash (Ay5VDmOaKBo), rembg isnet",
+   "SOL logo: assets/logos/SOL.svg rendered to PNG"
+  ],
+  "note": "07:40 run Dec 3 (PLAYBOOK 7e, last Dec 1). New subjects vs #3: SOL logo, man on laptop, globe, candle chart seed 23. Frame 0 = lit SOL + line; contact sheets, safezones and TikTok end frame (symbol + Hotcoin, no CTA) checked; Publer thumbnails = frame 0. Posted via commit-pinned media_url. Next DOT MATRIX: Sat Dec 5 16:00."
+ },
+ {
+  "id": "2026-12-03-memereact-skip",
+  "type": "reel-memereact",
+  "slot": "2026-12-03T12:30:00+08:00",
+  "title": "MEME REACT not made",
+  "status": "skipped",
+  "note": "News of the day (NSA quantum warning) has no clear mood: officials say no immediate threat; no crash or record to joke about."
  }
 ]
