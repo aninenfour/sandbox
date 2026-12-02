@@ -3209,7 +3209,8 @@
    "Pre-Aug-2017 closes for the SMA: CoinMarketCap (hotcoin-tradfi data.ts), matched Yahoo within 0.2% for Sep 2014-Jul 2017"
   ],
   "note": "Owner Dec 2: new series, every 3 days (next Dec 5, 17:30). Built from the BtcLesson idea (branch claude/pexels-pixabay-api-access-7iwjqa, not pushed to) as a new spec-driven 9:16 engine. 23:00 slot: tonight's 19:00/20:30/21:30 taken, 2 h from the team's 20:30. Covers in Publer checked = frame 0. | 4:5 cuts added for Hotcoin Research X + Telegram (owner Dec 2), commit a4d0ce1.",
-  "ig_url": "https://www.instagram.com/reel/Dgc1UdmNO4B/"
+  "ig_url": "https://www.instagram.com/reel/Dgc1UdmNO4B/",
+  "doc_row": true
  },
  {
   "id": "2026-12-03-nsa-quantum",
@@ -3246,7 +3247,8 @@
    "Bitcoin coins: Erling Loken Andersen / Unsplash (1lpKElkrN-Y)",
    "Hand holding a bitcoin: Pierre Borthiry - Peiobty / Unsplash (8cPvVJw5AU0)"
   ],
-  "note": "07:40 run Dec 3. Score: hook 3, relevance 2, fresh 3, visual 2. Other candidates: California AG sues Kalshi (9, Kalshi covered Nov 22), Binance CEO apology for $6.3B hack (competitor, hack covered Nov 24), S. Korea delays crypto tax to 2029 (9), ApeCoin exploit (8, single token, NFT art). Balaji 'go post-quantum immediately' quote only in The Block, so no nquote. Media commit 2eb95f82; Publer media 6b10adc4..6b10adcd. Render: no WARNING."
+  "note": "07:40 run Dec 3. Score: hook 3, relevance 2, fresh 3, visual 2. Other candidates: California AG sues Kalshi (9, Kalshi covered Nov 22), Binance CEO apology for $6.3B hack (competitor, hack covered Nov 24), S. Korea delays crypto tax to 2029 (9), ApeCoin exploit (8, single token, NFT art). Balaji 'go post-quantum immediately' quote only in The Block, so no nquote. Media commit 2eb95f82; Publer media 6b10adc4..6b10adcd. Render: no WARNING.",
+  "doc_row": true
  },
  {
   "id": "2026-12-03-dotmatrix-laptop",
@@ -3263,7 +3265,7 @@
   ],
   "music": "Mixkit 124 'Techno Fest Vibes' by Alejandro Magaña (A. M.), from 0.0 s (Mixkit free licence; mp3 gitignored)",
   "media_commit": "76fa9f3a2f1dffb1866d6fc76b42e7b1d9eb2712",
-  "doc_row": false,
+  "doc_row": true,
   "photo_credits": [
    "Man with laptop: Andrew Valdivia / Unsplash (2uE2yhyTFrQ), rembg u2net_human_seg",
    "Desk globe: CHUTTERSNAP / Unsplash (Ay5VDmOaKBo), rembg isnet",

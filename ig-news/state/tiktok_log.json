@@ -768,7 +768,7 @@
   "hook": "Bitcoin closed November under its 50-month average",
   "status": "published",
   "publer_id": "6b10017bf4dd2ff6a549ba29",
-  "doc_row": false,
+  "doc_row": true,
   "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7714722751939972359"
  },
  {
@@ -778,7 +778,7 @@
   "topic": "News: NSA says go quantum-proof now; 6.04M BTC with exposed keys",
   "hook": "The NSA says switch to quantum-proof encryption now",
   "status": "scheduled",
-  "doc_row": false
+  "doc_row": true
  },
  {
   "id": "2026-12-03-dotmatrix-laptop",
@@ -787,6 +787,6 @@
   "topic": "DOT MATRIX #4",
   "hook": "Bitcoin to Solana, one app",
   "status": "scheduled",
-  "doc_row": false
+  "doc_row": true
  }
 ]
