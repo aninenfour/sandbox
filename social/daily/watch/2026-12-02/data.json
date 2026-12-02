@@ -1,0 +1,79 @@
+{
+ "date": "DEC 2",
+ "dow": "WED",
+ "template": "gallery",
+ "window": "Prices at Dec 2 11:42 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Near $60K, US ADP jobs data for November at 21:15 UTC+8",
+   "last": 59754.02,
+   "ch": -1.29,
+   "vol": 816237298.63,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "ETH",
+   "name": "Ethereum",
+   "kind": "crypto",
+   "handle": "@ethereum",
+   "why": "Down about 2.5% in 24h on Hotcoin, near $1,660",
+   "last": 1662.2,
+   "ch": -2.48,
+   "vol": 193545738.15,
+   "logo": "eth",
+   "bg": "#ffffff",
+   "glow": "#62688f"
+  },
+  {
+   "sym": "LINK",
+   "name": "Chainlink",
+   "kind": "crypto",
+   "handle": "@chainlink",
+   "why": "Biggest major mover on Hotcoin, down about 5.6% in 24h",
+   "last": 8.906,
+   "ch": -5.58,
+   "vol": 2110093.62,
+   "logo": "link",
+   "bg": "#0847f7",
+   "glow": "#0847f7"
+  },
+  {
+   "sym": "CRWDB",
+   "name": "CrowdStrike",
+   "kind": "tradfi",
+   "handle": "@CrowdStrike",
+   "why": "Q3 results out Tue after the US close, first session today",
+   "last": 229.2,
+   "ch": 0.26,
+   "vol": 705553.31,
+   "logo": "crwdb",
+   "bg": "#fc0000",
+   "glow": "#fc0001"
+  },
+  {
+   "sym": "SPYB",
+   "name": "S&P 500 ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "US private payrolls (ADP) at 21:15 UTC+8 today",
+   "last": 736.99,
+   "ch": 0.32,
+   "vol": 682322.91,
+   "logo": "spyb",
+   "bg": "#fcfcfc",
+   "glow": "#f8ab25"
+  }
+ ],
+ "bg": {
+  "id": "02",
+  "side": "r",
+  "x": 0,
+  "layout": "panel"
+ }
+}

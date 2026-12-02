@@ -1,0 +1,7 @@
+{"items": [
+ {"sym": "BTC", "kind": "crypto", "handle": "", "why": "Near $60K, US ADP jobs data for November at 21:15 UTC+8"},
+ {"sym": "ETH", "kind": "crypto", "why": "Down about 2.5% in 24h on Hotcoin, near $1,660"},
+ {"sym": "LINK", "kind": "crypto", "why": "Biggest major mover on Hotcoin, down about 5.6% in 24h"},
+ {"sym": "CRWDB", "kind": "tradfi", "why": "Q3 results out Tue after the US close, first session today"},
+ {"sym": "SPYB", "kind": "tradfi", "why": "US private payrolls (ADP) at 21:15 UTC+8 today"}
+]}

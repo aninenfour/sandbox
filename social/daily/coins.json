@@ -710,5 +710,12 @@
   "twitter": "binance",
   "image": "https://coin-images.coingecko.com/coins/images/102175187/large/BEB.png?1785457021",
   "logo": "beb"
+ },
+ "LINK": {
+  "id": "chainlink",
+  "name": "Chainlink",
+  "twitter": "chainlink",
+  "image": "https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png?1760023405",
+  "logo": "link"
  }
 }
