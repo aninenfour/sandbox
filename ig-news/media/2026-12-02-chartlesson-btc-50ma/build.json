@@ -1,0 +1,83 @@
+{
+ "id": "2026-12-02-chartlesson-btc-50ma",
+ "topic": "How to read Bitcoin's [50-month average]",
+ "duration_s": 44.7,
+ "music": {
+  "mixkit_id": "27",
+  "credit": "Music: \"Serene Moments\" by Ahjay Stelino (Mixkit)",
+  "start": 0.0,
+  "lufs": -21.9
+ },
+ "data_source": "Binance BTCUSDT 1M (data-api.binance.vision); before 2017-08: BTCUSDT_1M_pre.json",
+ "fetched": "2026-12-02T11:25:32+00:00",
+ "check": {
+  "bar": "2026-11",
+  "binance_close": 59612.76,
+  "yahoo_close": 59535.66,
+  "yahoo_ma": 64212.98,
+  "binance_ma": 64233.11,
+  "coingecko_close": 59551.73,
+  "flags": []
+ },
+ "copy": {
+  "steps": [
+   {
+    "title": "Monthly candles since 2017",
+    "note": [
+     "One line on this chart explains",
+     "a lot about where Bitcoin is now."
+    ],
+    "marks": []
+   },
+   {
+    "title": "The blue line is the [50-month average]",
+    "note": [
+     "Each point = the average of the last 50 monthly closes.",
+     "50 months is about 4 years: one Bitcoin cycle."
+    ],
+    "marks": [
+     "50-month average "
+    ]
+   },
+   {
+    "title": "Every top stretched far above it",
+    "note": [
+     "14.2x at the 2017 top, 4.0x in 2021, 2.3x in 2025.",
+     "Still far above, but less every cycle."
+    ],
+    "marks": [
+     "14.2x the line 2017 top $19.8K",
+     "4.0x the line 2021 top $69K",
+     "2.3x the line 2025 top $126.2K"
+    ]
+   },
+   {
+    "title": "Bear markets came back to it",
+    "note": [
+     "2018: the low held just above the line.",
+     "2022: price broke below it."
+    ],
+    "marks": [
+     "2018 low $3.2K held above the line",
+     "2022 low $15.5K broke below the line"
+    ]
+   },
+   {
+    "title": "Where we are now",
+    "note": [
+     "November closed at $59,613.",
+     "The line is at $64,233. Price is under it."
+    ],
+    "marks": [
+     "red = monthly close under the line ",
+     "Nov close $59.6K the line: $64.2K"
+    ]
+   }
+  ],
+  "sowhat": [
+   "Since 2017, Bitcoin closed under this line only in the [2022-23 bear market] and now.",
+   "In 2022 the first close under it came in June. The bottom ($15.5K) came [5 months later].",
+   "The signal to watch: a [monthly close back above] the line, about $64.2K now."
+  ]
+ }
+}

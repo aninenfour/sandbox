@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-02-chartlesson-btc-50ma",
+  "topic": "How to read Bitcoin's [50-month average]",
+  "asset": {"symbol": "BTCUSDT", "pair": "BTC/USDT", "name": "Bitcoin", "ticker": "BTC", "logo": "BTC.svg", "yahoo": "BTC-USD", "coingecko": "bitcoin"},
+  "interval": "1M",
+  "start": "2017-08",
+  "scale": "log",
+  "indicators": [
+    {"id": "ma", "type": "sma", "period": 50, "label": "50-month average", "color": "blue", "draw_step": 1}
+  ],
+  "steps": [
+    {"title": "Monthly candles since 2017", "note": ["One line on this chart explains", "a lot about where Bitcoin is now."], "dur": 3.4},
+    {"title": "The blue line is the [50-month average]", "note": ["Each point = the average of the last 50 monthly closes.", "50 months is about 4 years: one Bitcoin cycle."],
+      "marks": [{"type": "label", "series": "ma", "t": "2024-06", "v": 9000, "text": "50-month average", "color": "blue", "at": 3.4}], "dur": 7.6},
+    {"title": "Every top stretched far above it", "note": ["{high@2017-12/ma} at the 2017 top, {high@2021-11/ma} in 2021, {high@2025-10/ma} in 2025.", "Still far above, but less every cycle."],
+      "marks": [
+        {"type": "span", "t": "2017-12", "from": "ma", "to": "high", "text": "{ratio} the line", "sub": "2017 top {high:k}"},
+        {"type": "span", "t": "2021-11", "from": "ma", "to": "high", "text": "{ratio} the line", "sub": "2021 top {high:k}"},
+        {"type": "span", "t": "2025-10", "from": "ma", "to": "high", "text": "{ratio} the line", "sub": "2025 top {high:k}"}
+      ], "dur": 8.4},
+    {"title": "Bear markets came back to it", "note": ["2018: the low held just above the line.", "2022: price broke below it."],
+      "marks": [
+        {"type": "ring", "t": "2018-12", "on": "low", "color": "green", "text": "2018 low {low:k}", "sub": "held above the line"},
+        {"type": "ring", "t": "2022-11", "on": "low", "color": "red", "text": "2022 low {low:k}", "sub": "broke below the line"}
+      ], "dur": 7.4},
+    {"title": "Where we are now", "focus": ["2021-01", null], "note": ["November closed at {close@2026-11:$}.", "The line is at {ma@2026-11:$}. Price is under it."],
+      "marks": [
+        {"type": "shade", "series": "ma", "when": "close_below", "text": "red = monthly close under the line", "text_t": "2022-03", "text_v": 11500},
+        {"type": "ring", "t": "2026-11", "on": "close-ma", "color": "red", "text": "Nov close {close:k}", "sub": "the line: {ma:k}"}
+      ], "dur": 8.4}
+  ],
+  "sowhat": {
+    "title": "So what does it mean?",
+    "points": [
+      "Since 2017, Bitcoin closed under this line only in the [2022-23 bear market] and now.",
+      "In 2022 the first close under it came in June. The bottom ({low@2022-11:k}) came [5 months later].",
+      "The signal to watch: a [monthly close back above] the line, about {ma@2026-11:k} now."
+    ],
+    "footer": "Not a prediction. Just what the chart shows.",
+    "dur": 9.5
+  },
+  "cta": "Track $BTC live on Hotcoin",
+  "music": {"seed": 3, "prog": 0, "bpm": 72}
+}

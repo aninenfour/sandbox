@@ -1,0 +1,21 @@
+{
+  "name": "hotcoin-chartlesson",
+  "private": true,
+  "description": "CHART LESSON series: spec-driven 9:16 chart lesson videos (Remotion). Build: python3 ig-news/chartlesson/build.py <lesson.json>",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts"
+  },
+  "dependencies": {
+    "@fontsource/anton": "5.3.0",
+    "@fontsource/inter-tight": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@remotion/cli": "4.0.529",
+    "@types/react": "18.3.31",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.529",
+    "roughjs": "4.6.6",
+    "typescript": "5.9.3"
+  }
+}
