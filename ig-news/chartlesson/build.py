@@ -221,6 +221,11 @@ def main():
         raw = os.path.join(work, f'{name}_raw.mp4')
         sh(rend + ['render', 'src/index.ts', 'ChartLesson', raw, f"--props={os.path.join(work, f'props_{name}.json')}", '--muted', '--codec=h264', '--crf=18', '--concurrency=4'] + common, cwd=HERE)
         sh(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-i', bed, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', os.path.join(media, outname)])
+    # 4:5 cuts (owner, Dec 2): v45.mp4 (with CTA) for Telegram, v45_tiktok.mp4 (no CTA) for Hotcoin Research X.
+    # The 9:16 layout keeps all content between y~236 and ~1452, so a 1350 crop from y=170 holds it with even margins.
+    for src, dst in (('v916.mp4', 'v45.mp4'), ('v916_tiktok.mp4', 'v45_tiktok.mp4')):
+        sh(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(media, src), '-vf', 'crop=1080:1350:0:170', '-c:v', 'libx264', '-preset', 'medium',
+            '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', os.path.join(media, dst)])
     v = os.path.join(media, 'v916.mp4')
     sh(['ffmpeg', '-v', 'error', '-y', '-i', v, '-frames:v', '1', '-q:v', '2', os.path.join(media, 'cover.jpg')])
     contact(v, os.path.join(media, 'contact.jpg'), tl['total'] / FPS)
