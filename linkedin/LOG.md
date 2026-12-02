@@ -33,10 +33,14 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   ETH -26.2%; stablecoins -$15.5B to $280.4B; dominance 57.6%). Cover numbers updated from the Nov 25 preview.
   18:00 hiring ep 2 (re-cut with the photo end card the owner asked for).
 
+- Dec 1 results: Data Desk failed at 13:00 and 14:30 (unicode minus/emoji in caption, see RUNBOOK), live at 21:01.
+  Hiring ep 2 live at 18:02. The team posted a Spot All-Round Challenge #25 post at 13:52.
+- Dec 2: 21:00 proof of reserves scheduled (Oct 29 snapshot, latest verifiable; reserve page shows "No Data" from
+  our region, no newer team post). fal out of credits: image hosted from linkedin/published/ via GitHub raw.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - "Hiring, then and now" episodes (every 3 days): ep 2 Tue Dec 1 18:00 (the clock-watcher, How to Keep a Job 1949,
   ~6:05 to 6:40), ep 3 Fri Dec 4 13:00 in place of that day's static post (Office Etiquette 1950: first-job mistakes,
   "Experience: none"), ep 4 Mon Dec 7, ep 5 Thu Dec 10. Transcripts in linkedin/videos/src/pd/*.txt.
-- Wed Dec 2: 21:00 proof of reserves (check for a snapshot newer than Oct 29; cover tue-reserves).
 - Thu Dec 3: "8 teams behind every exchange" carousel, last 2 slides = the 13 current roles with pay ranges (new
   cover, Moledao link, DM us). Week 2 rules in STRATEGY.md: evening slot 21:00, max one event post a week.

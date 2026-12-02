@@ -27,7 +27,10 @@ Publer: workspace "hotcoin", LinkedIn account "Hotcoin (LinkedIn)". All times Be
      film credit, 10 to 12 hashtags. Slot: 21:00 by default; if the day already has a post within 3 h, use 18:00
      or 13:00 and drop that day's static post (max 3 LinkedIn posts a day, at least 3 h apart).
    - Verify every number with a source and date; note sources in the render script.
-5. Host media publicly so Publer can fetch it: fal upload_file with prepare_upload, then curl PUT the bytes, then use
+5. Host media publicly so Publer can fetch it (fallback since Dec 2, when fal ran out of credits: copy the JPG/MP4 to
+   linkedin/published/<date>/, commit, push, and use
+   https://raw.githubusercontent.com/aninenfour/sandbox/claude/determined-babbage-mwd7n5/linkedin/published/<date>/<file>).
+   Default: fal upload_file with prepare_upload, then curl PUT the bytes, then use
    the file_url. Publer does not import PDFs from a link: send carousels as media_urls (JPG pages), post_type
    "document" (Publer stores it as a multi-image post, which LinkedIn shows as a swipeable gallery).
 6. Schedule with submit_publer_posts (when "schedule", account id of Hotcoin LinkedIn, ISO time with +08:00).
