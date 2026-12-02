@@ -106,6 +106,7 @@
 | 01/12 | 21:43 | Event LAUNCH (KV) | P2P de dezembro com Ronaldinho: até 100 por compras + até 200 por convites, Futures Trial Funds, até 12/12 20:59 | scheduled |
 | 02/12 | 08:41 | GM | Rua com bandeirinhas do Brasil: linha pelo varal de bandeiras | scheduled |
 | 02/12 | 10:47 | Banger text (news) | Buffett morreu aos 96 (Berkshire 01/12); US$ 1.000 em 1964 = ~US$ 61 mi (Berkshire 2025 letter: +6.099.294% vs S&P +46.061%) | scheduled |
+| 02/12 | 12:47 | Placar (podium bg) | $CTR Citrea +11,8% x $BTC -2,3% (24h até 12:08) | scheduled |
 | 02/12 | 16:23 | Learn do dia | Ethereum x Solana (official cover), pt_PT link in reply. EN: Research 16:37, FB 16:48 | scheduled |
 | 02/12 | 18:37 | VIDEO (square, pt captions) | Buffett tribute 30 s: yearbook, 60 anos de Berkshire, gráfico US$ 1.000 -> US$ 61 mi vs US$ 462 mil, 19,7% a.a., morreu aos 96 | scheduled |
 | 02/12 | 19:43 | Banger poll | uma coisa por 10 anos: Bitcoin / Berkshire / Ouro / Imóvel | scheduled |
@@ -183,3 +184,4 @@
 - 02/12 owner: make the Buffett video from public footage. Built social/pt/video/buffett (render.mjs + make_music.py): PD/CC Commons stills only (Obama photo excluded for neutrality), chart from Berkshire 2025 letter, original music. Scheduled 18:37.
 - 02/12 owner: music must be a real track, and use a Buffett speech clip with English audio + PT captions if one exists. v2 uses Mixkit 'Skyline' (free license); scheduled post replaced (delete + recreate, 18:37). No public-domain/CC clip of Buffett speaking found (Commons has only the 2011 Medal of Freedom ceremony, where he does not speak; FCIC site down; everything else is TV footage). Asked owner for a clip the team holds rights to (e.g. the 2018 Berkshire meeting clip used on the main accounts).
 - Runbook: video music = licensed tracks only (Mixkit free license, pick by mood; never commit the mp3), not generated tones.
+- 02/12 12:08 check 2: no new announcements. Placar CTR Citrea (CoinGecko citrea +11.9%); skipped H (+28.5%, no CoinGecko match) and tokenized stocks. Ours today: 6 (GM, Buffett text, Placar, Learn, Buffett video, poll).
