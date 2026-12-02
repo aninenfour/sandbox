@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-03-dotmatrix-laptop",
+  "out_dir": "ig-news/media/2026-12-03-dotmatrix-laptop",
+  "music": {
+    "path": "ig-news/assets/music/124.mp3",
+    "start": 0.0,
+    "credit": "Music: \"Techno Fest Vibes\" by Alejandro Magaña (A. M.) (Mixkit, Mixkit Stock Music Free License)"
+  },
+  "scenes": [
+    {"subject": {"type": "photo", "cutout": "ig-news/posts/2026-12-03-dotmatrix-laptop/sol.png", "equalize": 0.8, "floor": 0.2},
+     "text": "Bitcoin to Solana,\none app", "accent": "one", "dur": 2.6},
+    {"subject": {"type": "photo", "cutout": "ig-news/posts/2026-12-03-dotmatrix-laptop/man.png", "fade": 0.12, "equalize": 0.6, "floor": 0.2},
+     "text": "Set your price,\nthen walk away", "accent": "price,", "dur": 2.4, "reveal": "scan_tb"},
+    {"subject": {"type": "photo", "cutout": "ig-news/posts/2026-12-03-dotmatrix-laptop/globe.png", "equalize": 0.6, "floor": 0.18},
+     "text": "Same market,\nevery time zone", "accent": "every", "dur": 2.4, "reveal": "sparkle"},
+    {"subject": {"type": "chart", "seed": 23},
+     "text": "Zoom in\non the move", "accent": "move", "dur": 2.4, "reveal": "scan_lr"},
+    {"end": true, "text": "Trade crypto\non Hotcoin", "accent": "Hotcoin", "pill": "Download Hotcoin", "dur": 3.2, "reveal": "ripple"}
+  ]
+}
