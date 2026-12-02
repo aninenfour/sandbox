@@ -747,7 +747,7 @@
   "topic": "WHAT IF B2: Mark Cuban's $40M jet vs Amazon",
   "hook": "Mark Cuban paid $40M for a jet online",
   "status": "scheduled",
-  "doc_row": false
+  "doc_row": true
  },
  {
   "id": "2026-12-03-academy-2026-scoreboard",
@@ -756,6 +756,6 @@
   "topic": "Academy: 2026 scoreboard, one month left",
   "hook": "$1,000 in Bitcoin on Jan 1 is $681 now",
   "status": "scheduled",
-  "doc_row": false
+  "doc_row": true
  }
 ]

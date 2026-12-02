@@ -3151,7 +3151,7 @@
    "AMZN Oct 1 1999 close $3.8625 split-adjusted (Yahoo) / $3.86 (StatMuse); Dec 1 2026 close $262.48 (Yahoo + Nasdaq API); $40M -> $2.718B (68.0x); low Sep 28 2001 $0.2985 = $3.09M"
   ],
   "note": "First production WHAT IF on the B2 template (whatif_b2.py). Topic from the calendar (Dec 2 21:30); chosen over a 4th Buffett post. Exact purchase day unknown (Oct 1999), so the Amazon buy uses the Oct 1 1999 close and the caption says so. Fixes before scheduling: cut-out cropped to head + collar (white shirt hid the hook text on the first render), Gulfstream wordmark enlarged in its round badge, source line shortened (cut off at the card edge). 17.2 s Reel, TikTok/X cuts 14.6 s. Thumbnail fill 22% (dark B2 look, face on frame 0). All 5 posts via commit-pinned media_url.",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "bcb7d935b8dda7f84e3db75a622389e34c697cc9"
  },
  {
@@ -3184,6 +3184,6 @@
   ],
   "note": "Calendar topic (Dec 3 'Data Day: 2026 scoreboard update', last one Nov 12) adapted to the market: W49 date hook ('one month left') + result numbers. Grid 3 cells (an Unsplash 'ethereum' photo was an Ethereum Classic coin, dropped; ETH stays in the bars). nchart low mark removed after a collision with the text line. Variant b after Dec 2 variant a. Media commit 7593e409.",
   "media_commit": "7593e409e0c8b778d8ff0d36b3f33b006c9267eb",
-  "doc_row": false
+  "doc_row": true
  }
 ]
