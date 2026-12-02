@@ -1,0 +1,59 @@
+{
+ "window": "24H to Dec 2 22:04 (UTC+8)",
+ "date": "DEC 2",
+ "day": "2026-12-02",
+ "template": "orbit",
+ "gainers": [
+  {
+   "sym": "CTR",
+   "name": "Citrea",
+   "ch": 16.26,
+   "vol": 459027.17,
+   "handle": "@citrea_xyz",
+   "logo": "ctr",
+   "bg": "#f17c19",
+   "glow": "#f17c19"
+  },
+  {
+   "sym": "DJTB",
+   "name": "Trump Media & Technology Group Corp (bStocks Tokenized Stock)",
+   "ch": 10.5,
+   "vol": 409138.22,
+   "handle": "",
+   "logo": "djtb",
+   "bg": "#ffffff",
+   "glow": "#f7bd58"
+  },
+  {
+   "sym": "H",
+   "name": "",
+   "ch": 10.34,
+   "vol": 216217.16,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "PNUT",
+   "name": "Peanut the Squirrel",
+   "ch": 9.67,
+   "vol": 246202.46,
+   "handle": "@pnutsolana",
+   "logo": "pnut",
+   "bg": "#4387bf",
+   "glow": "#6a3414"
+  },
+  {
+   "sym": "BEB",
+   "name": "Bloom Energy (bStocks Tokenized Stock)",
+   "ch": 7.16,
+   "vol": 687143.37,
+   "handle": "",
+   "logo": "beb",
+   "bg": "#14171a",
+   "glow": "#f7aa24"
+  }
+ ],
+ "link": "📊 $CTR live price and chart: https://www.hotcoin.com/en_US/price/citrea-ctr/"
+}

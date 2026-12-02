@@ -717,5 +717,19 @@
   "twitter": "chainlink",
   "image": "https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png?1760023405",
   "logo": "link"
+ },
+ "CTR": {
+  "id": "citrea",
+  "name": "Citrea",
+  "twitter": "citrea_xyz",
+  "image": "https://coin-images.coingecko.com/coins/images/102173169/large/CTR.png?1778226916",
+  "logo": "ctr"
+ },
+ "PNUT": {
+  "id": "peanut-the-squirrel",
+  "name": "Peanut the Squirrel",
+  "twitter": "pnutsolana",
+  "image": "https://coin-images.coingecko.com/coins/images/51301/large/Peanut_the_Squirrel.png?1734941241",
+  "logo": "pnut"
  }
 }
