@@ -1,4 +1,4 @@
-# Sound bed for TextCutUnveil v2 (14.9 s @30fps timeline). Keeps the team's own text match cut audio (their ticks and
+# Sound bed for TextCutUnveil v2 (15.5 s @30fps timeline). Keeps the team's own text match cut audio (their ticks and
 # final hit), reuses one of their ticks for the photo burst, and adds original synth parts: a soft air swell under the
 # intro, a warm pad under the outro, and a low hit with a short shimmer at the logo reveal. No outside music.
 # Needs public/textcut/cut.mp4 (the team's cut). Output: public/textcut/mix.wav (48 kHz stereo).
@@ -6,7 +6,7 @@
 import numpy as np, soundfile as sf, subprocess, os
 
 SR = 48000; FPS = 30
-INTRO, CUT1, BURST, HOLD, OUTRO = 100, 119, 54, 25, 150
+INTRO, CUT1, BURST, HOLD, OUTRO = 118, 119, 54, 25, 150
 TOTAL = INTRO + CUT1 + BURST + HOLD + OUTRO
 N = int(TOTAL / FPS * SR)
 L = np.zeros(N); R = np.zeros(N)
@@ -44,7 +44,7 @@ env = (t / d) ** 2.2 * np.minimum(1, (d - t) / 0.08)
 tone = sum(np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) for f in (220.0, 277.18, 329.63)) / 3
 add(np.stack([air * env * 0.05 + tone * env * 0.03, lowpass(rng.standard_normal(n), 0.03) * 6 * env * 0.05 + tone * env * 0.03], 1), 0)
 # highlighter hops in the question (stocks, gold, crypto, one account?) use their tick
-for k, fr in enumerate((12, 22, 32, 46)):
+for k, fr in enumerate((40, 50, 60, 72)):
     add(tick, fr / FPS, gain=0.8, pan=(-0.2, 0.2, -0.1, 0.0)[k])
 
 # outro: warm pad, low hit at the logo, shimmer
@@ -64,7 +64,7 @@ n = int(1.6 * SR); t = np.arange(n) / SR
 shim = sum(np.sin(2 * np.pi * f * t) for f in (1318.5, 1760.0, 2637.0)) / 3 * np.exp(-t / 0.5) * np.minimum(1, t / 0.02)
 add(shim * 0.02, hit_t + 0.02, pan=0.2)
 
-add(tick, o0 + 78 / FPS, gain=0.7)                     # highlighter on 'One account.'
+add(tick, o0 + 84 / FPS, gain=0.7)                     # highlighter on 'One account.'
 mix = np.stack([L, R], 1)
 n = np.arange(N)
 mix *= np.minimum(1, (N - n) / (0.8 * SR))[:, None]

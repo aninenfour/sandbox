@@ -1,6 +1,6 @@
 // "Text cut unveil" v2: the team's text match cut (public/textcut/cut.mp4, 1080x1080, 30 fps, 144 frames) framed as a
 // question and an answer, on warm white film paper (grain, light leak, soft bloom on the type).
-//   Question (100f) "Where do you trade / stocks, gold and crypto in / [one account?]": a highlighter hops across
+//   Question (118f) "Where do you trade / stocks, gold and crypto in / [one account?]": a highlighter hops across
 //                   stocks, gold, crypto, then lands on "one account?"; the words fall away and the empty highlight box
 //                   shrinks to the exact size and spot of the cut's first box. Hard match cut into the cut.
 //   Cut 1   (119f) the team's cards 0..118.
@@ -26,7 +26,7 @@ import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, interpolateColors, random, staticFile, useCurrentFrame} from 'remotion';
 
 export const TC_FPS = 30;
-export const INTRO = 100, CUT1 = 119, BURST = 54, HOLD = 25, OUTRO = 150;
+export const INTRO = 118, CUT1 = 119, BURST = 54, HOLD = 25, OUTRO = 150;
 const S_CUT1 = INTRO, S_BURST = S_CUT1 + CUT1, S_HOLD = S_BURST + BURST, S_OUTRO = S_HOLD + HOLD;
 export const TC_DURATION = S_OUTRO + OUTRO;
 
@@ -101,23 +101,34 @@ const Box: React.FC<{cx: number; cy: number; w: number; h: number; bg: string; g
 );
 
 // ---------- question ----------
+// one word coming out of focus: heavy blur, slightly large and faint, settling sharp
+const W: React.FC<{f: number; at: number; children: React.ReactNode}> = ({f, at, children}) => {
+  const p = e(f, at, at + 22, Easing.bezier(0.22, 1, 0.36, 1));
+  return <span style={{display: 'inline-block', opacity: lerp(0.12, 1, p), filter: `blur(${(1 - p) * 26}px)`,
+    transform: `scale(${1.08 - 0.08 * p}) translateY(${(1 - p) * 6}px)`}}>{children}</span>;
+};
+const Words: React.FC<{f: number; at: number; step?: number; text: string}> = ({f, at, step = 3, text}) => (
+  <>{text.split(' ').map((w, i) => <React.Fragment key={i}>{i > 0 && ' '}<W f={f} at={at + i * step}>{w}</W></React.Fragment>)}</>
+);
+
 const Question: React.FC<{f: number}> = ({f}) => {
-  const inP = interpolate(f, [0, 12], [0.4, 1], {...cl, easing: OUT});
-  const away = e(f, 76, 90, IO);
-  const boxIn = e(f, 46, 56), boxText = 1 - e(f, 74, 82);
-  const morph = e(f, 78, 92, IO);
+  const away = e(f, 94, 106, IO);
+  const boxIn = e(f, 72, 82), boxText = 1 - e(f, 92, 100);
+  const morph = e(f, 96, 110, IO);
   const w = lerp(440, 310, morph), h = lerp(86, 72, morph);
-  const caret = f >= 92 && Math.floor(f / 4) % 2 === 0;
+  const caret = f >= 110 && Math.floor(f / 4) % 2 === 0;
   return (
     <Paper f={f}>
       <div style={{opacity: 1 - away, filter: `blur(${away * 14}px)`}}>
-        <Line y={384} p={inP}>Where do you trade</Line>
-        <Line y={462} p={inP}>
-          <Mark f={f} a={12} b={22}>stocks</Mark>, <Mark f={f} a={22} b={32}>gold</Mark> and <Mark f={f} a={32} b={44}>crypto</Mark> in
+        <Line y={384} p={1}><Words f={f} at={0} text="Where do you trade" /></Line>
+        <Line y={462} p={1}>
+          <W f={f} at={12}><Mark f={f} a={40} b={50}>stocks</Mark>,</W> <W f={f} at={15}><Mark f={f} a={50} b={60}>gold</Mark></W>{' '}
+          <W f={f} at={18}>and</W> <W f={f} at={21}><Mark f={f} a={60} b={70}>crypto</Mark></W> <W f={f} at={24}>in</W>
         </Line>
       </div>
       <Box cx={540.5} cy={541.5} w={w} h={h} bg={interpolateColors(morph, [0, 1], [Y2, Y1])} glowA={0.8 * (1 - morph)} wipe={boxIn}>
-        <span style={{font: HEAD, letterSpacing: -1.6, color: INK, textShadow: glow, opacity: boxText * e(f, 50, 56), whiteSpace: 'nowrap'}}>one account?</span>
+        <span style={{font: HEAD, letterSpacing: -1.6, color: INK, textShadow: glow, opacity: boxText * e(f, 76, 84), filter: `blur(${(1 - e(f, 76, 88)) * 12}px)`,
+          whiteSpace: 'nowrap'}}>one account?</span>
         {caret && <div style={{position: 'absolute', left: 22, top: 14, bottom: 14, width: 4, background: INK}} />}
       </Box>
     </Paper>
@@ -146,7 +157,7 @@ const Answer: React.FC<{f: number}> = ({f}) => {
   const swap = e(f, 12, 18);
   const lime = e(f, 36, 46, IO);           // lime highlighter re-swipes over the yellow
   const rise = e(f, 24, 46, IO);
-  const l1 = e(f, 50, 66), l2 = e(f, 58, 74), url = e(f, 92, 108), logo = e(f, 96, 116);
+  const url = e(f, 92, 108), logo = e(f, 96, 116);
   const bx = 382, by = 496, bw = 318, bh = 94;
   const cy = lerp(by + bh / 2, 420, rise);
   return (
@@ -157,8 +168,8 @@ const Answer: React.FC<{f: number}> = ({f}) => {
         <Paper f={f}>
           <Img src={staticFile('brand/logo-official-black.png')} style={{position: 'absolute', left: 540 - 110, top: 120, width: 220, opacity: logo,
             filter: `blur(${(1 - logo) * 10}px)`}} />
-          <Line y={566} p={l1}>Stocks, gold and crypto.</Line>
-          <Line y={644} p={l2}><Mark f={f} a={78} b={9999} color={LIME}>One account.</Mark></Line>
+          <Line y={566} p={1}><Words f={f} at={50} text="Stocks, gold and crypto." /></Line>
+          <Line y={644} p={1}><W f={f} at={62}><Mark f={f} a={84} b={9999} color={LIME}>One account.</Mark></W></Line>
           <div style={{position: 'absolute', left: 0, right: 0, top: 730, textAlign: 'center', font: `700 30px "JetBrains Mono"`, letterSpacing: 4, color: INK,
             opacity: url, transform: `translateY(${(1 - url) * 10}px)`}}>hotcoin.com</div>
         </Paper>
