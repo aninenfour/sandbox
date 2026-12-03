@@ -27,3 +27,10 @@ Details: https://www.hotcoin.com/en_US/announcement/HotcoinResumes0GBEP20Deposit
 ⚠️ Only deposit to the new contract. Deposits to the old contract are not supported.
 
 Details: https://www.hotcoin.com/en_US/announcement/HotcoinResumes0GBEP20DepositsandWithdrawals/
+
+## Released 2026-12-03, 15:01–15:02 UTC+8
+
+- X (long post, @0G_labs): https://x.com/1065817584396713984/status/2128384124125606031
+  Note: the published X caption ends with "#Hotcoin9thAnniversary", which was not in the text submitted.
+- Facebook: https://www.facebook.com/107965200554050_1686563746595726
+- Telegram: https://t.me/c/2399913285/6138
