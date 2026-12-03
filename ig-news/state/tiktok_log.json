@@ -799,5 +799,15 @@
   "status": "scheduled",
   "publer_id": "6b111f51a8147a7e977cc353",
   "doc_row": true
+ },
+ {
+  "id": "2026-12-04-coinbase-code-red",
+  "slot": "2026-12-04T10:02:00+08:00",
+  "format": "photo",
+  "topic": "News: Bitcoin hits $50.7K, Coinbase calls a Code Red",
+  "hook": "Bitcoin hit $50.7K, its lowest since August 2024, and Coinbase called a Code Red",
+  "status": "scheduled",
+  "publer_id": "6b1200e6cb58781989cbcf9e",
+  "doc_row": false
  }
 ]
