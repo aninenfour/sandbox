@@ -17,3 +17,10 @@ Fonts: `ig-news/assets/fonts/Archivo.ttf`, `Manrope.ttf` (open source, already i
 Also checked but not used:
 - Publer media library: `kv-ronaldinho.jpg` (id 6afd8264bd1f0445acfd03b1) and the 9th Anniversary teaser videos. The Publer tool returns no download URL for library files, and the post thumbnails are only 400 px and carry baked-in text.
 - Landing page `career-player-card` art shows a generic player who is not Ronaldinho, so it was left out.
+
+## Added Dec 3 (owner upload in chat)
+- r10_glass_symbol_1x1.png: official portrait, smiling, chrome Hotcoin symbol behind, green ball, signature, "Embaixador da Hotcoin (Brasil)".
+- r10_playyourway_16x9.png: official key visual, serious close-up, "Play your way. Make it magic." (text baked in, use as a full poster or crop right half).
+- r10_homepage_hero_3poses.jpg: hotcoin.com homepage hero, 3 poses (fist, phone, pointing). Screenshot, medium resolution.
+- r10_legend_series_grid_lowres.jpg: the team's Legend Series (9 cards, 1998 to 2026), reference only, too small to cut poses from.
+The 10 original shoot photos behind the Legend Series (photo01..photo10) were uploads in another session and are not in any repo or in Publer.
