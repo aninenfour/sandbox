@@ -202,3 +202,4 @@
 - 03/12 owner: one daily #Hotcoin9 post on PT (like the IG branch), landing page first. Set up tracker/anniv9_daily.json (angles + plan to 14/12), anniv9_daily.mjs (person layout, QR to pt_PT landing page). Landing page rules read with a real browser (Championship pool tiers, Solo/Team, teams 9 to 1,000); other tabs blocked by a captcha, not bypassed. Scheduled: 04/12 11:43 Campeonato KV, 05/12 11:37 vídeo #Hotcoin9 (form), 06/12 18:47 Early Bird last call.
 
 - 03/12 17:40: hashtag swap done on Publer: 05/12 and 06/12 captions edited; 04/12 deleted and recreated with the v2 image (#Hotcoin9years chip). All three now #Hotcoin9thAnniversary #Hotcoin9years.
+- 03/12 16:14 check 3: no new announcements. TradFi last call 19:37 stays (ends Fri 12:59). Nothing closes before 08:00 Fri. Fri: GM, #Hotcoin9years Campeonato 11:43 (scheduled), placar, 1-2 bangers; meme skip (had 03/12).
