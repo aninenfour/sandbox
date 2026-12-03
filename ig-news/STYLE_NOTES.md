@@ -11,6 +11,9 @@ Newest rules win over older ones and over PLAYBOOK.md wording where they conflic
 - Don't touch posts that are already scheduled or published.
 - Done Oct 29: news v2 (news2.py) + Academy v2. See PLAYBOOK §4/§6. Before/after: research/2026-W44/style-revision-before-after.jpg.
 
+## OWNER FEEDBACK, Dec 3 (mandatory)
+- Any post on any channel that mentions Ronaldinho or the Hotcoin 9th anniversary ends with both #Hotcoin9 #Hotcoin9thAnniversary (keep other hashtags; on X trim other words, never these two).
+
 ## OWNER FEEDBACK, Dec 2 (mandatory)
 - Posts about a person who died: every channel's caption carries a line that pays respect, e.g. "Whether you agree with him or not, few people shaped how the world thinks about investing more than he did." Do not write "RIP".
 
