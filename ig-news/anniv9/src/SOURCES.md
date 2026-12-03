@@ -24,3 +24,9 @@ Also checked but not used:
 - r10_homepage_hero_3poses.jpg: hotcoin.com homepage hero, 3 poses (fist, phone, pointing). Screenshot, medium resolution.
 - r10_legend_series_grid_lowres.jpg: the team's Legend Series (9 cards, 1998 to 2026), reference only, too small to cut poses from.
 The 10 original shoot photos behind the Legend Series (photo01..photo10) were uploads in another session and are not in any repo or in Publer.
+- legend/legend0N_*.jpg: 5 full-size Legend Series cards (owner upload, Dec 3): 1998 ball under arm, 2003 ball in both hands, 2005 ball on shoulder, 2006 double fist, 2013 OK sign.
+
+## Pose cutouts (cut/)
+Upper-body cutouts taken from the Legend cards above the year text (rembg isnet-general-use; 2005 and 2006 with birefnet-portrait because the hat blended into the dark background). They stop at mid-torso, so place them with the bottom edge running off the frame or behind a fade.
+- cut/pose_01_1998_ball_under_arm.png, pose_04_2003_ball_both_hands.png, pose_06_2005_ball_shoulder.png, pose_07_2006_double_fist.png, pose_08_2013_ok_sign.png
+Plus src/ronaldinho_cutout.png (full figure, ball on shoulder) and src/r10_glass_symbol_1x1.png, src/r10_playyourway_16x9.png. Rotate so the same pose never runs two days in a row.
