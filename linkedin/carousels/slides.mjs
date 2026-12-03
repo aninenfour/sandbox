@@ -15,6 +15,7 @@
 //    2018-01 -25.01, 2018-03 -32.94, 2018-11 -36.55, 2020-03 -24.79, 2021-05 -35.43, 2022-06 -37.29. Stablecoins (DefiLlama
 //    stablecoincharts/all, peggedUSD): Sep 1 298.85B, Oct 1 303.15B, Nov 1 295.92B, Nov 30 280.42B. BTC dominance 57.6%
 //    (CoinGecko /global, Dec 1 00:45 UTC).
+//  - teams (Dec 3): 8 teams from the Nov 25 plan copy; roles and pay from the Moledao rescan of Nov 30, 2026.
 //  - hiring: moledao.io/companies/hotcoin/jobs/ (21 listings, 16 distinct roles), pulled Nov 26, 2026.
 // Run: node linkedin/carousels/slides.mjs <deck>   -> linkedin/carousels/out/<deck>/NN.png + <deck>.pdf
 import fs from 'fs'; import path from 'path'; import {createRequire} from 'module'; import {execFileSync} from 'child_process';
@@ -113,7 +114,33 @@ const lineChart = (vals, lo, hi) => { const W = 936, H = 640, x = i => i / (vals
     <circle cx="0" cy="${y(vals[0])}" r="10" fill="#0B0E11"/><circle cx="${W}" cy="${y(vals[vals.length - 1])}" r="10" fill="#E5484D"/>
     <text x="${W}" y="${H + 50}" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096">NOV 30</text><text x="0" y="${H + 50}" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096">NOV 1</text></svg>`; };
 const DROPS = [['Jan 2018', 25.01], ['Mar 2018', 32.94], ['Nov 2018', 36.55], ['Mar 2020', 24.79], ['May 2021', 35.43], ['Jun 2022', 37.29], ['Nov 2026', 23.16]];
+// Roles from the Moledao rescan, Nov 30, 2026 (linkedin/carousels/moledao-scan-2026-11-30.json): 15 listings, 13 roles.
+const ROLES30 = (rows) => rows.map(([r, p, w]) => `<div class="job" style="padding:22px 0"><div><div class="r" style="font-size:38px">${r}</div></div><div><div class="p" style="font-size:28px">${p}</div><div class="w" style="font-size:22px">${w}</div></div></div>`).join('');
 const DECKS = {
+  teams: {cover: `${ROOT}/linkedin/covers/out/thu-careers.png`, slides: [
+    `<div class="k">Behind one screen · teams 1 to 4</div><div class="h" style="margin-bottom:56px">Keep it safe.<br>Keep it fair.</div>
+     <div class="row" style="padding:46px 0"><div class="n">01</div><div class="t" style="font-size:50px">Risk<small>watches positions and liquidations around the clock</small></div></div>
+     <div class="row" style="padding:46px 0"><div class="n">02</div><div class="t" style="font-size:50px">Listing research<small>checks a project before its coin goes live</small></div></div>
+     <div class="row" style="padding:46px 0"><div class="n">03</div><div class="t" style="font-size:50px">Security<small>protects wallets, keys and accounts</small></div></div>
+     <div class="row" style="padding:46px 0"><div class="n">04</div><div class="t" style="font-size:50px">Liquidity and BD<small>keeps order books deep so prices stay fair</small></div></div>`,
+    `<div class="k">Behind one screen · teams 5 to 8</div><div class="h" style="margin-bottom:56px">Keep it running.<br>Keep it growing.</div>
+     <div class="row" style="padding:46px 0"><div class="n">05</div><div class="t" style="font-size:50px">Compliance<small>licences, identity checks, local rules</small></div></div>
+     <div class="row" style="padding:46px 0"><div class="n">06</div><div class="t" style="font-size:50px">Support<small>answers users 24/7, in many languages</small></div></div>
+     <div class="row" style="padding:46px 0"><div class="n">07</div><div class="t" style="font-size:50px">Product and engineering<small>builds the app, the charts, the bots</small></div></div>
+     <div class="row" style="padding:46px 0"><div class="n">08</div><div class="t" style="font-size:50px">Growth and operations<small>brings users in and keeps markets running</small></div></div>`,
+    `<div class="k">Open now · BD and operations · 6 roles</div><div class="h" style="font-size:76px;margin-bottom:28px">Teams 4 and 8 are hiring.</div>${ROLES30([
+      ['BD Leader', '$3K to 5K/mo', 'Remote'], ['Overseas Futures BD, Europe and US', '$2K to 5K/mo', 'Remote'],
+      ['Channel Business Operations', '$1.6K to 2.8K/mo', 'Remote'], ['Overseas Derivatives Operations', '$5K to 10K/mo', 'Remote'],
+      ['Overseas Futures Operations', 'Pay on request', 'Remote'], ['User Growth Operations', 'Pay on request', 'Remote']])}`,
+    `<div class="k">Open now · product, growth, support · 7 roles</div><div class="h" style="font-size:76px;margin-bottom:28px">Teams 6, 7 and 8 too.</div>${ROLES30([
+      ['Web3 Product Manager', '$3K to 5K/mo', 'Shenzhen'], ['Web3 Growth Operations', '$3K to 5K/mo', 'Shenzhen'],
+      ['CEX Customer Service', '$1.2K to 2K/mo', 'Remote (CN)'], ['Brazilian Portuguese Translator', 'Part-time', 'Remote'],
+      ['Operations Intern / Assistant', '$500 to 1.2K/mo', 'Remote'], ['Growth Operations Intern', '$200 to 500/mo', 'Remote'],
+      ['SEO and Brand Content Intern', '$200 to 500/mo', 'Remote']])}`,
+    `<div class="k">How to apply</div><div class="h">Pick your team.<br>Apply on Moledao<br>or DM us here.</div><div class="s">All 13 open roles, with full descriptions:<br><b style="color:#B8F26A">moledao.io/companies/hotcoin/jobs</b></div>
+     <div style="margin-top:auto;display:flex;gap:40px;align-items:flex-end"><img src="${b64(`${DIR}/out/hiring-qr.png`)}" style="width:300px;height:300px;border-radius:16px;background:#fff;padding:18px"><div class="s" style="margin:0 0 10px">Scan to see every role.<br>Which team would you join?<br>Comment the number.</div></div>`,
+  ]},
+
   datadesk: {cover: `${ROOT}/linkedin/covers/out/tue-datadesk.png`, white: true, slides: [
     `<div class="k">November 2026 · Bitcoin</div><div class="h">From $77,582<br>to $59,613.</div><div class="s">Lowest trade: <b style="color:#0B0E11">$55,130</b>. The second red month in a row (October: −7.2%).</div>${lineChart(BTC_NOV, 55000, 82000)}`,
     `<div class="k">Bitcoin's monthly drops of 23%+</div><div class="h">Worst month since<br>June 2022.</div>
