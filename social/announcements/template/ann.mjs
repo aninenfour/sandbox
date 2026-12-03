@@ -30,6 +30,8 @@ h2{font-weight:800;font-size:${footer ? 38 : 44}px;letter-spacing:-1px;line-heig
 .r{display:flex;gap:18px;align-items:baseline;font-size:${footer ? 17 : 19}px}
 .r b{font-weight:700;width:210px;text-align:right;color:${dark ? '#B8F26A' : '#1F3A12'}}
 .r code{font-family:'JetBrains Mono';font-weight:700;letter-spacing:.3px}
+.r.retired code{text-decoration:line-through;text-decoration-thickness:2px;opacity:.55}
+.rt{font-family:'JetBrains Mono';font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;background:#E5484D;color:#fff;border-radius:5px;padding:3px 8px;align-self:center}
 .bsym{height:46px;margin-bottom:40px}
 .cards{display:flex;gap:22px;margin-top:${footer ? 20 : 28}px}
 .card{width:${A.cards && A.cards.length === 1 ? 1100 : 560}px;text-align:left;border-radius:16px;padding:${footer ? '16px 22px' : '20px 24px'};background:${dark ? 'rgba(16,20,17,.94)' : 'rgba(255,255,255,.82)'};border:1px solid ${dark ? 'rgba(184,242,106,.28)' : 'rgba(11,14,17,.08)'}}
@@ -60,7 +62,7 @@ ${dark ? '<div style="height:60px"></div>' : `<img class="logo" src="${f(T + '/s
  <h2>${A.title2}</h2>
  <div class="sub">${A.sub}</div>
  ${A.cards ? `<div class="cards">${A.cards.map((c) => `<div class="card"><div class="ch">${c.head}</div><div class="ci">${(Array.isArray(c.items) ? c.items : [c.items]).map(chip).join('')}</div>${c.rows.map(([k, v]) => `<div class="cr"><span>${k}</span><b>${v}</b></div>`).join('')}</div>`).join('')}</div>` : ''}
- ${A.rows && A.rows.length ? `<div class="rows">${A.rows.map(([k, v]) => `<div class="r"><b>${k}</b><code>${v}</code></div>`).join('')}</div>` : ''}
+ ${A.rows && A.rows.length ? `<div class="rows">${A.rows.map(([k, v, s]) => `<div class="r ${s || ''}"><b>${k}</b><code>${v}</code>${s === 'retired' ? '<span class="rt">not supported</span>' : ''}</div>`).join('')}</div>` : ''}
 </div>
 ${footer ? `<div class="ftw"><div class="ft">
  <div class="tx"><span class="pill">9th Anniversary</span><div class="big"><span>6,000,000 USDT</span> in rewards</div><div class="sm">Celebrate 9 years with Ronaldinho</div></div>
