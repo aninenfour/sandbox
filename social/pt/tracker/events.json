@@ -144,6 +144,15 @@
    "url": "https://www.hotcoin.com/en_US/announcement/HotcoinDecemberP2PRewards1/",
    "hook": "Compras P2P 200/500/1.000/5.000 USDT -> 10/20/50/100 (maior meta); convites 1/3/5/10 -> 10/40/80/200, amigo 10. Tudo em Futures Trial Funds. Join Now.",
    "reward_type": "Futures Trial Funds"
+  },
+  {
+   "id": "snxx-reverse-split",
+   "pt": "SNXX(B) grupamento 1:8 (delist/relist)",
+   "start": "2026-12-07T06:30:00+00:00",
+   "end": "2026-12-08T15:30:00+00:00",
+   "url": "https://www.hotcoin.com/en_US/announcement/HotcoinWillDelistandRelistSNXXBUSDTSpotTradingPairFollowingReverseStockSplit/",
+   "hook": "Futuros SNXXUSDT: novas posições suspensas 07/12 03:30, posições fechadas 04:00 Brasília, relist est. 08/12 04:00. Spot SNXXB: sai 07/12 05:00, saldo ajustado 8:1, relist est. 08/12 12:30. Reminder scheduled Sun 06/12 20:13.",
+   "reward_type": "n/a"
   }
  ]
 }
