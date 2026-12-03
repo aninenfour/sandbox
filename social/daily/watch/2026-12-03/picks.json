@@ -1,0 +1,30 @@
+{
+ "items": [
+  {
+   "sym": "BTC",
+   "kind": "crypto",
+   "handle": "",
+   "why": "US jobless claims 21:30 UTC+8, ISM at 23:00"
+  },
+  {
+   "sym": "ETH",
+   "kind": "crypto",
+   "why": "US November jobs report Fri 21:30 UTC+8"
+  },
+  {
+   "sym": "NVDAB",
+   "kind": "tradfi",
+   "why": "Senate AI export hearing 23:00 UTC+8"
+  },
+  {
+   "sym": "MRVLB",
+   "kind": "tradfi",
+   "why": "Q3 revenue a record $3.16B, up 52%, out Tue"
+  },
+  {
+   "sym": "XAUT",
+   "kind": "tradfi",
+   "why": "Gold up 1.65% Wed, Fed decides Dec 9"
+  }
+ ]
+}

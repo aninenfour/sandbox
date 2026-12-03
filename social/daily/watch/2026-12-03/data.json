@@ -1,0 +1,79 @@
+{
+ "date": "DEC 3",
+ "dow": "THU",
+ "template": "gallery",
+ "window": "Prices at Dec 3 11:42 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "US jobless claims 21:30 UTC+8, ISM at 23:00",
+   "last": 59399.67,
+   "ch": -0.57,
+   "vol": 732287168.5,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "ETH",
+   "name": "Ethereum",
+   "kind": "crypto",
+   "handle": "@ethereum",
+   "why": "US November jobs report Fri 21:30 UTC+8",
+   "last": 1663.36,
+   "ch": 0.09,
+   "vol": 171535035.05,
+   "logo": "eth",
+   "bg": "#ffffff",
+   "glow": "#62688f"
+  },
+  {
+   "sym": "NVDAB",
+   "name": "NVIDIA",
+   "kind": "tradfi",
+   "handle": "@nvidia",
+   "why": "Senate AI export hearing 23:00 UTC+8",
+   "last": 152.34,
+   "ch": -0.6,
+   "vol": 654112.22,
+   "logo": "nvdab",
+   "bg": "#82bd05",
+   "glow": "#457608"
+  },
+  {
+   "sym": "MRVLB",
+   "name": "Marvell",
+   "kind": "tradfi",
+   "handle": "@MarvellTech",
+   "why": "Q3 revenue a record $3.16B, up 52%, out Tue",
+   "last": 157.89,
+   "ch": 11.3,
+   "vol": 659614.46,
+   "logo": "mrvlb",
+   "bg": "#13171a",
+   "glow": "#ffb22d"
+  },
+  {
+   "sym": "XAUT",
+   "name": "Tether Gold",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "Gold up 1.65% Wed, Fed decides Dec 9",
+   "last": 3662.13,
+   "ch": 2.37,
+   "vol": 6715076.59,
+   "logo": "xaut",
+   "bg": "#ffffff",
+   "glow": "#d3b25b"
+  }
+ ],
+ "bg": {
+  "id": "17",
+  "side": "r",
+  "x": -200,
+  "layout": "tiles"
+ }
+}
