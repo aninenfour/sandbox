@@ -110,6 +110,12 @@
 | 02/12 | 16:23 | Learn do dia | Ethereum x Solana (official cover), pt_PT link in reply. EN: Research 16:37, FB 16:48 | scheduled |
 | 02/12 | 18:37 | VIDEO (square, pt captions) | Buffett tribute 30 s: yearbook, 60 anos de Berkshire, gráfico US$ 1.000 -> US$ 61 mi vs US$ 462 mil, 19,7% a.a., morreu aos 96 | scheduled |
 | 02/12 | 19:43 | Banger poll | uma coisa por 10 anos: Bitcoin / Berkshire / Ouro / Imóvel | scheduled |
+| 03/12 | 08:43 | GM | Jericoacoara: linha no horizonte, fim da rua de areia | scheduled |
+| 03/12 | 10:37 | Banger text | qual foi a pior compra cripto da sua vida? | scheduled |
+| 03/12 | 14:53 | Meme (real template) | Drake: ler o whitepaper x comprar pelo cachorro fofo (pairs with SHIB Learn) | scheduled |
+| 03/12 | 16:23 | Learn do dia | Shiba Inu: SHIB x Shibarium x BONE, queima (official cover), pt_PT link. EN: Research 16:37, FB 16:48 | scheduled |
+| 03/12 | 19:37 | Event LAST CALL (text) | TradFi taxa zero termina sex 04/12 12:59 (link in reply) | scheduled |
+| 06/12 | 20:13 | Atualização rápida (text) | SNXX grupamento 1:8: futuros param seg 07/12 03:30, fecham 04:00; spot SNXXB sai 05:00 (links in reply) | scheduled |
 
 ## Queued ideas (not scheduled yet)
 - Thu 19/11: Earn prazo fixo exclusivo launch (key visual from official banner, cut done), Wall Street Earnings last day (ends 12:59), Futures loss protection last call evening (ends 20/11 07:00).
@@ -186,3 +192,4 @@
 - Runbook: video music = licensed tracks only (Mixkit free license, pick by mood; never commit the mp3), not generated tones.
 - 02/12 12:08 check 2: no new announcements. Placar CTR Citrea (CoinGecko citrea +11.9%); skipped H (+28.5%, no CoinGecko match) and tokenized stocks. Ours today: 6 (GM, Buffett text, Placar, Learn, Buffett video, poll).
 - 02/12 16:14 check 3: no new announcements. TradFi taxa zero page unchanged (ends 04/12 23:59 UTC+8 = 12:59 Brasília, no sold-out note): last call Thu 03/12 evening. Nothing closes tonight or before 08:00 Thu. Evening already has Buffett video 18:37 + poll 19:43 (6 ours today). Thu: GM, Learn (Shiba Inu), 1-2 bangers, placar, TradFi last call.
+- 03/12 07:44 check 1: NEW SNXXB/SNXXUSDT delist+relist after 1:8 reverse split (07/12 03:30 to 05:00 Brasília, relist est. 08/12): reminder scheduled Sun 06/12 20:13. No new Learn (queue: Pizza Day only). Team: Tesla meeting post 11:30. Placar at check 2 => 6 ours.
