@@ -731,5 +731,19 @@
   "twitter": "pnutsolana",
   "image": "https://coin-images.coingecko.com/coins/images/51301/large/Peanut_the_Squirrel.png?1734941241",
   "logo": "pnut"
+ },
+ "STRK": {
+  "id": "starknet",
+  "name": "Starknet",
+  "twitter": "Starknet",
+  "image": "https://coin-images.coingecko.com/coins/images/26433/large/starknet.png?1696525507",
+  "logo": "strk"
+ },
+ "ALGO": {
+  "id": "algorand",
+  "name": "Algorand",
+  "twitter": "algorand",
+  "image": "https://coin-images.coingecko.com/coins/images/4380/large/download.png?1696504978",
+  "logo": "algo"
  }
 }

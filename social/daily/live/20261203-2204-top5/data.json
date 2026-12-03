@@ -1,0 +1,59 @@
+{
+ "window": "24H to Dec 3 22:04 (UTC+8)",
+ "date": "DEC 3",
+ "day": "2026-12-03",
+ "template": "podium",
+ "gainers": [
+  {
+   "sym": "STRK",
+   "name": "Starknet",
+   "ch": 35.31,
+   "vol": 2098322.64,
+   "handle": "@Starknet",
+   "logo": "strk",
+   "bg": "#0c0c4f",
+   "glow": "#0c0c4f"
+  },
+  {
+   "sym": "QNTB",
+   "name": "Quantinuum (bStocks Tokenized Stock)",
+   "ch": 25.76,
+   "vol": 3954869.58,
+   "handle": "",
+   "logo": "qntb",
+   "bg": "#000000",
+   "glow": "#ffb32d"
+  },
+  {
+   "sym": "ALGO",
+   "name": "Algorand",
+   "ch": 22.66,
+   "vol": 1152531.18,
+   "handle": "@algorand",
+   "logo": "algo",
+   "bg": "#ffffff",
+   "glow": "#9AA3B5"
+  },
+  {
+   "sym": "MARSCOIN",
+   "name": "MarsCoin",
+   "ch": 17.75,
+   "vol": 495562.56,
+   "handle": "@MarsCoin7777",
+   "logo": "marscoin",
+   "bg": "#fffcb1",
+   "glow": "#770d00"
+  },
+  {
+   "sym": "MVLLB",
+   "name": "GraniteShares 2X Long MRVL ETF (bStocks Tokenized ETF)",
+   "ch": 15.55,
+   "vol": 665435.26,
+   "handle": "",
+   "logo": "mvllb",
+   "bg": "#f0f4fa",
+   "glow": "#f8ab25"
+  }
+ ],
+ "link": "📊 $STRK live price and chart: https://www.hotcoin.com/en_US/price/starknet-strk/"
+}
