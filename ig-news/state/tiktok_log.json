@@ -777,8 +777,9 @@
   "format": "photo",
   "topic": "News: NSA says go quantum-proof now; 6.04M BTC with exposed keys",
   "hook": "The NSA says switch to quantum-proof encryption now",
-  "status": "scheduled",
-  "doc_row": true
+  "status": "published",
+  "doc_row": true,
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7714892216807804180"
  },
  {
   "id": "2026-12-03-dotmatrix-laptop",
@@ -788,5 +789,15 @@
   "hook": "Bitcoin to Solana, one app",
   "status": "scheduled",
   "doc_row": true
+ },
+ {
+  "id": "2026-12-04-academy-december-myth",
+  "slot": "2026-12-04T19:02:00+08:00",
+  "format": "photo",
+  "topic": "Academy: Myth vs Fact, is December always green?",
+  "hook": "Stocks went up in 55 of the last 76 Decembers. Bitcoin? Only 5 of 12",
+  "status": "scheduled",
+  "publer_id": "6b111f51a8147a7e977cc353",
+  "doc_row": false
  }
 ]

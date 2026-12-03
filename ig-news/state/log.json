@@ -3218,7 +3218,7 @@
   "slot": "2026-12-03T10:00:00+08:00",
   "title": "NSA tells the US to go quantum-proof now (NSA release Dec 2: immediate transition to post-quantum crypto for national security systems after AI labs privately shared new math discoveries; NSA/CISA/ONCD: no immediate, widespread threat); Glassnode: 6.04M BTC (30.2%) with public key on-chain vs 13.99M hidden; 1.66M BTC (8.3% of supply) in exchange wallets",
   "score": 10,
-  "status": "scheduled",
+  "status": "published",
   "layouts": [
    "nhero",
    "nphoto",
@@ -3248,7 +3248,8 @@
    "Hand holding a bitcoin: Pierre Borthiry - Peiobty / Unsplash (8cPvVJw5AU0)"
   ],
   "note": "07:40 run Dec 3. Score: hook 3, relevance 2, fresh 3, visual 2. Other candidates: California AG sues Kalshi (9, Kalshi covered Nov 22), Binance CEO apology for $6.3B hack (competitor, hack covered Nov 24), S. Korea delays crypto tax to 2029 (9), ApeCoin exploit (8, single token, NFT art). Balaji 'go post-quantum immediately' quote only in The Block, so no nquote. Media commit 2eb95f82; Publer media 6b10adc4..6b10adcd. Render: no WARNING.",
-  "doc_row": true
+  "doc_row": true,
+  "ig_url": "https://www.instagram.com/p/DgeAclGiokW/"
  },
  {
   "id": "2026-12-03-dotmatrix-laptop",
@@ -3280,5 +3281,49 @@
   "title": "MEME REACT not made",
   "status": "skipped",
   "note": "News of the day (NSA quantum warning) has no clear mood: officials say no immediate threat; no crash or record to joke about."
+ },
+ {
+  "id": "2026-12-03-reel-skip",
+  "type": "reel",
+  "slot": "2026-12-03T21:30:00+08:00",
+  "title": "21:30 Reel slot left empty (Thursday: no story Reel per PLAYBOOK §7b; IN COMMON stopped)",
+  "status": "skipped",
+  "note": "15:40 run Dec 3. Publer checked Dec 3-4: today's news, DOT MATRIX #4 and Academy all scheduled; Dec 4 was empty, so the Fri 19:00 Academy was filled."
+ },
+ {
+  "id": "2026-12-04-academy-december-myth",
+  "type": "academy",
+  "slot": "2026-12-04T19:00:00+08:00",
+  "title": "Myth vs Fact: Stocks up 55 of 76 Decembers (S&P 500 1950-2025, most often green month; Nov/Apr 53, Sep 34). Last 8 Decembers 4 up / 4 down (2018 -9.2%, 2022 -5.9%, 2025 -0.05%). Bitcoin up in 5 of 12 Decembers 2014-2025 (best Dec 2020 +47%, worst Dec 2021 -19%)",
+  "status": "scheduled",
+  "variant": "a",
+  "layouts": [
+   "nhero",
+   "tslide-bars",
+   "ngrid",
+   "tslide-bars"
+  ],
+  "platforms": [
+   "ig 19:00 (4 slides, no CTA)",
+   "fb 19:00",
+   "tiktok photo 19:02 (tt/ 1080x1350)",
+   "ig_story 19:05",
+   "x_research 20:30 (slides 01-04)"
+  ],
+  "sources": [
+   "S&P 500 Decembers 1950-2025 (last Nov close to last Dec close, price only): 55 of 76 up, avg +1.41%; most often green month (Nov and Apr 53, Sep 34 worst). Yahoo Finance ^GSPC daily closes. Second source: Carson Investment Research via TipRanks, December up 73.3% of the time since 1950 (= 55 of 75 through 2024), avg ~1.4%, the most consistent month",
+   "S&P 500 last 8 Decembers, Yahoo ^GSPC = FRED SP500: 2018 -9.18%, 2019 +2.86%, 2020 +3.71%, 2021 +4.36%, 2022 -5.90%, 2023 +4.42%, 2024 -2.50%, 2025 -0.05% (6,849.09 Nov 28 to 6,845.50 Dec 31)",
+   "Bitcoin Decembers 2014-2025: 5 of 12 up on both Bitstamp and Yahoo BTC-USD; best Dec 2020 +47.2% (Bitstamp) / +47.8% (Yahoo); worst Dec 2021 -18.9% / -18.8%"
+  ],
+  "note": "Calendar topic for Fri Dec 4 ('Myth vs Fact: December is always green for stocks? Tested') kept; added Bitcoin's Decembers for the crypto audience. Variant a after Dec 3 variant b. Cover: NYSE Christmas tree 2025 (Commons CC BY 4.0). Slide 4 copy cut to one line so the variant-a photo fits (>=200 px rule). Second source for the 1950+ count: Carson Investment Research via TipRanks (73.3% since 1950 = 55 of 75 through 2024); FRED SP500 matches every Dec 2017-2025 value. Media commit 85a64053.",
+  "media_commit": "85a64053c1d33d4ffcb5615e3ca32b1097be36c6",
+  "publer_ids": {
+   "ig": "6b111f40b98259d341a091d5",
+   "fb": "6b111f47f5634c7e14328944",
+   "tiktok": "6b111f51a8147a7e977cc353",
+   "ig_story": "6b111f48f5634c7e14328952",
+   "x_research": "6b111f52b98259d341a091f8"
+  },
+  "doc_row": false
  }
 ]
