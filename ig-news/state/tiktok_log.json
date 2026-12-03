@@ -798,6 +798,6 @@
   "hook": "Stocks went up in 55 of the last 76 Decembers. Bitcoin? Only 5 of 12",
   "status": "scheduled",
   "publer_id": "6b111f51a8147a7e977cc353",
-  "doc_row": false
+  "doc_row": true
  }
 ]
