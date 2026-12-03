@@ -112,6 +112,8 @@
 | 02/12 | 19:43 | Banger poll | uma coisa por 10 anos: Bitcoin / Berkshire / Ouro / Imóvel | scheduled |
 | 03/12 | 08:43 | GM | Jericoacoara: linha no horizonte, fim da rua de areia | scheduled |
 | 03/12 | 10:37 | Banger text | qual foi a pior compra cripto da sua vida? | scheduled |
+| 03/12 | 12:21 | Atualização + poll | BTC -11% em 24h (59 mil -> mín. 51,4 mil -> 52,6 mil), medo e ganância 13: comprando/segurando/vendi/nem abri | scheduled |
+| 03/12 | 13:31 | Placar (lights bg) | $STRK Starknet +40,6% x $BTC -11,4% (24h até 12:08) | scheduled |
 | 03/12 | 14:53 | Meme (real template) | Drake: ler o whitepaper x comprar pelo cachorro fofo (pairs with SHIB Learn) | scheduled |
 | 03/12 | 16:23 | Learn do dia | Shiba Inu: SHIB x Shibarium x BONE, queima (official cover), pt_PT link. EN: Research 16:37, FB 16:48 | scheduled |
 | 03/12 | 19:37 | Event LAST CALL (text) | TradFi taxa zero termina sex 04/12 12:59 (link in reply) | scheduled |
@@ -193,3 +195,4 @@
 - 02/12 12:08 check 2: no new announcements. Placar CTR Citrea (CoinGecko citrea +11.9%); skipped H (+28.5%, no CoinGecko match) and tokenized stocks. Ours today: 6 (GM, Buffett text, Placar, Learn, Buffett video, poll).
 - 02/12 16:14 check 3: no new announcements. TradFi taxa zero page unchanged (ends 04/12 23:59 UTC+8 = 12:59 Brasília, no sold-out note): last call Thu 03/12 evening. Nothing closes tonight or before 08:00 Thu. Evening already has Buffett video 18:37 + poll 19:43 (6 ours today). Thu: GM, Learn (Shiba Inu), 1-2 bangers, placar, TradFi last call.
 - 03/12 07:44 check 1: NEW SNXXB/SNXXUSDT delist+relist after 1:8 reverse split (07/12 03:30 to 05:00 Brasília, relist est. 08/12): reminder scheduled Sun 06/12 20:13. No new Learn (queue: Pizza Day only). Team: Tesla meeting post 11:30. Placar at check 2 => 6 ours.
+- 03/12 12:08 check 2: BTC -11.4% in 24h (Hotcoin 52,662.82; CoinGecko 52,659 -11.4%; hourly low ~51,378 at 13:00 UTC; F&G 13). Added a BTC update poll 12:21. Placar STRK Starknet (CoinGecko +39.7%). No new announcements. Ours today: 8.
