@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- ZH version (Simplified Chinese). A, Fri Dec 4: event / prize pool. Style: stadium night, floodlights, LED scoreboard number. Pose: 2006 double fist. -->
+<style>
+.frame { width: 1600px; height: 900px; background: #050606; }
+.stad { position: absolute; left: -40px; top: -60px; width: 1680px; filter: grayscale(1) contrast(1.3) brightness(.95) blur(1.2px); }
+.tint { background: linear-gradient(180deg, rgba(40,60,40,.55) 0%, rgba(20,30,20,.7) 45%, rgba(5,6,6,.95) 85%); mix-blend-mode: multiply; }
+.tint2 { background: #97E763; mix-blend-mode: color; opacity: .5; }
+.shadeL { background: linear-gradient(90deg, rgba(5,6,6,.93) 0%, rgba(5,6,6,.80) 36%, rgba(5,6,6,.2) 60%, rgba(5,6,6,0) 74%); }
+.floor { background: radial-gradient(ellipse 60% 30% at 70% 100%, rgba(151,231,99,.30), rgba(151,231,99,0) 70%); }
+.beam { position: absolute; transform-origin: 50% 0; mix-blend-mode: screen; filter: blur(16px); }
+.rig { position: absolute; display: grid; grid-template-columns: repeat(6, 16px); gap: 7px; padding: 9px; background: #101212; border: 1px solid #2b2f30; border-radius: 4px;
+       box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
+.rig i { width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 3px rgba(255,255,255,.9), 0 0 22px 8px rgba(220,255,200,.45); }
+.bloom { position: absolute; border-radius: 50%; mix-blend-mode: screen; }
+.player { position: absolute; left: 925px; top: 64px; width: 780px; }
+.botfade { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: linear-gradient(0deg, rgba(5,6,6,.96) 0%, rgba(5,6,6,.6) 45%, rgba(5,6,6,0) 100%); }
+
+.board { position: absolute; left: 72px; top: 156px; width: 790px; padding: 0 0 28px; background: linear-gradient(180deg, #151818 0%, #0B0D0D 100%);
+         border: 2px solid #2C3132; border-radius: 10px; box-shadow: 0 40px 90px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08), 0 0 60px rgba(151,231,99,.10); }
+.board .hd { display: flex; align-items: center; justify-content: space-between; height: 58px; padding: 0 26px; border-bottom: 1px solid #262a2b;
+             background: linear-gradient(180deg, #1B1F1F, #121515); border-radius: 8px 8px 0 0; }
+.board .hd .mono { font-size: 23px; letter-spacing: .3em; }
+.lights { display: flex; gap: 10px; }
+.lights b { width: 12px; height: 12px; background: var(--g); box-shadow: 0 0 10px 2px rgba(151,231,99,.7); }
+.lights b.o { background: #2b3a24; box-shadow: none; }
+#led { display: block; margin: 20px auto 0; }
+.unit { margin: 6px 0 0 34px; font-family: 'Archivo'; font-weight: 800; font-size: 50px; letter-spacing: .01em; text-transform: uppercase; }
+.screw { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #3a3f40; box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+
+.steps { position: absolute; left: 72px; top: 512px; display: flex; align-items: center; gap: 10px; }
+.step { display: flex; align-items: center; gap: 11px; height: 74px; padding: 0 16px; background: rgba(17,19,19,.86); border: 1px solid rgba(255,255,255,.14); border-radius: 6px; }
+.step .mono { font-size: 23px; letter-spacing: .12em; color: var(--g); font-weight: 700; }
+.step span { font-family: 'Archivo'; font-weight: 800; font-size: 31px; text-transform: uppercase; letter-spacing: .01em; }
+.chev { width: 14px; height: 14px; border-top: 3px solid var(--g); border-right: 3px solid var(--g); transform: rotate(45deg); opacity: .8; }
+.ends { position: absolute; left: 72px; top: 622px; height: 74px; padding: 0 32px; font-size: 34px; border-radius: 6px; box-shadow: 0 0 40px rgba(151,231,99,.35); }
+.ends .dot { width: 14px; height: 14px; background: #0B0C0C; }
+.perim { position: absolute; left: -10px; right: -10px; top: 770px; height: 74px; background: #070A06; border-top: 2px solid #23301d; border-bottom: 2px solid #1a2216;
+         box-shadow: 0 -10px 60px rgba(151,231,99,.25), inset 0 0 30px rgba(151,231,99,.15); overflow: hidden; }
+.perimin { position: absolute; inset: 0; display: flex; align-items: center; gap: 120px; padding-left: 40px; }
+.perimin i { flex: none; width: 222px; height: 36px; background: #97E763; -webkit-mask: url('../../assets/logo-official-white.png') center / contain no-repeat;
+             filter: drop-shadow(0 0 8px rgba(151,231,99,.9)); }
+.perimdots { position: absolute; inset: 0; background: radial-gradient(circle, rgba(0,0,0,0) 38%, rgba(7,10,6,.85) 46%); background-size: 5px 5px; }
+.perimglow { position: absolute; left: 0; right: 0; top: 844px; height: 60px; background: linear-gradient(180deg, rgba(151,231,99,.14), rgba(151,231,99,0)); }
+.cone { position: absolute; width: 1400px; height: 1400px; mix-blend-mode: screen; filter: blur(7px);
+        background: conic-gradient(from calc(var(--a) - var(--w)) at 50% 50%, rgba(235,255,225,0) 0deg, rgba(235,255,225,var(--o)) var(--w), rgba(235,255,225,0) calc(var(--w) * 2), rgba(0,0,0,0) 360deg);
+        -webkit-mask: radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.55) 35%, rgba(0,0,0,0) 68%); }
+/* ZH */
+.unit, .step span, .ends { font-family: 'Archivo', 'NotoSC', sans-serif; }
+.unit { font-weight: 900; letter-spacing: .03em; }
+.step span { font-weight: 900; letter-spacing: .06em; }
+.ends { font-weight: 900; letter-spacing: .04em; }
+.board .hd .mono { font-size: 25px; letter-spacing: .4em; }
+</style></head><body>
+<div class="frame" id="f">
+  <img class="stad" src="../src/bg_field_9.jpg">
+  <div class="fill tint"></div>
+  <div class="fill tint2"></div>
+  <!-- floodlight beams from the two rigs -->
+  <div class="cone" style="left:540px;top:-680px;--a:204deg;--w:9deg;--o:.42"></div>
+  <div class="cone" style="left:820px;top:-690px;--a:198deg;--w:8deg;--o:.36"></div>
+  <div class="cone" style="left:540px;top:-680px;--a:226deg;--w:5deg;--o:.16"></div>
+  <div class="bloom" style="left:1030px;top:-190px;width:460px;height:360px;background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(200,255,180,.2) 50%,rgba(0,0,0,0))"></div>
+  <div class="bloom" style="left:1340px;top:-200px;width:460px;height:360px;background:radial-gradient(closest-side,rgba(255,255,255,.6),rgba(200,255,180,.16) 50%,rgba(0,0,0,0))"></div>
+  <div class="rig" style="left:1180px;top:-30px;transform:rotate(8deg)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="rig" style="left:1440px;top:-34px;transform:rotate(-6deg)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="fill floor"></div>
+  <div class="fill shadeL"></div>
+  <!-- perimeter LED board with the real logo -->
+  <div class="perim"><div class="perimin" id="perim"></div><div class="perimdots"></div></div>
+  <div class="perimglow"></div>
+  <img class="player rim" src="../v2/prep/pose_07_2006_double_fist.png">
+  <div class="grid" style="opacity:.6"></div>
+
+  <img class="logo" style="left:72px;top:62px" src="../../assets/logo-official-white.png">
+
+  <div class="board">
+    <div class="hd"><div class="mono b lime">最高</div><div class="lights"><b></b><b></b><b></b><b class="o"></b></div></div>
+    <canvas id="led"></canvas>
+    <div class="unit"><span class="lime">USDT</span> 冠军奖池</div>
+    <i class="screw" style="left:10px;bottom:10px"></i><i class="screw" style="right:10px;bottom:10px"></i>
+  </div>
+
+  <div class="steps">
+    <div class="step"><b class="mono">01</b><span>报名参与</span></div>
+    <div class="step"><b class="mono">02</b><span>合约交易</span></div>
+    <div class="step"><b class="mono">03</b><span>冲击榜单</span></div>
+  </div>
+  <div class="pill solid ends"><i class="dot"></i>12月30日截止</div>
+
+  <div class="grain"></div>
+  <i class="brk tl"></i><i class="brk tr"></i><i class="brk bl"></i><i class="brk br"></i>
+</div>
+<script src="../v2/fx.js"></script>
+<script>
+for (let k = 0; k < 6; k++) document.getElementById('perim').appendChild(document.createElement('i'));
+window.READY = (async () => {
+  await FX.led(document.getElementById('led'), '4,000,000', { rows: 21, pitch: 9, maxW: 730, stretch: 'condensed', weight: 800 });
+})();
+</script>
+</body></html>

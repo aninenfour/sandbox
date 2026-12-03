@@ -1,0 +1,193 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- ZH version (Simplified Chinese). D, Mon Dec 7: animation 1080x1080, 9.5 s. Prize counter to 4,000,000 USDT, then "Ends Dec 30".
+     Frame 0 is the finished poster (thumbnail); the number then pixel-swaps to 0 and climbs. Ronaldinho (2005 ball on shoulder)
+     complete from frame 0 with a slow push-in; pixel field + light sweep on the background,
+     pixel-dissolve reveal and light sweep on the number, moving grain. window.setT(t) draws frame t. -->
+<style>
+.frame { width: 1080px; height: 1080px; background: #070808; }
+#world { position: absolute; inset: 0; transform-origin: 62% 40%; }
+.bgimg { position: absolute; inset: -20px; width: 1120px; height: 1120px; object-fit: cover; filter: grayscale(.2) brightness(.5) blur(2px); opacity: .55; }
+.spot { position: absolute; left: 330px; top: -80px; width: 820px; height: 820px; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(205,255,175,.42), rgba(151,231,99,.13) 45%, rgba(151,231,99,0) 100%); }
+.shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7,8,8,.97) 0%, rgba(7,8,8,.88) 28%, rgba(7,8,8,.4) 42%, rgba(7,8,8,0) 56%),
+                                               linear-gradient(90deg, rgba(7,8,8,.6) 0%, rgba(7,8,8,0) 45%); }
+#pl { position: absolute; filter: drop-shadow(0 0 1.5px rgba(214,255,190,.7)) drop-shadow(0 0 24px rgba(151,231,99,.28)); }
+.top { position: absolute; left: 72px; right: 72px; top: 64px; display: flex; justify-content: space-between; align-items: center; }
+.top .mono { font-size: 20px; color: #E4E7E9; letter-spacing: .26em; }
+.top .mono b { color: var(--g); }
+#blk { position: absolute; inset: 0; }
+#txt { position: absolute; left: 72px; top: 676px; }
+.upto { font-size: 24px; color: var(--g); letter-spacing: .3em; }
+#numwrap { position: relative; margin-top: 14px; height: 150px; width: 940px; }
+#num, #glow { position: absolute; left: 0; top: 0; font-family: 'Archivo'; font-weight: 900; font-size: 176px; line-height: .85; letter-spacing: -0.02em; white-space: nowrap;
+              transform-origin: 0% 80%; }
+#num { color: transparent; -webkit-background-clip: text; background-clip: text;
+       background-image: linear-gradient(105deg, rgba(151,231,99,0) 38%, rgba(120,210,70,.95) 46%, #FFFFFF 50%, rgba(120,210,70,.95) 54%, rgba(151,231,99,0) 62%),
+                         linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 36%, #E2F9D2 60%, #97E763 100%);
+       background-size: 200% 100%, 100% 100%; background-repeat: no-repeat; background-position: 120% 0, 0 0; }
+#glow { color: #97E763; filter: blur(22px); opacity: 0; }
+#num span, #glow span { display: inline-block; text-align: center; }
+.d { width: .6em; } .c { width: .25em; }
+.unit { margin-top: 26px; display: flex; align-items: center; gap: 30px; }
+.unit .u { font-family: 'Archivo'; font-weight: 800; font-size: 46px; text-transform: uppercase; letter-spacing: .005em; }
+#ends { height: 70px; padding: 0 28px; font-size: 32px; border-radius: 4px; box-shadow: 0 0 36px rgba(151,231,99,.45); }
+#ends i { width: 13px; height: 13px; background: #0B0C0C; }
+#flare { position: absolute; left: -200px; width: 1480px; top: 780px; height: 4px; opacity: 0; mix-blend-mode: screen;
+         background: linear-gradient(90deg, rgba(151,231,99,0), rgba(230,255,215,.9) 50%, rgba(151,231,99,0)); filter: blur(1.5px); }
+#flare2 { position: absolute; left: 150px; width: 780px; top: 700px; height: 160px; opacity: 0; mix-blend-mode: screen; border-radius: 50%;
+          background: radial-gradient(closest-side, rgba(151,231,99,.35), rgba(151,231,99,0)); }
+#grain { position: absolute; inset: -60px; background: url('../../assets/grain.png'); background-size: 270px 270px; mix-blend-mode: overlay; opacity: .17; pointer-events: none; }
+#bsweep { position: absolute; left: -400px; top: -200px; width: 380px; height: 1600px; transform: rotate(18deg); mix-blend-mode: screen; filter: blur(40px);
+          background: linear-gradient(90deg, rgba(151,231,99,0), rgba(190,255,160,.22) 50%, rgba(151,231,99,0)); }
+/* ZH */
+.upto { font-size: 26px; letter-spacing: .4em; }
+.unit .u, #ends { font-family: 'Archivo', 'NotoSC', sans-serif; font-weight: 900; letter-spacing: .03em; }
+</style></head><body>
+<div class="frame" id="f">
+  <div id="world">
+    <img class="bgimg" src="../src/bg_green_lights.png">
+    <div class="spot" id="spot"></div>
+    <div class="grid"></div>
+    <canvas id="bgpx" width="1080" height="1080" style="position:absolute;left:0;top:0"></canvas>
+    <div id="bsweep"></div>
+    <canvas id="pl"></canvas>
+    <div class="shade"></div>
+  </div>
+  <div id="blk"></div>
+  <div class="top"><img src="../../assets/logo-official-white.png" style="height:42px"><div class="mono b"><b>■</b>&nbsp; 9周年</div></div>
+  <div id="txt">
+    <div class="upto mono b" id="upto">最高</div>
+    <div id="numbox" style="position:relative"><div id="numwrap"><div id="glow"></div><div id="num"></div></div><canvas id="nflash" width="960" height="180" style="position:absolute;left:-12px;top:0px"></canvas></div>
+    <div class="unit" id="unit"><div class="u"><span class="lime">USDT</span> 冠军奖池</div><div class="pill solid" id="ends"><i></i>12月30日截止</div></div>
+  </div>
+  <div id="flare2"></div><div id="flare"></div>
+  <div id="grain"></div>
+  <i class="brk tl"></i><i class="brk tr"></i><i class="brk bl"></i><i class="brk br"></i>
+</div>
+<script src="../v2/fx.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const io = (t, a, b) => clamp((t - a) / (b - a));
+const eOutC = (x) => 1 - Math.pow(1 - x, 3);
+const eOutQ = (x) => 1 - Math.pow(1 - x, 4);
+const eInOutS = (x) => -(Math.cos(Math.PI * x) - 1) / 2;
+const eOutBack = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
+// player: 2005 ball on shoulder. Frame placement and cell grid (40 px, aligned to the frame grid).
+const P = { x: 200, y: 96, w: 880, cell: 40 };
+let base, pctx;
+async function setup() {
+  const img = new Image(); img.src = '../v2/prep/pose_06_2005_ball_shoulder.png'; await img.decode();
+  P.h = Math.round(P.w * img.height / img.width);
+  base = document.createElement('canvas'); base.width = P.w; base.height = P.h;
+  const b = base.getContext('2d'); b.drawImage(img, 0, 0, P.w, P.h);
+  // permanent bottom dissolve + fade so the mid-torso cut never shows
+  const R = FX.rng(21), y0 = 600, y1 = 860;
+  for (let gy = Math.floor(y0 / 40) * 40; gy < P.y + P.h; gy += 40) {
+    const tt = (gy + 20 - y0) / (y1 - y0);
+    for (let gx = 0; gx < 1080; gx += 40) {
+      const p = tt >= 1 ? 1 : tt <= 0 ? 0 : Math.pow(tt, 1.5);
+      if (R() < p) b.clearRect(gx - P.x, gy - P.y, 40, 40);
+    }
+  }
+  const g = b.createLinearGradient(0, 630 - P.y, 0, 820 - P.y); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+  b.globalCompositeOperation = 'destination-out'; b.fillStyle = g; b.fillRect(0, 0, P.w, P.h); b.globalCompositeOperation = 'source-over';
+  const c = $('pl'); c.width = P.w; c.height = P.h; c.style.left = P.x + 'px'; c.style.top = P.y + 'px';
+  pctx = c.getContext('2d');
+}
+
+// background pixel field: lime cells around the light that breathe and dissolve in and out (behind the player)
+const BG = [];
+(function () { const R = FX.rng(77);
+  for (let gy = 0; gy < 760; gy += 40) for (let gx = 0; gx < 1080; gx += 40) {
+    const d = Math.hypot(gx + 20 - 760, (gy + 20 - 300) * 1.1) / 620;
+    if (d > 1 || R() > 0.22 * (1.15 - d)) continue;
+    BG.push({ gx, gy, ph: R() * 6.28, sp: 0.6 + R() * 1.4, k: (1 - d) * (0.25 + R() * 0.45), white: R() < .12 });
+  } })();
+function drawBg(t) {
+  const c = $('bgpx').getContext('2d'); c.clearRect(0, 0, 1080, 1080);
+  for (const b of BG) {
+    const a = b.k * Math.max(0, Math.sin(t * b.sp + b.ph));
+    if (a < .01) continue;
+    c.fillStyle = b.white ? `rgba(255,255,255,${(a * .7).toFixed(3)})` : `rgba(151,231,99,${a.toFixed(3)})`;
+    c.fillRect(b.gx + 1, b.gy + 1, 38, 38);
+  }
+}
+// number pixel swap: frame 0 shows the full prize (thumbnail), 0.5-1.0 s it dissolves out cell by cell with lime flashes,
+// 1.0-1.45 s the counter dissolves back in from 0 and climbs.
+const NM = [], mk = document.createElement('canvas'); mk.width = 960; mk.height = 180;
+(function () { const R = FX.rng(31);
+  for (let y = 0; y < 180; y += 30) for (let x = 0; x < 960; x += 30) NM.push({ x, y, th: 0.6 * (x / 960) + 0.4 * R() }); })();
+function drawNumMask(t) {
+  const fc = $('nflash').getContext('2d'); fc.clearRect(0, 0, 960, 180);
+  const out = io(t, 0.5, 1.0), back = io(t, 1.0, 1.45);
+  if (t < 0.5 || t >= 1.45) { $('numwrap').style.webkitMaskImage = 'none'; return; }
+  const m = mk.getContext('2d'); m.clearRect(0, 0, 960, 180); m.fillStyle = '#000';
+  for (const c of NM) {
+    let shown, f;
+    if (t < 1.0) { shown = out < c.th; f = (out - c.th) / 0.18; }        // dissolving out
+    else { shown = back > c.th; f = (back - c.th) / 0.18; }             // dissolving back in
+    if (shown) m.fillRect(c.x, c.y, 30, 30);
+    if (f > 0 && f < 1) { fc.fillStyle = `rgba(151,231,99,${(0.8 * (1 - f)).toFixed(3)})`; fc.fillRect(c.x + 2, c.y + 2, 26, 26); }
+  }
+  const w = $('numwrap').style;
+  w.webkitMaskImage = `url(${mk.toDataURL()})`; w.webkitMaskSize = '960px 180px'; w.webkitMaskPosition = '-12px 0px'; w.webkitMaskRepeat = 'no-repeat';
+}
+
+function fmt(v) {
+  const s = v.toLocaleString('en-US');
+  return s.split('').map((ch) => `<span class="${ch === ',' ? 'c' : 'd'}">${ch}</span>`).join('');
+}
+
+// static accent blocks (fade in with the reveal)
+const ACC = [[240, 560, '#97E763', .9], [200, 600, '#97E763', .35], [960, 520, '#FFFFFF', .7], [1000, 600, '#97E763', .5],
+             [920, 640, '#97E763', .2], [160, 480, '#97E763', .18]];
+function blocks() { FX.blocks($('blk'), ACC.map(([x, y, c, o]) => [x, y, 40, c, o])); }
+
+let lastV = -1;
+window.setT = function (t) {
+  const T = 9.5;
+  // camera push-in on the world, very slow, eased; tiny upward drift
+  const cam = eInOutS(clamp(t / T));
+  $('world').style.transform = `scale(${(1 + 0.085 * cam).toFixed(5)}) translateY(${(-10 * cam).toFixed(3)}px)`;
+  $('spot').style.opacity = (0.75 + 0.25 * Math.sin(t * 1.3)).toFixed(3);
+  // pixel reveal 0.0 to 1.9 s (frame 0 already shows the face starting to form)
+  if (!window._plDrawn) { pctx.clearRect(0, 0, P.w, P.h); pctx.drawImage(base, 0, 0); window._plDrawn = true; }
+  drawBg(t); drawNumMask(t);
+  $('bsweep').style.transform = `translateX(${(1900 * eInOutS(io(t, 0.2, 3.2))).toFixed(1)}px) rotate(18deg)`;
+  $('bsweep').style.opacity = (Math.sin(Math.PI * io(t, 0.2, 3.2))).toFixed(3);
+  [...$('blk').children].forEach((el, i) => el.style.opacity = (ACC[i][3] * (0.75 + 0.25 * Math.sin(t * 2.1 + i * 1.7))).toFixed(3));
+  // text in
+  const tin = 1;
+  $('upto').style.opacity = tin.toFixed(3); $('upto').style.transform = `translateY(${(16 * (1 - tin)).toFixed(2)}px)`;
+  const nin = 1;
+  $('numwrap').style.opacity = nin.toFixed(3); $('numwrap').style.transform = `translateY(${(24 * (1 - nin)).toFixed(2)}px)`;
+  const uin = 1;
+  $('unit').style.opacity = uin.toFixed(3); $('unit').style.transform = `translateY(${(20 * (1 - uin)).toFixed(2)}px)`;
+  // counter 1.3 to 6.0 s
+  const cu = io(t, 1.0, 6.0), ce = cu < .5 ? 4 * cu * cu * cu : 1 - Math.pow(-2 * cu + 2, 3) / 2;
+  const v = (t >= 6.0 || t < 1.0) ? 4000000 : Math.round(4000000 * (0.15 * cu + 0.85 * ce) / 1000) * 1000;
+  if (v !== lastV) { $('num').innerHTML = fmt(v); $('glow').innerHTML = fmt(v); lastV = v; }
+  // land: pop + glow + sweep + flare
+  const pop = io(t, 6.0, 6.55);
+  const sc = t < 6.0 ? 1 : 1 + 0.045 * Math.sin(Math.PI * eOutC(pop));
+  $('num').style.transform = $('glow').style.transform = `scale(${sc.toFixed(4)})`;
+  const gl = t < 1.0 ? 0.12 : t < 6.0 ? 0.12 * io(t, 1.0, 6.0) : 0.12 + 0.6 * Math.exp(-3.2 * (t - 6.0));
+  $('glow').style.opacity = gl.toFixed(3);
+  const sw = eInOutS(io(t, 6.05, 7.05));
+  $('num').style.backgroundPosition = `${(120 - 140 * sw).toFixed(2)}% 0, 0 0`;
+  const fl = t < 6.0 ? 0 : Math.exp(-2.6 * (t - 6.0)) * eOutC(io(t, 6.0, 6.12));
+  $('flare').style.opacity = fl.toFixed(3); $('flare').style.transform = `scaleX(${(0.6 + 0.6 * eOutC(io(t, 6.0, 7.0))).toFixed(3)})`;
+  $('flare2').style.opacity = (fl * 0.9).toFixed(3);
+  // Ends Dec 30 wipe 6.9 to 7.5 s
+  const ew = t < 1.0 ? 1 - eOutQ(io(t, 0.45, 0.8)) : eOutQ(io(t, 6.9, 7.5));
+  $('ends').style.clipPath = `inset(0 ${(100 - 100 * ew).toFixed(2)}% 0 0)`;
+  $('ends').style.transform = `translateX(${(-24 * (1 - ew)).toFixed(2)}px)`;
+  // moving grain (deterministic per frame)
+  const fi = Math.round(t * 30), R = FX.rng(1000 + fi);
+  $('grain').style.transform = `translate(${Math.round(R() * 50 - 25)}px, ${Math.round(R() * 50 - 25)}px)`;
+};
+window.READY = (async () => { await document.fonts.ready; await setup(); blocks(); window.setT(0); })();
+</script>
+</body></html>
