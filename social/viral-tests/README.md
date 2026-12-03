@@ -35,3 +35,4 @@ whatever the chart type (bars, table, waffle, quadrant, heatmap...):
 | 2026-11-28 | 2x2 quadrant | Top 22 coins: 1Y change vs distance from ATH (CoinGecko) | X, FB, LinkedIn, TG | none (white) |
 | 2026-12-01 | Paired diverging bars (white data post) | BTC November vs December returns 2014 to 2026, "5 of 5" red Nov then red Dec (CMC monthly) | X, FB, LinkedIn, TG (posted ~18:41, late: worker restarts) | none (white) |
 | 2026-12-02 | 20x5 waffle + table (white data post) | USD stablecoin supply share: USDT+USDC 86 of 100, total -4.6% in 30d (DefiLlama) | X, FB, LinkedIn, TG | none (white) |
+| 2026-12-03 | Return heatmap, 20 coins x 24H/7D/30D/1Y (art template) | Top 20 coins: 20 of 20 down over 30 days, only TRX, HYPE, ZEC, NEAR up on the year (CoinGecko) | X, FB, LinkedIn, TG | 15 parthenon |
