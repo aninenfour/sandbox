@@ -117,6 +117,9 @@
 | 03/12 | 14:53 | Meme (real template) | Drake: ler o whitepaper x comprar pelo cachorro fofo (pairs with SHIB Learn) | scheduled |
 | 03/12 | 16:23 | Learn do dia | Shiba Inu: SHIB x Shibarium x BONE, queima (official cover), pt_PT link. EN: Research 16:37, FB 16:48 | scheduled |
 | 03/12 | 19:37 | Event LAST CALL (text) | TradFi taxa zero termina sex 04/12 12:59 (link in reply) | scheduled |
+| 04/12 | 11:43 | #Hotcoin9 (KV) | Campeonato com Ronaldinho, pool até 4.000.000 USDT, solo/equipe | scheduled |
+| 05/12 | 11:37 | #Hotcoin9 (text) | vídeo do aniversário: 30 USDT futures trial vouchers p/ 50 primeiros, +20 mais criativo, até 14/12 | scheduled |
+| 06/12 | 18:47 | #Hotcoin9 (text) | Early Bird last call (seg 07/12 05:00) | scheduled |
 | 06/12 | 20:13 | Atualização rápida (text) | SNXX grupamento 1:8: futuros param seg 07/12 03:30, fecham 04:00; spot SNXXB sai 05:00 (links in reply) | scheduled |
 
 ## Queued ideas (not scheduled yet)
@@ -196,3 +199,5 @@
 - 02/12 16:14 check 3: no new announcements. TradFi taxa zero page unchanged (ends 04/12 23:59 UTC+8 = 12:59 Brasília, no sold-out note): last call Thu 03/12 evening. Nothing closes tonight or before 08:00 Thu. Evening already has Buffett video 18:37 + poll 19:43 (6 ours today). Thu: GM, Learn (Shiba Inu), 1-2 bangers, placar, TradFi last call.
 - 03/12 07:44 check 1: NEW SNXXB/SNXXUSDT delist+relist after 1:8 reverse split (07/12 03:30 to 05:00 Brasília, relist est. 08/12): reminder scheduled Sun 06/12 20:13. No new Learn (queue: Pizza Day only). Team: Tesla meeting post 11:30. Placar at check 2 => 6 ours.
 - 03/12 12:08 check 2: BTC -11.4% in 24h (Hotcoin 52,662.82; CoinGecko 52,659 -11.4%; hourly low ~51,378 at 13:00 UTC; F&G 13). Added a BTC update poll 12:21. Placar STRK Starknet (CoinGecko +39.7%). No new announcements. Ours today: 8.
+- 03/12 owner: one daily #Hotcoin9 post on PT (like the IG branch), landing page first. Set up tracker/anniv9_daily.json (angles + plan to 14/12), anniv9_daily.mjs (person layout, QR to pt_PT landing page). Landing page rules read with a real browser (Championship pool tiers, Solo/Team, teams 9 to 1,000); other tabs blocked by a captcha, not bypassed. Scheduled: 04/12 11:43 Campeonato KV, 05/12 11:37 vídeo #Hotcoin9 (form), 06/12 18:47 Early Bird last call.
+
