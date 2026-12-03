@@ -1,0 +1,23 @@
+{"_note":"Daily #Hotcoin9 PT post (owner 03/12): one per day until the campaign ends 30/12 05:00 Brasília. Landing page https://www.hotcoin.com/pt_PT/campaign/anniversary9/ in the first reply every time. Hashtags #Hotcoin9 #HotcoinMagic (team uses #Hotcoin9 / #Hotcoin9thAnniversary). Rotate angles, alternate visual (anniv9_daily.mjs, person layout) and text/poll days, voz humana rules. Futures risk line whenever the Championship is mentioned. Re-check numbers on the landing page/announcements before each post.",
+"angles":{
+ "A_campeonato":"Pool desbloqueia com o volume de futuros de todos os inscritos, até 4.000.000 USDT (KV)",
+ "B_solo_time":"Solo ou equipe? poll; equipes até 1.000, mínimo 9 (dissolvidas 3 dias antes do fim)",
+ "C_sorteio":"Sorteio: BTC, Rolex, Porsche; entradas por tarefas (cadastro, KYC, depósito, trading, convites). poll 'qual você escolhe?'",
+ "D_ugc":"Vídeo #Hotcoin9 (03 a 14/12 UTC+8): 30 USDT em futures trial vouchers p/ os 50 primeiros vídeos válidos, +20 USDT pro mais original. form https://forms.gle/1CD67bYwSYnoaMzu7",
+ "E_ronaldinho_events":"Spot #25 (até 14/12 12:59) e P2P de dezembro (até 12/12 20:59), ambos com Ronaldinho (KV person layout)",
+ "F_carreira":"Resumo da Carreira: carta de jogador lendário com 6 métricas de trading (texto/pergunta)",
+ "G_historia":"9 anos: 2017 a 2026, spot -> futuros -> TradFi (texto)",
+ "H_early_bird":"Early Bird 19 USDT novos / 9 USDT antigos, pool 20.000 USDT, até 07/12 05:00"},
+"plan":[
+ {"date":"2026-12-04","angle":"A_campeonato","time":"11:43","status":"scheduled"},
+ {"date":"2026-12-05","angle":"D_ugc","time":"11:37","status":"scheduled"},
+ {"date":"2026-12-06","angle":"H_early_bird last call","time":"18:47","status":"scheduled"},
+ {"date":"2026-12-07","angle":"B_solo_time poll"},
+ {"date":"2026-12-08","angle":"C_sorteio poll"},
+ {"date":"2026-12-09","angle":"E_ronaldinho_events (Spot #25 midway KV)"},
+ {"date":"2026-12-10","angle":"F_carreira"},
+ {"date":"2026-12-11","angle":"E P2P dezembro last call (ends 12/12 20:59)"},
+ {"date":"2026-12-12","angle":"G_historia"},
+ {"date":"2026-12-13","angle":"D_ugc last call (ends 14/12) + Spot #25 last call"},
+ {"date":"2026-12-14","angle":"A_campeonato pool update (read landing page)"}
+]}

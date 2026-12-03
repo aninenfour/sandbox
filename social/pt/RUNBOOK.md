@@ -47,6 +47,7 @@ Real human tweets vs AI-written ones, measured: humans average ~177 characters (
 - Facts still verified; the risk line can go in parentheses at the end, short ("não é recomendação").
 - Before scheduling, reread the caption and ask: would a Brazilian crypto person write this on their own account? If it reads like an ad or a press release, rewrite it.
 
+- **#Hotcoin9 do dia** (owner 03/12): one 9th-anniversary post every day until 30/12, plan and angles in `tracker/anniv9_daily.json`, visuals with `anniv9_daily.mjs` (person layout), landing page pt_PT link in the first reply, #Hotcoin9 #HotcoinMagic. Do not duplicate the team's same-day anniversary topic on PT.
 - **Atualização rápida** (text only, new 23/11): when Hotcoin changes a time or status (delays, relists, pool sold out), post a 3-line text update with the link in the reply. Best performer of week 2 among our posts.
 - **Text posts / polls**: city rivalry, quick questions, Sunday-night humour.
 
