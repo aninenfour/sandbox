@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {BtcCycle, BTC_DURATION, BTC_FPS} from './btccycle/BtcCycle';
 import {BtcLesson, LESSON_DURATION, LESSON_FPS} from './btccycle/BtcLesson';
 import {Wrapped26, W26_DURATION, W26_FPS} from './wrapped26/Wrapped26';
+import {TextCutUnveil, TC_DURATION, TC_FPS} from './textcut/TextCutUnveil';
 import {Film, DURATION} from './Film';
 import {AltA} from './alt/AltA';
 import {AltB} from './alt/AltB';
@@ -205,6 +206,7 @@ export const Root: React.FC = () => (
     <Composition id="StardropDNA" component={StardropDNA} durationInFrames={1} fps={30} width={1600} height={900} />
     <Composition id="UptoberSoFar" component={UptoberSoFar} durationInFrames={1} fps={30} width={1080} height={1350} />
     <Composition id="Referral-Carousel" component={Carousel} durationInFrames={1} fps={60} width={CAROUSEL_W} height={CAROUSEL_H} />
+    <Composition id="TextCutUnveil" component={TextCutUnveil} durationInFrames={TC_DURATION} fps={TC_FPS} width={1080} height={1080} />
     <Composition id="Wrapped26" component={Wrapped26} durationInFrames={W26_DURATION} fps={W26_FPS} width={1080} height={1920} />
     <Composition id="BtcLesson" component={BtcLesson} durationInFrames={LESSON_DURATION} fps={LESSON_FPS} width={1080} height={1350} />
     <Composition id="BtcCycle" component={BtcCycle} durationInFrames={BTC_DURATION} fps={BTC_FPS} width={1080} height={1350} />
