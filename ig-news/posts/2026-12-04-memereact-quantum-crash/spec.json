@@ -1,0 +1,46 @@
+{
+  "title": "NOBODY HACKED IT.\n_BITCOIN_ FELL *10%* ANYWAY.",
+  "handle": "",
+  "stats": [
+    {
+      "label": "QUANTUM HACKS",
+      "sub": "known so far",
+      "value": "0",
+      "tone": "pos"
+    },
+    {
+      "label": "BTC LOW, DEC 3",
+      "sub": "lowest since Aug 2024",
+      "value": "$50.7K",
+      "tone": "neg"
+    }
+  ],
+  "row_gap": 64,
+  "meme": {
+    "start": 1.5,
+    "end": 11.0,
+    "speed": 1.0,
+    "duration": 9.5,
+    "peak": 4.6,
+    "scale": 0.8,
+    "x": 0,
+    "key": "auto",
+    "similarity": 0.22,
+    "blend": 0.05,
+    "feather_right": 60,
+    "feather_top": 40,
+    "volume": 1
+  },
+  "audio": {
+    "start": 0.0,
+    "fade_out": 1.0,
+    "lufs": -14
+  },
+  "wm_opacity": 0.07,
+  "sources": {
+    "btc": "Bitstamp btcusd Dec 3 2026 UTC: open $58,865, low $50,713, close ~$53.0K (-10% vs Dec 2 close $58,863); Coinbase BTC-USD low $50,730; last lower low Aug 5 2024 (Bitstamp $49,577). CoinDesk / Decrypt Dec 3: lowest since Aug 2024",
+    "hacks": "Bitcoin Core contributors' joint statement, Delving Bitcoin Dec 3 2026: 'We are not aware of any concrete attacks'; Coinbase CEO Brian Armstrong Dec 3: 'no immediate threat'; NSA/CISA/ONCD Dec 2: no 'immediate and widespread threat'",
+    "meme": "https://greenscreenmemes.com/kai-cenat-shocked-green-screen-meme/ (Kai Cenat, 1.5-11 s, plays once: reaches out, then hands on head)",
+    "music": "meme's own audio"
+  }
+}

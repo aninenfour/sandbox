@@ -3161,7 +3161,7 @@
   "type": "academy",
   "slot": "2026-12-03T19:00:00+08:00",
   "title": "Data Day: One month left in 2026: stocks +8%, Bitcoin -32%. $1,000 on Jan 1 -> Dec 1: S&P 500 $1,082, Nasdaq $1,067, gold $836, Bitcoin $681, Ethereum $560; BTC top close Jan 14 $96.9K, Dec 1 $59.6K (June low $58.5K); to end 2026 flat BTC needs +47%, gold +20%",
-  "status": "scheduled",
+  "status": "published",
   "variant": "b",
   "layouts": [
    "nhero",
@@ -3186,7 +3186,8 @@
   ],
   "note": "Calendar topic (Dec 3 'Data Day: 2026 scoreboard update', last one Nov 12) adapted to the market: W49 date hook ('one month left') + result numbers. Grid 3 cells (an Unsplash 'ethereum' photo was an Ethereum Classic coin, dropped; ETH stays in the bars). nchart low mark removed after a collision with the text line. Variant b after Dec 2 variant a. Media commit 7593e409.",
   "media_commit": "7593e409e0c8b778d8ff0d36b3f33b006c9267eb",
-  "doc_row": true
+  "doc_row": true,
+  "ig_url": "https://www.instagram.com/p/Dge-RBJG59j/"
  },
  {
   "id": "2026-12-02-chartlesson-btc-50ma",
@@ -3256,7 +3257,7 @@
   "type": "dotmatrix",
   "slot": "2026-12-03T16:00:00+08:00",
   "title": "DOT MATRIX #4: Bitcoin to Solana, one app / Set your price, then walk away / Same market, every time zone / Zoom in on the move / end card Trade crypto on Hotcoin + Download Hotcoin (13.0 s)",
-  "status": "scheduled",
+  "status": "published",
   "channels": [
    "ig_reel 16:00 (v916.mp4)",
    "tiktok 16:00 (v916_tiktok.mp4)",
@@ -3272,7 +3273,8 @@
    "Desk globe: CHUTTERSNAP / Unsplash (Ay5VDmOaKBo), rembg isnet",
    "SOL logo: assets/logos/SOL.svg rendered to PNG"
   ],
-  "note": "07:40 run Dec 3 (PLAYBOOK 7e, last Dec 1). New subjects vs #3: SOL logo, man on laptop, globe, candle chart seed 23. Frame 0 = lit SOL + line; contact sheets, safezones and TikTok end frame (symbol + Hotcoin, no CTA) checked; Publer thumbnails = frame 0. Posted via commit-pinned media_url. Next DOT MATRIX: Sat Dec 5 16:00."
+  "note": "07:40 run Dec 3 (PLAYBOOK 7e, last Dec 1). New subjects vs #3: SOL logo, man on laptop, globe, candle chart seed 23. Frame 0 = lit SOL + line; contact sheets, safezones and TikTok end frame (symbol + Hotcoin, no CTA) checked; Publer thumbnails = frame 0. Posted via commit-pinned media_url. Next DOT MATRIX: Sat Dec 5 16:00.",
+  "ig_url": "https://www.instagram.com/reel/Dgep0ehicdD/"
  },
  {
   "id": "2026-12-03-memereact-skip",
@@ -3370,5 +3372,26 @@
    "Code on a dark screen: Markus Spiske / Unsplash (cvBBO4PzWPg)"
   ],
   "note": "07:40 run Dec 4. Score: hook 3, relevance 3, fresh 3, visual 3. Follow-up to the Dec 3 NSA post (new facts: the crash, Coinbase Code Red, Bitcoin Core deadline), no repeat of the Glassnode numbers. Not claimed 'worst day in 4 years' (Bitstamp: Feb 5 2026 was -14.0%). Chart head pinned to the Dec 3 intraday low (labelled LOW); series = Bitstamp closes every 2nd day Jul 2024-Dec 2026. Other candidates: Mark Cuban 'crypto lost its way' (8), CFTC prediction-market rules (8), Upbit co-founder resigns (7), Satoshi-era coins move (8). Media commit 00a0f78b. Render: no WARNING. Coinbase icon drawn as assets/logos/COIN.svg (blue circle + white C, as on the app)."
+ },
+ {
+  "id": "2026-12-04-memereact-quantum-crash",
+  "type": "reel-memereact",
+  "slot": "2026-12-04T12:30:00+08:00",
+  "title": "MEME REACT: 'NOBODY HACKED IT. BITCOIN FELL 10% ANYWAY.' Quantum hacks known so far: 0 (Bitcoin Core joint statement: not aware of any concrete attacks); BTC low Dec 3 $50.7K, lowest since Aug 2024 (Bitstamp $50,713 / Coinbase $50,730)",
+  "status": "sent_to_owner",
+  "meme": "Kai Cenat shocked, hands on head",
+  "music": "meme's own audio (-14 LUFS); memereact_nomusic.mp4 for IG music",
+  "files": [
+   "ig-news/media/2026-12-04-memereact-quantum-crash/memereact.mp4",
+   "ig-news/media/2026-12-04-memereact-quantum-crash/memereact_nomusic.mp4"
+  ],
+  "tg_pending": true,
+  "sources": [
+   "Bitstamp btcusd Dec 3 2026 UTC: open $58,865, low $50,713, close ~$53.0K (-10% vs Dec 2 close $58,863); Coinbase BTC-USD low $50,730; last lower low Aug 5 2024 (Bitstamp $49,577). CoinDesk / Decrypt Dec 3: lowest since Aug 2024",
+   "Bitcoin Core contributors' joint statement, Delving Bitcoin Dec 3 2026: 'We are not aware of any concrete attacks'; Coinbase CEO Brian Armstrong Dec 3: 'no immediate threat'; NSA/CISA/ONCD Dec 2: no 'immediate and widespread threat'",
+   "https://greenscreenmemes.com/kai-cenat-shocked-green-screen-meme/ (Kai Cenat, 1.5-11 s, plays once: reaches out, then hands on head)",
+   "meme's own audio"
+  ],
+  "note": "07:40 run Dec 4. Big news with a clear mood (shock): Bitcoin -10% in a day on quantum fears with no actual attack. Not submitted to Publer (owner Dec 1). New meme (not Ronaldo/IShowSpeed/Nick Young/Michael B. Jordan); joke in the title, no speech bubble. Tommy Shelby clip refused by memereact.py (flat cap read as a cut at the top), so Kai Cenat 1.5-11 s plays once (9.5 s, peak ~3 s). Stats without icons (a BTC icon next to 'quantum hacks 0' read oddly). Add to state/tiktok_log.json once the owner posts it."
  }
 ]

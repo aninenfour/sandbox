@@ -757,8 +757,9 @@
   "format": "photo",
   "topic": "Academy: 2026 scoreboard, one month left",
   "hook": "$1,000 in Bitcoin on Jan 1 is $681 now",
-  "status": "scheduled",
-  "doc_row": true
+  "status": "published",
+  "doc_row": true,
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7715031703667903750"
  },
  {
   "id": "2026-12-02-chartlesson-btc-50ma",
@@ -787,8 +788,9 @@
   "format": "video",
   "topic": "DOT MATRIX #4",
   "hook": "Bitcoin to Solana, one app",
-  "status": "scheduled",
-  "doc_row": true
+  "status": "published",
+  "doc_row": true,
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7714984860116405524"
  },
  {
   "id": "2026-12-04-academy-december-myth",
