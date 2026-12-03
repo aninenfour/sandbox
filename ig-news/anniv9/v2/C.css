@@ -1,0 +1,11 @@
+/* C carousel (1080x1350): Legend-Series-grade timeline. */
+.frame { width: 1080px; height: 1350px; background: radial-gradient(ellipse 90% 55% at 70% 18%, #1c201c 0%, #0f1110 45%, #0B0C0C 100%); }
+.topbar { position: absolute; left: 72px; right: 72px; top: 74px; display: flex; justify-content: space-between; align-items: center; }
+.topbar img { height: 46px; }
+.topbar .mono { font-size: 22px; color: var(--g); letter-spacing: .26em; }
+.tag { position: absolute; left: 72px; top: 150px; display: inline-flex; align-items: center; gap: 14px; height: 50px; padding: 0 20px;
+       border: 1px solid rgba(151,231,99,.35); background: rgba(11,12,12,.7); font-size: 19px; color: #E9ECEE; }
+.tag::before { content: ''; width: 12px; height: 12px; background: var(--g); }
+.rail { left: 72px; right: 72px; top: 1250px; }
+.kick { font-size: 24px; color: var(--g); }
+.big { font-family: 'Archivo'; font-weight: 800; letter-spacing: -0.03em; line-height: .9; text-transform: uppercase; }

@@ -1,0 +1,58 @@
+/* Hotcoin 9th Anniversary v2 design system.
+   Brand: green #97E763, near-black #0B0C0C / #1A1B1C, white. Legend Series language: corner brackets, mono tracked labels,
+   white-to-lime gradient numerals, pixel-dissolve blocks, grain, faint grid, glow rim on cutouts, progress rail. */
+@font-face { font-family: 'Archivo'; src: url('../../assets/fonts/Archivo.ttf'); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: 'Manrope'; src: url('../../assets/fonts/Manrope.ttf'); font-weight: 200 800; }
+@font-face { font-family: 'JBMono'; src: url('fonts/JetBrainsMono-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'JBMono'; src: url('fonts/JetBrainsMono-Bold.ttf'); font-weight: 700; }
+:root { --g: #97E763; --g2: #C9F5A8; --bg: #0B0C0C; --bg2: #1A1B1C; --ink: #FFFFFF; --mut: #A9ADB1; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--ink); overflow: hidden; }
+body { font-family: 'Manrope', sans-serif; -webkit-font-smoothing: antialiased; }
+.frame { position: relative; overflow: hidden; background: var(--bg); isolation: isolate; }
+.abs { position: absolute; }
+.fill { position: absolute; inset: 0; }
+.logo { position: absolute; height: 44px; }
+
+/* type */
+.mono { font-family: 'JBMono', monospace; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
+.mono.b { font-weight: 700; }
+.lime { color: var(--g); }
+.h { font-family: 'Archivo', sans-serif; font-weight: 800; line-height: .92; letter-spacing: -0.02em; }
+.hx { font-family: 'Archivo', sans-serif; font-weight: 900; line-height: .82; letter-spacing: -0.045em; }
+.grad { background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 38%, #E2F9D2 62%, #97E763 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent; }
+.chrome { background: linear-gradient(180deg, #FFFFFF 0%, #E9ECEE 30%, #8E9499 47%, #F7F9FA 53%, #C4CACE 70%, #FFFFFF 86%, #B7F08F 100%);
+          -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kicker { display: flex; align-items: center; gap: 18px; }
+.kicker::before { content: ''; width: 56px; height: 3px; background: var(--g); flex: none; }
+
+/* texture */
+.grid { position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 40px 40px; }
+.grain { position: absolute; inset: -40px; pointer-events: none; background: url('../../assets/grain.png'); background-size: 270px 270px;
+  mix-blend-mode: overlay; opacity: .16; }
+.vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+
+/* corner brackets */
+.brk { position: absolute; width: 44px; height: 44px; border: 0 solid rgba(151,231,99,.85); pointer-events: none; }
+.brk.tl { left: 28px; top: 28px; border-left-width: 3px; border-top-width: 3px; }
+.brk.tr { right: 28px; top: 28px; border-right-width: 3px; border-top-width: 3px; }
+.brk.bl { left: 28px; bottom: 28px; border-left-width: 3px; border-bottom-width: 3px; }
+.brk.br { right: 28px; bottom: 28px; border-right-width: 3px; border-bottom-width: 3px; }
+
+/* rim light for cutouts */
+.rim { filter: drop-shadow(0 0 1.5px rgba(214,255,190,.7)) drop-shadow(0 0 22px rgba(151,231,99,.26)); }
+
+/* progress rail */
+.rail { position: absolute; display: flex; align-items: center; justify-content: space-between; height: 30px; }
+.rail::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(255,255,255,.16); }
+.rail .fillr { position: absolute; left: 0; top: 50%; height: 2px; background: var(--g); }
+.rail i { position: relative; width: 14px; height: 14px; background: rgba(255,255,255,.28); }
+.rail i.on { background: var(--g); }
+.rail i.cur { width: 28px; height: 28px; background: var(--g); box-shadow: 0 0 18px 4px rgba(151,231,99,.55); }
+
+.pill { display: inline-flex; align-items: center; gap: 14px; font-family: 'Archivo'; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
+.pill.solid { background: var(--g); color: #0B0C0C; }
+.sq { position: absolute; }

@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="C.css">
+<!-- C3 Hotcoin today: 8.1M+ users, 120+ countries and regions, $137M+ reserves (June 2026 PoR). facts.md, verified. Background: landing-page stadium "9". -->
+<style>
+.photo { position: absolute; left: -40px; top: -180px; width: 1160px; filter: grayscale(1) contrast(1.35) brightness(.8); }
+.tint { background: #97E763; mix-blend-mode: color; opacity: .55; }
+.dark { background: linear-gradient(90deg, rgba(11,12,12,.97) 0%, rgba(11,12,12,.9) 45%, rgba(11,12,12,.55) 75%, rgba(11,12,12,.35) 100%),
+                    linear-gradient(0deg, rgba(11,12,12,.95) 0%, rgba(11,12,12,0) 30%); }
+.head { position: absolute; left: 72px; top: 262px; }
+.head .big { font-size: 104px; }
+.stats { position: absolute; left: 72px; top: 452px; }
+.st { position: relative; height: 256px; }
+.st .n { font-family: 'Archivo'; font-weight: 900; font-size: 196px; line-height: .8; letter-spacing: -0.05em; filter: drop-shadow(0 0 28px rgba(151,231,99,.22)); }
+.st .l { margin-top: 20px; display: flex; align-items: center; gap: 16px; font-size: 24px; color: #E8EBED; }
+.st .l::before { content: ''; width: 40px; height: 3px; background: var(--g); }
+.st .l em { font-style: normal; color: var(--g); }
+</style></head><body>
+<div class="frame" id="f">
+  <img class="photo" src="../src/bg_field_9.jpg">
+  <div class="fill tint"></div>
+  <div class="fill dark"></div>
+  <div class="grid"></div>
+  <div id="blk"></div>
+  <div class="topbar"><img src="../../assets/logo-official-white.png"><div class="mono b">03 / 04</div></div>
+  <div class="head"><div class="big">Hotcoin <span class="grad">today</span></div></div>
+  <div class="stats">
+    <div class="st"><div class="n grad">8.1M+</div><div class="l mono b">Users</div></div>
+    <div class="st"><div class="n grad">120+</div><div class="l mono b">Countries and regions</div></div>
+    <div class="st"><div class="n grad">$137M+</div><div class="l mono b">Reserves <em>&middot; June 2026</em></div></div>
+  </div>
+  <div class="rail"><div class="fillr" style="width:66.6%"></div><i class="on"></i><i class="on"></i><i class="cur"></i><i></i></div>
+  <div class="grain"></div>
+  <i class="brk tl"></i><i class="brk tr"></i><i class="brk bl"></i><i class="brk br"></i>
+</div>
+<script src="fx.js"></script>
+<script>
+window.READY = (async () => {
+  FX.blocks(document.getElementById('blk'), [
+    [920, 160, 40, '#97E763', .9], [880, 200, 40, '#FFFFFF', .6], [960, 200, 40, '#97E763', .3], [1000, 160, 40, '#97E763', .15],
+  ]);
+})();
+</script>
+</body></html>

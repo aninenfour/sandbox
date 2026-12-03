@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="C.css">
+<!-- C1 cover. Pose: 1998 ball under arm. -->
+<style>
+.photo { position: absolute; left: 0; top: -120px; width: 1080px; filter: grayscale(1) contrast(1.2) brightness(.55); opacity: .55;
+         -webkit-mask: linear-gradient(180deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 72%); }
+.spot { position: absolute; left: 440px; top: 40px; width: 760px; height: 760px; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(200,255,170,.40), rgba(151,231,99,.12) 45%, rgba(151,231,99,0) 100%); }
+.nine { position: absolute; left: 34px; top: 120px; font-family: 'Archivo'; font-weight: 900; font-size: 1010px; line-height: .8; letter-spacing: -0.06em;
+        filter: drop-shadow(0 0 50px rgba(151,231,99,.22));
+        background: linear-gradient(180deg, #F2F4F2 0%, #E4F7D6 35%, #B9EE93 62%, #97E763 80%, rgba(151,231,99,.55) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.player { position: absolute; left: 312px; top: 232px; width: 900px; }
+.title { position: absolute; left: 72px; top: 940px; }
+.title .big { font-size: 128px; }
+.title .kick { margin-bottom: 26px; }
+</style></head><body>
+<div class="frame" id="f">
+  <img class="photo" src="../src/bg_field_9.jpg">
+  <div class="spot"></div>
+  <div class="grid"></div>
+  <div class="nine">9</div>
+  <img class="player rim" id="pl" src="prep/pose_01_1998_ball_under_arm.png">
+  <div id="blk"></div>
+  <div class="topbar"><img src="../../assets/logo-official-white.png"><div class="mono b">01 / 04</div></div>
+  <div class="tag mono">9th Anniversary</div>
+  <div class="title">
+    <div class="mono b kick kicker">2017 to 2026</div>
+    <div class="big">Years of</div>
+    <div class="big grad" style="background:linear-gradient(180deg,#E8FBD9 0%,#97E763 70%,#7BD14A 100%);-webkit-background-clip:text;background-clip:text">Hotcoin</div>
+  </div>
+  <div class="rail"><div class="fillr" style="width:0"></div><i class="cur"></i><i></i><i></i><i></i></div>
+  <div class="grain"></div>
+  <i class="brk tl"></i><i class="brk tr"></i><i class="brk bl"></i><i class="brk br"></i>
+</div>
+<script src="fx.js"></script>
+<script>
+window.READY = (async () => {
+  await FX.dissolve(document.getElementById('pl'), { y0: 900, y1: 1040, cell: 40, seed: 11, dim: .35 });
+  FX.blocks(document.getElementById('blk'), [
+    [960, 880, 40, '#97E763', .95], [1000, 960, 40, '#97E763', .45], [800, 1000, 40, '#FFFFFF', .85], [880, 1040, 40, '#97E763', .3],
+    [560, 960, 40, '#0B0C0C', 1], [480, 880, 40, '#97E763', .22], [40, 840, 40, '#97E763', .18],
+  ]);
+})();
+</script>
+</body></html>
