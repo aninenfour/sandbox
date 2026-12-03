@@ -569,5 +569,23 @@
   ],
   "owner_decision": "None new (the Mon/Fri 21:30 person-and-year Reel question from Dec 2 is still open).",
   "skipped": false
+ },
+ {
+  "date": "2026-12-04",
+  "time_utc": "2026-12-03T22:55Z",
+  "looked_at": "Publer IG + FB insights Nov 26-Dec 3 (by reach) and all IG posts Dec 1-3, failed posts Dec 2-4 (none), scheduled Dec 4; renders since the last review as contact sheets: Dec 3 NSA quantum news 5 slides + Story, DOT MATRIX #4 contact_916, Dec 4 December myth-vs-fact Academy 4 slides + Story (queued). anniv9/ ignored.",
+  "metrics_summary": "IG 7 days: team story Reels lead (Poyais 679, salad oil 182), 'Tired of winning' meme 294 (4 comments, 1 share), Andresen 170, turkey meme 167, Hotcoin101 S/R 137 (6 comments, 11% ER), bow tie 136, Buffett 2018 clip 134, DOT MATRIX gm 132, Cuban WHAT IF B2 115, CHART LESSON #1 81 (0 likes at ~32 h). Desk carousels low: Buffett death 41, BTC 2017 top Academy 35, earnings Academy 24, NSA news 19 at <24 h (too early). FB: meme 243, salad oil 228, bull/bear 221, Andresen 217, Churchill 202; Buffett clip 85.",
+  "findings": [
+   "No failed posts Dec 2-4. Dec 4 Academy queued on IG/FB 19:00, TikTok 19:02, Story 19:05, X Research 20:30.",
+   "NSA news: no clipping, NSA seal clear of headline, 6.04M vs 13.99M BTC split and 1.66M nbig readable, CTA card and Story fine. Hook clear but a stranger may not see why it matters for Bitcoin; better: 'NSA: GO QUANTUM-PROOF NOW / 30% OF BITCOIN HAS ITS KEY SHOWING'. Caption question one-tap (Yes/No).",
+   "DOT MATRIX #4: every caption readable, end card and Download pill clean, logo top-left throughout.",
+   "Dec 4 Academy: no clipping, bars and year list readable, ngrid best/worst cells clear, cover a clear result line. Copy: slide 2 opens 'So, let's break it down.' for the second day in a row (Dec 1 'So, how does it work?'), each under a cover that asks no question. Filler, not an error; queued post not touched.",
+   "Team's Dec 3 12:28 IG anniversary photo post used #Hotcoin9 (posted before the owner's #Hotcoin9Years correction at 15:22); not a desk post and published, so not touched."
+  ],
+  "changes": [
+   "STYLE_NOTES Hooks: Academy slide 2 opener rule ('So, let's break it down' only under a question cover, never two posts in a row, else start with the first fact) + changelog line. Rule only."
+  ],
+  "owner_decision": "None new (the Mon/Fri 21:30 person-and-year Reel question from Dec 2 is still open).",
+  "skipped": false
  }
 ]

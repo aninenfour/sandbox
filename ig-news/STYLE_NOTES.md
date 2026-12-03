@@ -135,6 +135,12 @@ Newest rules win over older ones and over PLAYBOOK.md wording where they conflic
 - **Name + number** hooks work across channels (W43 scan: "Arthur Hayes predicts $10K ETH" 6.9x, "Bitcoin's $800K bottom? A Bitcoin exec explains" 31x, "Will Bitcoin hit $150K this year?" 5.9x). Use them only as **reported, attributed** claims from real news ("Arthur Hayes: $10K ETH by year-end?"), never as our own forecast, and say in the slides who said it and why it's uncertain.
 - Tier lists: mix **household names across markets** (Apple, NVIDIA, gold, S&P 500 next to Bitcoin/ETH) so viewers argue the ranking. The stocks-vs-crypto 1-year tier list got 43 comments; the crypto-only ATH tier list got 0 (Oct 21 review).
 - Reels: mark 1–2 keywords per slide as [yellow] (`[word]` in reel.json); never more than one per line.
+- **Academy slide 2 opener (daily review Dec 4).** The owner's "So, let's break it down" (Nov 12) answers a cover that asks a
+  question. Use it only then, and never the same opener two Academy posts in a row. When the cover already states the result,
+  slide 2 starts with the first fact. Dec 3 and Dec 4 both opened "So, let's break it down." and Dec 1 "So, how does it work?",
+  under covers with no question (W49: the same line every day sank Academy).
+  Before: "So, let's break it down. Since 1950 the S&P 500 ended December higher in 55 of 76 years."
+  After: "Since 1950 the S&P 500 ended December higher in 55 of 76 years."
 
 Examples (before → better):
 - "Ledger's answer to / tampered wallets / is an Android / $849 phone / that ships in 2027" → "Ledger's fix for / $86M wallet drain? / A $849 / PHONE / shipping in 2027"
@@ -151,6 +157,7 @@ Examples (before → better):
   Before: "Microsoft: +50% since June". After: "+50% since June. Can Microsoft keep it?", with the slides answering from history (past earnings-week moves, distance to the record).
 
 ## Changelog
+- 2026-12-04 (daily review): Academy slide 2 opener rule (Hooks section): "So, let's break it down" only under a question cover, never two posts in a row; otherwise start with the first fact. Dec 3 and Dec 4 Academy both opened with it under result covers. Rule only; the queued Dec 4 post was not touched (not an error).
 - 2026-12-03 (daily review): CHART LESSON IG caption (PLAYBOOK §7g): line 1 is the "now" result ("Bitcoin closed November under its 50-month average 👇"), not the "How to read X, in 4 steps" promise the cover already makes, and it ends with a one-tap question like TikTok does ("Back above it by spring? Yes/No"). The Dec 2 IG caption had no question. Rule only; the published post was not touched.
 - 2026-12-02 (owner): CHART LESSON series (PLAYBOOK §7g): one chart lesson Reel every 3 days, IG + TikTok, 17:30. One plain, big topic on top for the whole video, the chart is the hero (white, real data, hand-drawn rings/arrows, zoom on "now"), 3-4 short steps + "so what", real Mixkit music kept quiet (-22 LUFS), never generated music.
 - 2026-11-30 (daily review): rule "the big number is the news" (nbig/nchart/ngrid show the new value big, the old one in the label); the Nov 30 ETF slide 2 showed the old record $4.51B in giant type. Rule only; the scheduled post was not touched.
