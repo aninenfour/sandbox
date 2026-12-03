@@ -54,6 +54,7 @@ async function animate(browser) {
     if (only) { fs.writeFileSync(path.join(OUT, `_D_f${i}.jpg`), buf); continue; }
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
     if (i === MID) fs.writeFileSync(path.join(OUT, 'D_counter_mid.jpg'), buf);
+    if (i === 0) fs.writeFileSync(path.join(OUT, 'D_counter_frame0.jpg'), buf);
   }
   ff.stdin.end();
   await new Promise((r) => ff.on('close', r));

@@ -12,12 +12,12 @@ def font(sz):
     except Exception: pass
     return f
 tmp = Path(tempfile.mkdtemp())
-for name, t in [('d0.jpg', 0), ('dend.jpg', 9.4)]:
+for name, t in [('dend.jpg', 9.4)]:
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t), '-i', str(D / 'D_counter_1x1.mp4'), '-frames:v', '1', '-q:v', '2', str(tmp / name)], check=True)
 rows = [
     ('A  Fri Dec 4  16:9 1600x900  event: stadium night + LED scoreboard  (pose: 2006 double fist)', [D / 'A_event_16x9.jpg'], 640),
     ('B  Sat Dec 5  1:1  luxe chrome magazine cover (OK sign)        D  Mon Dec 7  9.5 s MP4: frame 0 / 4.8 s / end (2005 ball on shoulder)',
-     [D / 'B_ambassador_1x1.jpg', tmp / 'd0.jpg', D / 'D_counter_mid.jpg', tmp / 'dend.jpg'], 560),
+     [D / 'B_ambassador_1x1.jpg', D / 'D_counter_frame0.jpg', D / 'D_counter_mid.jpg', tmp / 'dend.jpg'], 560),
     ('C  Sun Dec 6  carousel 4 x 1080x1350  Legend-style timeline (cover: 1998 ball under arm, slide 4: 2003 ball in both hands)',
      [D / ('C_carousel_%d.jpg' % i) for i in range(1, 5)], 700),
 ]
