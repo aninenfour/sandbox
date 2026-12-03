@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.frame { width: 1080px; height: 1080px; }
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.6); transform-origin: 60% 40%; }
+.player { position: absolute; height: 1500px; left: 395px; top: -40px; filter: drop-shadow(0 0 50px rgba(151,231,99,.3)); }
+.shadeL { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,12,12,.92) 0%, rgba(11,12,12,.7) 38%, rgba(11,12,12,0) 62%); }
+.scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; background: linear-gradient(0deg, rgba(11,12,12,.97) 0%, rgba(11,12,12,.85) 45%, rgba(11,12,12,0) 100%); }
+.blk { position: absolute; left: 72px; }
+.slogan { bottom: 92px; font-size: 96px; }
+.kick { bottom: 330px; height: 54px; padding: 0 22px; font-size: 25px; letter-spacing: .04em; }
+.upto { bottom: 318px; font-family: 'Archivo'; font-weight: 800; font-size: 40px; letter-spacing: .08em; color: var(--g); }
+.num { bottom: 176px; font-size: 150px; white-space: nowrap; }
+.unit { bottom: 112px; font-family: 'Archivo'; font-weight: 700; font-size: 50px; text-transform: uppercase; }
+.unit b { color: var(--g); font-weight: 800; }
+#p1, #p2 { position: absolute; inset: 0; }
+.date { position: absolute; left: 72px; top: 150px; height: 68px; padding: 0 28px; font-size: 30px; }
+</style></head><body>
+<div class="frame" id="f">
+  <img class="bg" id="bg" src="../src/bg_green_lights.png">
+  <img class="player" id="pl" src="../src/ronaldinho_cutout.png">
+  <div class="shadeL"></div>
+  <div class="scrim"></div>
+  <img class="logo" style="left:72px;top:64px;height:40px" src="../../assets/logo-official-white.png">
+  <div id="p1">
+    <div class="blk pill line kick">HOTCOIN 9TH ANNIVERSARY × RONALDINHO</div>
+    <div class="blk slogan head">9 years of passion.<br><span class="green">Make it magic.</span></div>
+  </div>
+  <div id="p2">
+    <div class="blk upto">UP TO</div>
+    <div class="blk num head" id="num">0</div>
+    <div class="blk unit"><b>USDT</b> championship prize pool</div>
+  </div>
+  <div class="pill solid date" id="date">ENDS DEC 30</div>
+</div>
+<script>
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const io = (t, a, b) => clamp((t - a) / (b - a));
+const $ = (id) => document.getElementById(id);
+window.setT = function (t) {
+  // background slow push-in, player gentle drift up over the whole clip
+  $('bg').style.transform = `scale(${1.12 - 0.10 * (t / 9)})`;
+  $('pl').style.transform = `translateY(${18 - 30 * ease(t / 9)}px)`;
+  // phase 1 (0 - 2.9 s): slogan, visible on frame 0
+  const o1 = 1 - io(t, 2.5, 2.9);
+  $('p1').style.opacity = o1;
+  $('p1').style.transform = `translateY(${-30 * io(t, 2.5, 2.9)}px)`;
+  // phase 2 (2.9 s on): counter 0 -> 4,000,000 USDT
+  const o2 = io(t, 2.9, 3.3);
+  $('p2').style.opacity = o2;
+  $('p2').style.transform = `translateY(${30 * (1 - ease(io(t, 2.9, 3.4)))}px)`;
+  const v = Math.round(4000000 * ease(io(t, 3.1, 5.6)) / 1000) * 1000;
+  $('num').textContent = v.toLocaleString('en-US');
+  const pop = 1 + 0.06 * Math.sin(Math.PI * io(t, 5.6, 6.0));
+  $('num').style.transform = `scale(${pop})`;
+  $('num').style.transformOrigin = 'left bottom';
+  // phase 3 (6.0 s on): end date pill
+  const o3 = ease(io(t, 6.0, 6.5));
+  $('date').style.opacity = o3;
+  $('date').style.transform = `translateX(${-40 * (1 - o3)}px)`;
+};
+window.setT(0);
+</script>
+</body></html>

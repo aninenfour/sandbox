@@ -1,0 +1,17 @@
+/* Hotcoin 9th Anniversary drafts. Brand colours from the official media kit / campaign art:
+   green #97E763, near-black #0B0C0C / #1A1B1C, deep green #0E2A0A, grey #87898C, white. */
+@font-face { font-family: 'Archivo'; src: url('../../assets/fonts/Archivo.ttf'); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: 'Manrope'; src: url('../../assets/fonts/Manrope.ttf'); font-weight: 200 800; }
+:root { --g: #97E763; --bg: #0B0C0C; --bg2: #1A1B1C; --dg: #0E2A0A; --mut: #B4B7BA; --ink: #FFFFFF; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--ink); overflow: hidden; }
+body { font-family: 'Manrope', sans-serif; }
+.frame { position: relative; overflow: hidden; background: var(--bg); }
+.abs { position: absolute; }
+.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.logo { position: absolute; height: 40px; }
+.head { font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 80%; line-height: .95; letter-spacing: -0.01em; text-transform: uppercase; }
+.green { color: var(--g); }
+.pill { display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; font-weight: 800; }
+.pill.solid { background: var(--g); color: #0B0C0C; }
+.pill.line { border: 2px solid rgba(151,231,99,.7); color: var(--g); background: rgba(11,12,12,.55); }

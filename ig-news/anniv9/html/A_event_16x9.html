@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.frame { width: 1600px; height: 900px; }
+.bg { filter: brightness(.55) saturate(1.05); }
+.shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,12,12,.97) 0%, rgba(11,12,12,.9) 40%, rgba(11,12,12,.25) 66%, rgba(11,12,12,0) 100%); }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(0deg, rgba(11,12,12,.9), rgba(11,12,12,0)); }
+.player { position: absolute; height: 1180px; left: 905px; top: -40px; filter: drop-shadow(0 0 40px rgba(151,231,99,.25)); }
+.col { position: absolute; left: 90px; top: 34px; width: 820px; height: 900px; }
+.upto { position: absolute; top: 168px; font-family: 'Archivo'; font-weight: 800; font-size: 44px; letter-spacing: .08em; color: var(--g); }
+.num { position: absolute; top: 222px; font-size: 176px; white-space: nowrap; }
+.unit { position: absolute; top: 400px; font-family: 'Archivo'; font-weight: 700; font-size: 54px; font-stretch: 85%; text-transform: uppercase; }
+.unit b { color: var(--g); font-weight: 800; }
+.steps { position: absolute; top: 528px; display: flex; gap: 18px; }
+.step { display: flex; align-items: center; gap: 14px; height: 78px; padding: 0 26px 0 12px; border-radius: 16px; background: rgba(26,27,28,.92); border: 1.5px solid rgba(255,255,255,.12); font-weight: 800; font-size: 31px; white-space: nowrap; }
+.step i { font-style: normal; width: 54px; height: 54px; border-radius: 50%; background: var(--g); color: #0B0C0C; display: grid; place-items: center; font-family: 'Archivo'; font-size: 30px; font-weight: 900; }
+.date { position: absolute; top: 676px; height: 72px; padding: 0 30px; font-size: 32px; letter-spacing: .02em; }
+</style></head><body>
+<div class="frame" id="f">
+  <img class="cover bg" src="../src/bg_green_lights.png">
+  <div class="shade"></div>
+  <img class="player" src="../src/ronaldinho_cutout.png">
+  <div class="floor"></div>
+  <img class="logo" style="left:90px;top:72px;height:42px" src="../../assets/logo-official-white.png">
+  <div class="col">
+    <div class="upto">UP TO</div>
+    <div class="num head">4,000,000</div>
+    <div class="unit"><b>USDT</b> prize pool</div>
+    <div class="steps">
+      <div class="step"><i>1</i>Register</div>
+      <div class="step"><i>2</i>Trade futures</div>
+      <div class="step"><i>3</i>Rank up</div>
+    </div>
+    <div class="pill solid date">ENDS DEC 30</div>
+  </div>
+</div></body></html>

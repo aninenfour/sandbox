@@ -1,0 +1,19 @@
+# Source art (official only)
+
+All images below are official Hotcoin campaign art. No AI-generated faces, no stock or random web photos, no drawn logos.
+Downloaded on 2026-12-03.
+
+| File | What it is | Where it came from |
+|---|---|---|
+| `ronaldinho_cutout.png` | Ronaldinho waist-up cut-out (transparent PNG, 933x1400) in the 9TH Hotcoin jersey with the Hotcoin ball | Landing page asset: https://www.hotcoin.com/_next/static/media/share-player.1b6lfy4v0qlne.png (loaded by https://www.hotcoin.com/en_US/campaign/anniversary9/) |
+| `landing_hero_poster.png` | Landing page hero poster (1920x966): Ronaldinho next to the gold 9 trophy | https://www.hotcoin.com/_next/static/media/poster.2w4trol-5ahxc.png (the hero `<img data-testid="anniversary9-hero-poster">`). Kept for reference, not used in the drafts (the face is too small at post size). |
+| `bg_green_lights.png` | Green light-beam background (1600x900), no people | Landing page asset: https://www.hotcoin.com/_next/static/media/share-scene.1m2l2m_rzhcjt.png |
+| `bg_field_9.jpg` | Stadium pitch with a big "9" lit on the grass (969x1645); one small unidentifiable silhouette | Landing page asset (Career Recap section): https://www.hotcoin.com/_next/static/media/career-journey-bg.0d75-5c5_3l10.jpg |
+| `ronaldinho_profile_teampost.jpg` | Ronaldinho side-profile portrait (1190x1684). The drafts crop only the top (face), the team's baked-in text at the bottom is never shown | Image 1 of the team's anniversary X post of Dec 3, 2026 11:49 (UTC+8), https://x.com/1065817584396713984/status/2128335880771506669 (Publer thumb id 6b10fd23e98179b02dc90bac), original via pbs.twimg.com/media/HYldgOIaQAE6jsa.jpg |
+
+Logo: the real Hotcoin logo from the repo, `ig-news/assets/logo-official-white.png` (same file the other desk templates use).
+Fonts: `ig-news/assets/fonts/Archivo.ttf`, `Manrope.ttf` (open source, already in the repo).
+
+Also checked but not used:
+- Publer media library: `kv-ronaldinho.jpg` (id 6afd8264bd1f0445acfd03b1) and the 9th Anniversary teaser videos. The Publer tool returns no download URL for library files, and the post thumbnails are only 400 px and carry baked-in text.
+- Landing page `career-player-card` art shows a generic player who is not Ronaldinho, so it was left out.

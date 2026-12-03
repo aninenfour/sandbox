@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="C_common.css">
+<style>
+.frame { background: radial-gradient(80% 50% at 85% 85%, #163d0e 0%, #0B0C0C 70%); }
+.player { position: absolute; height: 1180px; right: -330px; bottom: -190px; opacity: 1; filter: drop-shadow(0 0 40px rgba(151,231,99,.22)); }
+.kick { position: absolute; left: 72px; top: 196px; }
+.title { position: absolute; left: 72px; top: 246px; font-size: 104px; }
+.tl { position: absolute; left: 72px; top: 560px; width: 600px; }
+.row { position: relative; display: flex; align-items: baseline; gap: 34px; height: 184px; padding-left: 52px; }
+.row::before { content: ''; position: absolute; left: 0; top: 30px; width: 22px; height: 22px; border-radius: 50%; background: var(--g); box-shadow: 0 0 0 8px rgba(151,231,99,.18); }
+.row::after { content: ''; position: absolute; left: 10px; top: 62px; width: 2px; height: 142px; background: rgba(151,231,99,.35); }
+.row:last-child::after { display: none; }
+.yr { font-family: 'Archivo'; font-weight: 800; font-size: 76px; color: var(--g); line-height: 1; }
+.lb { font-weight: 800; font-size: 44px; line-height: 1.05; }
+</style></head><body>
+<div class="frame" id="f">
+  <img class="player" src="../src/ronaldinho_cutout.png">
+  <img class="logo" style="left:72px;top:64px;height:40px" src="../../assets/logo-official-white.png">
+  <div class="idx"><b>2</b> / 4</div>
+  <div class="title head">Spot to<br><span class="green">TradFi</span></div>
+  <div class="tl">
+    <div class="row"><div class="yr">2017</div><div class="lb">Founded</div></div>
+    <div class="row"><div class="yr">2020</div><div class="lb">Futures</div></div>
+    <div class="row"><div class="yr">2025</div><div class="lb">Stock futures</div></div>
+    <div class="row"><div class="yr">2026</div><div class="lb">TradFi zone</div></div>
+  </div>
+</div></body></html>

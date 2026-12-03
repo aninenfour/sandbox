@@ -1,0 +1,4 @@
+.frame { width: 1080px; height: 1350px; }
+.idx { position: absolute; right: 72px; top: 70px; font-family: 'Archivo'; font-weight: 800; font-size: 26px; letter-spacing: .1em; color: rgba(255,255,255,.55); }
+.idx b { color: var(--g); }
+.kick { font-family: 'Archivo'; font-weight: 800; font-size: 30px; letter-spacing: .12em; color: var(--g); text-transform: uppercase; }
