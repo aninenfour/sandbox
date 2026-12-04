@@ -6,6 +6,8 @@
 // Sources for numbers: Birdeye bot estimate via BeInCrypto (Nov 2026); campaign terms from Hotcoin's published campaign posts;
 // PoR snapshot Oct 29, 2026 10:00 UTC+8 (hotcoin.com reserve page); BTC November 2026 (final, Dec 1): BTC/USDT monthly open 77,582.02, close 59,612.76 (Nov 30 23:59 UTC), -23.16%, public exchange klines.
 // Photos: Unsplash, credited in hotcoin-tradfi/FOOTAGE_CREDITS.md. TOKEN2049 fact: held at Marina Bay Sands, Oct 7 to 8, 2026 (TOKEN2049 press release, Aug 2026).
+// fri-liq (Dec 4): BTC/USDT Dec 3, 2026 open 58,934.83 to close 52,853.16 (-10.32%); 10x long from the open liquidated in the
+// 09:00 UTC hour (17:00 UTC+8); see linkedin/carousels/slides.mjs liq sources.
 // Run: node linkedin/covers/render.mjs [id,id]   -> linkedin/covers/out/<id>.png (2160x2700)
 import fs from 'fs'; import path from 'path'; import {createRequire} from 'module';
 const require = createRequire(import.meta.url);
@@ -46,6 +48,9 @@ const COVERS = [
    candles: [[560, 640, 160, 1.5, '#E5484D'], [660, 760, 140, 1.5, '#E5484D'], [760, 700, 110, 1.5, '#17A86B'], [860, 860, 170, 1.5, '#E5484D'], [960, 980, 120, 1.5, '#E5484D']], swipe: true},
   {id: 'tue-reserves', theme: 'dark', v: 0, title: 'For every 1 BTC users hold, we hold', head: '<b class="ch">1.05</b> BTC',
    obj: {n: 'vault', x: 300, y: 640, w: 760, disc: '105%'}, candles: [[100, 820, 110, .85], [180, 900, 70, .7]], swipe: false},
+  {id: 'fri-liq', theme: 'dark', v: 1, title: 'Hotcoin 101 · Bitcoin on Dec 3', head: 'A <b class="ch">10x</b> long?<br>Gone by 17:00',
+   sub: 'Bitcoin fell 10.3% in a day. Here is the math.', obj: null,
+   candles: [[560, 600, 130, 1.5, '#E5484D'], [670, 700, 120, 1.5, '#E5484D'], [780, 660, 90, 1.5, '#17A86B'], [890, 800, 170, 1.5, '#E5484D'], [1000, 960, 150, 1.5, '#E5484D']], swipe: true},
 ];
 
 

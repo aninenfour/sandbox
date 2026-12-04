@@ -15,6 +15,13 @@
 //    2018-01 -25.01, 2018-03 -32.94, 2018-11 -36.55, 2020-03 -24.79, 2021-05 -35.43, 2022-06 -37.29. Stablecoins (DefiLlama
 //    stablecoincharts/all, peggedUSD): Sep 1 298.85B, Oct 1 303.15B, Nov 1 295.92B, Nov 30 280.42B. BTC dominance 57.6%
 //    (CoinGecko /global, Dec 1 00:45 UTC).
+//  - liq (Dec 4): BTC/USDT candles, Binance public data (data-api.binance.vision), UTC. Dec 3, 2026 daily: open 58,934.83,
+//    high 59,639.82, low 50,855.00, close 52,853.16 (-10.32%); open to low -13.71%. Liquidation of a long opened at the open,
+//    illustrative (0.5% maintenance margin, no fees): entry x (1 - 1/lev + 0.005): 20x 56,283 (first hourly low under it:
+//    06:00 UTC = 14:00 UTC+8, low 56,073), 10x 53,336 (09:00 UTC = 17:00 UTC+8, low 52,200), 5x 47,443, 2x 29,762 (never hit).
+//    2x at the close: 2,000 x (52,853.16/58,934.83 - 1) = -206.4 USDT. Days with daily low <= 90% of daily open,
+//    Aug 17, 2017 to Dec 3, 2026 (3,397 daily candles): 94 (2017 22, 2018 23, 2019 7, 2020 7, 2021 16, 2022 11, 2023 1,
+//    2024 3, 2025 1, 2026 3). Close-to-open drops of 10%+: 31, two in 2026 (Feb 5 -14.02%, Dec 3 -10.32%).
 //  - teams (Dec 3): 8 teams from the Nov 25 plan copy; roles and pay from the Moledao rescan of Nov 30, 2026.
 //  - hiring: moledao.io/companies/hotcoin/jobs/ (21 listings, 16 distinct roles), pulled Nov 26, 2026.
 // Run: node linkedin/carousels/slides.mjs <deck>   -> linkedin/carousels/out/<deck>/NN.png + <deck>.pdf
@@ -116,7 +123,53 @@ const lineChart = (vals, lo, hi) => { const W = 936, H = 640, x = i => i / (vals
 const DROPS = [['Jan 2018', 25.01], ['Mar 2018', 32.94], ['Nov 2018', 36.55], ['Mar 2020', 24.79], ['May 2021', 35.43], ['Jun 2022', 37.29], ['Nov 2026', 23.16]];
 // Roles from the Moledao rescan, Nov 30, 2026 (linkedin/carousels/moledao-scan-2026-11-30.json): 15 listings, 13 roles.
 const ROLES30 = (rows) => rows.map(([r, p, w]) => `<div class="job" style="padding:22px 0"><div><div class="r" style="font-size:38px">${r}</div></div><div><div class="p" style="font-size:28px">${p}</div><div class="w" style="font-size:22px">${w}</div></div></div>`).join('');
+// liq deck (Dec 4): BTC/USDT hourly candles Dec 3, 2026 00:00 to 23:00 UTC (= 08:00 Dec 3 to 07:59 Dec 4, UTC+8).
+const LIQ_H = [59284, 59611, 59640, 59452, 59457, 58777, 57633, 57131, 56477, 56006, 54037, 53210, 52587, 52820, 53798, 54791, 55060, 54234, 52862, 52089, 53498, 54574, 54349, 53827];
+const LIQ_L = [58935, 59124, 59289, 59265, 58666, 56822, 56073, 55866, 55903, 52200, 52830, 52430, 50855, 51378, 52222, 52493, 53999, 52800, 51486, 51222, 51169, 52006, 53496, 52711];
+const LIQ_C = [59261, 59526, 59313, 59380, 58704, 56836, 56997, 56174, 55903, 53039, 52929, 52511, 51434, 52483, 52815, 54682, 54060, 52811, 51856, 51356, 52554, 53746, 53726, 52853];
+const LIQ_OPEN = 58935, LIQ20 = 56283, LIQ10 = 53336;
+const liqChart = () => { const W = 936, H = 560, lo = 50000, hi = 60000, n = 24, x = i => (i + .5) / n * W, y = v => H - (v - lo) / (hi - lo) * H;
+  const d = `M0 ${y(LIQ_OPEN).toFixed(1)} ` + LIQ_C.map((v, i) => `L${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+  const lvl = (v, lab, col, hour, tx) => `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="3" stroke-dasharray="12 10"/>
+    <text x="${tx}" y="${y(v) + 34}" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="${col}">${lab}</text>
+    <circle cx="${x(hour)}" cy="${y(v)}" r="13" fill="${col}" stroke="#fff" stroke-width="4"/>`;
+  return `<svg viewBox="-10 -40 956 680" style="width:100%;margin-top:auto">
+    ${[50000, 55000, 60000].map(g => `<line x1="0" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="#E4E7EA" stroke-width="2"/><text x="${W}" y="${y(g) - 10}" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096">$${g / 1000}K</text>`).join('')}
+    ${LIQ_H.map((h, i) => `<line x1="${x(i)}" x2="${x(i)}" y1="${y(h)}" y2="${y(LIQ_L[i])}" stroke="#C9CED3" stroke-width="10" stroke-linecap="round"/>`).join('')}
+    <path d="${d}" fill="none" stroke="#0B0E11" stroke-width="5" stroke-linejoin="round"/>
+    ${lvl(LIQ20, '20X WIPED · 14:00', '#E5484D', 6, 0)}
+    ${lvl(LIQ10, '10X WIPED · 17:00', '#E5484D', 9, 0)}
+    <circle cx="0" cy="${y(LIQ_OPEN)}" r="10" fill="#0B0E11"/>
+    <text x="0" y="${H + 52}" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096">DEC 3, 08:00</text>
+    <text x="${W}" y="${H + 52}" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096">DEC 4, 08:00 (UTC+8)</text></svg>`; };
+const LIQ_YEARS = [['2017*', 22], ['2018', 23], ['2019', 7], ['2020', 7], ['2021', 16], ['2022', 11], ['2023', 1], ['2024', 3], ['2025', 1], ['2026', 3]];
+const LEV = [['2x', 50, 0], ['3x', 33, 0], ['5x', 20, 0], ['10x', 10, 1], ['20x', 5, 1], ['50x', 2, 1]];
+const check = (n, t, s) => `<div style="display:flex;gap:28px;padding:30px 0;border-top:1px solid #DADDE0"><div style="font-family:'JetBrains Mono';font-weight:700;font-size:28px;color:#17A86B;min-width:56px;padding-top:8px">${n}</div><div><div style="font-weight:800;font-size:48px;letter-spacing:-1.4px">${t}</div><div style="font-weight:600;font-size:30px;color:#5B6168;margin-top:8px">${s}</div></div></div>`;
+const LIQ_DECK = {cover: `${ROOT}/linkedin/covers/out/fri-liq.png`, white: true, slides: [
+    `<div class="k">Bitcoin · Dec 3, 2026 · hourly</div><div class="h"><span class="r">−10.3%</span> in one day.</div><div class="s">Open <b style="color:#0B0E11">$58,935</b>. Low <b style="color:#0B0E11">$50,855</b>. Close <b style="color:#0B0E11">$52,853</b>. From the open to the low: <b class="r">−13.7%</b>.</div>${liqChart()}`,
+    `<div class="k">The rough rule</div><div class="h">Leverage decides<br>how far is too far.</div><div class="s">A long gets wiped when price falls about <b style="color:#0B0E11">100% ÷ leverage</b>. On Dec 3 it fell 13.7% from the open (dashed line).</div>
+     <div style="margin-top:40px;border-top:2px solid #0B0E11">${LEV.map(([l, p, dead]) => `<div style="display:grid;grid-template-columns:150px 1fr 260px;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid #DADDE0">
+       <div style="font-family:'JetBrains Mono';font-weight:700;font-size:40px">${l}</div>
+       <div style="position:relative;height:44px;background:#F1F3F5;border-radius:8px"><div style="position:absolute;left:0;top:0;bottom:0;width:${p * 1.6}%;border-radius:8px;background:${dead ? '#E5484D' : '#17A86B'}"></div><div style="position:absolute;left:${13.7 * 1.6}%;top:-10px;bottom:-10px;border-left:3px dashed #0B0E11"></div><div style="position:absolute;left:${Math.max(p * 1.6, 13.7 * 1.6) + 2}%;top:4px;font-family:'JetBrains Mono';font-weight:700;font-size:28px">${p}%</div></div>
+       <div style="font-weight:800;font-size:36px;text-align:right" class="${dead ? 'r' : 'g'}">${dead ? 'Wiped out' : 'Survived'}</div></div>`).join('')}</div>
+     <div class="s" style="margin-top:auto">Maintenance margin and fees bring liquidation a little closer. Your exact price is on the order screen.</div>`,
+    `<div class="k">Worked example · long at the Dec 3 open</div><div class="h">Same 1,000 USDT.<br>Two endings.</div>
+     <div style="display:flex;gap:28px;margin-top:48px"><div class="card" style="border-color:#E5484D"><div class="t r">10x · 10,000 USDT</div><div class="b">Gone by 17:00.</div><div class="c">Liquidation near $53,336. The whole 1,000 USDT margin is lost.</div></div>
+     <div class="card" style="border-color:#17A86B"><div class="t g">2x · 2,000 USDT</div><div class="b">Still in the trade.</div><div class="c">Liquidation near $29,762. Down 206 USDT at the close.</div></div></div>
+     <svg viewBox="0 0 936 300" style="margin-top:56px;width:100%">
+       <text x="0" y="34" font-family="JetBrains Mono" font-weight="700" font-size="24" fill="#5B6168">MARGIN LEFT AT THE CLOSE · 10X</text><rect x="0" y="52" width="936" height="60" rx="10" fill="#F1F3F5"/><text x="20" y="94" font-family="JetBrains Mono" font-weight="700" font-size="32" fill="#E5484D">0 USDT</text>
+       <text x="0" y="184" font-family="JetBrains Mono" font-weight="700" font-size="24" fill="#5B6168">MARGIN LEFT AT THE CLOSE · 2X</text><rect x="0" y="202" width="936" height="60" rx="10" fill="#F1F3F5"/><rect x="0" y="202" width="${936 * .794}" height="60" rx="10" fill="#17A86B"/><text x="${936 * .794 + 18}" y="244" font-family="JetBrains Mono" font-weight="700" font-size="32" fill="#0B0E11">794</text>
+     </svg>
+     <div class="s" style="margin-top:auto">Assumes 0.5% maintenance margin, no fees. Times UTC+8.</div>`,
+    `<div class="k">How often does this happen?</div><div class="num r" style="margin-top:16px">94</div><div class="h" style="font-size:58px;letter-spacing:-2px">days since Aug 2017 when Bitcoin traded 10%+ below its daily open.</div>
+     <div style="display:flex;align-items:flex-end;gap:16px;height:400px;margin-top:auto">${LIQ_YEARS.map(([yr, v]) => `<div style="flex:1;text-align:center"><div style="font-family:'JetBrains Mono';font-weight:700;font-size:28px;color:${yr === '2026' ? '#E5484D' : '#0B0E11'}">${v}</div><div style="height:${Math.max(v / 23 * 290, 8)}px;margin-top:10px;border-radius:8px;background:${yr === '2026' ? '#E5484D' : '#D5D9DD'}"></div><div style="font-family:'JetBrains Mono';font-weight:700;font-size:20px;color:#5B6168;margin-top:12px">${yr}</div></div>`).join('')}</div>
+     <div class="s" style="margin-top:36px">Each one would have wiped a 10x long opened that morning. *2017 from Aug 17.</div>`,
+    `<div class="k">What a risk desk checks first</div><div class="h" style="margin-bottom:20px">Three checks before<br>any leveraged trade.</div>
+     ${check('01', 'Liquidation price', 'beyond a normal bad day, not inside it')}${check('02', 'Position size', 'lose at most 1% of the account if the stop hits')}${check('03', 'Stop loss', 'well before liquidation, never at it')}
+     <div style="margin-top:auto;border-top:2px solid #0B0E11;padding-top:40px"><div class="h" style="font-size:60px;margin-top:0">Follow Hotcoin for a<br><span class="g">101</span> every week.</div></div>`,
+  ]};
 const DECKS = {
+  liq: LIQ_DECK,
   teams: {cover: `${ROOT}/linkedin/covers/out/thu-careers.png`, slides: [
     `<div class="k">Behind one screen · teams 1 to 4</div><div class="h" style="margin-bottom:56px">Keep it safe.<br>Keep it fair.</div>
      <div class="row" style="padding:46px 0"><div class="n">01</div><div class="t" style="font-size:50px">Risk<small>watches positions and liquidations around the clock</small></div></div>
