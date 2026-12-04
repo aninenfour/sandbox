@@ -3350,11 +3350,11 @@
    "x_research(11:00, 01-04)"
   ],
   "publer_ids": {
-   "ig": "6b1200d5cb58781989cbcf90",
-   "fb": "6b1200ddcb58781989cbcf97",
-   "tiktok": "6b1200e6cb58781989cbcf9e",
-   "ig_story": "6b1200de12c8bca7df556ab8",
-   "x_research": "6b1200e7cb58781989cbcfa0"
+   "ig": "6b1203c012c8bca7df5570e8",
+   "fb": "6b1203c501cd6c8931f7eefd",
+   "tiktok": "6b1203cc01cd6c8931f7ef01",
+   "ig_story": "6b1203cd01cd6c8931f7ef03",
+   "x_research": "6b1203d712c8bca7df557115"
   },
   "sources": [
    "Brian Armstrong (Coinbase CEO) internal Slack memo shared on X, Dec 3 2026: company-wide 'Code Red', 'To be clear, there is no immediate threat and Coinbase and cryptocurrency are safe', work 'now through the end of the year' (Decrypt Dec 3, Jose Antonio Lanz; Cointelegraph Dec 3, Jona Jaupi)",
@@ -3366,12 +3366,19 @@
   ],
   "photo_credits": [
    "Brian Armstrong at TechCrunch Disrupt SF 2018: TechCrunch / Wikimedia Commons, CC BY 2.0 (two photos)",
-   "Coinbase app on a phone: appshunter.io / Unsplash (jyWQypT-Umo)",
    "Bitcoin coin in front of a chart: Andre Francois McKenzie / Unsplash (iGYiBhdNTpE)",
    "Solana wallet on a laptop: Amjith S / Unsplash (BjmcuPtXWR0)",
    "Code on a dark screen: Markus Spiske / Unsplash (cvBBO4PzWPg)"
   ],
-  "note": "07:40 run Dec 4. Score: hook 3, relevance 3, fresh 3, visual 3. Follow-up to the Dec 3 NSA post (new facts: the crash, Coinbase Code Red, Bitcoin Core deadline), no repeat of the Glassnode numbers. Not claimed 'worst day in 4 years' (Bitstamp: Feb 5 2026 was -14.0%). Chart head pinned to the Dec 3 intraday low (labelled LOW); series = Bitstamp closes every 2nd day Jul 2024-Dec 2026. Other candidates: Mark Cuban 'crypto lost its way' (8), CFTC prediction-market rules (8), Upbit co-founder resigns (7), Satoshi-era coins move (8). Media commit 00a0f78b. Render: no WARNING. Coinbase icon drawn as assets/logos/COIN.svg (blue circle + white C, as on the app)."
+  "note": "07:40 run Dec 4. Score: hook 3, relevance 3, fresh 3, visual 3. Follow-up to the Dec 3 NSA post (new facts: the crash, Coinbase Code Red, Bitcoin Core deadline), no repeat of the Glassnode numbers. Not claimed 'worst day in 4 years' (Bitstamp: Feb 5 2026 was -14.0%). Chart head pinned to the Dec 3 intraday low (labelled LOW); series = Bitstamp closes every 2nd day Jul 2024-Dec 2026. Other candidates: Mark Cuban 'crypto lost its way' (8), CFTC prediction-market rules (8), Upbit co-founder resigns (7), Satoshi-era coins move (8). Media commit 00a0f78b. Render: no WARNING. Coinbase icon drawn as assets/logos/COIN.svg (blue circle + white C, as on the app).",
+  "publer_ids_superseded_drafts": {
+   "ig": "6b1200d5cb58781989cbcf90",
+   "fb": "6b1200ddcb58781989cbcf97",
+   "tiktok": "6b1200e6cb58781989cbcf9e",
+   "ig_story": "6b1200de12c8bca7df556ab8",
+   "x_research": "6b1200e7cb58781989cbcfa0"
+  },
+  "fix_note": "Dec 4 08:10: drawn Coinbase badge (COIN.svg) and branded Coinbase phone photo removed per owner rule (no drawn logos, no competitor branding). Re-rendered at commit 86c48e8. Publer update could not swap media, so the 5 old posts were moved to draft (not deleted) and replacements scheduled at the same times. X caption: 'Close to close' changed to 'Close-to-close' because X rejected an identical caption. IG/FB first comment drops the appshunter.io credit."
  },
  {
   "id": "2026-12-04-memereact-quantum-crash",
