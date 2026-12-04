@@ -835,7 +835,7 @@
   "hook": "Bitcoin hit $41.7K. Saylor's Strategy paid $75.4K per coin",
   "status": "scheduled",
   "publer_id": "6b13511e01cd6c8931fb74d7",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "e308434628c609de91b083d39a8f98c262fb2a82"
  },
  {
@@ -846,7 +846,7 @@
   "hook": "Saturday? Crypto still trades",
   "status": "scheduled",
   "publer_id": "6b1352e7cb58781989cf714e",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "54755375c0564bb5e3f2880735956d26525a1a39"
  },
  {
@@ -857,7 +857,7 @@
   "hook": "Bitcoin's weekly RSI just fell to 26, oversold territory",
   "status": "scheduled",
   "publer_id": "6b13531812c8bca7df58e89d",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "319e40d20a6fe4ef0a3d81468d6fd24c7ea62f65"
  }
 ]
