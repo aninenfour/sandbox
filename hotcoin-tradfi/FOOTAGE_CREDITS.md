@@ -400,3 +400,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
   Chart data: Berkshire Hathaway 2025 annual letter. Music: v1 original (make_music.py); v2 "Skyline" by Eugenio Mininni, Mixkit Stock Music Free License.
 - PT GM 03/12 (Jericoacoara, sand street to the sea): André Luís Rocha, Unsplash WmjTN4t5bDY, Unsplash License. Mono + grain, lime line along the horizon.
 - PT meme 03/12: Drake Hotline Bling template (imgflip), real meme template per owner rule 15/11.
+- PT GM 04/12 (Lençóis Maranhenses, lagoon between dunes): Léo Castro, Unsplash s0EKwK7xzT8, Unsplash License. Mono + grain, lime line along the shoreline.
