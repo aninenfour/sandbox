@@ -42,7 +42,11 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   (VANA, BTR, YINN, LIN, APD) on X, Facebook and Telegram at 17:58 (social/futures-2026-12-02).
 - Dec 3: 13:00 "8 teams behind every exchange" + 13 open roles carousel scheduled (careers slot).
 
+- Dec 4: 13:00 hiring ep 3 "First job, 1950" (Office Etiquette, EBF 1950; 51 s) scheduled. 21:00 Hotcoin 101 carousel
+  "What 10x did on Dec 3" (BTC -10.3% day, liquidation math, 94 days of 10%+ intraday drops since Aug 2017; white data
+  style, dark grain cover) scheduled. Media hosted from linkedin/published/2026-12-04 (fal still out of credits).
+  Tracker rows 17 and 18 (rev 32).
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - "Hiring, then and now" episodes (every 3 days): ep 2 Tue Dec 1 18:00 (the clock-watcher, How to Keep a Job 1949,
-  ~6:05 to 6:40), ep 3 Fri Dec 4 13:00 in place of that day's static post (Office Etiquette 1950: first-job mistakes,
-  "Experience: none"), ep 4 Mon Dec 7, ep 5 Thu Dec 10. Transcripts in linkedin/videos/src/pd/*.txt.
+  ~6:05 to 6:40), ep 3 Fri Dec 4 13:00 (scheduled), ep 4 Mon Dec 7, ep 5 Thu Dec 10. Transcripts in linkedin/videos/src/pd/*.txt.
