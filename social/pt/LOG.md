@@ -119,6 +119,7 @@
 | 03/12 | 19:37 | Event LAST CALL (text) | TradFi taxa zero termina sex 04/12 12:59 (link in reply) | scheduled |
 | 04/12 | 08:41 | GM | Lençóis Maranhenses: linha na curva entre duna e lagoa | scheduled |
 | 04/12 | 11:43 | #Hotcoin9 (KV) | Campeonato com Ronaldinho, pool até 4.000.000 USDT, solo/equipe | scheduled |
+| 04/12 | 13:37 | Placar (led bg) | $ACT +14,0% x $BTC -2,6% (24h até 12:08) | scheduled |
 | 04/12 | 17:37 | Banger text | sexta: quem vai passar o fim de semana olhando gráfico? | scheduled |
 | 04/12 | 20:13 | Banger poll | compra que se arrepende de não ter feito: BTC 2015 / ETH 2017 / SOL 2022 / zen | scheduled |
 | 05/12 | 11:37 | #Hotcoin9 (text) | vídeo do aniversário: 30 USDT futures trial vouchers p/ 50 primeiros, +20 mais criativo, até 14/12 | scheduled |
@@ -207,3 +208,4 @@
 - 03/12 17:40: hashtag swap done on Publer: 05/12 and 06/12 captions edited; 04/12 deleted and recreated with the v2 image (#Hotcoin9years chip). All three now #Hotcoin9thAnniversary #Hotcoin9years.
 - 03/12 16:14 check 3: no new announcements. TradFi last call 19:37 stays (ends Fri 12:59). Nothing closes before 08:00 Fri. Fri: GM, #Hotcoin9years Campeonato 11:43 (scheduled), placar, 1-2 bangers; meme skip (had 03/12).
 - 04/12 07:43 check 1: no new announcements, no new Learn (Pizza Day held). TradFi taxa zero ends 12:59 today (last call done 03/12). Today ours: GM, #Hotcoin9years Campeonato 11:43, placar (check 2), 2 bangers = 5.
+- 04/12 12:08 check 2: no new announcements. Placar ACT (CoinGecko act-i-the-ai-prophecy +14.4%); skipped O (no CoinGecko match) and tokenized stocks. TradFi taxa zero ENDED 12:59. Ours today: 5.
