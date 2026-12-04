@@ -1,0 +1,65 @@
+{
+  "id": "2026-12-05-dotmatrix-weekend",
+  "out_dir": "ig-news/media/2026-12-05-dotmatrix-weekend",
+  "music": {
+    "path": "ig-news/assets/music/175.mp3",
+    "start": 5.8,
+    "credit": "Music: \"Digital Clouds\" by Alejandro Magaña (A. M.) (Mixkit, Mixkit Stock Music Free License)"
+  },
+  "scenes": [
+    {
+      "subject": {
+        "type": "photo",
+        "cutout": "ig-news/posts/2026-11-29-dotmatrix-clock/clock.png",
+        "equalize": 0.6,
+        "floor": 0.18
+      },
+      "text": "Saturday?\nCrypto still trades",
+      "accent": "still",
+      "dur": 2.6
+    },
+    {
+      "subject": {
+        "type": "coin",
+        "svg_png": "ig-news/assets/dotmotion/btc.png"
+      },
+      "text": "Watch Bitcoin\nlive, all weekend",
+      "accent": "live,",
+      "dur": 2.4,
+      "reveal": "sparkle"
+    },
+    {
+      "subject": {
+        "type": "photo",
+        "cutout": "ig-news/assets/dotmotion/bull.png",
+        "fade": 0.18,
+        "equalize": 0.4
+      },
+      "text": "Bull or bear,\nhave a plan",
+      "accent": "plan",
+      "dur": 2.4,
+      "reveal": "scan_tb"
+    },
+    {
+      "subject": {
+        "type": "photo",
+        "cutout": "ig-news/posts/2026-11-29-dotmatrix-clock/laptop.png",
+        "equalize": 0.6,
+        "floor": 0.2,
+        "fade": 0.2
+      },
+      "text": "Stocks and crypto,\ntogether",
+      "accent": "together",
+      "dur": 2.4,
+      "reveal": "scan_lr"
+    },
+    {
+      "end": true,
+      "text": "Trade crypto\non Hotcoin",
+      "accent": "Hotcoin",
+      "pill": "Download Hotcoin",
+      "dur": 3.2,
+      "reveal": "ripple"
+    }
+  ]
+}
