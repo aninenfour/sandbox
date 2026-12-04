@@ -3453,7 +3453,7 @@
    "Paper tags: Angele Kamp / Unsplash (KaeaUITiWnc)"
   ],
   "media_commit": "f2d846e5f19e92fceffae21106daab84d0f371b6",
-  "doc_row": false,
+  "doc_row": true,
   "note": "15:40 run Dec 4. Calendar topic for Sat Dec 5 ('Trading 101: stop-loss vs take-profit, price-tag analogy') kept and tied to this week's crash with real hourly data; no overlap with the Dec 5 CHART LESSON (RSI). Variant b (Dec 4 was a). Result cover, no question, so slide 2 opens with the first fact (no 'So, let's break it down', Dec 4 rule). New layout order vs Dec 3/4: nchart + ngrid + tslide stats (no bars). ngrid: top cell shows the phone in hands (face crop covered by the label), bottom cell face block on top, eyes visible. render.py: no WARNING lines after shortening the chart legend."
  }
 ]

@@ -823,7 +823,7 @@
   "hook": "Bitcoin fell 15% in 2 days. A 5% stop-loss got out at -5%",
   "status": "scheduled",
   "publer_id": "6b12702301cd6c8931f8bcfd",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "f2d846e5f19e92fceffae21106daab84d0f371b6"
  }
 ]
