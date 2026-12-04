@@ -20,7 +20,7 @@ sh tools/fetch-assets.sh                  # re-create photo, drawing, fonts, cut
 A story = `stories/<slug>/story.json` (text, numbers, `_sources`) + a price series. Swap `photo` and `lines` per story.
 
 ## Faces and drawings (rules)
-- Photos: only freely licensed (Wikimedia Commons public domain, US government photos, CC0, CC BY). No credit in the post
+- Photos: any recent news photo of the person (owner, Dec 4); prefer official or press-kit images. No credit in the post
   text (owner rule): a CC BY credit goes in the image alt text, and every photo in `hotcoin-tradfi/FOOTAGE_CREDITS.md`.
   No agency or TV stills.
 - The person is news, never a Hotcoin endorser: no CTA, no Hotcoin product next to the face. The trade link goes in the reply.

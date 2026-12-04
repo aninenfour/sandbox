@@ -1,33 +1,40 @@
 # News desk runbook (one scheduled run = one slot)
 
-Hotcoin Academy news cards for the Hotcoin X account. Test window: Dec 4 to Dec 8, 2026 (see `config.json`).
+Hotcoin Academy news cards, posted straight to @HotcoinAcademy (Publer: "Hotcoin Research"). Test window: Dec 4 to Dec 8, 2026 (see `config.json`).
 Slots, Beijing time: 09, 12, 15, 18 (work hours, every 3 h) and 22, 02, 06 (off hours, every 4 h).
 Read `/Users/al/hotcoin-studio/CLAUDE.md` and `README.md` here first. Owner rules below override CLAUDE.md where they differ.
 
 ## 0. Gate
 - Read `config.json`. If now is past `test_window_end`: post nothing, append `window ended` to `log.md`, stop.
 - Read `log.md`: the stories already covered. Never repeat a story or a person from the last 24 h.
-- Check the Hotcoin X account in Publer (published + scheduled, last 24 h, next 6 h) so we don't double a topic
+- Count today's news-desk posts (Beijing day) in `log.md`. At `max_posts_per_day` (2): post nothing, log `cap`, stop.
+- Check @HotcoinAcademy and Hotcoin 🟩 in Publer (published + scheduled, last 24 h, next 6 h) so we don't double a topic
   the team already covers.
 
-## 1. Pick one story (or skip)
-Post only if ALL hold, otherwise log `skip: <reason>` and stop. Skipping is a good outcome.
-- Real news from the last ~12 h that moves markets traders on Hotcoin care about: crypto, US stocks/TradFi listed on
-  Hotcoin, macro (Fed, rates, tariffs), big company or regulator moves.
+## 1. Pick one story (or skip). The bar is HIGH.
+Owner: "if the news is not interesting, skip the slot entirely, no vague posts". 1 to 2 posts a day is the target, so most
+slots should be skipped. Post only if ALL hold, otherwise log `skip: <reason>` and stop.
+- Headline news: the kind of story every crypto/markets feed is leading with right now, not a filler item. Tests:
+  - it moved a market hard (BTC/ETH or a major coin roughly 5%+, a big stock or index sharply, a record, a liquidation wave),
+    or it is a decision that will (Fed/rates, a major regulator or government action, a top company's big move);
+  - a big name everyone recognises is at the centre (head of state, Fed chair, Saylor, Musk, Huang, a top CEO);
+  - a trader reading it would stop scrolling and react. If you need to explain why it matters, it is not big enough.
+- Fresh: broke in the last ~6 h, or is still the top story. Never a recap of yesterday's news.
+- Concrete: one clear fact plus one clear number. No "could", "may", "analysts say", previews, or opinion pieces.
 - At least 2 independent reputable sources (Reuters, Bloomberg, CNBC, AP, FT, WSJ, CoinDesk, The Block, official sites).
-- One clear person at the centre of it, with a freely licensed photo (step 2).
+- One clear person at the centre of it (step 2).
 - Neutral: politics as data only, no side. No competitor exchanges named, even when they are the news.
 - No deaths, crime victims, hacks blaming a named person, or rumours.
 
 ## 2. Face + place
-- Photo: Wikimedia Commons via the API (`generator=search`, `prop=imageinfo&iiprop=url|extmetadata`). Accept public
-  domain (US government work: White House, Congress, Fed, NASA, military), CC0, CC BY. Avoid CC BY-SA, never agency/TV
-  stills or anything unlicensed. Prefer a recent, frontal, well lit head-and-shoulders shot.
+- Photo: owner rule (Dec 4): any recent news photo of the person is fine, don't get stuck on licences. Pick the best
+  recent, frontal, well lit head-and-shoulders shot: official/press-kit photos, government photos, Wikimedia Commons,
+  or news photos found by web search. Prefer official and press-kit images when equally good. Never watermarked images.
 - Download to `assets/src/`, cut out: `swift tools/cutout.swift assets/src/<x>.jpg assets/<x>.png`.
 - Place: a public-domain drawing or photo of where it happened (Library of Congress, HABS, NARA, Commons PD), turned into
   lines: `python3 tools/lineart.py in.jpg assets/<place>-lines.png drawing|photo [l t r b]`. No match: reuse an existing
   line asset that fits (Capitol dome, vault door).
-- Log photo + drawing in `/Users/al/hotcoin-studio/hotcoin-tradfi/FOOTAGE_CREDITS.md`.
+- Log photo source URL + drawing in `/Users/al/hotcoin-studio/hotcoin-tradfi/FOOTAGE_CREDITS.md`.
 
 ## 3. Numbers
 - Prices from Binance public data (`data-api.binance.vision`), Hotcoin (`api.hotcoinfin.com/v1/market/ticker`),
@@ -49,7 +56,7 @@ Post only if ALL hold, otherwise log `skip: <reason>` and stop. Skipping is a go
 - Reply: push the 9th anniversary. Link only in the reply, never next to the face. Pattern:
   `Trade $<TICKER> on Hotcoin and join our 9th anniversary ⚽` / `6,000,000 USDT prize pool, registration open 👇` /
   `<anniversary_link from config.json>`. Vary the first line each time so replies don't look copy-pasted.
-- Image alt text: who the person is, plus the photo credit if the licence needs one (CC BY). This is where credit goes.
+- Image alt text: who the person is (plus a photo credit when the source asks for one).
 
 ## 6. Publer
 - `sh tools/publer-upload.sh stories/<slug>/out/portrait.png` → JSON with `id` and `path` (public URL).
