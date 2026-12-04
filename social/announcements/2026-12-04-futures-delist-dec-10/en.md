@@ -1,6 +1,6 @@
 # [Delisting] Hotcoin Will Delist Selected Perpetual Futures (2026-12-10)
 
-Image: futures-delist-dec-10-dark.png (no footer)
+Image: futures-delist-dec-10-noir.png (noir style)
 
 ## X (long post, cashtags)
 

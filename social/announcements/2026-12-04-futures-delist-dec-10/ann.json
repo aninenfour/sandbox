@@ -5,7 +5,33 @@
   "title2": "8 USDT-M perpetual contracts",
   "sub": "All times UTC+8",
   "cards": [
-    {"head": "Perpetual futures", "items": ["NVSUSDT", "KAKAOUSDT", "KBFGUSDT", "KIAUSDT", "LGENERGYUSDT", "SSBIOLOGICSUSDT", "DFENUSDT", "US500USDT"],
-     "rows": [["New positions paused", "Dec 10 · 14:30"], ["Delisting & settlement", "Dec 10 · 15:00"], ["Open orders", "Cancelled"]]}
-  ]
+    {
+      "head": "Perpetual futures",
+      "items": [
+        "NVSUSDT",
+        "KAKAOUSDT",
+        "KBFGUSDT",
+        "KIAUSDT",
+        "LGENERGYUSDT",
+        "SSBIOLOGICSUSDT",
+        "DFENUSDT",
+        "US500USDT"
+      ],
+      "rows": [
+        [
+          "New positions paused",
+          "Dec 10 \u00b7 14:30"
+        ],
+        [
+          "Delisting & settlement",
+          "Dec 10 \u00b7 15:00"
+        ],
+        [
+          "Open orders",
+          "Cancelled"
+        ]
+      ]
+    }
+  ],
+  "noirTitle": "Futures delisting<br><em>on Dec 10</em>"
 }
