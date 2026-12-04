@@ -191,5 +191,20 @@
       "Facebook",
       "Telegram"
     ]
+  },
+  {
+    "date": "2026-12-04",
+    "time": "13:50 UTC+8 (scheduled), Telegram 13:52",
+    "slugs": [
+      "tradfi-0-fee-carnival",
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "grain-lime",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ],
+    "note": "TradFi last day"
   }
 ]
