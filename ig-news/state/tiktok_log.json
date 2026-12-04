@@ -798,9 +798,10 @@
   "format": "photo",
   "topic": "Academy: Myth vs Fact, is December always green?",
   "hook": "Stocks went up in 55 of the last 76 Decembers. Bitcoin? Only 5 of 12",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b111f51a8147a7e977cc353",
-  "doc_row": true
+  "doc_row": true,
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7715403286513290517"
  },
  {
   "id": "2026-12-04-coinbase-code-red",
@@ -825,5 +826,38 @@
   "publer_id": "6b12702301cd6c8931f8bcfd",
   "doc_row": true,
   "media_commit": "f2d846e5f19e92fceffae21106daab84d0f371b6"
+ },
+ {
+  "id": "2026-12-05-saylor-loss-doubles",
+  "slot": "2026-12-05T10:02:00+08:00",
+  "format": "photo",
+  "topic": "News: Bitcoin hit $41.7K, Saylor paid $75.4K",
+  "hook": "Bitcoin hit $41.7K. Saylor's Strategy paid $75.4K per coin",
+  "status": "scheduled",
+  "publer_id": "6b13511e01cd6c8931fb74d7",
+  "doc_row": false,
+  "media_commit": "e308434628c609de91b083d39a8f98c262fb2a82"
+ },
+ {
+  "id": "2026-12-05-dotmatrix-weekend",
+  "slot": "2026-12-05T16:00:00+08:00",
+  "format": "video",
+  "topic": "DOT MATRIX #5: Saturday? Crypto still trades",
+  "hook": "Saturday? Crypto still trades",
+  "status": "scheduled",
+  "publer_id": "6b1352e7cb58781989cf714e",
+  "doc_row": false,
+  "media_commit": "54755375c0564bb5e3f2880735956d26525a1a39"
+ },
+ {
+  "id": "2026-12-05-chartlesson-btc-rsi",
+  "slot": "2026-12-05T17:32:00+08:00",
+  "format": "video",
+  "topic": "CHART LESSON #2: How to read RSI",
+  "hook": "Bitcoin's weekly RSI just fell to 26, oversold territory",
+  "status": "scheduled",
+  "publer_id": "6b13531812c8bca7df58e89d",
+  "doc_row": false,
+  "media_commit": "319e40d20a6fe4ef0a3d81468d6fd24c7ea62f65"
  }
 ]

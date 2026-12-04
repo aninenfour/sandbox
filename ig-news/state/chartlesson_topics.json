@@ -16,18 +16,27 @@
     "tiktok": "6b10017bf4dd2ff6a549ba29"
    },
    "music": "Mixkit #27 Serene Moments"
-  }
- ],
- "queue": [
+  },
   {
    "date": "2026-12-05",
+   "slot": "17:30",
+   "id": "2026-12-05-chartlesson-btc-rsi",
    "topic": "How to read RSI: overbought and oversold",
    "asset": "BTC/USDT",
    "interval": "1w",
    "idea": "RSI 14 lower panel, levels 30/70: past weekly RSI above 70 at tops, under 30 near lows, where it is now",
-   "panel": "rsi",
-   "spec_draft": "ig-news/chartlesson/lessons/2026-12-05-btc-rsi.json (engine-tested Dec 2; re-check numbers and copy on Dec 5)"
-  },
+   "spec": "ig-news/chartlesson/lessons/2026-12-05-btc-rsi.json",
+   "status": "scheduled",
+   "publer": {
+    "ig_reel": "6b135314cb58781989cf7182",
+    "tiktok": "6b13531812c8bca7df58e89d",
+    "x_research": "6b13531b01cd6c8931fb76a4",
+    "telegram": "6b13531ecb58781989cf7190"
+   },
+   "music": "Mixkit #104 These Nights"
+  }
+ ],
+ "queue": [
   {
    "date": "2026-12-08",
    "topic": "Support and resistance on the Bitcoin chart",

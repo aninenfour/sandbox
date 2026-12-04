@@ -3297,7 +3297,7 @@
   "type": "academy",
   "slot": "2026-12-04T19:00:00+08:00",
   "title": "Myth vs Fact: Stocks up 55 of 76 Decembers (S&P 500 1950-2025, most often green month; Nov/Apr 53, Sep 34). Last 8 Decembers 4 up / 4 down (2018 -9.2%, 2022 -5.9%, 2025 -0.05%). Bitcoin up in 5 of 12 Decembers 2014-2025 (best Dec 2020 +47%, worst Dec 2021 -19%)",
-  "status": "scheduled",
+  "status": "published",
   "variant": "a",
   "layouts": [
    "nhero",
@@ -3326,7 +3326,8 @@
    "ig_story": "6b111f48f5634c7e14328952",
    "x_research": "6b111f52b98259d341a091f8"
   },
-  "doc_row": true
+  "doc_row": true,
+  "ig_url": "https://www.instagram.com/p/DghjICSCo3A/"
  },
  {
   "id": "2026-12-04-coinbase-code-red",
@@ -3455,5 +3456,117 @@
   "media_commit": "f2d846e5f19e92fceffae21106daab84d0f371b6",
   "doc_row": true,
   "note": "15:40 run Dec 4. Calendar topic for Sat Dec 5 ('Trading 101: stop-loss vs take-profit, price-tag analogy') kept and tied to this week's crash with real hourly data; no overlap with the Dec 5 CHART LESSON (RSI). Variant b (Dec 4 was a). Result cover, no question, so slide 2 opens with the first fact (no 'So, let's break it down', Dec 4 rule). New layout order vs Dec 3/4: nchart + ngrid + tslide stats (no bars). ngrid: top cell shows the phone in hands (face crop covered by the label), bottom cell face block on top, eyes visible. render.py: no WARNING lines after shortening the chart legend."
+ },
+ {
+  "id": "2026-12-05-saylor-loss-doubles",
+  "type": "news",
+  "slot": "2026-12-05T10:00:00+08:00",
+  "title": "Bitcoin hit $41.7K (Dec 4 23:00 UTC low: Bitstamp $41,666 / Coinbase $41,679 / Binance $42,000). Saylor paid $75.4K: Strategy 852,500 BTC cost $64.3B (avg $75,424), worth $35.5B at the low, paper loss $28.8B (Dec 1: $13.4B, 2.1x); MSTR Dec 4 close $64.40, lowest close since Feb 8 2024 ($58.78), -21% week, -86% from the Nov 20 2024 record close $473.83; Fear & Greed 6; crypto market value $1.72T",
+  "score": 12,
+  "status": "scheduled",
+  "layouts": [
+   "nhero",
+   "ngrid",
+   "nchart",
+   "nrows"
+  ],
+  "ngrid_used": true,
+  "platforms": [
+   "ig 10:00",
+   "fb 10:00",
+   "tiktok_photo(10:02, tt/01-04)",
+   "ig_story(10:05)",
+   "x_research(11:00, 01-04)"
+  ],
+  "publer_ids": {
+   "ig": "6b13510bcb58781989cf6eb4",
+   "fb": "6b13511a12c8bca7df58e573",
+   "tiktok": "6b13511e01cd6c8931fb74d7",
+   "ig_story": "6b13511b12c8bca7df58e577",
+   "x_research": "6b13511f12c8bca7df58e57f"
+  },
+  "sources": [
+   "Strategy 8-K Nov 30 2026 via Decrypt/The Block/CNBC: 852,500 BTC for ~$64.3B, average $75,424 per BTC; 1,195 BTC bought Nov 23-29 at $59,842",
+   "BTC low Dec 4 23:00 UTC (Dec 5 ~07:00 UTC+8): Bitstamp $41,666, Coinbase $41,679, Binance $42,000 (exchange APIs); Cryptobriefing/Cryptonews: Bitcoin plunges to $42,000",
+   "Paper loss at the low: 852,500 x ~$41,670 = $35.5B value vs $64.3B cost = -$28.8B. Dec 1 (our Dec 1 post): 852,500 x $59,650 = $50.85B, -$13.45B (The Block ~$13.5B). The Block Dec 4: ~$23B at ~$48-49K",
+   "MSTR daily closes, Yahoo Finance: Dec 4 2026 $64.40 (The Block: $64.40, first close under $70 since Feb 2024); Nov 27 $81.62 (-21.1% week); record close Nov 20 2024 $473.83; Feb 8 2024 $58.78",
+   "Fear & Greed index 6/100 for Dec 4 (alternative.me API, primary); total crypto market value $1.72T (CoinGecko global API, Dec 5 ~08:00 UTC+8); The Block Dec 4: under $2T for the first time since early 2024"
+  ],
+  "photo_credits": [
+   "Michael Saylor (CPAC): Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0",
+   "Gold bitcoins: Erling Løken Andersen / Unsplash (u-Vs48LiFss)",
+   "Bitcoin coin in front of a chart: Andre Francois McKenzie / Unsplash (iGYiBhdNTpE)",
+   "BTC logo: assets/logos/BTC.svg",
+   "Code on a dark screen: Markus Spiske / Unsplash (cvBBO4PzWPg)"
+  ],
+  "media_commit": "e308434628c609de91b083d39a8f98c262fb2a82",
+  "note": "07:40 run Dec 5. Score: hook 3, relevance 3, fresh 3, visual 3 (Saylor face). Other candidates: Standard Chartered halves BTC targets (10), Fidelity NEAR/Hyperliquid ETF filings (8), CFTC prediction-market rule (8). Follow-up to Dec 1 Strategy/MSCI post with new facts (loss doubled, MSTR 2024 low). nchart one price basis: MSTR closes only; 'lowest since Feb 2024' point (Feb 8 2024 close $58.78) drawn below the last value. Cover BTC badge = real assets/logos/BTC.svg; no Strategy logo (no real file). Layout pair differs from Dec 4 (nquote -> nrows)."
+ },
+ {
+  "id": "2026-12-05-chartlesson-btc-rsi",
+  "type": "reel-chartlesson",
+  "slot": "2026-12-05T17:30:00+08:00",
+  "title": "CHART LESSON #2: How to read RSI: overbought and oversold (BTC weekly, RSI 14, 30/70 levels): Jan 4 2021 RSI 95, Jun 27 2022 RSI 26 (25.7), late 2020 above 80 for 9 weeks (Nov 16 2020 to Jan 11 2021), Feb-Mar 2026 under 30 (min 26.8), this week so far (week of Nov 30, partial, fetched Dec 5 07:48 UTC+8, close $45,635) RSI 26 (25.9)",
+  "status": "scheduled",
+  "topic": "How to read RSI",
+  "duration_s": 36.4,
+  "platforms": [
+   "ig_reel 17:30 (v916.mp4)",
+   "tiktok 17:32 (v916_tiktok.mp4)",
+   "x_research 17:30 (v45_tiktok.mp4)",
+   "telegram 17:30 (v45.mp4)"
+  ],
+  "publer_ids": {
+   "ig": "6b135314cb58781989cf7182",
+   "tiktok": "6b13531812c8bca7df58e89d",
+   "x_research": "6b13531b01cd6c8931fb76a4",
+   "telegram": "6b13531ecb58781989cf7190"
+  },
+  "sources": [
+   "Binance BTCUSDT weekly candles (data-api.binance.vision), RSI 14 computed by fetch_data.py; cross-checked by an independent RSI calc on Binance klines (Dec 5 07:48 UTC+8: 25.9 this week, 34.5 week of Nov 23)",
+   "Second source (build check): week of Nov 23 close Binance $60,013 / Yahoo $59,959 / CoinGecko $59,963, no flags"
+  ],
+  "music": "Mixkit #104 'These Nights' by Ahjay Stelino, from 0.0 s, -22.0 LUFS (Mixkit free licence)",
+  "media_commit": "319e40d20a6fe4ef0a3d81468d6fd24c7ea62f65",
+  "note": "07:40 run Dec 5. Queue topic used as planned; 'now' step rewritten for the crash (draft said 'last week 34'). Avoided 'lowest since June 2022' because the partial-week RSI (25.9) is within 1 point of the Feb 2026 low (26.8) and could change before the week closes. Thumbnail (Publer image) checked = cover."
+ },
+ {
+  "id": "2026-12-05-dotmatrix-weekend",
+  "type": "dotmatrix",
+  "slot": "2026-12-05T16:00:00+08:00",
+  "title": "DOT MATRIX #5: Saturday? Crypto still trades / Watch Bitcoin live, all weekend / Bull or bear, have a plan / Stocks and crypto, together / end card Trade crypto on Hotcoin + Download Hotcoin (13.0 s)",
+  "status": "scheduled",
+  "scenes": [
+   "alarm clock cutout (posts/2026-11-29-dotmatrix-clock/clock.png)",
+   "BTC coin (assets/dotmotion/btc.png)",
+   "bull cutout (assets/dotmotion/bull.png)",
+   "person with laptop cutout (posts/2026-11-29-dotmatrix-clock/laptop.png)",
+   "Hotcoin symbol end card"
+  ],
+  "platforms": [
+   "ig_reel 16:00 (v916)",
+   "tiktok 16:00 (v916_tiktok)",
+   "fb video 16:00 (v169)",
+   "x Hotcoin 16:00 (v169)",
+   "telegram 16:00 (v169)"
+  ],
+  "publer_ids": {
+   "ig": "6b1352e2cb58781989cf714a",
+   "tiktok": "6b1352e7cb58781989cf714e",
+   "fb": "6b1352eacb58781989cf7152",
+   "x": "6b1352eecb58781989cf715b",
+   "telegram": "6b1352f1cb58781989cf7163"
+  },
+  "music": "Mixkit 175 'Digital Clouds' by Alejandro Magaña (A. M.), from 5.8 s, -14 LUFS (Mixkit free licence; all 4 Mixkit tech tracks used, 175 was the least recent)",
+  "media_commit": "54755375c0564bb5e3f2880735956d26525a1a39",
+  "note": "07:40 run Dec 5 (due: last was Dec 3). Subjects differ from Dec 3 (sol/man/globe/chart). Saturday copy. Cover + TikTok thumbnail checked."
+ },
+ {
+  "id": "2026-12-05-memereact-skip",
+  "type": "reel-memereact",
+  "slot": "2026-12-05T12:30:00+08:00",
+  "title": "MEME REACT not made",
+  "status": "skipped",
+  "note": "BTC fell to $41.7K overnight (clear panic mood) but a crash MEME REACT already went to the owner on Dec 4 (quantum crash); a second crash meme the next day would repeat the joke. Skipped."
  }
 ]
