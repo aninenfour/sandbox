@@ -1,0 +1,7 @@
+{"items": [
+ {"sym": "BTC", "kind": "crypto", "handle": "", "why": "Lowest since Aug 2024 after NSA encryption warning"},
+ {"sym": "ETH", "kind": "crypto", "why": "Hit about $1,521 Thu as the crypto selloff spread"},
+ {"sym": "ZEC", "kind": "crypto", "why": "Up 17% in 24h on Hotcoin, has quantum-resistant signatures"},
+ {"sym": "CRWDB", "kind": "tradfi", "why": "Closed up 13.5% Thu as cyber stocks rallied"},
+ {"sym": "SPYB", "kind": "tradfi", "why": "US November jobs report at 21:30 UTC+8 today"}
+]}

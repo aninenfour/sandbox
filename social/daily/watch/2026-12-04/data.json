@@ -1,0 +1,79 @@
+{
+ "date": "DEC 4",
+ "dow": "FRI",
+ "template": "gallery",
+ "window": "Prices at Dec 4 11:42 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Lowest since Aug 2024 after NSA encryption warning",
+   "last": 52557.01,
+   "ch": -11.51,
+   "vol": 4148030058.74,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "ETH",
+   "name": "Ethereum",
+   "kind": "crypto",
+   "handle": "@ethereum",
+   "why": "Hit about $1,521 Thu as the crypto selloff spread",
+   "last": 1601.36,
+   "ch": -3.7,
+   "vol": 984067433.62,
+   "logo": "eth",
+   "bg": "#ffffff",
+   "glow": "#62688f"
+  },
+  {
+   "sym": "ZEC",
+   "name": "Zcash",
+   "kind": "crypto",
+   "handle": "@zcash",
+   "why": "Up 17% in 24h on Hotcoin, has quantum-resistant signatures",
+   "last": 918.91,
+   "ch": 17.67,
+   "vol": 4443256.66,
+   "logo": "zec",
+   "bg": "#f4b728",
+   "glow": "#f4b728"
+  },
+  {
+   "sym": "CRWDB",
+   "name": "CrowdStrike",
+   "kind": "tradfi",
+   "handle": "@CrowdStrike",
+   "why": "Closed up 13.5% Thu as cyber stocks rallied",
+   "last": 266.66,
+   "ch": 9.61,
+   "vol": 1072103.42,
+   "logo": "crwdb",
+   "bg": "#fc0000",
+   "glow": "#fc0001"
+  },
+  {
+   "sym": "SPYB",
+   "name": "S&P 500 ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "US November jobs report at 21:30 UTC+8 today",
+   "last": 733.71,
+   "ch": -0.87,
+   "vol": 1064968.9,
+   "logo": "spyb",
+   "bg": "#fcfcfc",
+   "glow": "#f8ab25"
+  }
+ ],
+ "bg": {
+  "id": "08",
+  "side": "l",
+  "x": 0,
+  "layout": "hero"
+ }
+}
