@@ -376,3 +376,13 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - News-clip test "archive-btc-payroll-2013": Brewster Kahle talk, Bitcoin 2013 conference, San Jose, recorded by Red Pill Recording (archive.org/details/Bitcoin2013conferenceBrewsterKahleJordanModell), 5:36 to 6:30. News clip, no endorsement implied.
 - News-clip "bowtie-3btc-2013" (Nov 26, 2026): Jeffrey Tucker interviewed by Dan Dicks (Press For Truth) at the Bitcoin Expo 2014, Toronto ("This Is Day One Of A New Age - Jeffrey Tucker on Bitcoin", YouTube y52E3vxPDfc, mirrored at archive.org/details/youtube-y52E3vxPDfc), 2:08.7 to 2:22.5 and 2:34.9 to 2:43.3. News clip, no endorsement implied.
 - News-clip "gavin-3m-2011" (Nov 29, 2026): Gavin Andresen, "Making Money" talk at Ignite Amherst, Eric Carle Museum, Amherst MA, recorded Feb 8, 2011 by Amherst Media (public access TV, Creative Commons end card), archive.org/details/am-Making_Money-_Gavin_Andresen_at_Ignite_Amherst, 4:43.95 to 4:59.3 (Gavin) and 5:40.85 to 5:59.45 (event host). News clip, no endorsement implied.
+
+## News desk, Hotcoin Academy news cards (social/news-desk, Dec 2026)
+- Jensen Huang at Stanford, Apr 30, 2026: Anders Eidesvik, CC BY 4.0, Wikimedia Commons ("Jensen huang stanford 2026-04-30 009.jpg").
+  Background removed (Apple Vision). Attribution goes in the post text. News use only, no endorsement implied, no CTA on the card.
+- Background drawing: Thomas U. Walter, "Elevation of dome of U.S. Capitol" (1859), public domain, Library of Congress via
+  Wikimedia Commons. Paper tone removed into ink line art by social/news-desk/tools/lineart.py.
+- Michael Saylor, Reason TV, 2022: CC BY 3.0, Wikimedia Commons ("Michael Saylor 2022.png"). Background removed (Apple Vision).
+  Credit in the post text. News use only, no endorsement implied.
+- Background: Bureau of Engraving & Printing, twelve-ton steel vault door (1914), National Photo Company Collection,
+  Library of Congress LCCN 2016852683, public domain. Turned into a pen sketch by social/news-desk/tools/lineart.py (photo mode).

@@ -1,0 +1,50 @@
+{
+  "_sources": [
+    "Saylor on X, Dec 3, 2026 (x.com/saylor/status/2128496979781058717, quoted by crypto-economy.com; paraphrased by cryptonews.net/cryptobriefing): 'No practical AI or quantum attack on Bitcoin's cryptography has been publicly demonstrated.' 'Bitcoin can upgrade its cryptography, and developers are already preparing for the post-quantum era.'",
+    "Trigger: Dec 2 NSA/CISA/ONCD advisory urging a faster move to post-quantum cryptography; BTC fell ~11 to 14% on Dec 3, lowest since Aug 2024 (CNBC, Reuters via Investing.com, Motley Fool).",
+    "Strategy holdings: 852,500 BTC, ~$64.3B cost, average $75,424 per BTC, as of Nov 29 (filing Nov 30), per CNBC Dec 3 and crypto-economy.com. strategy.com returned 403, not checked first-hand.",
+    "BTC price: $52,065 (Binance public data BTCUSDT, Dec 4 ~14:20 Beijing; Hotcoin BTC/USDT $52,070 at the same time). -31.0% vs $75,424. Paper loss = 852,500 x (75,424 - 52,065) = ~$19.9B.",
+    "Photo: Michael Saylor, Reason TV, 2022, CC BY 3.0 (Wikimedia Commons 'Michael Saylor 2022.png'). Cut out with Apple Vision.",
+    "Background: Bureau of Engraving & Printing, twelve-ton steel vault door, 1914, National Photo Company Collection, Library of Congress (LCCN 2016852683), public domain. Turned into a pen sketch by tools/lineart.py."
+  ],
+  "templates": [
+    "portrait",
+    "portrait-light"
+  ],
+  "name": "MICHAEL SAYLOR",
+  "role": "EXECUTIVE CHAIRMAN, STRATEGY",
+  "headline": "Saylor says no AI or quantum attack on Bitcoin has been shown.",
+  "accent": "has been shown.",
+  "sub": "Bitcoin still fell hard on the quantum scare. Strategy's 852,500 BTC now sit 31% below what it paid.",
+  "photo": "assets/saylor-2022.png",
+  "lines": "assets/vault-lines.png",
+  "portrait": {
+    "x": 350,
+    "y": 64,
+    "w": 750,
+    "fadeFrom": 80,
+    "fadeTo": 93,
+    "tagY": 748,
+    "h2Y": 985,
+    "linesX": -20,
+    "linesY": -40,
+    "linesW": 1120
+  },
+  "stats": [
+    [
+      "BTC NOW",
+      "$52,065",
+      ""
+    ],
+    [
+      "STRATEGY AVG COST",
+      "$75,424",
+      ""
+    ],
+    [
+      "BELOW COST",
+      "−31%",
+      "down"
+    ]
+  ]
+}

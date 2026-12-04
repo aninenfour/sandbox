@@ -1,0 +1,25 @@
+{
+  "_sources": [
+    "Hearing: Senate Banking Committee, public testimony, Thu Dec 3, 2026 (CNBC recap cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html; NBC News live blog; ABC7; US News/AP 'The Latest', Dec 3). Topic: how Nvidia chips barred from China ended up there.",
+    "NVDA prices: Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart/NVDA), pulled Dec 4, 2026 13:40 Beijing. Prev close Dec 2: 151.72. Dec 3: open 146.17, low 146.10, high 152.33, close 150.57. After hours last 149.50.",
+    "Hotcoin NVDAB/USDT: api.hotcoinfin.com/v1/market/ticker, Dec 4, 2026 13:41 Beijing: last 143.53, 24h change -5.52%.",
+    "Photo: Jensen Huang at Stanford, Apr 30, 2026, by Anders Eidesvik, CC BY 4.0 (Wikimedia Commons 'Jensen huang stanford 2026-04-30 009.jpg'). Cut out with Apple Vision.",
+    "Background: Thomas U. Walter, 'Elevation of dome of U.S. Capitol', 1859, public domain (Library of Congress via Wikimedia Commons)."
+  ],
+  "date": "DEC 3, 2026",
+  "place": "CAPITOL HILL",
+  "headline": "Jensen Huang faced the US Senate.",
+  "headlineUpper": "Jensen Huang answered to the US Senate",
+  "accent": "US Senate",
+  "sub": "Nvidia stock barely moved.",
+  "context": "Senators asked how Nvidia chips barred from China ended up there.",
+  "photo": "assets/huang-2026-04-30_009.png",
+  "lines": "assets/capitol-dome-lines.png",
+  "ticker": "NVDA",
+  "series": "nvda-5m.json",
+  "prevClose": 151.72,
+  "low": 146.10,
+  "close": 150.57,
+  "afterHours": 149.50,
+  "hotcoin": {"pair": "NVDAB/USDT", "last": "143.53", "change": "-5.52%", "at": "DEC 4 · 13:41 UTC+8"}
+}
