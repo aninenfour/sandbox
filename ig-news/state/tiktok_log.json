@@ -808,10 +808,22 @@
   "format": "photo",
   "topic": "News: Bitcoin hits $50.7K, Coinbase calls a Code Red",
   "hook": "Bitcoin hit $50.7K, its lowest since August 2024, and Coinbase called a Code Red",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1203cc01cd6c8931f7ef01",
   "doc_row": true,
   "superseded_draft_id": "6b1200e6cb58781989cbcf9e",
-  "media_commit": "86c48e81e235bf21582f784cab24d854df1142ab"
+  "media_commit": "86c48e81e235bf21582f784cab24d854df1142ab",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7715263392805653780"
+ },
+ {
+  "id": "2026-12-05-academy-stop-loss",
+  "slot": "2026-12-05T19:02:00+08:00",
+  "format": "photo",
+  "topic": "Academy: Trading 101, stop-loss vs take-profit",
+  "hook": "Bitcoin fell 15% in 2 days. A 5% stop-loss got out at -5%",
+  "status": "scheduled",
+  "publer_id": "6b12702301cd6c8931f8bcfd",
+  "doc_row": false,
+  "media_commit": "f2d846e5f19e92fceffae21106daab84d0f371b6"
  }
 ]
