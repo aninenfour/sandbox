@@ -810,6 +810,6 @@
   "hook": "Bitcoin hit $50.7K, its lowest since August 2024, and Coinbase called a Code Red",
   "status": "scheduled",
   "publer_id": "6b1200e6cb58781989cbcf9e",
-  "doc_row": false
+  "doc_row": true
  }
 ]
