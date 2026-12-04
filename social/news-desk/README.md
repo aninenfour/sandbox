@@ -21,8 +21,7 @@ A story = `stories/<slug>/story.json` (text, numbers, `_sources`) + a price seri
 
 ## Faces and drawings (rules)
 - Photos: any recent news photo of the person (owner, Dec 4); prefer official or press-kit images. No credit in the post
-  text (owner rule): a CC BY credit goes in the image alt text, and every photo in `hotcoin-tradfi/FOOTAGE_CREDITS.md`.
-  No agency or TV stills.
+  text (owner rule); log the source URL in `hotcoin-tradfi/FOOTAGE_CREDITS.md`. No watermarked images.
 - The person is news, never a Hotcoin endorser: no CTA, no Hotcoin product next to the face. The trade link goes in the reply.
 - Cutout: `swift tools/cutout.swift in.jpg out.png` (Apple Vision, on this Mac, no downloads).
 - Drawing: a public-domain architectural drawing or engraving of the place (Library of Congress, HABS, archive scans),
@@ -33,8 +32,8 @@ A story = `stories/<slug>/story.json` (text, numbers, `_sources`) + a price seri
 - Work hours, every 3 h: 09:00, 12:00, 15:00, 18:00.
 - Off work, every 4 h: 22:00, 02:00, 06:00.
 - Cron (Asia/Shanghai): `0 2,6,9,12,15,18,22 * * *` = 7 checks a day.
-Each run follows `RUNBOOK.md`: post only if a story is real (2 sources), market-moving, new since the last run, and has a
-licensed face. Otherwise skip the slot ("no story" is a valid outcome). Output = portrait card + X post + reply that
-pushes the 9th anniversary link, sent to Publer (`config.json` `mode`: `draft` or `publish`). Every run is logged in
+Each run follows `RUNBOOK.md`: post only headline news (2 sources, a hard market move, a big name at the centre, fresh).
+Otherwise skip the slot; 1 to 2 posts a day is the target, max 2. Output = portrait card + X post + reply that
+pushes the 9th anniversary link, posted straight to @HotcoinAcademy ("Hotcoin Research" in Publer; `config.json` `mode`: `publish`, or `draft` to hold). Every run is logged in
 `log.md`. Live as a desktop scheduled task "News desk" for the Dec 4 to 8 test.
 Image upload needs `PUBLER_API_KEY` (Publer Business, scope `media`) in the environment: `sh tools/publer-upload.sh`.
