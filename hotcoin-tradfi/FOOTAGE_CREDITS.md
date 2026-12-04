@@ -397,6 +397,7 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 ## LinkedIn "Hiring, then and now" series (Nov 28, 2026)
 Public-domain educational films from the Prelinger Archives on archive.org (Creative Commons public domain mark on each item page).
 - How to Keep a Job (Coronet Instructional Films, 1949): archive.org/details/HowtoKee1949 (EP 1, interview scene 1:13 to 2:48)
-- Candidates for later episodes, same licence: Office Etiquette (EBF, 1950) archive.org/details/OfficeEt1950;
+- Office Etiquette (Encyclopaedia Britannica Films, 1950): archive.org/details/OfficeEt1950 (EP 3, Dec 4: 6:29 to 6:45, 7:06 to 7:21, 9:03 to 9:17, end card frame 9:08)
+- Candidates for later episodes, same licence:
   Office Courtesy: Meeting the Public (EBF, 1952) archive.org/details/OfficeCo1952; I Want to Be a Secretary (Coronet, 1941)
   archive.org/details/IWanttoB1941; Selling as a Career (1953) archive.org/details/selling_as_a_career

@@ -1,0 +1,21 @@
+{
+  "name": "thennow-ep3-firstjob-1950",
+  "src": "OfficeEt1950.mp4",
+  "source_note": "Office Etiquette (Encyclopaedia Britannica Films, 1950), Prelinger Archives, archive.org/details/OfficeEt1950, CC public domain mark",
+  "transcript": "OfficeEt1950.txt.json",
+  "segments": [[389.2, 405.4], [426.1, 441.2], [543.5, 556.8]],
+  "flags": [[403.8, "Argues before checking"], [440.8, "Guesses instead of asking"], [549.9, "Gossip calls on company time"]],
+  "endDur": 6.5,
+  "card": {
+    "kicker": "HIRING, THEN AND NOW · EP 3",
+    "head1": "First job, 1950.",
+    "head2": "Spot the mistakes.",
+    "year": "1950",
+    "end": {
+      "h1": "Same lessons in 2026.",
+      "h2": "Do this instead:",
+      "tips": ["Check your notes before you push back", "Ask when you're not sure", "Keep personal calls for your break"],
+      "bgAt": 548.0, "bgX": 0.5, "bgY": 40
+    }
+  }
+}
