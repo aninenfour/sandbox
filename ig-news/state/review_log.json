@@ -587,5 +587,23 @@
   ],
   "owner_decision": "None new (the Mon/Fri 21:30 person-and-year Reel question from Dec 2 is still open).",
   "skipped": false
+ },
+ {
+  "date": "2026-12-05",
+  "time_utc": "2026-12-04T22:55Z",
+  "looked_at": "Publer IG + FB insights Nov 27-Dec 4 (by reach) and all IG posts Dec 2-4, scheduled IG Dec 5; renders since the last review as contact sheets: Dec 4 Coinbase Code Red news 5 slides + Story, MEME REACT quantum crash contact sheet (sent to owner, not in Publer), Dec 5 stop-loss Academy 4 slides + Story (queued 19:00). anniv9/ ignored.",
+  "metrics_summary": "IG 7 days: team story Reels lead (Poyais 679, salad oil 182), 'Tired of winning' meme 300 (4 comments, 1 share), Andresen 172, Buffett 2018 clip 137, Hotcoin101 S/R 137 (6 comments, 11% ER), DOT MATRIX gm 132, Cuban WHAT IF 116, CHART LESSON #1 97 (0 likes). Desk carousels low: NSA news 48, 'one month left' Academy 43, BTC 2017 top Academy 37, Coinbase news 15 at ~13 h (too early). Team OneCoin Reel IG 8 / FB 199 at <1 day. FB: meme 249, salad oil 228, bull/bear 221, Andresen 217, Churchill 202, OneCoin 199.",
+  "findings": [
+   "Coinbase news slide 2 (nchart, published): series = daily closes, but the last point is the Dec 3 intraday low $50.7K and the mark 'AUG 5 2024 $54.0K' is that day's close, so the new low sits under every point on the chart and 'Lowest since Aug 2024' reads as 'lower than Aug 2024'. Facts not changed, published post not touched; fixed for future posts (see changes).",
+   "Coinbase news otherwise clean: Armstrong's face clear on cover and nquote, $1.8B+ / 0 band not repeated elsewhere, ngrid dates readable, CTA card and Story fine. Slide 4 cell 'Coinbase sprint DEC 31' is vague next to two real fixes (Bitcoin Core Jan 2027, Solana Mar 2027); nit only.",
+   "Dec 5 stop-loss Academy (queued): variant b after Dec 4's a, 4 different photos, slide 2 starts with the first fact (Dec 4 opener rule followed), $851/$950 math matches the Dec 1 close and Dec 3 low, slide 4 win-rate tiles correct; caption one-tap question. Cover 'BITCOIN FELL 15% IN 2 DAYS. WITH A STOP-LOSS: -5%' clear; slightly simpler: 'BITCOIN FELL 15%. A STOP-LOSS CUT IT TO 5%'. Not touched (no error).",
+   "MEME REACT quantum crash: text readable on every frame, numbers match the news (0 known hacks, $50.7K low).",
+   "Hooks: Coinbase cover clear (name + number + Code Red); caption line 1 matches."
+  ],
+  "changes": [
+   "render.py: WARNING slide N nchart when a 'lowest/highest since' nchart has no earlier point at or beyond the last value (mixed close/intraday basis or missing 'since' point). PLAYBOOK §4 nchart: one price basis per chart. STYLE_NOTES changelog line. Tested by re-rendering a scratch copy of the Dec 4 post (warning fires); checked every other post.json: no other nchart triggers it. Scratch copy deleted."
+  ],
+  "owner_decision": "None new (Mon/Fri 21:30 person-and-year story Reel slot question from Dec 2 still open).",
+  "skipped": false
  }
 ]

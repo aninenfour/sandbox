@@ -77,6 +77,10 @@ Every number, date, name and quote must match **two independent sources** (or on
   **Rotation (W49):** it replaces the white-card `nbars`/`nbig` when the news has a price history (a coin, a stock, ETF assets),
   and the white-card `line` tslide as one Academy chapter (it gets the page number like ngrid). Max ONE nchart per post, next to
   ngrid / nquote, so 3 layouts stay in rotation. Real closes only (two sources, as always); marks name real points; 2-3 marks max.
+  **One price basis per chart (daily review Dec 5):** closes with closes, or an intraday low/high next to the other date's
+  intraday low/high, never mixed. A "lowest/highest since X" chart must show X at or beyond the new value (render.py warns).
+  Dec 4 Coinbase: closes + the Dec 3 intraday low $50.7K as last point, mark "AUG 5 2024 $54.0K" (a close) drawn higher, so
+  "lowest since Aug 2024" looked like "lower than Aug 2024". Fix: mark Aug 5 2024 with its intraday low, or plot closes only.
 - **No source line on the slides (owner, Oct 29).** Keep `source` in post.json for the log, and put sources in the first comment / caption.
 - **Collision check (owner, Oct 29):** render.py prints `WARNING slide N collision: ...` for overlapping boxes, cut-off text and anything off the slide edge. A post with any warning is not finished: shorten the text or change the layout, re-render, and only schedule when render.py prints no WARNING lines. Still look at the contact sheet yourself.
 Voice: confident, plain English, slightly provocative hook, no hype words ("moon", "huge"), no price predictions, no trading advice.

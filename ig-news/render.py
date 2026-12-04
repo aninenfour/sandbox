@@ -243,6 +243,20 @@ def main():
             if dup:
                 print(f'WARNING slide {n} nquote: {", ".join(dup)} also shown on another slide; use a number that checks '
                       'the quote and is not repeated (PLAYBOOK §4 nquote)', file=sys.stderr)
+    # nchart "lowest/highest since" lint (daily review Dec 5): the chart must show the earlier point the title names.
+    # Dec 4 Coinbase: series = daily closes, last point = the Dec 3 intraday low ($50.7K), mark Aug 5 2024 = its close
+    # ($54.0K), so the new low sat under every point of the chart and read as "lower than Aug 2024". One price basis per chart.
+    for n, x in enumerate(spec.get('slides', []), 1):
+        ser = [v for v in x.get('series') or [] if isinstance(v, (int, float))]
+        t = re.sub(r'<[^>]+>|[\[\]{}]', '', f"{x.get('title', '')} {x.get('text', '')}").lower()
+        if x.get('kind') != 'nchart' or len(ser) < 3:
+            continue
+        for word, worse in (('lowest since', lambda a, b: a > b), ('highest since', lambda a, b: a < b)):
+            if word in t and all(worse(v, ser[-1]) for v in ser[:-1]):
+                print(f'WARNING slide {n} nchart: "{word}" but no earlier point on the chart reaches the last value '
+                      f'({ser[-1]:g}); the "since" date is missing or the series mixes closes with an intraday low/high. '
+                      'Use one price basis (closes with the close, intraday lows with the low) and mark that point '
+                      '(PLAYBOOK §4 nchart)', file=sys.stderr)
     files = []
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path='/opt/pw-browsers/chromium')
