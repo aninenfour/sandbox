@@ -1,0 +1,59 @@
+{
+ "window": "24H to Dec 4 22:04 (UTC+8)",
+ "date": "DEC 4",
+ "day": "2026-12-04",
+ "template": "race",
+ "gainers": [
+  {
+   "sym": "KOR",
+   "name": "Kor Protocol",
+   "ch": 28.4,
+   "vol": 341327.34,
+   "handle": "@korprotocol",
+   "logo": "kor",
+   "bg": "#0629db",
+   "glow": "#0629db"
+  },
+  {
+   "sym": "ACT",
+   "name": "Act I The AI Prophecy",
+   "ch": 18.09,
+   "vol": 355509.66,
+   "handle": "@ACTICOMMUNITY",
+   "logo": "act",
+   "bg": "#221828",
+   "glow": "#fdd0e2"
+  },
+  {
+   "sym": "ZEC",
+   "name": "Zcash",
+   "ch": 16.46,
+   "vol": 3381786.79,
+   "handle": "@zcash",
+   "logo": "zec",
+   "bg": "#f4b728",
+   "glow": "#f4b728"
+  },
+  {
+   "sym": "O",
+   "name": "",
+   "ch": 16.34,
+   "vol": 714392.28,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "STABLE",
+   "name": "​​Stable",
+   "ch": 14.17,
+   "vol": 1055197.64,
+   "handle": "@stable",
+   "logo": "stable",
+   "bg": "#001f1e",
+   "glow": "#143f34"
+  }
+ ],
+ "link": "📊 $KOR live price and chart: https://www.hotcoin.com/en_US/price/kor-protocol-kor/"
+}

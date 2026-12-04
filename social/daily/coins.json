@@ -745,5 +745,12 @@
   "twitter": "algorand",
   "image": "https://coin-images.coingecko.com/coins/images/4380/large/download.png?1696504978",
   "logo": "algo"
+ },
+ "KOR": {
+  "id": "kor-protocol",
+  "name": "Kor Protocol",
+  "twitter": "korprotocol",
+  "image": "https://coin-images.coingecko.com/coins/images/102179879/large/Frame_29.jpg?1793329019",
+  "logo": "kor"
  }
 }
