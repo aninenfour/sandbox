@@ -12,7 +12,6 @@
  ],
  "photo_credits": [
   "Brian Armstrong at TechCrunch Disrupt SF 2018: TechCrunch / Wikimedia Commons, CC BY 2.0 (two photos)",
-  "Coinbase app on a phone: appshunter.io / Unsplash (jyWQypT-Umo)",
   "Bitcoin coin in front of a chart: Andre Francois McKenzie / Unsplash (iGYiBhdNTpE)",
   "Solana wallet on a laptop: Amjith S / Unsplash (BjmcuPtXWR0)",
   "Code on a dark screen: Markus Spiske / Unsplash (cvBBO4PzWPg)"
@@ -23,13 +22,6 @@
    "photo": "cover.jpg",
    "photo_pos": "52% 20%",
    "tag": "BREAKING",
-   "badge": {
-    "src": "logos/COIN.svg",
-    "pos": "tr",
-    "fit": "100%",
-    "size": 260,
-    "bg": "#0052FF"
-   },
    "headline": "Bitcoin hits {$50.7K}. Coinbase calls a [Code Red]"
   },
   {
@@ -542,12 +534,10 @@
      "logo": "logos/BTC.svg"
     },
     {
-     "photo": "cb_phone.jpg",
-     "photo_pos": "40% 50%",
+     "photo": "code_bg.jpg",
+     "photo_pos": "50% 50%",
      "label": "Coinbase sprint",
-     "value": "DEC 31",
-     "logo": "logos/COIN.svg",
-     "logo_bg": "#0052FF"
+     "value": "DEC 31"
     },
     {
      "photo": "sol_laptop.jpg",
