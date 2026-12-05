@@ -3471,7 +3471,7 @@
   "slot": "2026-12-05T10:00:00+08:00",
   "title": "Bitcoin hit $41.7K (Dec 4 23:00 UTC low: Bitstamp $41,666 / Coinbase $41,679 / Binance $42,000). Saylor paid $75.4K: Strategy 852,500 BTC cost $64.3B (avg $75,424), worth $35.5B at the low, paper loss $28.8B (Dec 1: $13.4B, 2.1x); MSTR Dec 4 close $64.40, lowest close since Feb 8 2024 ($58.78), -21% week, -86% from the Nov 20 2024 record close $473.83; Fear & Greed 6; crypto market value $1.72T",
   "score": 12,
-  "status": "scheduled",
+  "status": "published",
   "layouts": [
    "nhero",
    "ngrid",
@@ -3509,7 +3509,8 @@
   ],
   "media_commit": "e308434628c609de91b083d39a8f98c262fb2a82",
   "note": "07:40 run Dec 5. Score: hook 3, relevance 3, fresh 3, visual 3 (Saylor face). Other candidates: Standard Chartered halves BTC targets (10), Fidelity NEAR/Hyperliquid ETF filings (8), CFTC prediction-market rule (8). Follow-up to Dec 1 Strategy/MSCI post with new facts (loss doubled, MSTR 2024 low). nchart one price basis: MSTR closes only; 'lowest since Feb 2024' point (Feb 8 2024 close $58.78) drawn below the last value. Cover BTC badge = real assets/logos/BTC.svg; no Strategy logo (no real file). Layout pair differs from Dec 4 (nquote -> nrows).",
-  "public_text_issue": "Owner rule Dec 5: published 10:00/11:00 before the rule. Research X caption names Bitstamp and Coinbase (data-log style); slide 2 'source' (Bitstamp/Coinbase) was the basis of the IG/FB first comment; captions lack cashtags. Not deleted (owner decides). lint_public_text.py FAILs on this post (test case)."
+  "public_text_issue": "Owner rule Dec 5: published 10:00/11:00 before the rule. Research X caption names Bitstamp and Coinbase (data-log style); slide 2 'source' (Bitstamp/Coinbase) was the basis of the IG/FB first comment; captions lack cashtags. Not deleted (owner decides). lint_public_text.py FAILs on this post (test case).",
+  "ig_url": "https://www.instagram.com/p/DgjKDe4j9jX/"
  },
  {
   "id": "2026-12-05-chartlesson-btc-rsi",
@@ -3582,5 +3583,83 @@
   "title": "MEME REACT not made",
   "status": "skipped",
   "note": "BTC fell to $41.7K overnight (clear panic mood) but a crash MEME REACT already went to the owner on Dec 4 (quantum crash); a second crash meme the next day would repeat the joke. Skipped."
+ },
+ {
+  "id": "2026-12-05-reel-tier-btc-record",
+  "type": "reel-tier-v2",
+  "slot": "2026-12-05T21:30:00+08:00",
+  "title": "Tier list v2: 10 assets ranked by return since Bitcoin's record high (Oct 6 2025 to Dec 5 2026): S Apple +35%; A Amazon +15%, Google +14%; B S&P 500 +8%; C Gold -5%, Tesla -9%, Nvidia -25%; D Bitcoin -64%, Ethereum -70%, Solana -76%",
+  "hook": "$BTC peaked 14 months ago. $AAPL is up 35% since",
+  "status": "scheduled",
+  "music": "Party (Arulo, Mixkit) #303",
+  "tier_bands": "S +25% or more, A +10 to +25%, B 0 to +10%, C 0 to -30%, D below -30%",
+  "platforms": [
+   "ig_reel 21:30 (reel.mp4, 23.0 s)",
+   "fb_reel 21:30",
+   "ig_story 21:35 (reel.mp4)",
+   "tiktok 21:30 (tiktok.mp4, no promo card)",
+   "x_main 21:30 (reel_square.mp4, no CTA)"
+  ],
+  "publer_ids": {
+   "ig": "6b13c22c01cd6c8931fc4cfe",
+   "fb": "6b13c23c01cd6c8931fc4d0d",
+   "ig_story": "6b13c241cb58781989d0503f",
+   "tiktok": "6b13c24412c8bca7df59cd8e",
+   "x_main": "6b13c247cb58781989d05051"
+  },
+  "sources": [
+   "Hotcoin 1d klines (tools/hotcoin_price.py), bar Oct 6 2025 close and live Dec 5 15:43 UTC+8: BTC 125,000.01 -> 44,894.51 (-64.1%); ETH 4,673.39 -> 1,410.55 (-69.8%); SOL 235.64 -> 57.67 (-75.5%); XAUT 3,963.6 -> 3,749.52 (-5.4%). BTC max Hotcoin daily close in 500 bars = Oct 6 2025.",
+   "INTERNAL cross-check Yahoo: BTC-USD Oct 6 2025 124,752.53 (record close) -> Dec 5 44,812 (-64.1%); ETH 4,687.77 -> 1,408.74 (-69.9%); SOL 232.52 -> 57.60 (-75.2%); GC=F 3,976.3 -> 3,783.3 Dec 4 (-4.9%)",
+   "Stocks Oct 6 2025 -> Dec 4 2026 close, Yahoo and Nasdaq.com identical: AAPL 256.69 -> 345.87 (+34.7%); AMZN 220.90 -> 254.52 (+15.2%); GOOGL 250.43 -> 285.39 (+14.0%); TSLA 453.25 -> 410.65 (-9.4%); NVDA 185.54 -> 138.81 (-25.2%)",
+   "S&P 500: Yahoo ^GSPC 6,740.28 -> 7,297.07 (+8.3%); FRED SP500 Oct 6 2025 6,740.28 and Dec 3 7,405.98 match Yahoo; Nasdaq SPY 671.61 -> 728.08 (+8.4%)"
+  ],
+  "note": "First published tier list on the v2 template (Dec 1 approved look). tierlist_v2.py gained a percent mode (mult '+35%'/'-64%', counts from 0, gains green, losses red) because multiples below 1x read badly. Crypto + gold = Hotcoin price (live Dec 5 15:43 UTC+8, Oct 6 2025 day bar); stocks = Dec 4 close. Fresh theme (last tier list Nov 28 ChatGPT). Publer frame-0 covers checked for IG, TikTok, X (title + empty board + hint). Media commit 59dd998.",
+  "commit": "59dd998543be411d77664b9172698016c7e32a97",
+  "doc_row": false
+ },
+ {
+  "id": "2026-12-06-weekly-dec7",
+  "type": "weekly",
+  "slot": "2026-12-06T19:00:00+08:00",
+  "title": "What's on this week Dec 7-13: Lululemon (Wed), Fed decision 03:00 + Broadcom 06:00 + US CPI 21:30 (Thu), Costco + US funding deadline (Fri)",
+  "status": "scheduled",
+  "layouts": [
+   "wcover",
+   "wday",
+   "wday",
+   "wday"
+  ],
+  "platforms": [
+   "ig 19:00 (01-04, no CTA)",
+   "fb 19:00",
+   "tiktok_photo(19:02, tt/01-04)",
+   "ig_story(19:05)",
+   "x_research(20:30, 01-04)"
+  ],
+  "publer_ids": {
+   "ig": "6b13c36512c8bca7df59cf6e",
+   "fb": "6b13c36901cd6c8931fc4f77",
+   "tiktok": "6b13c36fcb58781989d0524c",
+   "ig_story": "6b13c36b01cd6c8931fc4f7a",
+   "x_research": "6b13c374cb58781989d05258"
+  },
+  "sources": [
+   "Fed decision Wed Dec 9 2:00 pm ET (= Thu 03:00 UTC+8): CNBC Dec 4 'Next week's Fed meeting, inflation data...' calendar + Newsquawk Week in Focus Dec 7-11 (19:00 GMT, Chair Warsh presser 30 min later); jorgai calendar (2:00 PM ET)",
+   "Hike expected: CNBC Dec 4 ('Investors are still anticipating the central bank will hike ... by a quarter percentage point ... to 4.00% to 4.25%, according to fed funds futures') + Cannon Trading FOMC newsletter ('widely expected to raise ... by 25 basis points (to a range of 4%-4.25%)')",
+   "US CPI (Nov) Thu Dec 10 8:30 am ET (= 21:30 UTC+8): CNBC calendar + jorgai; Newsquawk (Thursday)",
+   "Broadcom Q4 FY26: Broadcom IR release Nov 9 (via Finviz) Wed Dec 9 after the close, call 2:00 pm PT / 5:00 pm ET (= Thu 06:00 UTC+8); CNBC calendar (Wed); Hotcoin What to Watch Dec 5 (Wed Dec 9 after the US close)",
+   "Lululemon Q3 FY26: company release via Finviz (Tue Dec 8) + CNBC calendar (Tue) + jorgai (company investor page); after the US close = Wed morning UTC+8",
+   "Costco Q1 FY27: Costco IR call Thu Dec 10 2:00 pm PT (= Fri 06:00 UTC+8) per search of IR + previews (ifyouspent, Hudson Labs: after the close); CNBC calendar (Thu)",
+   "Funding deadline Dec 11: Newsquawk Week in Focus ('US Government Funding Deadline' Fri) + Sinclair/KATU 'Congress faces Dec. 11 deadline' + Bloomberg Government shutdown tracker; lapse from Dec 12 00:01 ET"
+  ],
+  "photo_credits": [
+   "Federal Reserve official portrait of Kevin M. Warsh (cropped), Wikimedia Commons (US government work)",
+   "Anil Baki Durmus / Unsplash (nDBnjB9JQdU, lululemon store)",
+   "Karsten Winegeart / Unsplash (CZtK_E89omo, shopping cart)",
+   "Andy Feliciotti / Unsplash (MCWONeEXhC4, US Capitol)"
+  ],
+  "note": "4 slides (cover + 3 days), no CTA, per owner rule for Academy-slot carousels. GameStop (unconfirmed date), RBA, AutoZone left out. Hike expectation from CNBC + Cannon Trading. Cover: Fed Chair Kevin Warsh official portrait (Commons API was rate-limited; file via Wikipedia summary + thumb host). extra_templates wday: 'last': true hides the Swipe hint. Media commit 20d78c8.",
+  "commit": "20d78c8ed1537b1f6054ce88143e8dc911ffb9ec",
+  "doc_row": false
  }
 ]

@@ -833,10 +833,11 @@
   "format": "photo",
   "topic": "News: Bitcoin hit $41.7K, Saylor paid $75.4K",
   "hook": "Bitcoin hit $41.7K. Saylor's Strategy paid $75.4K per coin",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b13511e01cd6c8931fb74d7",
   "doc_row": true,
-  "media_commit": "e308434628c609de91b083d39a8f98c262fb2a82"
+  "media_commit": "e308434628c609de91b083d39a8f98c262fb2a82",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7715634500109094164"
  },
  {
   "id": "2026-12-05-dotmatrix-weekend",
@@ -859,5 +860,27 @@
   "publer_id": "6b13531812c8bca7df58e89d",
   "doc_row": true,
   "media_commit": "319e40d20a6fe4ef0a3d81468d6fd24c7ea62f65"
+ },
+ {
+  "id": "2026-12-05-reel-tier-btc-record",
+  "slot": "2026-12-05T21:30:00+08:00",
+  "format": "video",
+  "topic": "Tier list v2: 10 assets since Bitcoin's record high",
+  "hook": "$BTC peaked 14 months ago. $AAPL is up 35% since",
+  "status": "scheduled",
+  "publer_id": "6b13c24412c8bca7df59cd8e",
+  "doc_row": false,
+  "media_commit": "59dd998543be411d77664b9172698016c7e32a97"
+ },
+ {
+  "id": "2026-12-06-weekly-dec7",
+  "slot": "2026-12-06T19:02:00+08:00",
+  "format": "photo",
+  "topic": "What's on this week Dec 7-13",
+  "hook": "$BTC's big week: a Fed hike is expected, then US inflation",
+  "status": "scheduled",
+  "publer_id": "6b13c36fcb58781989d0524c",
+  "doc_row": false,
+  "media_commit": "20d78c8ed1537b1f6054ce88143e8dc911ffb9ec"
  }
 ]
