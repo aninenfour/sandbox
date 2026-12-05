@@ -401,3 +401,5 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - PT GM 03/12 (Jericoacoara, sand street to the sea): André Luís Rocha, Unsplash WmjTN4t5bDY, Unsplash License. Mono + grain, lime line along the horizon.
 - PT meme 03/12: Drake Hotline Bling template (imgflip), real meme template per owner rule 15/11.
 - PT GM 04/12 (Lençóis Maranhenses, lagoon between dunes): Léo Castro, Unsplash s0EKwK7xzT8, Unsplash License. Mono + grain, lime line along the shoreline.
+- PT GM 05/12 (road to Morro do Pai Inácio, Chapada Diamantina): Mr. Söbau, Unsplash 9WbTAeGxFv0, Unsplash License. Mono + grain, lime line up the road.
+- PT meme 05/12: 'Is This a Pigeon?' template (anime screenshot via imgflip 1o00in), real meme template per owner rule 15/11.
