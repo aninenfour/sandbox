@@ -891,7 +891,7 @@
   "hook": "$400M+ in $BTC mined in 2009-10 just woke up",
   "status": "scheduled",
   "publer_id": "6b14a24c9cd8e0a6cd877a05",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "a7bcac79eca9fbba9dae9aa0476e754b8fa0fcd4"
  }
 ]
