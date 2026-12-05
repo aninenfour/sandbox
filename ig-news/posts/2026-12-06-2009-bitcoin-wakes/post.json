@@ -1,0 +1,128 @@
+{
+ "type": "news",
+ "style": "v2",
+ "date": "DEC 6",
+ "score": {
+  "hook": 3,
+  "relevance": 3,
+  "freshness": 3,
+  "visual": 2,
+  "total": 11
+ },
+ "sources": [
+  "The Block, Dec 5 2026 ('$414 million of the earliest bitcoin ever mined started moving for the first time this week'): 189 untouched 50 BTC rewards mined Dec 4 2009 to Jun 24 2010 = 9,450 BTC (~$414M at $43.8K); first transfer Wed 11:27 pm ET (Dec 3), latest Sat 12:42 pm ET; 183 transfers to new (possibly multisig) addresses, no sends to exchange wallets; Arkham: 131 moved rewards as of Sat morning, one entity, not Satoshi; Galaxy (Alex Thorn): block 30,178 reward = another early miner, not Patoshi; Kairos (Ian Unsworth): longest-dormant BTC ever to move, custody upgrade out of quantum-exposed address type",
+  "CryptoBriefing / cryptonews.net Dec 5: 'Bitcoin's earliest mined rewards worth $414 million start moving after nearly 17 years'; Bitcoin Magazine: dormant 2009 wallets move 800 BTC amid quantum fears (first batch, 16 P2PK rewards, Dec 3); Crypto Times Dec 3/4: Satoshi-era miner moves 300 BTC out of P2PK outputs; bitbo.io: 13 Satoshi-era wallets wake up as quantum fears grow",
+  "Primary on-chain check (mempool.space API): block 30,178 (mined Dec 18 2009) coinbase output is P2PK 50 BTC, spent in block 978,871 (block time Dec 5 2026)",
+  "BTC price: Hotcoin btc_usdt last $42,873 (Dec 6 07:43 UTC+8); CoinGecko $42,825 (internal check). 9,450 x $42,850 = $404.9M -> '$405M', cover '$400M+'",
+  "NSA/CISA quantum guidance Dec 2 2026 (our Dec 3 post, NSA release)",
+  "BTC 7-day: Hotcoin daily close Nov 29 $59,984 -> Dec 6 07:43 $42,867 = -28.5%; CoinGecko Nov 30 00:00 UTC $59,963 -> $42,847 (internal check)"
+ ],
+ "photo_credits": [
+  "Bitcoin in black crystals: Kanchanara / Unsplash (9pCV2MB65y8)",
+  "Old computer keyboard: Samuell Morgenstern / Unsplash (GpzuExDJMec)",
+  "Bitcoin on gold nuggets: Kanchanara / Unsplash (rhm7H8X5J98)",
+  "BTC logo: assets/logos/BTC.svg"
+ ],
+ "captions": {
+  "ig": "$400M+ in $BTC mined in 2009-10 just moved for the first time 👇\n\n⛏️ 9,450 $BTC sat untouched for nearly 17 years. It started moving on Dec 3\n🔐 None went to an exchange. Analysts see a quantum-safety move, not a sale\n\nWould you have held for 17 years? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #BTC #CryptoNews #Quantum #Hotcoin",
+  "fb": "$400M+ in $BTC mined in 2009-10 just moved for the first time 👇\n\n⛏️ 9,450 $BTC sat untouched for nearly 17 years. It started moving on Dec 3\n🔐 None went to an exchange. Analysts see a quantum-safety move, not a sale\n\nWould you have held for 17 years? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Bitcoin #BTC #CryptoNews #Quantum #Hotcoin",
+  "story": "New post: $400M+ in $BTC from 2009-10 just moved",
+  "tiktok": "$400M+ in $BTC mined in 2009-10 just woke up 👇 9,450 coins, untouched for nearly 17 years. Not one sent to an exchange. Would you have held 17 years? Yes/No Not financial advice. #bitcoin #crypto #btc #quantum #fintok",
+  "x_research": "$BTC mined in 2009-10 just moved. $400M+ of it.\n\n9,450 coins, asleep for nearly 17 years.\nNot one sent to an exchange.\nThe likely reason: quantum risk.\n\nWould you move yours? 👇\n\n#Bitcoin #Quantum",
+  "first_comment": "Sources: The Block (Dec 5), CryptoBriefing, Bitcoin Magazine, on-chain data (mempool.space). Value: 9,450 $BTC at the Hotcoin price, Dec 6.\nPhotos: Kanchanara / Unsplash, Samuell Morgenstern / Unsplash.\nNot financial advice."
+ },
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "cover.jpg",
+   "photo_pos": "45% 50%",
+   "tag": "TRENDING",
+   "badge": {
+    "src": "BTC.svg",
+    "pos": "tr",
+    "fit": "70%",
+    "bg": "#fff",
+    "size": 260
+   },
+   "headline": "[$400M+] of bitcoin mined in 2009-10 just woke up"
+  },
+  {
+   "kind": "ngrid",
+   "title": "Asleep for nearly 17 years",
+   "text": "189 rewards of 50 BTC each. First move: Dec 3.",
+   "pill": "17 YRS",
+   "cells": [
+    {
+     "photo": "oldkeys.jpg",
+     "photo_pos": "50% 50%",
+     "label": "Mined Dec 2009 to Jun 2010",
+     "value": "9,450 BTC"
+    },
+    {
+     "photo": "btc_nuggets.jpg",
+     "photo_pos": "70% 50%",
+     "logo": "BTC.svg",
+     "label": "Worth today",
+     "value": "$405M",
+     "pos": true
+    }
+   ],
+   "source": "The Block (Dec 5, Mempool review); CryptoBriefing; value at Hotcoin price Dec 6"
+  },
+  {
+   "kind": "nbig",
+   "tag": "THE CATCH",
+   "title": "Moved, not sold",
+   "kicker": "COINS SENT TO AN EXCHANGE",
+   "big": "0",
+   "label": "so far, out of 9,450 BTC",
+   "text": [
+    "Each 50 BTC went to a [new, safer] address.",
+    "Analysts call it a quantum-safety upgrade.",
+    "The owner has not been named."
+   ],
+   "source": "The Block (no sends to exchange wallets); Kairos Research via The Block / Crypto Times"
+  },
+  {
+   "kind": "nrows",
+   "tag": "WHY IT MATTERS",
+   "title": "Why move after 17 years?",
+   "rows": [
+    {
+     "emoji": "🔑",
+     "l": "Old address type",
+     "sub": "shows its public key on-chain",
+     "v": "P2PK",
+     "neg": true
+    },
+    {
+     "emoji": "⚛️",
+     "l": "US quantum warning",
+     "sub": "NSA: go quantum-proof now",
+     "v": "Dec 2"
+    },
+    {
+     "emoji": "👤",
+     "l": "Satoshi's coins",
+     "sub": "trackers: a different early miner",
+     "v": "Untouched",
+     "pos": true
+    },
+    {
+     "logo": "BTC.svg",
+     "l": "$BTC, last 7 days",
+     "sub": "Hotcoin price, Nov 29 close to Dec 6",
+     "v": "-28.5%",
+     "neg": true
+    }
+   ],
+   "text": [
+    "A future quantum computer would go after [exposed keys] first."
+   ],
+   "source": "Bitcoin Magazine, Crypto Times, The Block; NSA release Dec 2"
+  },
+  {
+   "kind": "end"
+  }
+ ]
+}
