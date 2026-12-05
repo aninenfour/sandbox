@@ -122,7 +122,10 @@
 | 04/12 | 13:37 | Placar (led bg) | $ACT +14,0% x $BTC -2,6% (24h até 12:08) | scheduled |
 | 04/12 | 17:37 | Banger text | sexta: quem vai passar o fim de semana olhando gráfico? | scheduled |
 | 04/12 | 20:13 | Banger poll | compra que se arrepende de não ter feito: BTC 2015 / ETH 2017 / SOL 2022 / zen | scheduled |
+| 05/12 | 08:47 | GM | Chapada Diamantina: linha pela estrada até o Morro do Pai Inácio | scheduled |
 | 05/12 | 11:37 | #Hotcoin9 (text) | vídeo do aniversário: 30 USDT futures trial vouchers p/ 50 primeiros, +20 mais criativo, até 14/12 | scheduled |
+| 05/12 | 15:23 | Meme (real template) | Is This a Pigeon: eu x uma vela verde de 1% = bull run? | scheduled |
+| 05/12 | 19:41 | Banger poll | sábado à noite: sair / olhar gráfico / os dois / dormir | scheduled |
 | 06/12 | 18:47 | #Hotcoin9 (text) | Early Bird last call (seg 07/12 05:00) | scheduled |
 | 06/12 | 20:13 | Atualização rápida (text) | SNXX grupamento 1:8: futuros param seg 07/12 03:30, fecham 04:00; spot SNXXB sai 05:00 (links in reply) | scheduled |
 
@@ -210,3 +213,4 @@
 - 04/12 07:43 check 1: no new announcements, no new Learn (Pizza Day held). TradFi taxa zero ends 12:59 today (last call done 03/12). Today ours: GM, #Hotcoin9years Campeonato 11:43, placar (check 2), 2 bangers = 5.
 - 04/12 12:08 check 2: no new announcements. Placar ACT (CoinGecko act-i-the-ai-prophecy +14.4%); skipped O (no CoinGecko match) and tokenized stocks. TradFi taxa zero ENDED 12:59. Ours today: 5.
 - 04/12 16:14 check 3: no new announcements. Nothing closes tonight or before 08:00 Sat. Evening: 17:37 banger, 20:13 poll. Sat: GM, #Hotcoin9years vídeo 11:37 (scheduled), placar, banger. Sun: GM, Agenda da semana (text-only test), Early Bird last call 18:47, SNXX reminder 20:13 (both scheduled).
+- 05/12 07:43 check 1: no new announcements. Today ours: GM, #Hotcoin9years vídeo 11:37, placar (check 2), meme, poll = 5.
