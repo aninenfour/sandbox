@@ -882,5 +882,16 @@
   "publer_id": "6b13c36fcb58781989d0524c",
   "doc_row": true,
   "media_commit": "20d78c8ed1537b1f6054ce88143e8dc911ffb9ec"
+ },
+ {
+  "id": "2026-12-06-2009-bitcoin-wakes",
+  "slot": "2026-12-06T10:02:00+08:00",
+  "format": "photo",
+  "topic": "News: $400M+ of 2009-10 bitcoin wakes up",
+  "hook": "$400M+ in $BTC mined in 2009-10 just woke up",
+  "status": "scheduled",
+  "publer_id": "6b14a24c9cd8e0a6cd877a05",
+  "doc_row": false,
+  "media_commit": "a7bcac79eca9fbba9dae9aa0476e754b8fa0fcd4"
  }
 ]

@@ -3419,7 +3419,7 @@
   "type": "academy",
   "slot": "2026-12-05T19:00:00+08:00",
   "title": "Trading 101: Bitcoin fell 15% in 2 days, with a 5% stop-loss -5%. $1,000 at the Dec 1 close ($59,625 Bitstamp) -> $851 at the Dec 3 low ($50,713) vs ~$950 with a 5% stop ($56,644, hit Dec 3 ~14:00 UTC+8); take-profit +10% ($65,588) not reached; break-even win rate 1:1 50%, 1:2 33%, 1:3 25% (before fees)",
-  "status": "scheduled",
+  "status": "published",
   "variant": "b",
   "layouts": [
    "nhero",
@@ -3463,7 +3463,8 @@
    "ig": "6b127014cb58781989ccb5f1",
    "fb": "6b12701bcb58781989ccb5fd"
   },
-  "fix_note": "Dec 5 12:40 owner rule fix (no competitor names, cashtags, viral hooks; STYLE_NOTES OWNER FEEDBACK Dec 5): all 5 captions rewritten with $BTC and a sharper hook (Research X 20:30 dropped 'Bitstamp' and the data-log style). IG/FB first comments can't be edited in Publer and named the price source, so the IG and FB posts were moved to draft (not deleted) and replaced at 19:00 with the same slides (re-uploaded from commit f2d846e) and a first comment without exchange names. TikTok, Story, Research X edited in place. Slides checked: no exchange names visible. Lint PASS."
+  "fix_note": "Dec 5 12:40 owner rule fix (no competitor names, cashtags, viral hooks; STYLE_NOTES OWNER FEEDBACK Dec 5): all 5 captions rewritten with $BTC and a sharper hook (Research X 20:30 dropped 'Bitstamp' and the data-log style). IG/FB first comments can't be edited in Publer and named the price source, so the IG and FB posts were moved to draft (not deleted) and replaced at 19:00 with the same slides (re-uploaded from commit f2d846e) and a first comment without exchange names. TikTok, Story, Research X edited in place. Slides checked: no exchange names visible. Lint PASS.",
+  "ig_url": "https://www.instagram.com/p/DgkH48HCMT-/"
  },
  {
   "id": "2026-12-05-saylor-loss-doubles",
@@ -3517,7 +3518,7 @@
   "type": "reel-chartlesson",
   "slot": "2026-12-05T17:30:00+08:00",
   "title": "CHART LESSON #2: How to read RSI: overbought and oversold (BTC weekly, RSI 14, 30/70 levels): Jan 4 2021 RSI 95, Jun 27 2022 RSI 26 (25.7), late 2020 above 80 for 9 weeks (Nov 16 2020 to Jan 11 2021), Feb-Mar 2026 under 30 (min 26.8), this week so far (week of Nov 30, partial, fetched Dec 5 07:48 UTC+8, close $45,635) RSI 26 (25.9)",
-  "status": "scheduled",
+  "status": "published",
   "topic": "How to read RSI",
   "duration_s": 36.4,
   "platforms": [
@@ -3542,14 +3543,15 @@
   "publer_ids_superseded_drafts": {
    "ig": "6b135314cb58781989cf7182"
   },
-  "fix_note": "Dec 5 12:40 owner rule fix (no competitor names, cashtags, viral hooks; STYLE_NOTES OWNER FEEDBACK Dec 5): captions rewritten ($BTC hook 'weekly RSI: 26. Oversold. Now what?'). IG Reel moved to draft and replaced at 17:30 (same video media 6b135312c5cca756c8b67a69) because its first comment (data source) can't be edited; TikTok, Research X, TG edited in place. Video frames show only BTC/USDT, no exchange name. Data was Binance weekly: internal only. fetch_data.py now uses Hotcoin klines first (re-fetch Dec 5: Hotcoin weekly, Saturday-open bars, CoinGecko check within 0.1%). Lint PASS."
+  "fix_note": "Dec 5 12:40 owner rule fix (no competitor names, cashtags, viral hooks; STYLE_NOTES OWNER FEEDBACK Dec 5): captions rewritten ($BTC hook 'weekly RSI: 26. Oversold. Now what?'). IG Reel moved to draft and replaced at 17:30 (same video media 6b135312c5cca756c8b67a69) because its first comment (data source) can't be edited; TikTok, Research X, TG edited in place. Video frames show only BTC/USDT, no exchange name. Data was Binance weekly: internal only. fetch_data.py now uses Hotcoin klines first (re-fetch Dec 5: Hotcoin weekly, Saturday-open bars, CoinGecko check within 0.1%). Lint PASS.",
+  "ig_url": "https://www.instagram.com/reel/Dgj9i3muM80/"
  },
  {
   "id": "2026-12-05-dotmatrix-weekend",
   "type": "dotmatrix",
   "slot": "2026-12-05T16:00:00+08:00",
   "title": "DOT MATRIX #5: Saturday? Crypto still trades / Watch Bitcoin live, all weekend / Bull or bear, have a plan / Stocks and crypto, together / end card Trade crypto on Hotcoin + Download Hotcoin (13.0 s)",
-  "status": "scheduled",
+  "status": "published",
   "scenes": [
    "alarm clock cutout (posts/2026-11-29-dotmatrix-clock/clock.png)",
    "BTC coin (assets/dotmotion/btc.png)",
@@ -3574,7 +3576,8 @@
   "music": "Mixkit 175 'Digital Clouds' by Alejandro Magaña (A. M.), from 5.8 s, -14 LUFS (Mixkit free licence; all 4 Mixkit tech tracks used, 175 was the least recent)",
   "media_commit": "54755375c0564bb5e3f2880735956d26525a1a39",
   "note": "07:40 run Dec 5 (due: last was Dec 3). Subjects differ from Dec 3 (sol/man/globe/chart). Saturday copy. Cover + TikTok thumbnail checked.",
-  "fix_note": "Dec 5 12:40 owner rule fix (no competitor names, cashtags, viral hooks; STYLE_NOTES OWNER FEEDBACK Dec 5): captions on IG, FB, TikTok, X main, TG rewritten to 'Wall Street is closed. $BTC isn't' + a question; no prices or exchanges in video or first comment (music credit only), so no replacement needed. Lint PASS."
+  "fix_note": "Dec 5 12:40 owner rule fix (no competitor names, cashtags, viral hooks; STYLE_NOTES OWNER FEEDBACK Dec 5): captions on IG, FB, TikTok, X main, TG rewritten to 'Wall Street is closed. $BTC isn't' + a question; no prices or exchanges in video or first comment (music credit only), so no replacement needed. Lint PASS.",
+  "ig_url": "https://www.instagram.com/reel/DgjzX4lBsnK/"
  },
  {
   "id": "2026-12-05-memereact-skip",
@@ -3590,7 +3593,7 @@
   "slot": "2026-12-05T21:30:00+08:00",
   "title": "Tier list v2: 10 assets ranked by return since Bitcoin's record high (Oct 6 2025 to Dec 5 2026): S Apple +35%; A Amazon +15%, Google +14%; B S&P 500 +8%; C Gold -5%, Tesla -9%, Nvidia -25%; D Bitcoin -64%, Ethereum -70%, Solana -76%",
   "hook": "$BTC peaked 14 months ago. $AAPL is up 35% since",
-  "status": "scheduled",
+  "status": "published",
   "music": "Party (Arulo, Mixkit) #303",
   "tier_bands": "S +25% or more, A +10 to +25%, B 0 to +10%, C 0 to -30%, D below -30%",
   "platforms": [
@@ -3615,7 +3618,8 @@
   ],
   "note": "First published tier list on the v2 template (Dec 1 approved look). tierlist_v2.py gained a percent mode (mult '+35%'/'-64%', counts from 0, gains green, losses red) because multiples below 1x read badly. Crypto + gold = Hotcoin price (live Dec 5 15:43 UTC+8, Oct 6 2025 day bar); stocks = Dec 4 close. Fresh theme (last tier list Nov 28 ChatGPT). Publer frame-0 covers checked for IG, TikTok, X (title + empty board + hint). Media commit 59dd998.",
   "commit": "59dd998543be411d77664b9172698016c7e32a97",
-  "doc_row": true
+  "doc_row": true,
+  "ig_url": "https://www.instagram.com/reel/DgkZH4YOYpB/"
  },
  {
   "id": "2026-12-06-weekly-dec7",
@@ -3661,5 +3665,70 @@
   "note": "4 slides (cover + 3 days), no CTA, per owner rule for Academy-slot carousels. GameStop (unconfirmed date), RBA, AutoZone left out. Hike expectation from CNBC + Cannon Trading. Cover: Fed Chair Kevin Warsh official portrait (Commons API was rate-limited; file via Wikipedia summary + thumb host). extra_templates wday: 'last': true hides the Swipe hint. Media commit 20d78c8.",
   "commit": "20d78c8ed1537b1f6054ce88143e8dc911ffb9ec",
   "doc_row": true
+ },
+ {
+  "id": "2026-12-06-2009-bitcoin-wakes",
+  "type": "news",
+  "slot": "2026-12-06T10:00:00+08:00",
+  "title": "$400M+ of bitcoin mined in 2009-10 just woke up: 189 untouched 50 BTC rewards (Dec 4 2009 to Jun 24 2010, 9,450 BTC, ~$405M at Hotcoin price) moved for the first time since Dec 3; none sent to exchanges; trackers: one early miner, not Satoshi; read as a quantum-safety custody move out of P2PK",
+  "score": 11,
+  "score_detail": {
+   "hook": 3,
+   "relevance": 3,
+   "freshness": 3,
+   "visual": 2
+  },
+  "candidates": [
+   "OpenAI/Anthropic say AI found weaknesses in internet cryptography (The Block, Dec 5): 10/12, 4th quantum-fear story in a row",
+   "Ripple CEO: quantum-safe XRP by 2027 (Decrypt): 8/12",
+   "Kraken parent gets OCC trust bank approval: competitor news, skipped"
+  ],
+  "status": "scheduled",
+  "layouts": [
+   "nhero",
+   "ngrid",
+   "nbig",
+   "nrows"
+  ],
+  "platforms": [
+   "ig 10:00 (4 slides + CTA)",
+   "fb 10:00",
+   "tiktok photo 10:02 (tt/ 1080x1350, slides 01-04)",
+   "ig_story 10:05",
+   "x_research 11:00 (slides 01-04)"
+  ],
+  "publer_ids": {
+   "ig": "6b14a23a96a28993c2058a29",
+   "fb": "6b14a2499cd8e0a6cd8779fd",
+   "tiktok": "6b14a24c9cd8e0a6cd877a05",
+   "ig_story": "6b14a2489cd8e0a6cd8779f8",
+   "x_research": "6b14a24d9cd8e0a6cd877a07"
+  },
+  "sources": [
+   "The Block, Dec 5 2026 ('$414 million of the earliest bitcoin ever mined started moving for the first time this week'): 189 untouched 50 BTC rewards mined Dec 4 2009 to Jun 24 2010 = 9,450 BTC (~$414M at $43.8K); first transfer Wed 11:27 pm ET (Dec 3), latest Sat 12:42 pm ET; 183 transfers to new (possibly multisig) addresses, no sends to exchange wallets; Arkham: 131 moved rewards as of Sat morning, one entity, not Satoshi; Galaxy (Alex Thorn): block 30,178 reward = another early miner, not Patoshi; Kairos (Ian Unsworth): longest-dormant BTC ever to move, custody upgrade out of quantum-exposed address type",
+   "CryptoBriefing / cryptonews.net Dec 5: 'Bitcoin's earliest mined rewards worth $414 million start moving after nearly 17 years'; Bitcoin Magazine: dormant 2009 wallets move 800 BTC amid quantum fears (first batch, 16 P2PK rewards, Dec 3); Crypto Times Dec 3/4: Satoshi-era miner moves 300 BTC out of P2PK outputs; bitbo.io: 13 Satoshi-era wallets wake up as quantum fears grow",
+   "Primary on-chain check (mempool.space API): block 30,178 (mined Dec 18 2009) coinbase output is P2PK 50 BTC, spent in block 978,871 (block time Dec 5 2026)",
+   "BTC price: Hotcoin btc_usdt last $42,873 (Dec 6 07:43 UTC+8); CoinGecko $42,825 (internal check). 9,450 x $42,850 = $404.9M -> '$405M', cover '$400M+'",
+   "NSA/CISA quantum guidance Dec 2 2026 (our Dec 3 post, NSA release)",
+   "BTC 7-day: Hotcoin daily close Nov 29 $59,984 -> Dec 6 07:43 $42,867 = -28.5%; CoinGecko Nov 30 00:00 UTC $59,963 -> $42,847 (internal check)"
+  ],
+  "media_commit": "a7bcac79eca9fbba9dae9aa0476e754b8fa0fcd4",
+  "note": "Lint PASS; render no warnings. Prices Hotcoin (public), CoinGecko internal check only. No faces available (holder unknown): object photos. Tonight's 21:30 WHAT IF (calendar: Laszlo pizza, 10,000 BTC) not pre-empted: no pizza mention in this post."
+ },
+ {
+  "id": "2026-12-06-memereact-skip",
+  "type": "reel-memereact",
+  "slot": "2026-12-06T12:30:00+08:00",
+  "title": "MEME REACT not made",
+  "status": "skipped",
+  "note": "Dec 6 news (dormant 2009-10 coins moving) is a curiosity story, no clear mood; the crash mood was already used by the Dec 4 MEME REACT and the team's Dec 5 Christmas meme."
+ },
+ {
+  "id": "2026-12-06-dotmatrix-skip",
+  "type": "dotmatrix",
+  "slot": "2026-12-06T16:00:00+08:00",
+  "title": "DOT MATRIX not due",
+  "status": "skipped",
+  "note": "Last one Dec 5 (#5); next due Mon Dec 7 16:00 (built by the Dec 7 07:40 run)."
  }
 ]
