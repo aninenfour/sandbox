@@ -11,7 +11,7 @@ D first, S last, for suspense). Frame 0 = cover: title + empty board + hint ("Wh
 
 tier2.json: {"title": ["10 assets ranked by return", "since ChatGPT launched"], "sub": "Nov 30, 2022 to Nov 27, 2026",
   "hint": "Who made S tier?", "music": "<mixkit id, tools/music.py pick>", "tiers": ["S","A","B","C","D"],
-  "items": [{"name", "tier", "logo": "<file in assets/logos/ or the spec dir>", "mult": "1.8x", "detail": "4,080 to 7,297"}]}
+  "items": [{"name", "tier", "logo": "<file in assets/logos/ or the spec dir>", "mult": "1.8x" or "+35%"/"-64%" (percent change, losses in red), "detail": "4,080 to 7,297"}]}
 Writes to DIR (default ig-news/media/<dir name>/): reel.mp4 (9:16, ends with the Hotcoin promo card, sliding up as in
 reel.py), tiktok.mp4 (9:16, no promo card, §7c), reel_square.mp4 (1080x1080 for X, no promo card), cover.jpg (= frame 0),
 cover_square.jpg, contact.jpg (one frame per 0.5 s of reel.mp4). Key content stays inside the TikTok/IG safe zone
@@ -27,6 +27,8 @@ BG = (242, 244, 247)
 WM_OPACITY = 0.05
 INK = (14, 16, 18)
 MUTED = (91, 100, 112)
+NEG = (214, 48, 49)  # percent losses ("-64%") in red
+POS = (16, 138, 74)  # percent gains ("+35%") in green
 TIER_COL = {'S': (255, 107, 107), 'A': (255, 160, 76), 'B': (255, 210, 77), 'C': (166, 219, 107), 'D': (108, 203, 160),
             'E': (120, 180, 230), 'F': (180, 160, 230)}
 # timing (s): intro hold on the cover, per-item reveal period, pop, count-up, glide, final board hold, promo card
@@ -249,14 +251,17 @@ class Board:
             pill_t = text_img(f'{it["tier"]} TIER', pf, INK + (255,))
             pill = rrect((pill_t.width + 44, round(L['pill_fs'] * 1.62)), round(L['pill_fs'] * 0.4), TIER_COL[it['tier']])
             pill.alpha_composite(pill_t, ((pill.width - pill_t.width) // 2, (pill.height - pill_t.height) // 2 + 1))
+            pct = it['mult'].endswith('%')  # "+35%" / "-64%" (percent change) or "8.9x" (multiple)
+            mv = float(it['mult'].rstrip('x%').replace('\u2212', '-'))
+            mcol = (NEG if mv < 0 else POS) if pct else INK
             self.items.append(dict(
-                it=it, mult=float(it['mult'].rstrip('x')), slot=slot,
+                it=it, mult=mv, pct=pct, mcol=mcol, slot=slot,
                 disc=Sprite(disc), disc_scale_slot=sl / L['big_logo'], disc_pad=disc.width / L['big_logo'],
                 name_big=Sprite(text_img(it['name'], bnf, INK + (255,))),
                 det_big=Sprite(text_img(it.get('detail', ''), bdf, MUTED + (255,))),
                 pill=Sprite(pill),
                 name_s=Sprite(text_img(it['name'], nf, (57, 65, 75, 255))),
-                mult_s=Sprite(text_img(it['mult'], mf, INK + (255,)))))
+                mult_s=Sprite(text_img(it['mult'], mf, mcol + (255,)))))
         # big layout offsets relative to the logo centre (scale 1)
         bl = L['big_logo']
         self.off = dict(name=bl / 2 + L['big_name_fs'] * 0.62 + 28, mult=bl / 2 + L['big_name_fs'] * 1.1 + L['big_mult_fs'] * 0.58 + 26)
@@ -268,10 +273,10 @@ class Board:
         self.veil_box = (L['x0'] - 30, vt, L['x1'] + 30, vb)
         self.veils = {}
 
-    def mult_sprite(self, s):
-        if s not in self.mult_cache:
-            self.mult_cache[s] = Sprite(text_img(s, self.bmf, INK + (255,)))
-        return self.mult_cache[s]
+    def mult_sprite(self, s, col=INK):
+        if (s, col) not in self.mult_cache:
+            self.mult_cache[(s, col)] = Sprite(text_img(s, self.bmf, col + (255,)))
+        return self.mult_cache[(s, col)]
 
     def veil(self, a):
         q = int(a * 255 * 0.95)
@@ -351,9 +356,13 @@ class Board:
         if ta > 0.004:
             o['name_big'].draw(cv, lx, ly + self.off['name'] * sc, sc, ta)
             cu = sstep(0, 1, (tau - COUNT0) / (COUNT1 - COUNT0)) if tau < COUNT1 else 1
-            v = 1 + (o['mult'] - 1) * ease_out(cu) if cu < 1 else o['mult']
-            ms = o['it']['mult'] if cu >= 1 else f'{v:.1f}x'
-            self.mult_sprite(ms).draw(cv, lx, ly + self.off['mult'] * sc, sc, ta)
+            if o['pct']:  # percent change counts from 0
+                v = o['mult'] * ease_out(cu)
+                ms = o['it']['mult'] if cu >= 1 else f'{v:+.0f}%'
+            else:
+                v = 1 + (o['mult'] - 1) * ease_out(cu) if cu < 1 else o['mult']
+                ms = o['it']['mult'] if cu >= 1 else f'{v:.1f}x'
+            self.mult_sprite(ms, o['mcol']).draw(cv, lx, ly + self.off['mult'] * sc, sc, ta)
             o['det_big'].draw(cv, lx, ly + self.off['det'] * sc, sc, ta * sstep(0.2, 0.45, tau))
             pa = sstep(PILL0, PILL0 + 0.12, tau)
             ps = 0.6 + 0.4 * ease_back((tau - PILL0) / 0.22, 1.6) if tau < PILL0 + 0.22 else 1

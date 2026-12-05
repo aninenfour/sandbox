@@ -1,0 +1,103 @@
+{
+ "title": [
+  "10 assets ranked by return",
+  "since Bitcoin's record high"
+ ],
+ "sub": "Oct 6, 2025 to Dec 5, 2026",
+ "hint": "Who made S tier?",
+ "music": "303",
+ "tiers": [
+  "S",
+  "A",
+  "B",
+  "C",
+  "D"
+ ],
+ "tier_bands": "S +25% or more, A +10 to +25%, B 0 to +10%, C 0 to -30%, D below -30%",
+ "items": [
+  {
+   "name": "Solana",
+   "tier": "D",
+   "logo": "SOL.svg",
+   "mult": "-76%",
+   "detail": "$236 to $58"
+  },
+  {
+   "name": "Ethereum",
+   "tier": "D",
+   "logo": "ETH.svg",
+   "mult": "-70%",
+   "detail": "$4,673 to $1,411"
+  },
+  {
+   "name": "Bitcoin",
+   "tier": "D",
+   "logo": "BTC.svg",
+   "mult": "-64%",
+   "detail": "$125K to $44.9K"
+  },
+  {
+   "name": "Nvidia",
+   "tier": "C",
+   "logo": "NVDA.png",
+   "mult": "-25%",
+   "detail": "$186 to $139"
+  },
+  {
+   "name": "Tesla",
+   "tier": "C",
+   "logo": "TSLA.png",
+   "mult": "-9%",
+   "detail": "$453 to $411"
+  },
+  {
+   "name": "Gold",
+   "tier": "C",
+   "logo": "XAUT.svg",
+   "mult": "-5%",
+   "detail": "$3,964 to $3,750 an ounce"
+  },
+  {
+   "name": "S&P 500",
+   "tier": "B",
+   "logo": "SPY.png",
+   "mult": "+8%",
+   "detail": "6,740 to 7,297"
+  },
+  {
+   "name": "Google",
+   "tier": "A",
+   "logo": "GOOGL.png",
+   "mult": "+14%",
+   "detail": "$250 to $285"
+  },
+  {
+   "name": "Amazon",
+   "tier": "A",
+   "logo": "AMZN.png",
+   "mult": "+15%",
+   "detail": "$221 to $255"
+  },
+  {
+   "name": "Apple",
+   "tier": "S",
+   "logo": "AAPL.png",
+   "mult": "+35%",
+   "detail": "$257 to $346"
+  }
+ ],
+ "captions": {
+  "ig": "$BTC peaked 14 months ago. $AAPL is up 35% since 👇\n\n📉 Crypto sank: $BTC -64%, $ETH -70%, $SOL -76%\n📈 $AAPL, $AMZN and $GOOGL beat the market\n\nDid your bag make S tier? Yes/No\n\nPrice change only, Oct 6, 2025 to Dec 5, 2026. Not financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#TierList #Bitcoin #Stocks #Crypto #Hotcoin",
+  "fb": "$BTC peaked 14 months ago. $AAPL is up 35% since 👇\n\n📉 Crypto sank: $BTC -64%, $ETH -70%, $SOL -76%\n📈 $AAPL, $AMZN and $GOOGL beat the market\n\nDid your bag make S tier? Yes/No\n\nPrice change only, Oct 6, 2025 to Dec 5, 2026. Not financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#TierList #Bitcoin #Stocks #Crypto #Hotcoin",
+  "tiktok": "$BTC peaked 14 months ago. $AAPL is up 35% since 👇 Crypto sank: $BTC -64%, $ETH -70%, $SOL -76%. Did your bag make S tier? Yes/No Not financial advice. #tierlist #bitcoin #stocks #crypto #fintok",
+  "story": "New Reel: $BTC peaked 14 months ago. Who made S tier?",
+  "x": "$BTC peaked 14 months ago.\n$AAPL is up 35% since.\n\nCrypto sank: $BTC -64%, $ETH -70%, $SOL -76%.\n\nDid your bag make S tier? 👇\n\n#TierList #Bitcoin",
+  "first_comment": "Tiers: S +25% or more, A +10 to +25%, B 0 to +10%, C 0 to -30%, D below -30%.\nSources: daily closes from Oct 6, 2025 (the $BTC record close) to Dec 5, 2026. $BTC, $ETH, $SOL and gold ($XAUT): Hotcoin price. $AAPL, $AMZN, $GOOGL, $NVDA, $TSLA: Dec 4 close, Yahoo Finance and Nasdaq.com. S&P 500: Yahoo Finance, FRED.\nMusic: \"Party\" by Arulo (Mixkit).\nPrice change only. Not financial advice."
+ },
+ "sources": [
+  "Hotcoin 1d klines (tools/hotcoin_price.py), bar Oct 6 2025 close and live Dec 5 15:43 UTC+8: BTC 125,000.01 -> 44,894.51 (-64.1%); ETH 4,673.39 -> 1,410.55 (-69.8%); SOL 235.64 -> 57.67 (-75.5%); XAUT 3,963.6 -> 3,749.52 (-5.4%). BTC max Hotcoin daily close in 500 bars = Oct 6 2025.",
+  "INTERNAL cross-check Yahoo: BTC-USD Oct 6 2025 124,752.53 (record close) -> Dec 5 44,812 (-64.1%); ETH 4,687.77 -> 1,408.74 (-69.9%); SOL 232.52 -> 57.60 (-75.2%); GC=F 3,976.3 -> 3,783.3 Dec 4 (-4.9%)",
+  "Stocks Oct 6 2025 -> Dec 4 2026 close, Yahoo and Nasdaq.com identical: AAPL 256.69 -> 345.87 (+34.7%); AMZN 220.90 -> 254.52 (+15.2%); GOOGL 250.43 -> 285.39 (+14.0%); TSLA 453.25 -> 410.65 (-9.4%); NVDA 185.54 -> 138.81 (-25.2%)",
+  "S&P 500: Yahoo ^GSPC 6,740.28 -> 7,297.07 (+8.3%); FRED SP500 Oct 6 2025 6,740.28 and Dec 3 7,405.98 match Yahoo; Nasdaq SPY 671.61 -> 728.08 (+8.4%)"
+ ]
+}
