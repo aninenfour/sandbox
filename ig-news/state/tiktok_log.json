@@ -869,7 +869,7 @@
   "hook": "$BTC peaked 14 months ago. $AAPL is up 35% since",
   "status": "scheduled",
   "publer_id": "6b13c24412c8bca7df59cd8e",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "59dd998543be411d77664b9172698016c7e32a97"
  },
  {
@@ -880,7 +880,7 @@
   "hook": "$BTC's big week: a Fed hike is expected, then US inflation",
   "status": "scheduled",
   "publer_id": "6b13c36fcb58781989d0524c",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "20d78c8ed1537b1f6054ce88143e8dc911ffb9ec"
  }
 ]

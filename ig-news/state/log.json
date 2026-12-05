@@ -3615,7 +3615,7 @@
   ],
   "note": "First published tier list on the v2 template (Dec 1 approved look). tierlist_v2.py gained a percent mode (mult '+35%'/'-64%', counts from 0, gains green, losses red) because multiples below 1x read badly. Crypto + gold = Hotcoin price (live Dec 5 15:43 UTC+8, Oct 6 2025 day bar); stocks = Dec 4 close. Fresh theme (last tier list Nov 28 ChatGPT). Publer frame-0 covers checked for IG, TikTok, X (title + empty board + hint). Media commit 59dd998.",
   "commit": "59dd998543be411d77664b9172698016c7e32a97",
-  "doc_row": false
+  "doc_row": true
  },
  {
   "id": "2026-12-06-weekly-dec7",
@@ -3660,6 +3660,6 @@
   ],
   "note": "4 slides (cover + 3 days), no CTA, per owner rule for Academy-slot carousels. GameStop (unconfirmed date), RBA, AutoZone left out. Hike expectation from CNBC + Cannon Trading. Cover: Fed Chair Kevin Warsh official portrait (Commons API was rate-limited; file via Wikipedia summary + thumb host). extra_templates wday: 'last': true hides the Swipe hint. Media commit 20d78c8.",
   "commit": "20d78c8ed1537b1f6054ce88143e8dc911ffb9ec",
-  "doc_row": false
+  "doc_row": true
  }
 ]
