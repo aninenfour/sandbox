@@ -381,3 +381,4 @@ no third-party brands. The Hotcoin symbol is composited from the official brand 
 
 - 2026-12-01 GM: snowy hooded-coder statue (public sculpture, Vienna), photo supplied by the Hotcoin team. Plaque and QR code retouched out (third-party branding); overlay from `social/gm/custom/winter-overlay-2026-12-01.mjs`.
 - 2026-12-02 GM: classical statue halftone image, supplied by the Hotcoin team (source not stated); recoloured + overlay via `social/gm/custom/olympus-2026-12-02.mjs`.
+- 2026-12-05 data carousel background btc1.jpg: our own AI image (gm inbox dec1 A-stone-btc, fal Seedream), halftone + brand green via the bgset recolour.
