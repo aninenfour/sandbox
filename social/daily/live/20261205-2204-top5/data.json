@@ -1,0 +1,59 @@
+{
+ "window": "24H to Dec 5 22:04 (UTC+8)",
+ "date": "DEC 5",
+ "day": "2026-12-05",
+ "template": "orbit",
+ "gainers": [
+  {
+   "sym": "UAI",
+   "name": "UnifAI Network",
+   "ch": 68.7,
+   "vol": 389729.28,
+   "handle": "@UnifaiNetwork",
+   "logo": "uai",
+   "bg": "#181b24",
+   "glow": "#8890f5"
+  },
+  {
+   "sym": "O",
+   "name": "",
+   "ch": 45.27,
+   "vol": 880670.13,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "URNA",
+   "name": "",
+   "ch": 44.38,
+   "vol": 346607.62,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "ACT",
+   "name": "Act I The AI Prophecy",
+   "ch": 16.88,
+   "vol": 344987.23,
+   "handle": "@ACTICOMMUNITY",
+   "logo": "act",
+   "bg": "#221828",
+   "glow": "#fdd0e2"
+  },
+  {
+   "sym": "STRK",
+   "name": "Starknet",
+   "ch": 15.72,
+   "vol": 2923201.31,
+   "handle": "@Starknet",
+   "logo": "strk",
+   "bg": "#0c0c4f",
+   "glow": "#0c0c4f"
+  }
+ ],
+ "link": "📊 $UAI live price and chart: https://www.hotcoin.com/en_US/price/unifai-network-uai/"
+}
