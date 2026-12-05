@@ -605,5 +605,45 @@
   ],
   "owner_decision": "None new (Mon/Fri 21:30 person-and-year story Reel slot question from Dec 2 still open).",
   "skipped": false
+ },
+ {
+  "date": "2026-12-06",
+  "time_utc": "2026-12-05T22:55Z",
+  "looked_at": "Publer IG + FB analytics Nov 28-Dec 5; all published posts Dec 5-6 (all channels, ~46) and all scheduled posts to Dec 7 (7: weekly Dec 7-13 on IG/FB/TikTok/Story/Research X + 2 Hotcoin Portugues X); contact sheets of every render since the last review: Saylor news 5 slides + Story, tier list v2 Reel, CHART LESSON #2 RSI, DOT MATRIX #5, weekly Dec 7-13 4 slides + Story. lint_public_text.py on every spec.",
+  "metrics_summary": "IG 7 days (Publer engagement): Hotcoin101 support/resistance 15, OneCoin story Reel 4, HotcoinMagic 3; desk carousels 0-1 (Coinbase Code Red 1, 'one month left' 1, December myth 0, Saylor 0 at <24 h). FB: anniversary/Ronaldinho video 185, OneCoin 2, meme 2, Andresen 1; ChatGPT tier list, Buffett clip, Jobs/Churchill 0. Same picture as Dec 5: story/education formats beat desk news; Dec 5 posts too young to judge.",
+  "fed_hike_check": {
+   "claim": "Weekly Dec 7-13: a 0.25% Fed hike is expected at the decision Thu Dec 10 03:00 UTC+8 (Wed Dec 9 2:00 pm ET)",
+   "result": "correct",
+   "sources": [
+    "CBS News, Dec 4 2026 (jobs report): CME FedWatch 95% chance of a quarter-point hike next week; decision Dec 9",
+    "Reuters (Ann Saphir) via Yahoo Finance, Dec 4 2026: traders still bet on a quarter-point hike at the Tue-Wed meeting, to 4.00%-4.25%; JPMorgan expects a unanimous 25 bp hike",
+    "Kalshi (late Nov): 94% for a 25 bp hike on Dec 9"
+   ],
+   "note": "Meeting is Dec 8-9 (decision Wed Dec 9 ET), not 'Dec 9-10' as worded in the review prompt; the slides never state the meeting dates, they show Thu 03:00 UTC+8, which is correct."
+  },
+  "other_dated_items": {
+   "cpi": "Nov CPI Thu Dec 10 08:30 ET = 21:30 UTC+8 (BLS schedule): correct",
+   "broadcom": "Q4 FY26 Wed Dec 9 after the close, call 5:00 pm ET = Thu 06:00 UTC+8 (Broadcom IR release, Motley Fool preview): correct",
+   "lululemon": "Q3 FY26 Tue Dec 8, call 4:30 pm ET = Wed ~05:30 UTC+8, 'morning UTC+8' (company release via Finviz): correct",
+   "costco": "Q1 FY27 call Thu Dec 10 2:00 pm PT = Fri 06:00 UTC+8 (Costco IR events page, MarketBeat): correct",
+   "funding_deadline": "Stopgap runs through Dec 11, lapse from Dec 12 00:01 ET (Sinclair/KATU/WJLA, Bloomberg Government, Newsweek): correct"
+  },
+  "public_text": {
+   "checked": 53,
+   "competitor_hits": 2,
+   "missing_cashtags": 11,
+   "fixed": 0,
+   "detail": "All hits are on published posts (logged, not touched) and none on anything scheduled. Desk, published Dec 5 10:00-11:00 UTC+8 (before the owner rules landed at 12:28): (1) Saylor Hotcoin Research X https://x.com/1505774883288068098/status/2129048231912861706 'BTC low $41.7K (Bitstamp, Coinbase, Dec 4 23:00 UTC)': competitor as price source, no $BTC/$MSTR, data-log style (the PLAYBOOK 'Bad' example); (2) Saylor slide 2 source field 'BTC Bitstamp/Coinbase' (lint ERROR; goes into the first comment via the template) on IG https://www.instagram.com/p/DgjKDe4j9jX/ and FB https://www.facebook.com/107965200554050_1688565879728846; the slides themselves show no exchange name or logo; (3) Saylor captions without cashtags ('Bitcoin', 'MSTR'): IG, FB, TikTok https://www.tiktok.com/@hotcoin.com/video/7715634500109094164, Story https://www.instagram.com/stories/hotcoinex/4045123495846768713. Non-desk team posts without a $BTC cashtag: IG 'Bitcoin -45% in 30 days' https://www.instagram.com/p/DgjZJlFjndP/ (12:12; its FB/TG/X copies have $BTC), Bitcoin ATM Reel IG https://www.instagram.com/reel/DgjY3-PKkUX/ + FB https://www.facebook.com/reel/1360638342779610 + TikTok https://www.tiktok.com/@hotcoin.com/video/7715667953001270534 (12:10-12:17), LinkedIn quantum summary https://www.linkedin.com/feed/update/urn:li:ugcPost:7534972216552325121 (21:29), Hotcoin Portugues X 'BTC -17% em 24h' https://x.com/1895401255163576320/status/2129280466565865561 (Dec 6 02:23). Every desk post published after the rules (DOT MATRIX #5, CHART LESSON #2, stop-loss Academy, tier list v2 on all channels) passes: cashtags present, no competitor source. Scheduled (next 36 h): weekly Dec 7-13 x5 PASS (lint + Publer captions + slides), Hotcoin Portugues SNXX notice has $SNXX; Early Bird post names USDT only as the reward unit (not counted)."
+  },
+  "findings": [
+   "Weekly Dec 7-13 (scheduled Sun 19:00, X Research 20:30): every dated item re-verified against current sources (see fed_hike_check / other_dated_items). Slides clean: Warsh portrait on cover, no clipped text, Swipe hidden on the last day slide, no competitor names or logos. Nothing changed.",
+   "Weekly Research X post says 'The Fed is expected to hike on Thursday' with no time zone; Thursday is right in UTC+8 (03:00) but the US decision day is Wednesday. Not an error under the desk's UTC+8 convention, so left as is; future X posts on US events could say 'this week' or add UTC+8.",
+   "Saylor news slides: Saylor's face clear, numbers match the log; the published competitor/cashtag issues are pre-rule and listed under public_text.",
+   "Tier list v2 Reel, CHART LESSON #2 and DOT MATRIX #5 contact sheets: readable, no overlaps, end cards fine, no exchange labels on charts.",
+   "Hooks: weekly 'big week: a Fed hike is expected, then US inflation' (58 chars, conflict + timely); tier list '$BTC peaked 14 months ago. $AAPL is up 35% since' strong; RSI '$BTC weekly RSI: 26. Oversold. Now what?' strong. No rewrite needed."
+  ],
+  "changes": [],
+  "owner_decision": "Team (non-desk) posts on IG/FB/TikTok/LinkedIn/Portuguese X still go out without $BTC cashtags after the Dec 5 rules: should the rules (and lint) be handed to the other posters too? Also: should USDT used as a reward unit ('19 USDT') get $USDT?",
+  "skipped": true
  }
 ]
