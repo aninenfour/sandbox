@@ -1,4 +1,4 @@
-# "Will Bitcoin survive quantum?" carousel (9 slides, 4:5). Data as of Dec 5, 2026. Sources: render.mjs header.
+# "Will Bitcoin survive quantum?" carousel. FINAL = v2 full-photo slides hotcoin-btc-quantum-v2-01..09.png (render-v2.mjs). 4:5. Data as of Dec 5, 2026. Sources: render.mjs header.
 X allows 4 images per post: use 01, 03, 05, 09 there, or post the full 9 on IG/LinkedIn/FB/TG.
 
 ## X (images 01, 03, 05, 09)
