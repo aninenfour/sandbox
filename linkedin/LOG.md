@@ -47,6 +47,13 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   style, dark grain cover) scheduled. Media hosted from linkedin/published/2026-12-04 (fal still out of credits).
   Tracker rows 17 and 18 (rev 32).
 
+- Dec 4 results: ep 3 live 13:01 (reach 10, 9 views by 22:45), "10x" carousel live 21:01 (not synced yet).
+  Week to date by reach (Publer, Dec 5 morning): Buffett clip (team) 29, archive part 2 28, top-20 red month (team) 37,
+  funding 101 17, reserves 15, ep 2 13, Data Desk 13, ep 3 10, TradFi event 10. Teams carousel shows reach 2 but
+  11 clicks and 1 repost (sync lag likely; recheck Monday). Ep 1 (Sat Nov 28 21:00) is still the best video: 78 reach.
+- Dec 5 (Sat): 13:00 native poll "Which first-job mistake costs people the most?" (3 days), follows ep 3.
+  The Nov 28 poll closes today 13:00: read its result in LinkedIn for Monday's review.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - "Hiring, then and now" episodes (every 3 days): ep 2 Tue Dec 1 18:00 (the clock-watcher, How to Keep a Job 1949,
   ~6:05 to 6:40), ep 3 Fri Dec 4 13:00 (scheduled), ep 4 Mon Dec 7, ep 5 Thu Dec 10. Transcripts in linkedin/videos/src/pd/*.txt.
