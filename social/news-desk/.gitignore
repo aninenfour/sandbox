@@ -1,0 +1,5 @@
+# Re-create with tools/ (see README): photos and drawings from Wikimedia Commons, fonts from google/fonts.
+assets/src/
+assets/*.png
+assets/fonts/
+stories/*/out/*.html

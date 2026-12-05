@@ -1,0 +1,6 @@
+out/still*.jpg
+out/*silent*.mp4
+out/contact-sheet*.jpg
+out/*.log
+.DS_Store
+out/strobe/

@@ -1,0 +1,14 @@
+out/still*.jpg
+out/*silent*.mp4
+out/music*.wav
+out/*.log
+out/contact-sheet*.jpg
+out/*-preview.mp4
+coins/
+out/music-ref.wav
+out/*meme-audio*.mp4
+out/look-compare.jpg
+out/*-share.mp4
+out/hotcoin-dot-club.mp4
+out/music-meme.wav
+.DS_Store

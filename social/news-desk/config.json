@@ -1,0 +1,14 @@
+{
+  "_note": "Read by every scheduled news-desk run (see RUNBOOK.md). Owner (Dec 4): post directly to Hotcoin Academy, max 2 a day.",
+  "mode": "publish",
+  "test_window_end": "2026-12-08T23:59:00+08:00",
+  "publer_workspace": "hotcoin",
+  "publer_workspace_id": "6a6d512f7524b69b86f9c4dc",
+  "x_account_id": "6ae9c2c6fae3382e748574da",
+  "x_account_label": "Hotcoin Research (X (Twitter)) = @HotcoinAcademy",
+  "label": "News desk",
+  "default_template": "portrait",
+  "anniversary_link": "https://www.hotcoin.com/en_US/campaign/anniversary9/?utm_source=twitter&utm_medium=social&utm_campaign=hotcoin-9th-anniversary&utm_content=academy-news",
+  "anniversary_facts": "Hotcoin 9th anniversary: 6,000,000 USDT prize pool, registration open, runs to Dec 30 (do not print the date in posts).",
+  "max_posts_per_day": 2
+}
