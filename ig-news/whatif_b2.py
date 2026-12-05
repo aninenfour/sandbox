@@ -257,6 +257,8 @@ def main(argv):
     out = pathlib.Path(argv[argv.index('--out') + 1]).resolve() if '--out' in argv else ROOT / 'media' / spec_path.parent.name
     out.mkdir(parents=True, exist_ok=True)
     sp, spec = resolve(spec_path)
+    sys.path.insert(0, str(ROOT / 'tools')); import lint_public_text  # owner rule Dec 5: no competitors, cashtags
+    lint_public_text.guard(spec, 'whatif_b2.py: ')
     work = out / '_b2_frames'; shutil.rmtree(work, ignore_errors=True)
     frames, frames_nc = work / 'cta', work / 'nocta'; frames.mkdir(parents=True); frames_nc.mkdir()
     dur, dnc, cues = render_frames(spec, frames, frames_nc)

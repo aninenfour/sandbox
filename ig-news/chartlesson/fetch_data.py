@@ -3,12 +3,17 @@
 
 usage: python3 ig-news/chartlesson/fetch_data.py <lesson.json> [out.json]
 
-Source 1: Binance public market data (data-api.binance.vision, no key), spec "asset.symbol" + "interval" (1M, 1w, 1d).
-  Older history (before the Binance listing) can be prepended from history/<SYMBOL>_<interval>_pre.json
-  ([[label, close], ...]); it is used only to warm up indicators, never drawn.
-Source 2 (check): Yahoo Finance chart API ("asset.yahoo", e.g. BTC-USD) for the same bars, plus CoinGecko daily
-  ("asset.coingecko", e.g. bitcoin) for the last close. The script prints both next to Binance; differences over
-  1.5% are flagged. State every number from Binance and keep the check in the post log.
+Source 1: HOTCOIN public market data (ig-news/tools/hotcoin_price.py, owner rule Dec 5 2026), pair "asset.hotcoin"
+  (default derived from asset.symbol, e.g. BTCUSDT -> btc_usdt). Hotcoin day bars open 00:00 UTC+8, month bars on the
+  1st, WEEK bars on Saturday 00:00 UTC+8: labels are those UTC+8 open dates, and a mark date resolves to the first bar
+  on or after it. Public text may say "Hotcoin price".
+Fallback (only when Hotcoin does not list the pair or its history does not reach the start): Binance public klines.
+  That data is INTERNAL ONLY: public text (video, captions, first comment) then names no price source at all.
+  Older history can be prepended from history/<SYMBOL>_<interval>_pre.json ([[label, close], ...]); it is used only
+  to warm up indicators, never drawn.
+Check: Yahoo Finance chart API ("asset.yahoo", e.g. BTC-USD) for the same bars, plus CoinGecko daily
+  ("asset.coingecko", e.g. bitcoin) for the last close; differences over 1.5% are flagged. Keep the check and the
+  source in the post log only, never in public text.
 
 Indicators ("indicators" and "panel" in the spec, each with an "id"):
   {"id": "ma", "type": "sma", "period": 50}   simple average of closes
@@ -22,6 +27,8 @@ Output JSON: {"asset", "interval", "rows": [[label, o, h, l, c, v], ...] (from s
 import json, os, sys, time, urllib.request, datetime as dt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+import hotcoin_price  # noqa: E402
 UA = {'User-Agent': 'Mozilla/5.0 (chartlesson data step)'}
 BIN = 'https://data-api.binance.vision/api/v3/klines'
 MS = {'1d': 86400000, '1w': 7 * 86400000}
@@ -126,7 +133,20 @@ def fetch(spec):
         y, m = int(s[:4]), int(s[5:7]); t = y * 12 + m - 1 - warm; fs = f'{t // 12}-{t % 12 + 1:02d}'
     else:
         d0 = dt.date.fromisoformat(s) - dt.timedelta(days=warm * (7 if iv == '1w' else 1)); fs = d0.isoformat()
-    rows, partial = binance(a['symbol'], iv, max(fs, '2017-01-01' if iv != '1M' else '2017-01'))
+    src = None
+    try:
+        hp = a.get('hotcoin') or hotcoin_price.pair(a['symbol'])
+        rows, partial = hotcoin_price.klines(hp, iv)
+        if rows and rows[0][0] <= fs:
+            src = f"Hotcoin {hp} {iv} (api.hotcoinfin.com)"
+            rows = [r for r in rows if r[0] >= fs] or rows
+        else:
+            print(f"Hotcoin {hp} {iv} history starts {rows[0][0] if rows else '-'}, need {s}: falling back (internal only, name NO source in public text)")
+    except (Exception, SystemExit) as e:  # noqa
+        print(f'Hotcoin klines failed ({str(e)[:80]}): falling back (internal only, name NO source in public text)')
+    if src is None:
+        rows, partial = binance(a['symbol'], iv, max(fs, '2017-01-01' if iv != '1M' else '2017-01'))
+        src = f"Binance {a['symbol']} {iv} (data-api.binance.vision; INTERNAL ONLY, public text names no source)"
     pre_path = os.path.join(HERE, 'history', f"{a['symbol']}_{iv}_pre.json")
     pre = []
     if os.path.exists(pre_path):
@@ -141,7 +161,7 @@ def fetch(spec):
     last_final = len(shown) - (2 if partial else 1)
     data = {'asset': a, 'interval': iv, 'rows': [[r[0]] + [round(x, 8) for x in r[1:]] for r in shown], 'series': series,
             'last_final': last_final, 'partial': partial, 'fetched': dt.datetime.now(dt.UTC).isoformat(timespec='seconds'),
-            'source': f"Binance {a['symbol']} {iv} (data-api.binance.vision)" + (f"; before {rows[0][0]}: {os.path.basename(pre_path)}" if pre else '')}
+            'source': src + (f"; before {rows[0][0]}: {os.path.basename(pre_path)}" if pre else '')}
     data['check'] = check(spec, data, allrows, series_all)
     return data
 
@@ -149,7 +169,8 @@ def fetch(spec):
 def check(spec, data, allrows, series_all):
     a, iv = spec['asset'], spec['interval']
     lf = data['rows'][data['last_final']]
-    res = {'bar': lf[0], 'binance_close': lf[4]}
+    hot = data['source'].startswith('Hotcoin')
+    res = {'bar': lf[0], 'source': data['source'].split(' (')[0], 'src_close': lf[4]}
     try:
         if a.get('yahoo'):
             y = yahoo(a['yahoo'], iv, allrows[0][0][:7])
@@ -162,27 +183,29 @@ def check(spec, data, allrows, series_all):
                     if len(yc) >= ind['period']:
                         v = compute(ind, yc, yc, yc)[-1]
                         res[f"yahoo_{ind['id']}"] = round(v, 2)
-                        res[f"binance_{ind['id']}"] = round(series_all[ind['id']][len(allrows) - len(data['rows']) + data['last_final']], 2)
+                        res[f"src_{ind['id']}"] = round(series_all[ind['id']][len(allrows) - len(data['rows']) + data['last_final']], 2)
     except Exception as e:  # noqa
         res['yahoo_error'] = str(e)[:120]
     try:
         if a.get('coingecko') and iv in ('1M', '1w', '1d'):
-            g = get(f"https://api.coingecko.com/api/v3/coins/{a['coingecko']}/market_chart?vs_currency=usd&days=120&interval=daily")['prices']
+            # Hotcoin bars close at 00:00 UTC+8 (16:00 UTC): use CoinGecko's hourly points (days <= 90) for those
+            q = 'days=85' if hot and iv != '1M' else 'days=120&interval=daily'
+            g = get(f"https://api.coingecko.com/api/v3/coins/{a['coingecko']}/market_chart?vs_currency=usd&{q}")['prices']
             # CoinGecko's daily point at 00:00 UTC of day D+1 ~ the close of day D
             end = {'1M': None, '1w': 7, '1d': 1}[iv]
             if iv == '1M':
                 y, m = int(lf[0][:4]), int(lf[0][5:7]); nxt = dt.datetime(y + (m == 12), m % 12 + 1, 1, tzinfo=dt.UTC)
             else:
-                nxt = dt.datetime.fromisoformat(lf[0]).replace(tzinfo=dt.UTC) + dt.timedelta(days=end)
-            pts = [p for p in g if abs(p[0] / 1000 - nxt.timestamp()) < 6 * 3600]
+                nxt = dt.datetime.fromisoformat(lf[0]).replace(tzinfo=hotcoin_price.UTC8 if hot else dt.UTC) + dt.timedelta(days=end)
+            pts = [p for p in g if abs(p[0] / 1000 - nxt.timestamp()) < (1 if hot and iv != '1M' else 6) * 3600]
             if pts: res['coingecko_close'] = round(pts[0][1], 2)
     except Exception as e:  # noqa
         res['coingecko_error'] = str(e)[:120]
     flags = []
     for k, v in list(res.items()):
         if k.startswith(('yahoo_', 'coingecko_')) and isinstance(v, (int, float)):
-            base = res['binance_close'] if k.endswith('_close') else res.get('binance_' + k.split('_', 1)[1])
-            if base and abs(v / base - 1) > 0.015: flags.append(f'{k} {v} vs Binance {base}')
+            base = res['src_close'] if k.endswith('_close') else res.get('src_' + k.split('_', 1)[1])
+            if base and abs(v / base - 1) > 0.015: flags.append(f"{k} {v} vs {res['source']} {base}")
     res['flags'] = flags
     return res
 

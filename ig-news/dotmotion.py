@@ -541,6 +541,8 @@ def main():
     ap.add_argument('--fast', action='store_true')
     a = ap.parse_args()
     spec = json.loads(Path(a.spec).read_text())
+    import lint_public_text  # owner rule Dec 5: no competitor names in video text
+    lint_public_text.guard(spec, 'dotmotion.py: ')
     out_dir = rp(spec['out_dir']); out_dir.mkdir(parents=True, exist_ok=True)
     only = a.only.split(',')
     if a.stills:

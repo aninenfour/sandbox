@@ -3048,7 +3048,8 @@
    "Aron Visuals / Unsplash (BXOXnQ26B7o)"
   ],
   "doc_row": true,
-  "ig_url": "https://www.instagram.com/p/DgcZgoYjmBS/"
+  "ig_url": "https://www.instagram.com/p/DgcZgoYjmBS/",
+  "public_text_issue": "Owner rule Dec 5: slide 'source' names Bitstamp, likely copied into the IG/FB first comment (Publer API can't read first comments: check by hand). Captions clean. Not deleted."
  },
  {
   "id": "2026-12-02-buffett-dies",
@@ -3187,7 +3188,8 @@
   "note": "Calendar topic (Dec 3 'Data Day: 2026 scoreboard update', last one Nov 12) adapted to the market: W49 date hook ('one month left') + result numbers. Grid 3 cells (an Unsplash 'ethereum' photo was an Ethereum Classic coin, dropped; ETH stays in the bars). nchart low mark removed after a collision with the text line. Variant b after Dec 2 variant a. Media commit 7593e409.",
   "media_commit": "7593e409e0c8b778d8ff0d36b3f33b006c9267eb",
   "doc_row": true,
-  "ig_url": "https://www.instagram.com/p/Dge-RBJG59j/"
+  "ig_url": "https://www.instagram.com/p/Dge-RBJG59j/",
+  "public_text_issue": "Owner rule Dec 5: slide 'source' names Bitstamp, likely copied into the IG/FB first comment (Publer API can't read first comments: check by hand). Captions clean. Not deleted."
  },
  {
   "id": "2026-12-02-chartlesson-btc-50ma",
@@ -3380,7 +3382,8 @@
    "x_research": "6b1200e7cb58781989cbcfa0"
   },
   "fix_note": "Dec 4 08:10: drawn Coinbase badge (COIN.svg) and branded Coinbase phone photo removed per owner rule (no drawn logos, no competitor branding). Re-rendered at commit 86c48e8. Publer update could not swap media, so the 5 old posts were moved to draft (not deleted) and replacements scheduled at the same times. X caption: 'Close to close' changed to 'Close-to-close' because X rejected an identical caption. IG/FB first comment drops the appshunter.io credit.",
-  "ig_url": "https://www.instagram.com/p/DgglRNwisGv/"
+  "ig_url": "https://www.instagram.com/p/DgglRNwisGv/",
+  "public_text_issue": "Owner rule Dec 5: published; cover headline, slides 2-4 and every caption name Coinbase; Research X caption names Bitstamp and Coinbase. Not deleted (owner decides)."
  },
  {
   "id": "2026-12-04-memereact-quantum-crash",
@@ -3432,8 +3435,8 @@
    "x_research 20:30 (slides 01-04)"
   ],
   "publer_ids": {
-   "ig": "6b127014cb58781989ccb5f1",
-   "fb": "6b12701bcb58781989ccb5fd",
+   "ig": "6b13923f01cd6c8931fbf809",
+   "fb": "6b13924801cd6c8931fbf815",
    "tiktok": "6b12702301cd6c8931f8bcfd",
    "ig_story": "6b127017cb58781989ccb5f7",
    "x_research": "6b127024cb58781989ccb607"
@@ -3455,7 +3458,12 @@
   ],
   "media_commit": "f2d846e5f19e92fceffae21106daab84d0f371b6",
   "doc_row": true,
-  "note": "15:40 run Dec 4. Calendar topic for Sat Dec 5 ('Trading 101: stop-loss vs take-profit, price-tag analogy') kept and tied to this week's crash with real hourly data; no overlap with the Dec 5 CHART LESSON (RSI). Variant b (Dec 4 was a). Result cover, no question, so slide 2 opens with the first fact (no 'So, let's break it down', Dec 4 rule). New layout order vs Dec 3/4: nchart + ngrid + tslide stats (no bars). ngrid: top cell shows the phone in hands (face crop covered by the label), bottom cell face block on top, eyes visible. render.py: no WARNING lines after shortening the chart legend."
+  "note": "15:40 run Dec 4. Calendar topic for Sat Dec 5 ('Trading 101: stop-loss vs take-profit, price-tag analogy') kept and tied to this week's crash with real hourly data; no overlap with the Dec 5 CHART LESSON (RSI). Variant b (Dec 4 was a). Result cover, no question, so slide 2 opens with the first fact (no 'So, let's break it down', Dec 4 rule). New layout order vs Dec 3/4: nchart + ngrid + tslide stats (no bars). ngrid: top cell shows the phone in hands (face crop covered by the label), bottom cell face block on top, eyes visible. render.py: no WARNING lines after shortening the chart legend.",
+  "publer_ids_superseded_drafts": {
+   "ig": "6b127014cb58781989ccb5f1",
+   "fb": "6b12701bcb58781989ccb5fd"
+  },
+  "fix_note": "Dec 5 12:40 owner rule fix (no competitor names, cashtags, viral hooks; STYLE_NOTES OWNER FEEDBACK Dec 5): all 5 captions rewritten with $BTC and a sharper hook (Research X 20:30 dropped 'Bitstamp' and the data-log style). IG/FB first comments can't be edited in Publer and named the price source, so the IG and FB posts were moved to draft (not deleted) and replaced at 19:00 with the same slides (re-uploaded from commit f2d846e) and a first comment without exchange names. TikTok, Story, Research X edited in place. Slides checked: no exchange names visible. Lint PASS."
  },
  {
   "id": "2026-12-05-saylor-loss-doubles",
@@ -3500,7 +3508,8 @@
    "Code on a dark screen: Markus Spiske / Unsplash (cvBBO4PzWPg)"
   ],
   "media_commit": "e308434628c609de91b083d39a8f98c262fb2a82",
-  "note": "07:40 run Dec 5. Score: hook 3, relevance 3, fresh 3, visual 3 (Saylor face). Other candidates: Standard Chartered halves BTC targets (10), Fidelity NEAR/Hyperliquid ETF filings (8), CFTC prediction-market rule (8). Follow-up to Dec 1 Strategy/MSCI post with new facts (loss doubled, MSTR 2024 low). nchart one price basis: MSTR closes only; 'lowest since Feb 2024' point (Feb 8 2024 close $58.78) drawn below the last value. Cover BTC badge = real assets/logos/BTC.svg; no Strategy logo (no real file). Layout pair differs from Dec 4 (nquote -> nrows)."
+  "note": "07:40 run Dec 5. Score: hook 3, relevance 3, fresh 3, visual 3 (Saylor face). Other candidates: Standard Chartered halves BTC targets (10), Fidelity NEAR/Hyperliquid ETF filings (8), CFTC prediction-market rule (8). Follow-up to Dec 1 Strategy/MSCI post with new facts (loss doubled, MSTR 2024 low). nchart one price basis: MSTR closes only; 'lowest since Feb 2024' point (Feb 8 2024 close $58.78) drawn below the last value. Cover BTC badge = real assets/logos/BTC.svg; no Strategy logo (no real file). Layout pair differs from Dec 4 (nquote -> nrows).",
+  "public_text_issue": "Owner rule Dec 5: published 10:00/11:00 before the rule. Research X caption names Bitstamp and Coinbase (data-log style); slide 2 'source' (Bitstamp/Coinbase) was the basis of the IG/FB first comment; captions lack cashtags. Not deleted (owner decides). lint_public_text.py FAILs on this post (test case)."
  },
  {
   "id": "2026-12-05-chartlesson-btc-rsi",
@@ -3517,7 +3526,7 @@
    "telegram 17:30 (v45.mp4)"
   ],
   "publer_ids": {
-   "ig": "6b135314cb58781989cf7182",
+   "ig": "6b13924901cd6c8931fbf819",
    "tiktok": "6b13531812c8bca7df58e89d",
    "x_research": "6b13531b01cd6c8931fb76a4",
    "telegram": "6b13531ecb58781989cf7190"
@@ -3528,7 +3537,11 @@
   ],
   "music": "Mixkit #104 'These Nights' by Ahjay Stelino, from 0.0 s, -22.0 LUFS (Mixkit free licence)",
   "media_commit": "319e40d20a6fe4ef0a3d81468d6fd24c7ea62f65",
-  "note": "07:40 run Dec 5. Queue topic used as planned; 'now' step rewritten for the crash (draft said 'last week 34'). Avoided 'lowest since June 2022' because the partial-week RSI (25.9) is within 1 point of the Feb 2026 low (26.8) and could change before the week closes. Thumbnail (Publer image) checked = cover."
+  "note": "07:40 run Dec 5. Queue topic used as planned; 'now' step rewritten for the crash (draft said 'last week 34'). Avoided 'lowest since June 2022' because the partial-week RSI (25.9) is within 1 point of the Feb 2026 low (26.8) and could change before the week closes. Thumbnail (Publer image) checked = cover.",
+  "publer_ids_superseded_drafts": {
+   "ig": "6b135314cb58781989cf7182"
+  },
+  "fix_note": "Dec 5 12:40 owner rule fix (no competitor names, cashtags, viral hooks; STYLE_NOTES OWNER FEEDBACK Dec 5): captions rewritten ($BTC hook 'weekly RSI: 26. Oversold. Now what?'). IG Reel moved to draft and replaced at 17:30 (same video media 6b135312c5cca756c8b67a69) because its first comment (data source) can't be edited; TikTok, Research X, TG edited in place. Video frames show only BTC/USDT, no exchange name. Data was Binance weekly: internal only. fetch_data.py now uses Hotcoin klines first (re-fetch Dec 5: Hotcoin weekly, Saturday-open bars, CoinGecko check within 0.1%). Lint PASS."
  },
  {
   "id": "2026-12-05-dotmatrix-weekend",
@@ -3559,7 +3572,8 @@
   },
   "music": "Mixkit 175 'Digital Clouds' by Alejandro Magaña (A. M.), from 5.8 s, -14 LUFS (Mixkit free licence; all 4 Mixkit tech tracks used, 175 was the least recent)",
   "media_commit": "54755375c0564bb5e3f2880735956d26525a1a39",
-  "note": "07:40 run Dec 5 (due: last was Dec 3). Subjects differ from Dec 3 (sol/man/globe/chart). Saturday copy. Cover + TikTok thumbnail checked."
+  "note": "07:40 run Dec 5 (due: last was Dec 3). Subjects differ from Dec 3 (sol/man/globe/chart). Saturday copy. Cover + TikTok thumbnail checked.",
+  "fix_note": "Dec 5 12:40 owner rule fix (no competitor names, cashtags, viral hooks; STYLE_NOTES OWNER FEEDBACK Dec 5): captions on IG, FB, TikTok, X main, TG rewritten to 'Wall Street is closed. $BTC isn't' + a question; no prices or exchanges in video or first comment (music credit only), so no replacement needed. Lint PASS."
  },
  {
   "id": "2026-12-05-memereact-skip",

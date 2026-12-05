@@ -89,6 +89,8 @@ def main():
     kit = (ROOT / 'stories' / 'kit.js').read_text()
     if (post / 'whatif.json').exists():  # WHAT IF price-dot Reel: shared template + the post's data
         spec_txt = (post / 'whatif.json').read_text()
+        sys.path.insert(0, str(ROOT / 'tools')); import lint_public_text  # owner rule Dec 5: no competitors, cashtags
+        lint_public_text.guard(json.loads(spec_txt), 'story.py: ')
         tpl = 'whatif2.js' if json.loads(spec_txt).get('template') == 'v2' else 'whatif.js'   # v2 (owner, Nov 5)
         scene = 'window.SPEC=' + spec_txt + ';\n' + (ROOT / 'stories' / tpl).read_text()
     else:

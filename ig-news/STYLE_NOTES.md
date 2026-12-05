@@ -11,6 +11,39 @@ Newest rules win over older ones and over PLAYBOOK.md wording where they conflic
 - Don't touch posts that are already scheduled or published.
 - Done Oct 29: news v2 (news2.py) + Academy v2. See PLAYBOOK §4/§6. Before/after: research/2026-W44/style-revision-before-after.jpg.
 
+## OWNER FEEDBACK, Dec 5 (mandatory, every channel, every format)
+Guard: `python3 ig-news/tools/lint_public_text.py <post.json|spec.json> [--captions c.json]` must say PASS before
+anything is scheduled. render.py, reel.py, story.py, whatif_b2.py, memereact.py, dotmotion.py and chartlesson/build.py
+stop on its ERRORs. Save every caption you schedule in the spec's `"captions"` block
+(`ig, fb, tiktok, story, x, x_research, tg, linkedin, first_comment`) so the lint sees them.
+1. **Never name a competitor exchange or its prices where a reader can see it**: captions, first comments, replies,
+   slides, chart labels, video text, Story, X, TikTok, TG. Competitors: Binance, Coinbase, Bitstamp, OKX, Bybit, Kraken,
+   Bitget, KuCoin, Gate, HTX, MEXC, Bitfinex, Gemini, Crypto.com, Upbit, Bithumb and every other exchange.
+   - Check prices against any source **internally** (post.json `sources`/`facts`/`notes`, state/log.json). Never on a
+     slide `source` field either: those lines get copied into the first comment.
+   - Prices come from **Hotcoin first**: `python3 ig-news/tools/hotcoin_price.py ticker btc eth` / `klines btc 1d`
+     (chartlesson/fetch_data.py uses it automatically). Only then may public text say "Hotcoin price" / "on Hotcoin".
+     Any number that did not come from Hotcoin gets **no price source** in public text. Never label another
+     exchange's number as Hotcoin.
+   - A competitor as the news itself (e.g. Coinbase's "Code Red") is still a competitor name: pick another story,
+     or tell it without the name only if it stays honest; if not, skip it. Its stock is fine as a cashtag ($COIN).
+   - Non-exchange sources are fine: company filings, CNBC, Reuters, Bloomberg, Yahoo Finance (stocks), CoinGecko,
+     Fear & Greed (alternative.me), The Block.
+2. **Cashtags for every asset** in captions and X/TG posts, at least on the first mention: $BTC, $ETH, $SOL, $XRP,
+   $MSTR, $COIN, $NVDA, $TSLA ... on X, IG, FB, TikTok and TG. Hashtags (#Bitcoin) do not count.
+3. **Viral, not a data log.** First line < ~70 characters with a surprising number, a conflict or a question; short
+   punchy lines; 2-3 numbers max (round them: $41.7K, -15%); one one-tap question; a curiosity gap; a timely angle;
+   the strongest visual on the cover. Research X posts follow the same rule.
+   - Bad (Research X, Dec 5 11:00): "BTC low $41.7K (Bitstamp, Coinbase, Dec 4 23:00 UTC). Strategy: 852,500 BTC at
+     $75,424 avg, cost $64.3B. Value at the low $35.5B, paper loss $28.8B (Dec 1: $13.4B)..." (competitors, no
+     cashtags, 10+ numbers, timestamp on the hook line, no question)
+   - Good: "Saylor paid $75K per $BTC. It just traded at $42K.\n\n$MSTR's paper loss: $28.8B.\nDoubled in 4 days.\n\n
+     Would you hold? 👇"
+   - Bad: "Bitcoin fell 15% in two days. A 5% stop-loss got you out at -5%" → Good: "$BTC fell 15% in 2 days. A
+     stop-loss cut it to 5% 👇"
+   - Bad first comment: "Sources: Bitstamp / Binance BTCUSDT daily closes" → Good: "Sources: $BTC daily closes,
+     cross-checked with Yahoo Finance. Photos: ... Not financial advice."
+
 ## OWNER FEEDBACK, Dec 4 (mandatory)
 - Never draw a logo. No real logo file = no logo (use the plain name as text). No competitor exchange branding (e.g. a Coinbase badge) on our slides.
 
@@ -160,6 +193,7 @@ Examples (before → better):
   Before: "Microsoft: +50% since June". After: "+50% since June. Can Microsoft keep it?", with the slides answering from history (past earnings-week moves, distance to the record).
 
 ## Changelog
+- 2026-12-05 (owner, mandatory): no competitor exchange names/prices in any public text, cashtags on every asset, viral hook-first copy (Research X too). Hotcoin market data API found (api.hotcoinfin.com) → tools/hotcoin_price.py is the first price source; tools/lint_public_text.py guards every renderer and the captions.
 - 2026-12-05 (daily review): nchart one price basis (PLAYBOOK §4 nchart) + render.py `WARNING slide N nchart:` when a "lowest/highest since" chart has no earlier point at or beyond the last value. Dec 4 Coinbase slide 2 plotted the Dec 3 intraday low ($50.7K) after daily closes and marked Aug 5 2024 with its close ($54.0K), so the new low sat under the "since" point. Tested on a scratch copy of the Dec 4 post (warning fires; no other post affected). Published post not touched.
 - 2026-12-04 (daily review): Academy slide 2 opener rule (Hooks section): "So, let's break it down" only under a question cover, never two posts in a row; otherwise start with the first fact. Dec 3 and Dec 4 Academy both opened with it under result covers. Rule only; the queued Dec 4 post was not touched (not an error).
 - 2026-12-03 (daily review): CHART LESSON IG caption (PLAYBOOK §7g): line 1 is the "now" result ("Bitcoin closed November under its 50-month average 👇"), not the "How to read X, in 4 steps" promise the cover already makes, and it ends with a one-tap question like TikTok does ("Back above it by spring? Yes/No"). The Dec 2 IG caption had no question. Rule only; the published post was not touched.

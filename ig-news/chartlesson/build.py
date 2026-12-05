@@ -10,7 +10,7 @@ First run: (cd ig-news/chartlesson && npm install). Chromium: /opt/pw-browsers/c
 
 Lesson spec (JSON; copy lessons/2026-12-02-btc-50-month-average.json):
   id, topic ("[word]" = accent colour; shown big for the whole video, plain words, no em dashes),
-  asset {symbol (Binance), pair, name, ticker, logo (file in ig-news/assets/logos/), yahoo, coingecko},
+  asset {symbol (e.g. BTCUSDT), hotcoin (pair, default from symbol: btc_usdt; Hotcoin is the first price source), pair, name, ticker, logo (file in ig-news/assets/logos/), yahoo, coingecko},
   interval (1M | 1w | 1d), start (first bar shown), scale (log | linear),
   indicators [{id, type sma|ema|rsi|drawdown|volume, period, label, color blue|red|green|orange|purple, draw_step, dash}],
   panel (optional lower panel: {id, type rsi|volume|drawdown, period, levels, label}),
@@ -177,6 +177,8 @@ def main():
     spec_path = a[0]
     stills = a[a.index('--stills') + 1] if '--stills' in a else None
     spec = json.load(open(spec_path))
+    sys.path.insert(0, os.path.join(IG, 'tools')); import lint_public_text  # owner rule Dec 5
+    lint_public_text.guard(spec, 'chartlesson/build.py: ')
     sid = spec['id']
     work = os.path.join(HERE, 'out', sid); os.makedirs(work, exist_ok=True)
     pub = os.path.join(HERE, 'public'); os.makedirs(pub, exist_ok=True)

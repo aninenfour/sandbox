@@ -226,6 +226,8 @@ def main():
 
     g = pathlib.Path(a.graphic).resolve(); out = pathlib.Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     spec = json.loads(g.read_text()) if g.suffix == '.json' else {}
+    sys.path.insert(0, str(ROOT / 'tools')); import lint_public_text  # owner rule Dec 5: no competitors, cashtags
+    lint_public_text.guard(spec if spec else {'html_text': re.sub(r'<[^>]+>', ' ', g.read_text())}, 'memereact.py: ')
     html = build_html(spec, g.parent) if g.suffix == '.json' else g.read_text()
     m = dict(spec.get('meme', {})); au = dict(spec.get('audio', {}))
     for k in ('start', 'end', 'scale', 'similarity', 'blend', 'loops', 'key', 'speed', 'duration'):

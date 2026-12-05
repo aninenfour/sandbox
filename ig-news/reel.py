@@ -181,6 +181,8 @@ def main():
     tt = '--tiktok' in sys.argv  # TikTok cut (owner, Oct 27): same 9:16 video, no promo card (TikTok limits trading-platform promos)
     sfx = '_square' if sq else ('_tiktok' if tt else '')
     spec = json.loads((post / 'reel.json').read_text())
+    sys.path.insert(0, str(ROOT / 'tools')); import lint_public_text  # owner rule Dec 5: no competitors, cashtags
+    lint_public_text.guard(spec, 'reel.py: ')
     if 'tier' in spec:  # {"kind": "tier_all"} expands to one reveal slide per ranked item
         ex = []
         for sl in spec['slides']:

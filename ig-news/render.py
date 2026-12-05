@@ -184,6 +184,8 @@ def main():
     global SYM, CSS
     post_dir = pathlib.Path(sys.argv[1]).resolve()
     spec = json.loads((post_dir / 'post.json').read_text())
+    sys.path.insert(0, str(ROOT / 'tools')); import lint_public_text  # owner rule Dec 5: no competitors, cashtags
+    lint_public_text.guard(spec, 'render.py: ')
     SYM = uri('symbol.svg', ROOT / 'assets')
     grain = ROOT.parent / 'hotcoin-tradfi/public/grain.png'
     css = (CSS % {'g': GREEN, 'r': RED}).replace('GRAIN', uri(str(grain), ROOT) if grain.exists() else '')

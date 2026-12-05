@@ -12,6 +12,51 @@ TZ=Asia/Shanghai date
 ```
 Chromium is preloaded at `/opt/pw-browsers/chromium` (render.py uses it; never run `playwright install`).
 
+## 0b. Public text rules (OWNER, Dec 5: mandatory, every channel, every format; STYLE_NOTES "OWNER FEEDBACK, Dec 5")
+1. **No competitor exchange, ever, where a reader can see it** (captions, first comments, replies, slides, chart labels,
+   video text, Story, X, TikTok, TG): Binance, Coinbase, Bitstamp, OKX, Bybit, Kraken, Bitget, KuCoin, Gate, HTX, MEXC,
+   Bitfinex, Gemini, Crypto.com, Upbit, Bithumb, any other exchange. No exchange prices either.
+2. **Cashtag every asset** in every caption and X/TG post, at least on the first mention ($BTC, $ETH, $SOL, $MSTR, $COIN,
+   $NVDA ...). Hashtags don't count.
+3. **Hook-first, viral copy**, never a data log (checklist below).
+
+**Sources (where numbers come from, what may be named):**
+- **Crypto prices and charts: Hotcoin first.** `python3 ig-news/tools/hotcoin_price.py ticker btc eth sol` (last, 24h
+  change/high/low), `klines btc 1d|1h|1w|1M [N]` (bars open 00:00 UTC+8; week bars open Saturday 00:00 UTC+8; ~500
+  bars max: 1d ~500 days, 1w/1M back to 2019), `pairs mstrb` (tokenised stocks end in b: mstrb_usdt, coinb_usdt,
+  nvdab_usdt). chartlesson/fetch_data.py uses Hotcoin automatically. Public text may then say "Hotcoin price" / "on Hotcoin".
+- Cross-checks against anything else (Yahoo, CoinGecko, other exchanges' public APIs) stay **internal**: post.json
+  `sources`, log.json. A number that is not from Hotcoin gets **no price source** in public text, and is never labelled
+  as Hotcoin's. Slide `source` fields count as public (they get copied into the first comment): no exchange names there.
+- Non-exchange sources are fine in public text: company filings (8-K), CNBC, Reuters, Bloomberg, The Block, Yahoo Finance
+  for stocks, CoinGecko market cap, Fear & Greed (alternative.me), government bodies.
+- A story whose subject IS a competitor (e.g. "Coinbase calls a Code Red") is not ours: pick another candidate.
+
+**Caption templates (every one with cashtags; numbers from Hotcoin or with no price source):**
+- IG/FB: `<hook < 70 chars with $TICKER and one number> 👇` / 2 emoji lines (one fact each) / `<one-tap question>? Yes/No` /
+  `Not financial advice.` / follow block / 4-5 hashtags ending #Hotcoin.
+- First comment (IG/FB): `Sources: <filings / media / Yahoo / Fear & Greed; for prices just "$BTC daily closes" or
+  "Hotcoin price">` + `Photos: <credits>` + `Music: <credit>` + `Not financial advice.` Never an exchange name.
+- TikTok: `<hook with $TICKER> 👇 <1-2 short lines> <question>? Yes/No Not financial advice. #a #b #c #d #fintok`.
+- X (main and Hotcoin Research): `<hook line with $TICKER, < 70 chars>` / blank / 2-3 short lines, max 2-3 numbers /
+  blank / `<one question>? 👇` / 1-2 hashtags. Reads like a viral post, not a log: no timestamps, no "(source, time)"
+  brackets, no lists of 8 numbers.
+  Bad: `BTC low $41.7K (Bitstamp, Coinbase, Dec 4 23:00 UTC). Strategy: 852,500 BTC at $75,424 avg, cost $64.3B...`
+  Good: `Saylor paid $75K per $BTC. It just traded at $42K.` / `$MSTR's paper loss: $28.8B. Doubled in 4 days.` / `Would you hold? 👇`
+- TG: `<hook with $TICKER> <emoji>` / 1 line / question. LinkedIn: same rules, cashtags on assets.
+- Story caption: `New post: <hook with $TICKER>`.
+
+**Hook checklist (every caption line 1, cover, X post):** [ ] < ~70 characters [ ] a surprising number, a conflict or a
+question [ ] names the concrete thing in plain words [ ] timely ("this week", "today", the date) [ ] leaves a gap the
+post fills [ ] cashtag on the asset [ ] no source/timestamp on the hook line [ ] the strongest visual is the cover
+[ ] body = short punchy lines, 2-3 numbers max, rounded ($41.7K, -15%) [ ] ends with ONE one-tap question.
+
+**Guard:** save every caption in the spec as `"captions": {"ig", "fb", "tiktok", "story", "x", "x_research", "tg",
+"linkedin", "first_comment"}` and run `python3 ig-news/tools/lint_public_text.py <post.json|spec.json>` before
+uploading anything: it must print PASS (fix every ERROR; read every WARNING). render.py, reel.py, story.py, whatif_b2.py,
+memereact.py, dotmotion.py and chartlesson/build.py run the same lint on the spec and stop on ERRORs. For a one-off
+caption: `--text "..." --kind x_research`.
+
 ## 1. Decide what this run should post
 Daily target per UTC+8 day: **1 news + 1 tutorial (chart) + 1 Reel**, nothing more (owner, Oct 20) (the Reel is built by the 15:40 run for the **21:30** slot; see §7b).
 On **Sunday**, the tutorial slot is replaced by the **Weekly preview** (next Mon–Sun).
@@ -34,6 +79,7 @@ Avoid: pure price-move recaps (Hotcoin already runs Daily News), single-token pu
 
 ## 3. Verify
 Every number, date, name and quote must match **two independent sources** (or one primary source: regulator, company release, filing, on-chain data). Read the articles; don't trust the RSS blurb. Use exact figures with their date ("end of June", "Q1"). When sources disagree, use the primary source or drop the number.
+Crypto prices: Hotcoin first (`tools/hotcoin_price.py`), other sources only as an internal check (§0b): they go in post.json `sources` / log.json, never in public text.
 
 ## 4. Write the carousel (news = 4–5 slides)
 **NEW STYLE v2 (owner, Oct 28; built Oct 29): every new news post uses `"style": "v2"` + `"date": "OCT 29"` in post.json and the v2 kinds from `news2.py`.** Light background, Archivo headlines + Manrope body, graphic on top and 1–3 short lines under (≤ 30 words per slide). The old black `cover`/`text` kinds are retired for new posts.
@@ -55,7 +101,7 @@ Every number, date, name and quote must match **two independent sources** (or on
   Check the render: eyes and mouth must stay visible. Objects, coins and screens keep the default centered block.
 - **`nquote` = people-first quote slide (weekly style review W48).** Full-bleed photo of the person who said it, their exact
   words (verified, quoted word for word, max ~10 words) in a big white speech bubble pointing at the mouth, a name pill
-  ("CZ · Binance founder, on X, Nov 16"), and a dark band "WHAT THE DATA SAYS" with 1-2 numbers that check the claim.
+  (e.g. "Founder, on X, Nov 16"; owner Dec 5: never a competitor exchange name in the role line), and a dark band "WHAT THE DATA SAYS" with 1-2 numbers that check the claim.
   Spec: `{kind:"nquote", photo, photo_pos, quote, name, role, check_title?, check:[{v, l, neg?|pos?}], bubble_top? (640), tail_x? (430)}`.
   Example + before/after: `posts/_test-nquote/post.json`, `research/2026-W48/before_after.jpg`.
   **Rotation (W48):** when the story is someone's claim, promise, denial or forecast, the news post uses `nquote` instead of
@@ -81,20 +127,20 @@ Every number, date, name and quote must match **two independent sources** (or on
   intraday low/high, never mixed. A "lowest/highest since X" chart must show X at or beyond the new value (render.py warns).
   Dec 4 Coinbase: closes + the Dec 3 intraday low $50.7K as last point, mark "AUG 5 2024 $54.0K" (a close) drawn higher, so
   "lowest since Aug 2024" looked like "lower than Aug 2024". Fix: mark Aug 5 2024 with its intraday low, or plot closes only.
-- **No source line on the slides (owner, Oct 29).** Keep `source` in post.json for the log, and put sources in the first comment / caption.
+- **No source line on the slides (owner, Oct 29).** Keep `source` in post.json for the log, and put sources in the first comment / caption. Slide `source` is copied to the first comment, so it names no exchange (owner, Dec 5; the lint checks it): internal price checks go in the top-level `sources` list only.
 - **Collision check (owner, Oct 29):** render.py prints `WARNING slide N collision: ...` for overlapping boxes, cut-off text and anything off the slide edge. A post with any warning is not finished: shorten the text or change the layout, re-render, and only schedule when render.py prints no WARNING lines. Still look at the contact sheet yourself.
 Voice: confident, plain English, slightly provocative hook, no hype words ("moon", "huge"), no price predictions, no trading advice.
 - (Old style, reference only) **Slide 1 cover**: 4–5 headline lines in the house pattern: ink / **green** / ink / **ink big** (1–3 words) / **red** (twist). Each line ≤ 26 chars. Example: `Europe just gave USDC` / `a title no other` / `stablecoin has` / `"Significant"` / `and it comes with a catch`.
 - (Old style, reference only) **Slides 2–3**: tag label (WHAT HAPPENED / WHY IT MATTERS / THE CATCH / COMMON BELIEF / BY THE NUMBERS) and 3–5 short paragraphs, ≤ 70 words per slide. Use `<g>` for the key fact, `<u>` for the one line to remember, `<r>` for the twist. Add a `stats` row (3 tiles) or an image card when there's a number or a second photo worth showing.
 - **Last slide**: `{"kind": "end"}`: the CTA card ("Claim your welcome bonus", register via link in bio, Hotcoin app with live prices). Same on every post type. Never invent bonus amounts or terms.
-- **Caption**: hook line + 👇, 2 emoji-led fact lines, a question to drive comments, then this exact block, then 4–5 hashtags ending in `#Hotcoin`. ≤ 900 chars.
+- **Caption**: hook line with a $CASHTAG + 👇 (§0b), 2 emoji-led fact lines (cashtag each asset on first mention), a question to drive comments, then this exact block, then 4–5 hashtags ending in `#Hotcoin`. ≤ 900 chars.
   ```
   .
   Follow @hotcoinex for more updates about finance and trading
   .
   #Tag1 #Tag2 #Tag3 #Hotcoin
   ```
-- **First comment**: `Sources: …` + `Photo: <credit>` + `Not financial advice.`
+- **First comment**: `Sources: …` (no exchange names, owner Dec 5: "$BTC daily closes" or "Hotcoin price", filings, media) + `Photo: <credit>` + `Not financial advice.`
 
 ## 5. Photos (real photos, always)
 **FACES FIRST (owner, Oct 29: "social media loves faces").** Every cover (`nhero`) uses the face of the real person behind the story whenever one exists: the CEO for company news and earnings (Tim Cook for Apple, Vlad Tenev for Robinhood, Jensen Huang for Nvidia, Satya Nadella for Microsoft, Brian Armstrong for Coinbase, Michael Saylor for Strategy...), the official for policy (the Fed chair, the regulator), the founder for a coin. Put the company/coin logo in the `badge` next to the face (Kalshi style). Face fills the upper half, eyes in the top third, looking into the frame; use `photo_pos` to frame it. Only real photos of that exact person (Wikimedia Commons, official press kits, the article's lead photo with credit). Never a look-alike, never AI-generated, never a face that suggests someone was involved when they weren't. Only when no person fits (e.g. market-wide data) use a place/product photo instead.
@@ -152,7 +198,7 @@ A ~30 s photo slideshow video with IG-style text and music. Topic rotates (check
 ## 7c. TikTok (owner, Oct 27)
 Every Reel also goes to **TikTok** (Publer account "Hotcoin Exchange (TikTok)") in the same slot as the IG/FB Reel.
 - Video: `python3 ig-news/reel.py <post> --tiktok` → `reel_tiktok.mp4`: same 9:16 Reel **without the Hotcoin promo card** (TikTok limits reach of content that promotes trading platforms) and with text moved out of TikTok's UI (caption over the bottom ~20%, buttons down the right edge). Check the first and last frames.
-- Caption (TikTok style, not the IG one): hook line with the number + 👇, 1–2 short lines, a comment question, "Not financial advice.", then 4–5 hashtags mixing broad and niche (#fintok #crypto #bitcoin #stocks #investing). **No** "Follow @hotcoinex" block, no link in bio, no "trade on Hotcoin".
+- Caption (TikTok style, not the IG one): hook line with the number and the $CASHTAG + 👇 (§0b: no exchange names), 1–2 short lines, a comment question, "Not financial advice.", then 4–5 hashtags mixing broad and niche (#fintok #crypto #bitcoin #stocks #investing). **No** "Follow @hotcoinex" block, no link in bio, no "trade on Hotcoin".
 - Publer: `platform: "tiktok"`, `post_type: "video"`, `network_options: {"details": {"privacy": "PUBLIC_TO_EVERYONE", "comment": true, "duet": true, "stitch": true}}`.
 - **Thumbnail (owner, Nov 16: "TikTok stories have no thumbnail").** Cause: TikTok uses a frame of the video as the cover, and the light WHAT IF Reels were almost all white: frame 0 had ~10% content and the frames from ~1.2 s to ~4 s were blank white (only thin hook text), so the TikTok grid tile looked empty. Fix: (1) every WHAT IF uses `"look": "photo"` (§ WHAT IF photo look): frame 0 is the photo cover and no frame is blank; (2) story.py prints a `thumbnail check` and writes `media/<id>/thumb_tiktok.jpg` (= frame 0): if it warns, fix the video before scheduling; (3) never start a video with a fade-in from black/white. Publer's API supports a TikTok cover only on the media object (`media[].thumbnails[]` + `default_thumbnail` index); no timestamp offset and no `network_options` field, and our `submit_publer_posts` can't set media fields, so frame 0 is the cover. After scheduling, `list_publer_posts` shows the TikTok post's `image`: download it and confirm it is the photo cover.
 - Log every TikTok post in `state/tiktok_log.json` and in the Google Doc **"Hotcoin TikTok releases"** (id in `state/tracker.json` → `tiktok_doc_id`; columns Date | Time | Topic | Hook | Status / TikTok link | First frame, newest first; thumbnail = `media/<id>/thumb_tiktok.jpg`). When the post is live, replace "Scheduled" with the TikTok link.
@@ -184,7 +230,7 @@ A 7-20 s Reel (typically 8-10 s, set by the reaction length): ONE static, very c
 | Funny / absurd | the meme's own audio, comedic plucks |
 | Calm / relief | lo-fi |
 
-- Captions: IG = hook with the number + emoji list (2 lines) + question + follow block + 4-5 hashtags (#CryptoMemes works); first comment = sources + meme/music/photo credit + "Not financial advice." TikTok = §7c style. Log in state/log.json (`type: "reel-memereact"`) and state/tiktok_log.json.
+- Captions: (§0b: $CASHTAG on every asset, hook < 70 chars, no exchange names anywhere, lint PASS) IG = hook with the number + emoji list (2 lines) + question + follow block + 4-5 hashtags (#CryptoMemes works); first comment = sources + meme/music/photo credit + "Not financial advice." TikTok = §7c style. Log in state/log.json (`type: "reel-memereact"`) and state/tiktok_log.json.
 
 ## 7e. DOT MATRIX motion (owner, Nov 27)
 Owner, Nov 27: "Green dot-matrix style: do it once every 2 days. Release 9x16 on IG and TikTok, nice motion, quick slides; and 16x9 on X and FB at about 4 PM; and to TG too (16x9)."
@@ -196,7 +242,7 @@ Owner, Nov 27: "Green dot-matrix style: do it once every 2 days. Release 9x16 on
 - **Frame-0 rule:** scene 1 is fully lit at frame 0 with its line already on screen (TikTok/IG use frame 0 as the cover; Publer can't set one). Read `cover.jpg` and both contact sheets before scheduling: no clipped text, no blank frame, subject recognisable at thumbnail size.
 - **Safe zones (9:16):** key content out of the top 220 px, bottom 440 px and the right 160 px below y=700 (the layout in dotmotion.py keeps them; check `safezones.jpg`). 16:9 is re-composed (subject left, copy right), never letterboxed.
 - **Music:** modern electronic/tech bed, Mixkit free licence (`assets/music/library.json`; Nov 27 used 175 "Digital Clouds" from 5.8 s). Set `music.path` + `start` in the spec (skip the track's silent intro); dotmotion.py normalises to -14 LUFS and fades out. Vary the track when Mixkit has other tech/electronic ones (`tools/music.py list`; mixkit.co can rate-limit, retry later).
-- **Captions:** IG = hook line + 1-2 short lines + follow block (`Follow @hotcoinex for more updates about finance and trading`) + 4-5 hashtags incl. #Hotcoin. FB = same with `Follow @HotcoinExchange ...`. TikTok = §7c style (no follow line, no trade-on-Hotcoin, "Not financial advice.", 4-5 hashtags). X = one short line + 1-2 hashtags, **no CTA**. Telegram = 1-2 short lines.
+- **Captions:** (§0b: $CASHTAG on every asset, hook < 70 chars, no exchange names anywhere, lint PASS) IG = hook line + 1-2 short lines + follow block (`Follow @hotcoinex for more updates about finance and trading`) + 4-5 hashtags incl. #Hotcoin. FB = same with `Follow @HotcoinExchange ...`. TikTok = §7c style (no follow line, no trade-on-Hotcoin, "Not financial advice.", 4-5 hashtags). X = one short line + 1-2 hashtags, **no CTA**. Telegram = 1-2 short lines.
 - **Log:** `state/log.json` (`type: "dotmatrix"`, slot, scenes/copy, channels, music, media commit) and `state/tiktok_log.json` (`doc_row: false`).
 
 ## 7f. IN COMMON (owner, Nov 28)
@@ -209,7 +255,7 @@ Owner, Nov 27: "Green dot-matrix style: do it once every 2 days. Release 9x16 on
 - **Voiceover (the reference uses one: continuous narration, ~3 words/s, captions synced to it, light music under it).** Write the script first as full spoken sentences (≤ ~95 words total so the Reel stays ≤ 35 s), then ONE fal TTS call for the whole script: `elevenlabs/tts/eleven-v4`, voice "Brian", stability 0.45, `timestamps: true`, `language_code: "en"` (~$0.04), plus one short call for the CTA line ("Trade stocks and crypto on Hotcoin."). Download both mp3s into `vo/`, save the word timings as `vo/words.json` (`python3 ig-news/incommon.py words <saved fal result.json> vo/words.json`, or [[word, start, end], ...] copied from the timestamps). Each scene's `"say"` must be exactly the next words of the VO (the renderer refuses a mismatch). The renderer shortens every pause to `gap` (0.16 s), speeds up by `tempo` (1.1, pitch kept) and cuts each scene on its first spoken word. No VO (`--no-vo` or no `vo` block) = captions-only at 2.7 words/s.
 - **Rules:** every fact in the script verified with **two sources** (list them in the post's notes and the first comment); **real photos only** (Wikimedia Commons public domain / CC, Unsplash, Flickr CC; credit each one; no team logos, no copyrighted art, no magazine covers, no fake newspaper front pages: the document card states a real figure with its source); **full spoken sentences**, no em dashes, no slogans; the payoff **chart uses real daily closes** (`whatif_b2.closes`, cross-check the low and the last close with a second source, "Price only. Not financial advice." stays); **≤ 35 s** (the renderer warns); key content out of the top 220 px, bottom 440 px and right 160 px below y=700 (check `safezones.jpg`); Read cover.jpg and contact.jpg before scheduling.
 - **Cut-outs:** `python3 ig-news/incommon.py cutout <photo> <out.png> [--crop l,t,r,b] [--model isnet-general-use|u2net_human_seg]` (rembg; holes such as white shirts are filled). Wikimedia rate-limits this sandbox: fetch the standard thumbnail sizes (960 / 1280 px) from upload.wikimedia.org, not the originals.
-- **Captions:** IG = the question as the first line + 2 short lines (the twist without the payoff number) + "Not financial advice." + follow block + 4-5 hashtags; first comment = sources + photo/music credits. TikTok = §7c style. X = the question + 1 line, no CTA.
+- **Captions:** (§0b: $CASHTAG on every asset, hook < 70 chars, no exchange names anywhere, lint PASS) IG = the question as the first line + 2 short lines (the twist without the payoff number) + "Not financial advice." + follow block + 4-5 hashtags; first comment = sources + photo/music credits. TikTok = §7c style. X = the question + 1 line, no CTA.
 - **Log:** `state/log.json` (`type: "reel-incommon"`) and `state/tiktok_log.json`.
 - **v2 look (Nov 29, owner: v1 "too basic, static", "keep it free", no fal):** `"look": "v2"` in incommon.json. Spotlit stage hook, **moving faces**, motion-blur whip / paper-tear / zoom transitions, camera shake on impacts, blur-in, Ken Burns in prints, light leaks, glowing chart with the person beside it and a count-up chip, stage end card. Reference episode: `research/2026-W48/incommon_v2/` (NOTES.md there). Faces: pick a **high-res portrait** of each person (Wikimedia `Special:FilePath/<file>?width=2600`, retry after a 429), crop chest-up, then `python3 ig-news/tools/animface.py <portrait.jpg> <episode>/anim/<key>` (LivePortrait on CPU, ~7.5 min, then BiRefNet cut-out per frame, ~17 min; setup in the tool's docstring; it lives in ~/lp + ~/lpenv, not in the repo; re-runs skip finished frames). Spec: `"anim": {"jobs": {"dir": "anim/jobs", "crop": [l, t, r, b]}}`, `people[].anim`, `cut.anim`, chart `"person"`. Static cut-outs: `cutout ... --model birefnet-portrait`. Full render ~12 min. Approved (Nov 30): use v2 for every IN COMMON.
 
@@ -218,11 +264,11 @@ Owner, Dec 2: "use it on IG and TikTok and post it in free slot once per 3 days 
 - **When:** one video every 3 days: Dec 2 (first one, 23:00), then **Dec 5, Dec 8, Dec 11, ...** at **17:30** UTC+8 (after the 16:00 DOT MATRIX, 1.5 h before the 19:00 Academy, more than 2 h from the team's 13:00 and 20:30 posts). The **07:40 desk run** of a lesson day builds it and **SCHEDULES** it (never "now"). If 17:30 is taken on IG or TikTok, use the next free slot that keeps the 2 h gap to the team's posts.
 - **Channels (one `submit_publer_posts` call per account, `when: "schedule"`):** IG Reel (`platform: "instagram"`, `post_type: "reel"`, account 6a72f29a4bc9fe4b339c4dec, v916.mp4) at 17:30 and TikTok (account 6adffa89cedef2e3f1877ef6, `post_type: "video"`, **v916_tiktok.mp4** = same video without the "Track $X live on Hotcoin" pill, §7c `network_options`) at **17:32**. **Also (owner, Dec 2): Hotcoin Research X** (account 6ae9c2c6fae3382e748574da, `platform: "twitter"`, `post_type: "video"`, **v45_tiktok.mp4** = 4:5 no-CTA cut, one short line + 1-2 hashtags, no CTA) and **Telegram "Hotcoin Announcements"** (account 6b06a3329879bc40ec04e64e, `post_type: "video"`, **v45.mp4**, 1-2 short lines), both at the IG time. build.py writes both 4:5 cuts (crop y=170); look at their first and last frames. No FB or Story unless the owner asks. Upload each mp4 once with `upload_publer_media_from_url` (commit-pinned raw URL).
 - **Topic:** a different, clearly readable chart idea every time. Read `state/chartlesson_topics.json`: never repeat a topic in `done`; take the first `queue` item for the date (move items, never drop them), then move it to `done` and keep the queue >= 4 ahead. Ideas: support/resistance, 200-day average, RSI overbought/oversold, halving cycle, drawdowns from ATH, volume spikes, golden/death cross, BTC dominance. The topic line is a plain "How to read X" / "X, explained" promise, no riddles, no em dashes.
-- **Build (Remotion, free, ~7 min):** `ig-news/chartlesson/` (first run in a session: `cd ig-news/chartlesson && npm install`). Copy `lessons/2026-12-02-btc-50-month-average.json` to `lessons/<date>-<slug>.json`: `topic` ("[word]" = accent), `asset` (Binance symbol + yahoo + coingecko ids, logo from assets/logos/), `interval`, `start`, `scale`, `indicators` / `panel`, step 0 = the cover step (title + 2-line note, chart fully drawn), then 3-4 steps (title, <= 2 short note lines, 1-3 `marks`, optional `focus` zoom), `sowhat` (3 plain points + "Not a prediction. Just what the chart shows."), `cta`. Write numbers as tokens (`{close@2026-11:$}`, `{high@2017-12/ma}`, `{ratio}` in a mark; list in the build.py docstring) so they come from the fetched data. `python3 ig-news/chartlesson/build.py <lesson.json> --stills 0,6,14` for a fast layout check, then without `--stills` for the full build → `media/<id>/`: v916.mp4 (IG), v916_tiktok.mp4 (no CTA), cover.jpg (= frame 0), contact.jpg (1 frame/s), safezones.jpg, build.json (copy, check, music). Look: white chart, Hotcoin logo + real coin logo, big Anton topic on top for the whole video, step kicker + dots, hand-drawn rings/arrows (roughjs), 40-50 s.
-- **Data:** `fetch_data.py` pulls fresh Binance candles (data-api.binance.vision) and computes the indicators; build.py prints the second-source check (Yahoo same bars + same average, CoinGecko close). Every number in the video and caption comes from Binance and must match the second source within ~1.5% (the build warns). Long averages on BTC monthly use `history/BTCUSDT_1M_pre.json` (CoinMarketCap closes 2013-2017) to warm up. No price predictions.
+- **Build (Remotion, free, ~7 min):** `ig-news/chartlesson/` (first run in a session: `cd ig-news/chartlesson && npm install`). Copy `lessons/2026-12-02-btc-50-month-average.json` to `lessons/<date>-<slug>.json`: `topic` ("[word]" = accent), `asset` (symbol e.g. BTCUSDT, optional `hotcoin` pair e.g. btc_usdt, yahoo + coingecko ids, logo from assets/logos/), `interval`, `start`, `scale`, `indicators` / `panel`, step 0 = the cover step (title + 2-line note, chart fully drawn), then 3-4 steps (title, <= 2 short note lines, 1-3 `marks`, optional `focus` zoom), `sowhat` (3 plain points + "Not a prediction. Just what the chart shows."), `cta`. Write numbers as tokens (`{close@2026-11:$}`, `{high@2017-12/ma}`, `{ratio}` in a mark; list in the build.py docstring) so they come from the fetched data. `python3 ig-news/chartlesson/build.py <lesson.json> --stills 0,6,14` for a fast layout check, then without `--stills` for the full build → `media/<id>/`: v916.mp4 (IG), v916_tiktok.mp4 (no CTA), cover.jpg (= frame 0), contact.jpg (1 frame/s), safezones.jpg, build.json (copy, check, music). Look: white chart, Hotcoin logo + real coin logo, big Anton topic on top for the whole video, step kicker + dots, hand-drawn rings/arrows (roughjs), 40-50 s.
+- **Data (owner, Dec 5):** `fetch_data.py` pulls **Hotcoin** candles first (`tools/hotcoin_price.py`; pair = `asset.hotcoin` or derived from `asset.symbol`) and computes the indicators; only when Hotcoin's history does not reach the start (e.g. monthly before May 2019) it falls back to Binance, which is then INTERNAL ONLY (no source named in public text). Hotcoin week bars open on Saturday 00:00 UTC+8: a mark date resolves to the first bar on or after it. build.py prints the second-source check (Yahoo, CoinGecko). Every number in the video and caption must match the second source within ~1.5% (the build warns). Data source and checks go in the log, never in the video, caption or first comment. Long averages on BTC monthly use `history/BTCUSDT_1M_pre.json` (CoinMarketCap closes 2013-2017) to warm up. No price predictions.
 - **Music (owner, Dec 2, mandatory):** a REAL free track, never generated or synthesized music. build.py takes the least recently used calm Mixkit track (lo-fi / chill, via `tools/music.py get`, logged in `state/music_used.json`; `"music": {"id", "start"}` in the spec to choose one) and mixes it as a quiet background bed: two-pass loudnorm to **-22 LUFS** integrated (keep it in -24 to -20), 1 s fade in, 2.5 s fade out. Put the credit in the log.
 - **Checks before scheduling:** Read cover.jpg (topic + chart readable at thumbnail size), contact.jpg (every step: no overlapping labels, no dead air, chart always the hero) and safezones.jpg (nothing key in the top 220 px, bottom 440 px, right 160 px below y=700; the layout keeps them).
-- **Captions:** IG = line 1 = what the chart shows NOW as a plain result sentence + 👇 (daily review Dec 3: "Bitcoin closed November under its 50-month average 👇", not "How to read Bitcoin's 50-month average, in 4 steps 👇": the cover already says "How to read", and W49 + the Nov 26 hook lint say a result beats "How to X, in N"), + 1-2 short lines with the key numbers + a one-tap closing question about the chart (e.g. "Back above it by spring? Yes/No"; the Dec 2 IG caption had none, TikTok did) + "Not financial advice." + follow block (`Follow @hotcoinex for more updates about finance and trading`) + 4-5 hashtags incl. #Hotcoin (e.g. #Bitcoin #ChartLesson #TechnicalAnalysis #CryptoTrading #Hotcoin). TikTok = §7c (hook + 👇, 1-2 lines, a comment question, "Not financial advice.", 4-5 hashtags, no follow line, no trading CTA). Spoken, simple copy, no slogans, no em dashes.
+- **Captions:** (§0b: $CASHTAG on every asset, hook < 70 chars, no exchange names anywhere, lint PASS) IG = line 1 = what the chart shows NOW as a plain result sentence + 👇 (daily review Dec 3: "Bitcoin closed November under its 50-month average 👇", not "How to read Bitcoin's 50-month average, in 4 steps 👇": the cover already says "How to read", and W49 + the Nov 26 hook lint say a result beats "How to X, in N"), + 1-2 short lines with the key numbers + a one-tap closing question about the chart (e.g. "Back above it by spring? Yes/No"; the Dec 2 IG caption had none, TikTok did) + "Not financial advice." + follow block (`Follow @hotcoinex for more updates about finance and trading`) + 4-5 hashtags incl. #Hotcoin (e.g. #Bitcoin #ChartLesson #TechnicalAnalysis #CryptoTrading #Hotcoin). TikTok = §7c (hook + 👇, 1-2 lines, a comment question, "Not financial advice.", 4-5 hashtags, no follow line, no trading CTA). Spoken, simple copy, no slogans, no em dashes.
 - **Log:** `state/log.json` (`type: "reel-chartlesson"`, slot, topic, numbers + both sources, music, media commit), `state/tiktok_log.json`, and move the topic to `done` in `state/chartlesson_topics.json`.
 
 ## 8. Render, check, host, schedule
@@ -236,6 +282,7 @@ Then commit and push, and use the commit-pinned raw URLs:
 git add ig-news && git commit -m "IG news: <slug>" && git push origin claude/ig-news-automation
 SHA=$(git rev-parse HEAD)   # URL: https://raw.githubusercontent.com/aninenfour/sandbox/$SHA/ig-news/media/<id>/01.jpg
 ```
+**Before Publer: `python3 ig-news/tools/lint_public_text.py <post.json>` with the `"captions"` block filled must print PASS (§0b).**
 Publer:
 1. `upload_publer_media_from_url` with `urls: [...]` (all slides in order, then `story.jpg` last) → `media_ids` (the last id is the Story).
 2. `submit_publer_posts` with `when: "schedule"`, one post: `platform: "instagram"`, `account`: the Hotcoin Exchange IG id from `lookup_publer_accounts` (platform instagram), `post_type: "photo"` (multiple media = carousel), `media_ids`, `caption`, `first_comment`, `scheduled_for: "<date>T<slot>:00+08:00"`.
@@ -273,7 +320,7 @@ White background, light motion design (default in stories/whatif.js; `"theme":"d
 - **Academy / research carousels: exactly 4 slides** (cover + 3 content), **no CTA end slide on any channel**. render.py strips `end` and warns if the count is not 4.
 - **News carousels:** 4 content slides + CTA end slide on IG/FB only. On X never post the CTA slide: X gets slides 01-04.
 - **Every carousel also goes to TikTok as a photo post** (owner, Nov 16; the GTA 2x2 grid reached 915 on TikTok vs 16-36 for IG carousels): `platform: "tiktok"`, `post_type: "photo"`, `media_urls` = content slides only (news 01-04, Academy 01-04; never the CTA slide), resized to 1080x1350 copies in `media/<id>/tt/`. Same slot as IG +2 min. TikTok caption style from §7c (hook with number + 👇, 1-2 lines, comment question, "Not financial advice.", 4-5 hashtags, no follow line, no link in bio). Log it in state/tiktok_log.json.
-- **Every carousel also goes to the Hotcoin Research X account** (Publer: "Hotcoin Research"), 4 images, no CTA, short factual caption, ~1.5 h after the IG post (avoid same caption as the main X account).
+- **Every carousel also goes to the Hotcoin Research X account** (Publer: "Hotcoin Research"), 4 images, no CTA, ~1.5 h after the IG post (avoid same caption as the main X account). Caption = §0b X template (owner, Dec 5): hook line with $CASHTAG, 2-3 short lines, one question, 1-2 hashtags; never a data log, never an exchange name or a "(source, time)" bracket.
 
 ### WHAT IF v2 template (owner, Nov 5): the engine for WHAT IF Reels (use it with "look": "photo", below)
 `"template": "v2"` in whatif.json → stories/whatif2.js.

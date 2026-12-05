@@ -111,5 +111,12 @@
     ],
     "footer": "Not a prediction. Just what the chart shows."
   },
-  "cta": "Track $BTC live on Hotcoin"
+  "cta": "Track $BTC live on Hotcoin",
+  "captions": {
+    "ig": "$BTC weekly RSI: 26. Oversold. Now what? 👇\n\n📉 RSI runs from 0 to 100. Under 30 = a very fast drop. Above 70 = a very fast climb\n📊 Jan 2021: 95. June 2022: 26. In late 2020 it stayed above 80 for 9 weeks\n\nStill oversold next week? Yes/No\n\nWeekly RSI 14, this week so far (Dec 5). Not financial advice.\n\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #RSI #ChartLesson #TechnicalAnalysis #Hotcoin",
+    "tiktok": "$BTC weekly RSI: 26. Oversold. Now what? 👇 Under 30 means a very fast drop. It hit 95 in Jan 2021 and 26 in June 2022. Still oversold next week? Yes/No Not financial advice. #bitcoin #crypto #rsi #trading #fintok",
+    "x_research": "$BTC weekly RSI: 26. Oversold.\n\nLast extremes: 95 (Jan 2021), 26 (Jun 2022).\nOversold can last for weeks.\n\nStill under 30 next week? 👇\n\n#Bitcoin #RSI",
+    "tg": "$BTC weekly RSI: 26. Oversold 📊\nChart lesson #2: how to read RSI in 36 seconds. Still under 30 next week? 👇 Not financial advice.",
+    "first_comment": "Data: $BTC weekly candles since 2020, RSI 14, this week so far (Dec 5). Cross-checked with Yahoo Finance and CoinGecko.\nMusic: \"These Nights\" by Ahjay Stelino, Mixkit free licence\nNot financial advice."
+  }
 }
