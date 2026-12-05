@@ -6,7 +6,8 @@ The flowchart was used once as a GM (Nov 29); from now on these formats are for 
 
 - Cadence: once per day, about 17:00 UTC+8 (vary a few minutes).
 - Channels: X main "Hotcoin 🟩", Facebook "Hotcoin", LinkedIn "Hotcoin", Telegram "Hotcoin Announcements" (+2 min).
-- Copy: simple text, short. X under 280. Date + source of data in the caption (not tiny text on the graphic).
+- Copy: simple text, short. X under 280. NO source line in the posts (owner, Dec 5: "stop putting the source in each post");
+  sources live only in the comment at the top of the render script. A date on the graphic is fine.
   Price/market posts end with "Not financial advice." No competitor names. No em dashes.
 - Data only from sources that work (CoinGecko, CMC data-api, DefiLlama, Binance public data, DexScreener). Verify every number.
 - Logos: coins only from CoinGecko image URLs. No fake logos.
@@ -37,3 +38,4 @@ whatever the chart type (bars, table, waffle, quadrant, heatmap...):
 | 2026-12-02 | 20x5 waffle + table (white data post) | USD stablecoin supply share: USDT+USDC 86 of 100, total -4.6% in 30d (DefiLlama) | X, FB, LinkedIn, TG | none (white) |
 | 2026-12-03 | Return heatmap, 20 coins x 24H/7D/30D/1Y (art template) | Top 20 coins: 20 of 20 down over 30 days, only TRX, HYPE, ZEC, NEAR up on the year (CoinGecko) | X, FB, LinkedIn, TG | 15 parthenon |
 | 2026-12-04 | Line chart with area fill (art template) | ETH/BTC monthly close Jan 2019 to Nov 2026: -66% from Nov 2021 peak 0.0812 to 0.0279 (CMC data-api) | X, FB, LinkedIn, TG | 09 draped statue |
+| 2026-12-05 | 5-slide carousel: cover chart + 4 timeline slides (art template, stone-BTC halftone bg) | How BTC got to -45% in 30 days: Nov ETF outflows, Dec 2 PQC call, Dec 3 -12%, Dec 4 flush to $42K, F&G 2 (CoinGecko, CMC, news) | X (4 imgs + slide 5 in reply), FB, TG, IG (posted 12:11, owner request) | btc1 (new) |
