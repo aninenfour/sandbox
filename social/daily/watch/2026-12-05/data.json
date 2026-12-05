@@ -1,0 +1,79 @@
+{
+ "date": "DEC 5",
+ "dow": "SAT",
+ "template": "gallery",
+ "window": "Prices at Dec 5 12:51 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Below $45K for the first time since Feb 2024",
+   "last": 44477.7,
+   "ch": -14.06,
+   "vol": 4004545854.94,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "ETH",
+   "name": "Ethereum",
+   "kind": "crypto",
+   "handle": "@ethereum",
+   "why": "Touched $1,300 in the 24h selloff, back near $1,400",
+   "last": 1403.58,
+   "ch": -10.84,
+   "vol": 983965754.16,
+   "logo": "eth",
+   "bg": "#ffffff",
+   "glow": "#62688f"
+  },
+  {
+   "sym": "SOL",
+   "name": "Solana",
+   "kind": "crypto",
+   "handle": "@solana",
+   "why": "Hit $52 at the 24h low amid long liquidations",
+   "last": 56.97,
+   "ch": -15.67,
+   "vol": 99210051.49,
+   "logo": "sol",
+   "bg": "#ffffff",
+   "glow": "#8d4df7"
+  },
+  {
+   "sym": "AVGOB",
+   "name": "Broadcom",
+   "kind": "tradfi",
+   "handle": "@Broadcom",
+   "why": "Week ahead: Q4 results Wed Dec 9 after the US close",
+   "last": 316.56,
+   "ch": -5.32,
+   "vol": 1039045.36,
+   "logo": "avgob",
+   "bg": "#cc092f",
+   "glow": "#cc092f"
+  },
+  {
+   "sym": "QQQB",
+   "name": "Nasdaq 100 ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "Week ahead: Fed decision Dec 9, US CPI Dec 10",
+   "last": 651.95,
+   "ch": -1.38,
+   "vol": 1029989.37,
+   "logo": "qqqb",
+   "bg": "#000ad2",
+   "glow": "#000ad2"
+  }
+ ],
+ "bg": {
+  "id": "12",
+  "side": "r",
+  "x": 0,
+  "layout": "split"
+ }
+}

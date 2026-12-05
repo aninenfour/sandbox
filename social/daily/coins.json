@@ -752,5 +752,12 @@
   "twitter": "korprotocol",
   "image": "https://coin-images.coingecko.com/coins/images/102179879/large/Frame_29.jpg?1793329019",
   "logo": "kor"
+ },
+ "AVGOB": {
+  "id": "broadcom-bstocks-tokenized-stock",
+  "name": "Broadcom (bStocks Tokenized Stock)",
+  "twitter": "binance",
+  "image": "https://coin-images.coingecko.com/coins/images/102174587/large/avgob-bstocks.png?1784149630",
+  "logo": "avgob"
  }
 }

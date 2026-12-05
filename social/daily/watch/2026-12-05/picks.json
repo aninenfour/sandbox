@@ -1,0 +1,30 @@
+{
+ "items": [
+  {
+   "sym": "BTC",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Below $45K for the first time since Feb 2024"
+  },
+  {
+   "sym": "ETH",
+   "kind": "crypto",
+   "why": "Touched $1,300 in the 24h selloff, back near $1,400"
+  },
+  {
+   "sym": "SOL",
+   "kind": "crypto",
+   "why": "Hit $52 at the 24h low amid long liquidations"
+  },
+  {
+   "sym": "AVGOB",
+   "kind": "tradfi",
+   "why": "Week ahead: Q4 results Wed Dec 9 after the US close"
+  },
+  {
+   "sym": "QQQB",
+   "kind": "tradfi",
+   "why": "Week ahead: Fed decision Dec 9, US CPI Dec 10"
+  }
+ ]
+}
