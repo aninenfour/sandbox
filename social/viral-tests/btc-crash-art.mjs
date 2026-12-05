@@ -1,7 +1,8 @@
 // Industry-data post (Dec 5, 2026), art template, dense: "How Bitcoin got here" (30-day chart + dated drivers + stat tiles).
 // Price: CoinGecko /coins/bitcoin/market_chart?days=30 (hourly, aggregated), pulled 2026-12-05 ~03:36 UTC (data/btc-30d-1205.json);
 //   CoinGecko /coins/markets: price $44,194, 24h low $42,615, ATH $126,080 on 2025-10-06.
-// Fear & Greed: alternative.me, 9 on Dec 5 (6 on Dec 4).
+// Fear & Greed: CMC data-api v3 fear-greed/chart, pulled 2026-12-05 ~03:53 UTC (data/cmc-fng-1205.json): now 2, yesterday 3,
+//   last week 9, last month 32, yearly high 82 (Aug 27, 2026), yearly low 3 (Dec 4) before today's 2.
 // Drivers (news, read Dec 5): Coindoo "Bitcoin Plunges to Nearly 3-Year Low on Quantum Panic" (Dec 2 NSA/CISA/White House PQC call,
 //   Dec 3 big-tech call + BTC -12% + ~$4B realized losses per Glassnode, Dec 4 late leverage flush to ~$42K, Dec 5 denial of an
 //   unverified quantum claim); Yahoo Finance/CryptoProwl (Dec 3 spot BTC ETF outflows $715.6M, Nov outflows above $6B);
@@ -17,7 +18,7 @@ const NOW = 44194, LOW = 42615, ATH = 126080, START = P[0][1];
 const b64 = (f, t = 'png') => fs.existsSync(f) ? `data:image/${t};base64,` + fs.readFileSync(f).toString('base64') : '';
 const PAPER = '#F2F0E8', G = '#7EC25A', DIM = 'rgba(242,240,232,.6)', LINE = 'rgba(255,255,255,.12)', DN = '#FF6B6B';
 // chart
-const CW = 1000, CH = 360, PL = 70, PR = 980, PT = 14;
+const CW = 1000, CH = 255, PL = 70, PR = 980, PT = 14;
 const t0 = P[0][0], t1 = P[P.length - 1][0], ymin = 40000, ymax = 85000;
 const sx = t => PL + (t - t0) / (t1 - t0) * (PR - PL), sy = v => PT + CH - (v - ymin) / (ymax - ymin) * CH;
 const pts = P.map(([t, v]) => `${sx(t).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
@@ -42,13 +43,18 @@ const ev = [
   ['3', 'DEC 3', 'Big tech backs the call. BTC -12%, ETFs -$715.6M, ~$4B of realized losses.', 'ETF + ON-CHAIN DATA'],
   ['4', 'DEC 4', 'An unverified quantum claim spreads on X. Late Friday, leveraged longs are flushed and BTC hits ~$42K.', 'LIQUIDATIONS'],
 ];
-const evHtml = ev.map(([n, d, t, s]) => `<div style="display:grid;grid-template-columns:30px 70px 1fr 170px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid ${LINE}">
+const evHtml = ev.map(([n, d, t, s]) => `<div style="display:grid;grid-template-columns:30px 70px 1fr 170px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid ${LINE}">
   <div class="m" style="width:26px;height:26px;border-radius:50%;background:${n === '4' ? DN : PAPER};color:#07090A;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">${n}</div>
   <div class="m" style="font-size:15px;font-weight:700;color:${G}">${d}</div>
   <div style="font-size:19px;line-height:1.25;font-weight:600">${t}</div>
   <div class="m" style="font-size:12px;letter-spacing:1.5px;color:${DIM};text-align:right">${s}</div></div>`).join('');
-const tiles = [['24H LOW', '$42.6K', DN], ['FROM ATH', `${(100 * (NOW / ATH - 1)).toFixed(0)}%`, DN], ['LIQUIDATED, 24H', '~$2.8B', PAPER], ['FEAR & GREED', '9 / 100', PAPER]]
+const tiles = [['24H LOW', '$42.6K', DN], ['FROM ATH', `${(100 * (NOW / ATH - 1)).toFixed(0)}%`, DN], ['LIQUIDATED, 24H', '~$2.8B', PAPER]]
   .map(([k, v, c]) => `<div style="flex:1;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid ${LINE}"><div class="m" style="font-size:12px;letter-spacing:2px;color:${DIM}">${k}</div><div style="font-weight:800;font-size:34px;letter-spacing:-1px;color:${c};margin-top:4px">${v}</div></div>`).join('');
+const fngPts = [[2, 'NOW', '${DN}'], [9, 'WEEK AGO', PAPER], [32, 'MONTH AGO', PAPER], [82, 'YEAR HIGH, AUG 27', G]];
+const fng = `<div style="margin-top:14px;padding:14px 18px 16px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid ${LINE};display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:center">
+ <div><div class="m" style="font-size:12px;letter-spacing:2px;color:${DIM}">CMC FEAR &amp; GREED</div><div style="font-weight:800;font-size:44px;letter-spacing:-1px;color:${DN};line-height:1.05">2<span style="font-size:22px;color:${DIM};font-weight:600"> / 100</span></div><div class="m" style="font-size:12px;letter-spacing:1px;color:${DIM}">LOWEST THIS YEAR</div></div>
+ <div style="position:relative;height:64px"><div style="position:absolute;left:0;right:0;top:26px;height:10px;border-radius:5px;background:linear-gradient(90deg,#E5484D,#E8A33A 35%,#F2D04B 50%,#9BD35A 70%,#2DBD85)"></div>
+ ${fngPts.map(([v, l, c]) => `<div style="position:absolute;left:${v}%;top:20px;width:3px;height:22px;margin-left:-1.5px;background:${c === '${DN}' ? '#FF6B6B' : c}"></div><div class="m" style="position:absolute;left:${v}%;top:${l === 'NOW' ? 46 : 0}px;transform:translateX(${v < 10 ? '-4px' : v > 70 ? '-80%' : '-50%'});font-size:12px;letter-spacing:1px;white-space:nowrap;color:${c === '${DN}' ? '#FF6B6B' : c}">${l} ${v}</div>`).join('')}</div></div>`;
 const bg = b64(`${DIR}/../daily/bg/set/green/${BG}.jpg`, 'jpeg');
 const right = SIDE === 'left';
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -68,7 +74,8 @@ body{margin:0;width:1080px;height:1350px;background:#07090A;font-family:'Inter T
  ${svg}
  <div class="m" style="font-size:13px;letter-spacing:2px;color:${G};margin:10px 0 4px">WHAT BROUGHT US HERE</div>
  ${evHtml}
- <div style="display:flex;gap:10px;margin-top:16px">${tiles}</div>
+ <div style="display:flex;gap:10px;margin-top:14px">${tiles}</div>
+ ${fng}
 </div>
 <div class="m" style="position:absolute;left:56px;bottom:42px;font-size:14px;letter-spacing:2px;color:${DIM}">DEC 5, 2026 · 11:36 UTC+8</div>
 <img src="${b64(DIR + '/../../hotcoin-tradfi/public/brand/logo-official-white.png')}" style="position:absolute;right:56px;bottom:36px;height:30px">
