@@ -1,0 +1,20 @@
+{
+  "src": "src/atm.mp4",
+  "segments": [
+    [
+      46.25,
+      50.8
+    ],
+    [
+      221.6,
+      251.85
+    ]
+  ],
+  "transcript": "src/atm.txt.json",
+  "crop": "659:720:450:0",
+  "kicker": "2013 · VANCOUVER, CANADA",
+  "headline": "In 2013, the world's first bitcoin ATM opened in a Vancouver coffee shop. Watch who he said signed up",
+  "hi": [
+    "first bitcoin ATM"
+  ]
+}
