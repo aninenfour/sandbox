@@ -202,6 +202,6 @@ def kinds(g):
         evs = ''.join(
             f'<div class="e">{inline(e["t"])} <span class="t">({_esc(e["time"])})</span>' + ''.join(f'<span class="b {b.get("c","")}">{_esc(b["t"])}</span>' for b in e.get('badges', [])) + '</div>'
             for e in s['events'])
-        return f'''<div class="slide wk grain" style="background:{bg}"><div class="wday">{"<br>".join(_esc(x) for x in s["day"])}</div>{card}<div class="wev">{evs}</div>{foot("Swipe")}</div>'''
+        return f'''<div class="slide wk grain" style="background:{bg}"><div class="wday">{"<br>".join(_esc(x) for x in s["day"])}</div>{card}<div class="wev">{evs}</div>{foot("Swipe", s.get("last", False))}</div>'''
 
     return {'tcover': tcover, 'tslide': tslide, 'wcover': wcover, 'wday': wday}

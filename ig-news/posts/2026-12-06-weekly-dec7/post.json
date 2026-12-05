@@ -1,0 +1,131 @@
+{
+ "type": "weekly",
+ "slides": [
+  {
+   "kind": "wcover",
+   "photo": "cover.jpg",
+   "photo_pos": "50% 25%",
+   "title": [
+    "What's on",
+    "this week"
+   ],
+   "range": "Dec 7 – 13 · Fed + US inflation"
+  },
+  {
+   "kind": "wday",
+   "day": [
+    "Wednesday",
+    "9 December"
+   ],
+   "bg": "linear-gradient(160deg,#2b1b5a,#8e3fae 50%,#e05d8b)",
+   "photo": "lulu.jpg",
+   "photo_pos": "50% 50%",
+   "events": [
+    {
+     "t": "Lululemon results",
+     "time": "morning UTC+8",
+     "badges": [
+      {
+       "t": "EARNINGS"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "wday",
+   "day": [
+    "Thursday",
+    "10 December"
+   ],
+   "bg": "linear-gradient(160deg,#5a0f1f,#c0392b 50%,#f2a65a)",
+   "photo": "cart.jpg",
+   "photo_pos": "50% 50%",
+   "events": [
+    {
+     "t": "Fed rate decision (a 0.25% hike is expected)",
+     "time": "03:00 UTC+8",
+     "badges": [
+      {
+       "t": "HIGH IMPACT",
+       "c": "hi"
+      }
+     ]
+    },
+    {
+     "t": "Broadcom results",
+     "time": "06:00 UTC+8",
+     "badges": [
+      {
+       "t": "EARNINGS"
+      }
+     ]
+    },
+    {
+     "t": "US inflation (CPI) for November",
+     "time": "21:30 UTC+8",
+     "badges": [
+      {
+       "t": "HIGH IMPACT",
+       "c": "hi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "wday",
+   "last": true,
+   "day": [
+    "Friday",
+    "11 December"
+   ],
+   "bg": "linear-gradient(160deg,#0f2a4a,#2f6db5 50%,#9cc3f0)",
+   "photo": "capitol.jpg",
+   "photo_pos": "50% 40%",
+   "events": [
+    {
+     "t": "Costco results",
+     "time": "06:00 UTC+8",
+     "badges": [
+      {
+       "t": "EARNINGS"
+      }
+     ]
+    },
+    {
+     "t": "US funding deadline (shutdown risk)",
+     "time": "midnight, US time",
+     "badges": [
+      {
+       "t": "POLITICS"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "ig": "$BTC's big week: a Fed hike is expected, then US inflation 👇\n\n🏦 Thu 03:00: Fed decision. The market expects a 0.25% hike\n📊 Thu 21:30: US inflation (CPI) for November\n\nAlso: $AVGO, $LULU and $COST results, and a US shutdown deadline on Friday.\n\nWill the Fed hike? Yes/No\n\nTimes UTC+8. Not financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Fed #CPI #Bitcoin #WeekAhead #Hotcoin",
+  "fb": "$BTC's big week: a Fed hike is expected, then US inflation 👇\n\n🏦 Thu 03:00: Fed decision. The market expects a 0.25% hike\n📊 Thu 21:30: US inflation (CPI) for November\n\nAlso: $AVGO, $LULU and $COST results, and a US shutdown deadline on Friday.\n\nWill the Fed hike? Yes/No\n\nTimes UTC+8. Not financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Fed #CPI #Bitcoin #WeekAhead #Hotcoin",
+  "tiktok": "$BTC's big week: a Fed hike is expected, then US inflation 👇 Fed decision Thu 03:00, CPI Thu 21:30 (UTC+8). Plus $AVGO, $LULU and $COST results. Will the Fed hike? Yes/No Not financial advice. #fed #cpi #bitcoin #stocks #fintok",
+  "story": "New post: $BTC's big week. Fed + US inflation",
+  "x_research": "The Fed is expected to hike on Thursday.\nUS inflation lands 18 hours later.\n\nAlso this week: $AVGO, $LULU and $COST results.\n\nHike or hold? 👇\n\n#Fed #CPI",
+  "first_comment": "Sources: CNBC week ahead (Dec 4), Newsquawk week in focus, Broadcom, Lululemon and Costco investor relations, Bloomberg Government and Sinclair (Dec 11 funding deadline).\nPhotos: Federal Reserve official portrait of Kevin Warsh via Wikimedia Commons; Anil Baki Durmus, Karsten Winegeart and Andy Feliciotti on Unsplash.\nTimes UTC+8. Not financial advice."
+ },
+ "sources": [
+  "Fed decision Wed Dec 9 2:00 pm ET (= Thu 03:00 UTC+8): CNBC Dec 4 'Next week's Fed meeting, inflation data...' calendar + Newsquawk Week in Focus Dec 7-11 (19:00 GMT, Chair Warsh presser 30 min later); jorgai calendar (2:00 PM ET)",
+  "Hike expected: CNBC Dec 4 ('Investors are still anticipating the central bank will hike ... by a quarter percentage point ... to 4.00% to 4.25%, according to fed funds futures') + Cannon Trading FOMC newsletter ('widely expected to raise ... by 25 basis points (to a range of 4%-4.25%)')",
+  "US CPI (Nov) Thu Dec 10 8:30 am ET (= 21:30 UTC+8): CNBC calendar + jorgai; Newsquawk (Thursday)",
+  "Broadcom Q4 FY26: Broadcom IR release Nov 9 (via Finviz) Wed Dec 9 after the close, call 2:00 pm PT / 5:00 pm ET (= Thu 06:00 UTC+8); CNBC calendar (Wed); Hotcoin What to Watch Dec 5 (Wed Dec 9 after the US close)",
+  "Lululemon Q3 FY26: company release via Finviz (Tue Dec 8) + CNBC calendar (Tue) + jorgai (company investor page); after the US close = Wed morning UTC+8",
+  "Costco Q1 FY27: Costco IR call Thu Dec 10 2:00 pm PT (= Fri 06:00 UTC+8) per search of IR + previews (ifyouspent, Hudson Labs: after the close); CNBC calendar (Thu)",
+  "Funding deadline Dec 11: Newsquawk Week in Focus ('US Government Funding Deadline' Fri) + Sinclair/KATU 'Congress faces Dec. 11 deadline' + Bloomberg Government shutdown tracker; lapse from Dec 12 00:01 ET"
+ ],
+ "photo_credits": [
+  "Federal Reserve official portrait of Kevin M. Warsh (cropped), Wikimedia Commons (US government work)",
+  "Anil Baki Durmus / Unsplash (nDBnjB9JQdU, lululemon store)",
+  "Karsten Winegeart / Unsplash (CZtK_E89omo, shopping cart)",
+  "Andy Feliciotti / Unsplash (MCWONeEXhC4, US Capitol)"
+ ]
+}
