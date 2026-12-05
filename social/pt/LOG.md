@@ -124,6 +124,8 @@
 | 04/12 | 20:13 | Banger poll | compra que se arrepende de não ter feito: BTC 2015 / ETH 2017 / SOL 2022 / zen | scheduled |
 | 05/12 | 08:47 | GM | Chapada Diamantina: linha pela estrada até o Morro do Pai Inácio | scheduled |
 | 05/12 | 11:37 | #Hotcoin9 (text) | vídeo do aniversário: 30 USDT futures trial vouchers p/ 50 primeiros, +20 mais criativo, até 14/12 | scheduled |
+| 05/12 | 12:23 | Atualização (text) | BTC -16,7% em 24h (51,4 mil -> mín. 40,8 mil -> 42,8 mil), ETH -16%, medo e ganância 9 | scheduled |
+| 05/12 | 13:41 | Placar (podium bg) | $UAI UnifAI +40,9% x $BTC -16,7% (24h até 12:08) | scheduled |
 | 05/12 | 15:23 | Meme (real template) | Is This a Pigeon: eu x uma vela verde de 1% = bull run? | scheduled |
 | 05/12 | 19:41 | Banger poll | sábado à noite: sair / olhar gráfico / os dois / dormir | scheduled |
 | 06/12 | 18:47 | #Hotcoin9 (text) | Early Bird last call (seg 07/12 05:00) | scheduled |
@@ -214,3 +216,4 @@
 - 04/12 12:08 check 2: no new announcements. Placar ACT (CoinGecko act-i-the-ai-prophecy +14.4%); skipped O (no CoinGecko match) and tokenized stocks. TradFi taxa zero ENDED 12:59. Ours today: 5.
 - 04/12 16:14 check 3: no new announcements. Nothing closes tonight or before 08:00 Sat. Evening: 17:37 banger, 20:13 poll. Sat: GM, #Hotcoin9years vídeo 11:37 (scheduled), placar, banger. Sun: GM, Agenda da semana (text-only test), Early Bird last call 18:47, SNXX reminder 20:13 (both scheduled).
 - 05/12 07:43 check 1: no new announcements. Today ours: GM, #Hotcoin9years vídeo 11:37, placar (check 2), meme, poll = 5.
+- 05/12 12:08 check 2: BTC -16.7% in 24h (Hotcoin 42,860; CoinGecko 42,720 -16.75%; reference 24h high 51,464 low 40,833; ETH -16.4%; F&G 9). Team had not posted it on PT: update 12:23. Placar UAI UnifAI (CoinGecko +38.9%); skipped O and URNA (no CoinGecko match). Meme caption changed to fit the day ('BTC -17% em 24h e a gente comemorando vela verde de 1%'). No new announcements. Ours today: 7.
