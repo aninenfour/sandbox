@@ -1,0 +1,10 @@
+{
+  "src": "src/buffett.mp4",
+  "segments": [[0.0, 34.0]],
+  "crop": "420:459:0:12",
+  "transcript": "src/buffett.txt.json",
+  "kicker": "MAY 5, 2018 · BERKSHIRE MEETING, OMAHA",
+  "headline": "Warren Buffett died at 96 this week. Watch what he said about crypto in 2018",
+  "hi": ["Warren Buffett", "crypto"],
+  "sub_fix": {"neighbors": "neighbor's"}
+}
