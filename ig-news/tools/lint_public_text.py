@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Public-text guard (owner rules, Dec 5 2026). Run on EVERY post before scheduling; any ERROR must be fixed first.
 
-Rule 1  No competitor exchange (or its prices) anywhere a reader can see: captions, first comment, replies, slides,
-        chart labels, video text, Story, X, TikTok, TG. Price checks against other sources stay INTERNAL (post.json
-        "sources"/"facts"/"notes", state/log.json). Public text says "Hotcoin price" / "on Hotcoin" (only when the
-        number really came from ig-news/tools/hotcoin_price.py) or names no price source.
+Rule 1  Competitors may be named as the NEWS SUBJECT ("Binance outage", "Coinbase Code Red": owner, Dec 5), but
+        NEVER as a price/data source anywhere a reader can see: captions, first comment, replies, slides, chart
+        labels, video text, Story, X, TikTok, TG ("Coinbase price", "data: Bitstamp", "BTC/USD Binance", exchange
+        domains = ERROR). Price checks against other sources stay INTERNAL (post.json "sources"/"facts"/"notes",
+        state/log.json). Public text says "Hotcoin price" / "on Hotcoin" (only when the number really came from
+        ig-news/tools/hotcoin_price.py) or names no price source. A plain news-subject mention is a WARNING (check
+        it is the story, not the data).
 Rule 2  Cashtags for every asset in captions and X/TG posts ($BTC, $ETH, $SOL, $MSTR, $COIN, $NVDA ...), at least
         on the first mention.
 Rule 3  Viral hook: first line < ~70 characters, short lines, no data dumps (WARNINGs).
@@ -92,11 +95,38 @@ def missing_cashtags(text):
     return miss
 
 
+# A competitor used as a price/data source: source words or a trading pair/price next to the name (same clause).
+_SRC_WORDS = (r'price[sd]?|pricing|data|quote[sd]?|close[sd]?|closing|open|feed|ticker|chart|candles?|spot|'
+              r'order ?book|source[sd]?|index|rate|pair|USD|USDT|USDC|BTC/|ETH/|\$\d')
+_DOMAIN = re.compile(r'(?i)\b(binance|coinbase|okx|bybit|bitstamp|kraken|kucoin|bitget|gate|mexc|htx|bitfinex)\.'
+                     r'(com|vision|io|us|net)\b')
+
+
+def competitor_source_hits(text):
+    """Competitors named as a price/data source (ERROR), vs. any mention (see competitor_hits)."""
+    out = []
+    if _DOMAIN.search(text):
+        out.append('exchange domain')
+    for n in competitor_hits(text):
+        if n == 'exchange domain':
+            continue
+        name = re.escape(n)
+        near = (rf'(?i)(?:\b(?:{_SRC_WORDS})\b[^.\n;!?]{{0,25}}?(?:\bon\b|\bfrom\b|\bvia\b|\bper\b|:|=|·|\||-|,|\()?\s*{name}'
+                rf'|{name}[\s\'’s]*[^.\n;!?]{{0,12}}?\b(?:{_SRC_WORDS}))')
+        if re.search(near, text):
+            out.append(n)
+    return sorted(set(out))
+
+
 def lint_caption(text, kind, where=''):
     """Return [(level, message)] for one caption."""
     out, tag = [], f'{where}{kind}'
+    src = competitor_source_hits(text)
+    for n in src:
+        out.append(('ERROR', f'{tag}: competitor "{n}" used as a price/data source (owner rule 1: say "Hotcoin price" or no source)'))
     for n in competitor_hits(text):
-        out.append(('ERROR', f'{tag}: names competitor "{n}" (owner rule 1: no competitor names or their prices in public text)'))
+        if n not in src and n != 'exchange domain':
+            out.append(('WARNING', f'{tag}: names "{n}": OK only as the news subject, never as the data/price source'))
     for rx, n in BROKERS:
         if rx.search(text):
             out.append(('WARNING', f'{tag}: names "{n}" (broker that sells crypto): owner decides, prefer no name'))
@@ -138,11 +168,17 @@ def _walk(o, path=''):
 
 
 def lint_spec(spec, where=''):
-    """Visible text in a slide/video spec: competitor names only (cashtags are for captions)."""
+    """Visible text in a slide/video spec: competitor as price/data source = ERROR (cashtags are for captions).
+    Source lines, chart labels and axis/legend text never name a competitor at all."""
     out = []
     for path, s in _walk(spec):
+        src = competitor_source_hits(s)
+        labelish = re.search(r'(?i)source|label|axis|legend|chart|price|data|ticker|pair', path)
         for n in competitor_hits(s):
-            out.append(('ERROR', f'{where}{path}: public text (on screen, or copied to the caption/first comment) names competitor "{n}": "{s[:90]}" (owner rule 1)'))
+            if n in src or labelish:
+                out.append(('ERROR', f'{where}{path}: competitor "{n}" shown as a price/data source: "{s[:90]}" (owner rule 1)'))
+            else:
+                out.append(('WARNING', f'{where}{path}: names "{n}": OK only as the news subject: "{s[:60]}"'))
     # slide-level "source" lines are rendered as "Source: ..."; an exchange there was caught above
     return out
 

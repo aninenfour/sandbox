@@ -13,9 +13,10 @@ TZ=Asia/Shanghai date
 Chromium is preloaded at `/opt/pw-browsers/chromium` (render.py uses it; never run `playwright install`).
 
 ## 0b. Public text rules (OWNER, Dec 5: mandatory, every channel, every format; STYLE_NOTES "OWNER FEEDBACK, Dec 5")
-1. **No competitor exchange, ever, where a reader can see it** (captions, first comments, replies, slides, chart labels,
-   video text, Story, X, TikTok, TG): Binance, Coinbase, Bitstamp, OKX, Bybit, Kraken, Bitget, KuCoin, Gate, HTX, MEXC,
-   Bitfinex, Gemini, Crypto.com, Upbit, Bithumb, any other exchange. No exchange prices either.
+1. **No competitor exchange as a price/data source, ever, where a reader can see it** (captions, first comments,
+   replies, slides, chart labels, source lines, video text, Story, X, TikTok, TG): Binance, Coinbase, Bitstamp, OKX,
+   Bybit, Kraken, Bitget, KuCoin, Gate, HTX, MEXC, Bitfinex, Gemini, Crypto.com, Upbit, Bithumb, any other exchange.
+   Naming one **as the news subject** is OK (owner, Dec 5 follow-up: "Binance crash" yes, "data from Coinbase" no).
 2. **Cashtag every asset** in every caption and X/TG post, at least on the first mention ($BTC, $ETH, $SOL, $MSTR, $COIN,
    $NVDA ...). Hashtags don't count.
 3. **Hook-first, viral copy**, never a data log (checklist below).
@@ -30,7 +31,9 @@ Chromium is preloaded at `/opt/pw-browsers/chromium` (render.py uses it; never r
   as Hotcoin's. Slide `source` fields count as public (they get copied into the first comment): no exchange names there.
 - Non-exchange sources are fine in public text: company filings (8-K), CNBC, Reuters, Bloomberg, The Block, Yahoo Finance
   for stocks, CoinGecko market cap, Fear & Greed (alternative.me), government bodies.
-- A story whose subject IS a competitor (e.g. "Coinbase calls a Code Red") is not ours: pick another candidate.
+- A story whose subject IS a competitor (e.g. "Coinbase calls a Code Red", "Binance outage") is allowed: name it as the
+  news, prices still Hotcoin or unsourced, no competitor logo/app screen on slides. The lint WARNs on such a mention
+  (check it is the subject) and ERRORs when the name sits next to a price/source word, a pair or a domain.
 
 **Caption templates (every one with cashtags; numbers from Hotcoin or with no price source):**
 - IG/FB: `<hook < 70 chars with $TICKER and one number> 👇` / 2 emoji lines (one fact each) / `<one-tap question>? Yes/No` /

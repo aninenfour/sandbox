@@ -21,11 +21,12 @@ Read `ig-news/PLAYBOOK.md`, `ig-news/STYLE_NOTES.md`, `ig-news/state/log.json`, 
 - Re-read every hook (cover + caption line 1) against STYLE_NOTES. Write a better version for each one that could be simpler or catchier.
 - **Owner rules, Dec 5 (check every desk post of the last 24 h AND everything still scheduled for the next 36 h, all
   channels: IG, FB, Story, TikTok, X main, Hotcoin Research X, TG, LinkedIn):**
-  1. Competitors: `python3 ig-news/tools/lint_public_text.py <spec>` on each post (spec must hold its `"captions"`
-     block incl. `first_comment`) must print PASS; also read the Publer captions (`list_publer_posts`, state scheduled
+  1. Competitors (as the news subject = OK; as a price/data source = error): `python3
+     ig-news/tools/lint_public_text.py <spec>` on each post (spec must hold its `"captions"` block incl.
+     `first_comment`) must have no ERROR; also read the Publer captions (`list_publer_posts`, state scheduled
      and published) for Binance, Coinbase, Bitstamp, OKX, Bybit, Kraken, Bitget, KuCoin, Gate, HTX, MEXC, Bitfinex,
-     Gemini, Crypto.com, Upbit, Bithumb and look at every slide / contact sheet for an exchange name or "Source:
-     <exchange>". Price numbers in public text: from `tools/hotcoin_price.py` ("Hotcoin price") or with no source.
+     Gemini, Crypto.com, Upbit, Bithumb and look at every slide / contact sheet for "Source:
+     <exchange>", a competitor price/chart label or a competitor logo/app screen. Price numbers in public text: from `tools/hotcoin_price.py` ("Hotcoin price") or with no source.
   2. Cashtags: every asset in every caption / X / TG post has its $CASHTAG at least once.
   3. Virality: line 1 < ~70 chars with a number, conflict or question; 2-3 numbers max; one one-tap question; no
      data-log X posts (timestamps, "(source, time)" brackets, 8+ numbers).
