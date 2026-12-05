@@ -111,7 +111,7 @@ const risk = anyFutures ? 'Futures trading is high risk. Not financial advice.' 
 const head = chosen.every(e => daysLeft(e) <= 3) ? 'Ending soon on Hotcoin ⏳' : 'Live now on Hotcoin ⏳';
 const x = `${head}\n\n${chosen.map(xLine).join('\n\n')}\n\nUTC+8. ${anyFutures ? 'Futures trading is high risk.' : 'Not financial advice.'} Links 👇`;
 const xReply = chosen.map(e => `${DATA[e.slug]?.short || e.title.split('|')[0].trim()}: ${e.url}`).join('\n');
-const fb = `Don't miss these ${chosen.length} Hotcoin events ⏳\n\n${chosen.map(e => { const d = DATA[e.slug]; return `${xLine(e)}\n${d ? d.rows.map(r => `• ${r[0]}: ${r[1]} (${r[2]})`).join('\n') + '\n' : ''}Details: ${e.url}`; }).join('\n\n')}\n\nLimited spots and prize pools, first come, first served. Full terms on each campaign page. All times UTC+8.\n${risk}`;
+const fb = `${chosen.length === 1 ? "Don't miss this Hotcoin event" : `Don't miss these ${chosen.length} Hotcoin events`} ⏳\n\n${chosen.map(e => { const d = DATA[e.slug]; return `${xLine(e)}\n${d ? d.rows.map(r => `• ${r[0]}: ${r[1]} (${r[2]})`).join('\n') + '\n' : ''}Details: ${e.url}`; }).join('\n\n')}\n\nLimited spots and prize pools, first come, first served. Full terms on each campaign page. All times UTC+8.\n${risk}`;
 fs.writeFileSync(`${out}/caption-x.txt`, x + '\n\n--- first reply ---\n' + xReply + '\n');
 fs.writeFileSync(`${out}/caption-fb.txt`, fb + '\n');
 console.log(files.join('\n')); console.log('\n[X]\n' + x + '\n[X reply]\n' + xReply + '\n[FB]\n' + fb + `\n\nX length (X counts emoji as 2): ${[...x].reduce((n, ch) => n + (ch.codePointAt(0) > 0x2000 ? 2 : 1), 0)}`);
