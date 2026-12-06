@@ -1,0 +1,111 @@
+{
+  "type": "news",
+  "style": "v2",
+  "date": "Dec 5",
+  "note": "Weekly style review W50 test: nmath (the math on the scene). Same facts as 2026-12-05-saylor-loss-doubles slide 2 and 2026-12-05-academy-stop-loss slide 3.",
+  "slides": [
+    {
+      "kind": "nmath",
+      "photo": "btcpile.jpg",
+      "photo_pos": "50% 55%",
+      "tag": "WHAT CHANGED",
+      "title": "His paper loss {doubled} in 4 days",
+      "tags": [
+        {
+          "x": 330,
+          "y": 610,
+          "l": "Strategy holds",
+          "v": "852,500 $BTC",
+          "rot": -5
+        }
+      ],
+      "eq": [
+        [
+          {
+            "v": "$64.3B",
+            "l": "Paid"
+          },
+          "-",
+          {
+            "v": "$35.5B",
+            "l": "Worth at the low"
+          },
+          "=",
+          {
+            "v": "-$28.8B",
+            "l": "Paper loss",
+            "neg": true,
+            "was": "-$13.4B",
+            "was_l": "Dec 1:"
+          }
+        ]
+      ],
+      "text": "Paper loss = not sold.",
+      "source": "852,500 BTC x the Dec 5 low vs $64.3B cost (Strategy 8-K Nov 30); BTC low = Hotcoin price"
+    },
+    {
+      "kind": "nmath",
+      "photo": "g1.jpg",
+      "photo_pos": "50% 30%",
+      "tag": "TRADING 101",
+      "title": "$1,000 in $BTC on Dec 1",
+      "tags": [
+        {
+          "x": 850,
+          "y": 380,
+          "l": "Bitcoin, 2 days",
+          "v": "-15%",
+          "neg": true,
+          "rot": 5,
+          "drop": 50
+        }
+      ],
+      "eq": [
+        [
+          {
+            "v": "$1,000",
+            "l": "Dec 1 close"
+          },
+          "x",
+          {
+            "v": "-5%",
+            "l": "Stop-loss"
+          },
+          "=",
+          {
+            "v": "$950",
+            "l": "Sold at the stop"
+          }
+        ],
+        [
+          {
+            "v": "$1,000",
+            "l": "Dec 1 close"
+          },
+          "x",
+          {
+            "v": "-14.9%",
+            "l": "No stop"
+          },
+          "=",
+          {
+            "v": "$851",
+            "l": "At the Dec 3 low",
+            "neg": true
+          }
+        ]
+      ],
+      "text": "Stops can fill lower in a fast drop. [Price only].",
+      "source": "BTC Dec 1 close to Dec 3 low, Hotcoin price"
+    }
+  ],
+  "sources": [
+    "Strategy 8-K Nov 30, 2026",
+    "Hotcoin price"
+  ],
+  "photo_credits": [
+    "Gold bitcoins: Erling Løken Andersen / Unsplash (u-Vs48LiFss)",
+    "Man with tablet: Dao Viet Hoang / Unsplash (p9pu4Yu9sfs)"
+  ],
+  "captions": {}
+}

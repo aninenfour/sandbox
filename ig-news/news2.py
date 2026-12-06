@@ -23,6 +23,11 @@ Slide kinds (pick a different graphic for slides 2 and 3, and don't repeat yeste
           callouts on the line (dot + leader + glass pill with label and number), a gap bracket between two lines, a
           live price tag on the right axis, the real coin/company logo, title on top and one line under it.
           Replaces the white-card nbars/nbig (news) and the white-card line chart (Academy chapter). News AND Academy.
+  nmath   THE MATH ON THE SCENE (weekly style review W50, owner: "too minimal"): full-bleed photo of the person/object,
+          hang-tags pinned onto the photo (pin + string + tilted shop tag with label and number), and a sum strip at the
+          bottom: glass chips joined by green operator circles, the last chip is the result (solid green/red, bigger),
+          optionally with the old number crossed out above it ("was"). 1-2 sum rows. Replaces the two-number ngrid stack
+          (label pill, big number, multiple pill, big number) that ran on 8 of 14 carousels Nov 30-Dec 6 (ngrid on 13 of 14).
 """
 import base64, html as H, pathlib, re
 
@@ -166,7 +171,45 @@ CSS = """
 
 def css(green=GREEN):
     return CSS % {'arch': _font('Archivo.ttf'), 'man': _font('Manrope.ttf'), 'paper': PAPER, 'ink': INK,
-                  'green': GREEN, 'green_d': GREEN_D, 'red': RED} + NCHART_CSS
+                  'green': GREEN, 'green_d': GREEN_D, 'red': RED} + NCHART_CSS + NMATH_CSS
+
+
+# nmath (weekly style review W50): photo + pinned hang-tags + a sum strip. Pattern from the week's top Shorts: the number
+# sits ON the scene (price tags floating on the person, a breakeven sum card over the store), not in a separate card.
+NMATH_CSS = '''
+.v2.n2-ms{background:#0B0E11}
+.v2.n2-ms:before{display:none}
+.v2 .n2-mph{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.v2 .n2-msh{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,10,12,.86) 0%,rgba(8,10,12,.45) 24%,rgba(8,10,12,0) 40%,rgba(8,10,12,0) 52%,rgba(8,10,12,.78) 72%,rgba(8,10,12,.95) 100%)}
+.v2 .n2-mh{position:absolute;left:56px;right:56px;top:118px;z-index:4}
+.v2 .n2-mh .n2-ttl{color:#fff;margin-top:16px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.v2 .n2-mh .n2-ttl .n2-hl{color:#0B0E11;text-shadow:none}
+.v2 .n2-mh .n2-ttl .n2-hr{color:#FF6A62}
+.v2 .n2-pin{position:absolute;z-index:3;width:0;height:0}
+.v2 .n2-pin:before{content:'';position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(126,194,90,.55),0 6px 16px rgba(0,0,0,.5)}
+.v2 .n2-pin .n2-str{position:absolute;left:-1.5px;top:0;width:3px;background:rgba(255,255,255,.9);transform-origin:top center}
+.v2 .n2-tag{position:absolute;left:0;transform-origin:top center;background:#fff;color:#0E1A12;padding:46px 30px 22px;min-width:230px;text-align:center;
+  clip-path:polygon(22% 0,78% 0,100% 18%,100% 100%,0 100%,0 18%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.v2 .n2-tag:before{content:'';position:absolute;left:50%;top:14px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#0B0E11;box-shadow:inset 0 0 0 4px #c9d2c6}
+.v2 .n2-tag .n2-tl{font-family:'Archivo';font-weight:800;font-stretch:112%;font-size:22px;letter-spacing:.09em;text-transform:uppercase;color:#4a564d;white-space:nowrap}
+.v2 .n2-tag .n2-tv{font-family:'Archivo';font-weight:900;font-stretch:110%;font-size:62px;letter-spacing:-.035em;line-height:1.02;white-space:nowrap}
+.v2 .n2-tag.neg .n2-tv{color:#E5322D}.v2 .n2-tag.pos .n2-tv{color:#3F8A27}
+.v2 .n2-tag.dark{background:#0E1A12;color:#fff}.v2 .n2-tag.dark .n2-tl{color:rgba(255,255,255,.7)}.v2 .n2-tag.dark:before{background:#7EC25A;box-shadow:none}
+.v2 .n2-mb{position:absolute;left:44px;right:44px;bottom:96px;z-index:4;display:flex;flex-direction:column;gap:22px}
+.v2 .n2-eq{display:flex;align-items:stretch;gap:0}
+.v2 .n2-eq .n2-et{flex:1 1 0;min-width:0;background:rgba(14,20,24,.74);border:2px solid rgba(255,255,255,.2);border-radius:26px;padding:16px 18px 14px;display:flex;flex-direction:column;justify-content:center;backdrop-filter:blur(6px)}
+.v2 .n2-eq .n2-ev{font-family:'Archivo';font-weight:900;font-stretch:108%;font-size:56px;letter-spacing:-.035em;line-height:1;color:#fff;white-space:nowrap}
+.v2 .n2-eq .n2-el{font-family:'Archivo';font-weight:800;font-stretch:110%;font-size:19px;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:8px;line-height:1.15}
+.v2 .n2-eq .n2-op{flex:0 0 auto;align-self:center;width:54px;height:54px;margin:0 8px;z-index:2;border-radius:50%;background:#7EC25A;color:#0B0E11;display:flex;align-items:center;justify-content:center;
+  font-family:'Archivo';font-weight:900;font-size:40px;line-height:1;box-shadow:0 0 0 5px #0B0E11}
+.v2 .n2-eq .n2-et.res{flex-grow:1.35;background:#7EC25A;border-color:#7EC25A;position:relative}
+.v2 .n2-eq .n2-et.res .n2-ev{color:#0B0E11;font-size:66px}.v2 .n2-eq .n2-et.res .n2-el{color:rgba(11,14,17,.75)}
+.v2 .n2-eq .n2-et.res.neg{background:#E5322D;border-color:#E5322D}.v2 .n2-eq .n2-et.res.neg .n2-ev{color:#fff}.v2 .n2-eq .n2-et.res.neg .n2-el{color:rgba(255,255,255,.85)}
+.v2 .n2-eq .n2-was{position:absolute;right:14px;top:-30px;background:#fff;color:#0E1A12;border-radius:12px;padding:6px 14px;font-family:'Archivo';font-weight:800;font-stretch:108%;font-size:24px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.4);transform:rotate(-3deg)}
+.v2 .n2-eq .n2-was s{text-decoration-thickness:3px;text-decoration-color:#E5322D}
+.v2 .n2-mt{color:#fff;font-size:34px;font-weight:700;line-height:1.3;text-align:center;padding:0 14px}
+.v2 .n2-mt .n2-hl{color:#0B0E11}.v2 .n2-mt .n2-g{color:#9BE07A}.v2 .n2-mt .n2-r{color:#FF6A62}
+'''
 
 
 # nchart (weekly style review W49): full-bleed glowing price chart with pinned callouts. Plain CSS (no % formatting).
@@ -458,7 +501,47 @@ def kinds(G):
                 f'<div class="n2-hlogo" style="font-size:32px;top:34px;left:40px"><img src="{G["SYM"]}" style="width:44px;height:44px">Hotcoin</div>'
                 f'{lg}{ttl}{svg}{html}{txt}<div class="n2-hft"><div>@hotcoinex</div>{sw}</div></div>')
 
-    return {'nhero': nhero, 'ncover': ncover, 'nbars': nbars, 'nbig': nbig, 'nrows': nrows, 'nphoto': nphoto, 'ngrid': ngrid, 'nquote': nquote, 'nchart': nchart}
+    def nmath(s, base):  # the math on the scene (weekly style review W50)
+        # spec: photo, photo_pos, tag?, title, tags [{x, y, l, v, neg?|pos?, dark?, drop? (string px, 60), rot? (deg, -6)}]
+        # (x/y = pin point on the 1080x1350 slide), eq [[term, "op", term, "=", result], ...] (1-2 rows; term =
+        # {v, l?}; the last term of a row is the result: {v, l, neg?, was?, was_l?}), text (one line under the sums).
+        assert s.get('tags') or s.get('eq'), 'nmath needs tags and/or eq'
+        assert len(s.get('eq', [])) <= 2 and len(s.get('tags', [])) <= 3, 'nmath: max 2 sum rows, 3 tags'
+        tags = ''
+        for t in s.get('tags', []):
+            drop, rot = t.get('drop', 60), t.get('rot', -6)
+            cl = ' neg' if t.get('neg') else (' pos' if t.get('pos') else '')
+            cl += ' dark' if t.get('dark') else ''
+            tags += (f'<div class="n2-pin" style="left:{t["x"]}px;top:{t["y"]}px"><div class="n2-str" style="height:{drop}px;transform:rotate({rot}deg)"></div>'
+                     f'<div class="n2-tag{cl}" style="top:{drop - 4}px;transform:translateX(-50%) rotate({rot}deg)">'
+                     f'<div class="n2-tl">{H.escape(t.get("l", ""))}</div><div class="n2-tv">{H.escape(t["v"])}</div></div></div>')
+        sym = {'x': '&times;', '*': '&times;', '-': '&minus;', '+': '+', '/': '&divide;', '=': '='}
+        rows = ''
+        for row in s.get('eq', []):
+            cells = ''
+            last = max(i for i, t in enumerate(row) if isinstance(t, dict))
+            for i, t in enumerate(row):
+                if isinstance(t, str):
+                    cells += f'<div class="n2-op">{sym.get(t, H.escape(t))}</div>'
+                    continue
+                res = i == last
+                cl = ' res' + (' neg' if t.get('neg') else '') if res else ''
+                was = (f'<div class="n2-was">{H.escape(t.get("was_l", ""))}{" " if t.get("was_l") else ""}<s>{H.escape(t["was"])}</s></div>'
+                       if res and t.get('was') else '')  # was_l = plain label before the crossed-out number
+                lab = f'<div class="n2-el">{H.escape(t["l"])}</div>' if t.get('l') else ''
+                cells += f'<div class="n2-et{cl}">{was}<div class="n2-ev fitn" style="font-size:{66 if res else 56}px">{H.escape(t["v"])}</div>{lab}</div>'
+            rows += f'<div class="n2-eq">{cells}</div>'
+        txt = f'<div class="n2-mt">{mark(s["text"])}</div>' if s.get('text') else ''
+        tg = f'<div class="n2-tagc">{H.escape(s["tag"])}</div>' if s.get('tag') else ''
+        ttl = (f'<div class="n2-mh">{tg}<div class="n2-ttl" style="font-size:{s.get("size", 62)}px">{mark(s["title"])}</div></div>'
+               if s.get('title') else '')
+        last = s.get('_last')
+        sw = '' if last else '<div>Swipe<span class="n2-ar"></span></div>'
+        return (f'<div class="slide v2 n2-ms"><div class="n2-mph" style="background-image:url({uri(s["photo"], base)});background-position:{s.get("photo_pos", "center")}"></div>'
+                f'<div class="n2-msh"></div><div class="n2-hlogo" style="font-size:32px;top:34px;left:40px"><img src="{G["SYM"]}" style="width:44px;height:44px">Hotcoin</div>'
+                f'{ttl}{tags}<div class="n2-mb">{rows}{txt}</div><div class="n2-hft"><div>@hotcoinex</div>{sw}</div></div>')
+
+    return {'nhero': nhero, 'ncover': ncover, 'nbars': nbars, 'nbig': nbig, 'nrows': nrows, 'nphoto': nphoto, 'ngrid': ngrid, 'nquote': nquote, 'nchart': nchart, 'nmath': nmath}
 
 
 # Academy / weekly slides keep their layouts but get the v2 fonts when post.json has "style": "v2".
@@ -514,7 +597,7 @@ ACADEMY_JS = """
 }
 """
 
-KINDS_V2 = {"nhero", "ncover", "nbars", "nbig", "nrows", "nphoto", "ngrid", "nquote", "nchart"}
+KINDS_V2 = {"nhero", "ncover", "nbars", "nbig", "nrows", "nphoto", "ngrid", "nquote", "nchart", "nmath"}
 
 FIT_JS = """
 () => {
@@ -524,7 +607,8 @@ FIT_JS = """
   if (T) { let fs = +T.dataset.max; const box = T.parentElement;
     while ((T.scrollHeight > box.clientHeight || T.scrollWidth > box.clientWidth) && fs > 40) { fs -= 2; T.style.fontSize = fs + 'px'; } }
   for (const n of document.querySelectorAll('.fitn')) { let fs = parseFloat(n.style.fontSize);
-    while (n.scrollWidth > n.clientWidth && fs > 80) { fs -= 4; n.style.fontSize = fs + 'px'; } }
+    const sm = n.classList.contains('n2-ev'), mn = sm ? 30 : 80;  // nmath sum chips start small (56/66px)
+    while (n.scrollWidth > n.clientWidth && fs > mn) { fs -= sm ? 2 : 4; n.style.fontSize = fs + 'px'; } }
   const q = document.querySelector('.fitq');
   if (q) { const qb = q.parentElement, band = document.querySelector('.n2-qk'), nm = document.querySelector('.qname');
     const lim = (band ? band.getBoundingClientRect().top : 1230) - (nm ? 70 : 24);
@@ -550,6 +634,7 @@ CHECK_JS = """
     '.n2-card','.n2-bigc','.n2-pf','.n2-ov','.n2-ft','.n2-bv','.n2-bl','.n2-rl','.n2-rv',
     '.n2-gl','.n2-gv','.n2-gp','.n2-gh','.n2-gt','.n2-glg','.n2-qb','.n2-qn','.n2-qk',
     '.n2-ch','.n2-clg','.n2-cm','.n2-cpt','.n2-cbk','.n2-cleg','.n2-ct','.n2-cx',
+    '.n2-mh','.n2-tag','.n2-mb',
     '.tch','.thl','.tsub','.thero','.tnum','.ttl','.tbody','.vis','.foot'].join(',');
   const ok = [['n2-sc','n2-cph'],['n2-ins','n2-cph'],['n2-sc','n2-ins']];  // meant to sit on top of each other
   const els = [...document.querySelectorAll(sel)].filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e);
@@ -564,7 +649,7 @@ CHECK_JS = """
     const w = Math.min(r.right, q.right) - Math.max(r.left, q.left), h = Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top);
     if (w > 4 && h > 4) out.push(`${name(a)} overlaps ${name(b)} (${Math.round(w)}x${Math.round(h)}px)`);
   }
-  for (const e of document.querySelectorAll('.n2-cmv,.n2-qv,.n2-gv,.n2-k,.n2-n,.n2-bv,.n2-rv,.n2-v,.n2-dp,.n2-chip,.n2-tagc'))
+  for (const e of document.querySelectorAll('.n2-ev,.n2-tv,.n2-cmv,.n2-qv,.n2-gv,.n2-k,.n2-n,.n2-bv,.n2-rv,.n2-v,.n2-dp,.n2-chip,.n2-tagc'))
     if (e.scrollWidth > e.clientWidth + 2) out.push(`${name(e)} text is cut off ("${e.textContent.trim().slice(0, 30)}")`);
   for (const e of els.filter(e => !['thero', 'n2-ins', 'n2-badge'].includes(name(e)))) {
     const r = e.getBoundingClientRect(); if (r.right > 1082 || r.left < -2) out.push(`${name(e)} runs off the slide edge`); }

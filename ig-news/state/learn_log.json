@@ -102,5 +102,20 @@
   ],
   "experiment": "nchart for one chapter on 5 of 6 Academy posts (+ result-number covers) and on 2 of 7 news with a price history; judge Dec 7 on Academy IG reach (base ~19.5) + TikTok photo reach (base ~160) + saves; keep at +30% reach or 3+ saves",
   "last_experiment_result": "CHANGE nquote: optional rotation layout, no target. 3/6 news; IG avg 51 vs 41 (+24%, under 25% bar), TikTok 366 vs 384 (-5%), 0 saves; best news was the Trump dinner without nquote (77/482)"
+ },
+ {
+  "week": "2026-W50",
+  "patterns": [
+   "a person talking beats a designed card: Buffett 2018 clip TikTok 1,041 vs Buffett carousel 667 (IG 143 vs 43); team story Reels top FB 228/217/207 and IG 184/175; desk carousels 0-2 engagements; theirs: 6 of 7 crypto Shorts in the top 10 are faces talking (CoinBureau 49x/44x)",
+   "the live move beats the timeless lesson: crash-day news TikTok 722/708/667 vs 115-302 on calm days; timeless WHAT IF Cuban IG 118/TT 150, tier list v2 TT 41; theirs: 'Bitcoin is CRASHING!' 44-49x, 'Crypto is done?' 8.5x",
+   "the number sits on the scene: Tilbury price tags 12M, receipt 18M, humphrey breakeven sum card 5x, CoinBureau $1.91B over the head; ours: nchart posts doubled TikTok (news 699 vs 322, Academy 240 vs 124) while the 2-cell number stack repeated on 8 of 14 carousels"
+  ],
+  "shipped": [
+   "nmath 'math on the scene' slide (news2.py, render.py Academy chapter, fit + collision checks): full-bleed photo + pinned hang-tags + sum strip with result chip and crossed-out old number; PLAYBOOK §4/§6; before/after research/2026-W50/before_after.jpg; spec posts/_test-nmath/post.json",
+   "W50 hooks in STYLE_NOTES: price tag on the thing (WHAT IF), live move first on big-move days (Academy), the real question + the answer sum (Academy); WHAT IF cover hook too small noted",
+   "calendar to Jan 3: results Nov 30-Dec 6, verified events Dec 9-12, nmath Academy angles, Dec 29-Jan 3 rows, nmath + CHART LESSON format rows, IN COMMON STOPPED; anniversary X series not scheduled (owner)"
+  ],
+  "experiment": "nmath for the math slide on 3 of 7 news + 3 of 6 Academy (only real sums); judge Dec 14 on TikTok photo reach + IG saves of nmath vs non-nmath posts the same week (base: non-nchart news TT 322, Academy TT 124, saves 0-1); keep at +25% TikTok or 3+ saves",
+  "last_experiment_result": "KEEP nchart as the standard chart chapter (no target) + result-number covers. Academy 4/6, news 3/7. Academy IG avg 40.2 vs 19.5 (+106%), TikTok 202 vs ~160 (+26%), saves 0 (missed). IG gain same with/without nchart (40 vs 40.5) = covers; TikTok nchart 240 vs 124 (Academy), 699 vs 322 (news)"
  }
 ]

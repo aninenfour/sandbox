@@ -155,6 +155,38 @@ stop on its ERRORs. Save every caption you schedule in the spec's `"captions"` b
   (and the cover) is $5.4B. Before: big "$4.51B", kicker "THE OLD RECORD". After: big "$5.39B", label "November, to Nov 25. Old record:
   $4.51B (June)".
 
+## WEEKLY LEARNING W50 (Dec 7): a person talking wins, the live move wins, the number sits on the scene
+- **Our numbers, Nov 30-Dec 6 (Publer reach).** Video with a person beat every designed card on every channel: the Buffett 2018
+  clip Reel TikTok 1,041 (39 likes) vs the Buffett carousel 667; the team's story Reels led FB (salad oil 228, Andresen 217,
+  OneCoin 207) and IG (salad oil 184, Andresen 175). Desk carousels: IG 26-80, 0-2 engagements each (daily review Dec 6).
+  TikTok photo mode is the one place desk news wins, and it wins on crash days: Code Red 722, Saylor 708, Buffett 667 vs
+  115-302 on calm days. nchart posts doubled TikTok reach vs other layouts (news 699 vs 322, Academy 240 vs 124). Losers:
+  tier list v2 TikTok 41, Cyber Monday MEME REACT TikTok 26, timeless WHAT IF Cuban IG 118 / TikTok 150.
+- **New slide kind `nmath` (style review W50).** Before: the 2-cell ngrid stack (green label pill, giant number, multiple
+  pill, giant number) on 8 of 14 carousels in one week, so every post looked the same from slide 2 on. After: the photo stays
+  full-bleed, the key count hangs on it as a shop tag ("STRATEGY HOLDS / 852,500 $BTC"), and the math runs as a sum strip at
+  the bottom: "$64.3B PAID − $35.5B WORTH AT THE LOW = −$28.8B PAPER LOSS", with "Dec 1: −$13.4B" crossed out above the
+  result. Before/after: research/2026-W50/before_after.jpg. PLAYBOOK §4 has the spec and rotation.
+- **Hooks for next week (W50 viral check, Nov 29-Dec 6: YouTube scan of 14 creators, latest 12 Shorts each; ShortsIntel
+  #financetok, checked Dec 2):**
+  1. **Put the price tag on the thing (WHAT IF).** Tilbury "WHAT REAL MILLIONAIRES BUY" (12M, $30 / $40 / $1,000 tags floating
+     on the people), "1990 VS 2026 McDonald's Prices" (18M, the receipt), Graham "Spending $500k/MO On Pokemon Cards".
+     Line 1 = the object and what it cost then, line 2 = the same money now. Short words, both numbers on the cover.
+     Before: "Laszlo paid 10,000 BTC for two pizzas" After: "TWO PIZZAS IN 2010: $41. / THAT $BTC TODAY: $438M."
+  2. **Say what the market is doing right now, then the number (Academy on a big-move day).** CoinBureau "Bitcoin Keeps
+     CRASHING!" 49x its usual and "Bitcoin is CRASHING!" 44x, AltcoinDaily "Crypto is done?" 8.5x; ours: crash-day news
+     topped TikTok (722 / 708). When $BTC moved 10%+ that week, the Academy cover opens with the move, the lesson comes second.
+     Before: "HOW TO READ RSI: OVERBOUGHT AND OVERSOLD" After: "$BTC IS OVERSOLD. WEEKLY RSI: 26"
+  3. **Ask the question people really ask, answer it with a sum (Academy).** humphrey "When Is The Costco Executive
+     Membership Worth It? Here's The Math" (277K, 5x, the "$65 ÷ 2% = $3,250" card), "What Is an ESPP?" 3.6x; CoinBureau
+     "who actually dumped bitcoin" answered with "$1.91B". Cover = the plain question + the answer number (owner Oct 28: no
+     hidden answer); the sum itself goes on an `nmath` slide.
+     Before: "POSITION SIZING: THE 1% RULE" After: "HOW MUCH SHOULD ONE TRADE RISK? ON $10,000: $100"
+  All three: spoken, no slogans, no em dashes, cashtags, prices = Hotcoin price or unsourced, numbers checked twice.
+- **WHAT IF cover text is too small (style review W50).** On the Cuban and Laszlo covers the hook is ~5% of the frame height in
+  white at the bottom; the face carries it, the words don't. Top Shorts put 2-4 huge words on the cover (CoinBureau red block,
+  Tilbury tags). Next WHAT IF build: hook in 2 big lines (hook 1 above), not one small caption line.
+
 ## Hooks (cover headline + caption first line)
 - **CLEAR FIRST (owner, Oct 28).** A stranger must understand the cover with no other slide: name the thing + the result/number in plain words. Riddles and teasers that hide the answer are banned.
   - Bad: "$1,000 since 2020. Who won?" · "Is this the end?" · "Robinhood just did something wild"
@@ -197,6 +229,7 @@ Examples (before → better):
   Before: "Microsoft: +50% since June". After: "+50% since June. Can Microsoft keep it?", with the slides answering from history (past earnings-week moves, distance to the record).
 
 ## Changelog
+- 2026-12-07 (weekly learning W50): `nmath` slide (news2.py, render.py counts it as an Academy chapter): full-bleed photo + pinned hang-tags + sum strip, replaces the 2-cell ngrid number stack (8 of 14 carousels Nov 30-Dec 6). W50 hooks (price tag on the thing for WHAT IF; the live move first on big-move days; the real question + the answer sum for Academy). WHAT IF cover hook too small (noted). Before/after: research/2026-W50/before_after.jpg.
 - 2026-12-05 (owner, mandatory): no competitor exchange names/prices in any public text, cashtags on every asset, viral hook-first copy (Research X too). Hotcoin market data API found (api.hotcoinfin.com) → tools/hotcoin_price.py is the first price source; tools/lint_public_text.py guards every renderer and the captions.
 - 2026-12-05 (owner follow-up): competitors may be named as the news itself ("Binance crash"); never as the price/data source ("data from Coinbase"). Published posts stay up (no deletes). Lint: news mention = WARNING, source use = ERROR.
 - 2026-12-05 (daily review): nchart one price basis (PLAYBOOK §4 nchart) + render.py `WARNING slide N nchart:` when a "lowest/highest since" chart has no earlier point at or beyond the last value. Dec 4 Coinbase slide 2 plotted the Dec 3 intraday low ($50.7K) after daily closes and marked Aug 5 2024 with its close ($54.0K), so the new low sat under the "since" point. Tested on a scratch copy of the Dec 4 post (warning fires; no other post affected). Published post not touched.
