@@ -645,5 +645,42 @@
   "changes": [],
   "owner_decision": "Team (non-desk) posts on IG/FB/TikTok/LinkedIn/Portuguese X still go out without $BTC cashtags after the Dec 5 rules: should the rules (and lint) be handed to the other posters too? Also: should USDT used as a reward unit ('19 USDT') get $USDT?",
   "skipped": true
+ },
+ {
+  "date": "2026-12-07",
+  "time_utc": "2026-12-06T22:50Z",
+  "looked_at": "Publer IG + FB post insights Nov 29-Dec 6 (by reach, IG photo posts separately); Monday best times (IG, 30 days); all published posts Dec 6 06:50 to Dec 7 06:50 UTC+8 on every channel (~37) and everything scheduled to Dec 8 18:50 (7: SNXX notice PT X, stablecoin Academy IG/FB/TikTok/Story/Research X, LinkedIn hiring Reel); contact sheets of every render in the last 24 h: Dec 6 2009-coins news 5 slides + Story, Laszlo WHAT IF Reel contact sheet, Dec 7 stablecoin Academy 4 slides + Story, W50 nmath test (2 slides + Story); lint_public_text.py on the 4 desk specs (2009 news, weekly Dec 7, Laszlo, stablecoins): all PASS.",
+  "metrics_summary": "IG 7 days: team/meme Reels lead again ('Tired of winning' 305, salad oil 184, Andresen 175, Buffett 2018 clip 143, Hotcoin101 S/R 137 with 6 comments), desk Reels 116-128 (tier list v2 128, CHART LESSON RSI 116, Cuban 118). Desk carousels 37-80 with 0-3 likes: Saylor 80, MSTR/MSCI 57, NSA 50, one month left 49, 2009 coins 49 (1 comment, <24 h), ChatGPT/FET 48, stop-loss Academy 45 (1 comment). FB: meme 251, salad oil 228, Andresen 217, tier list v2 207, OneCoin 207. Weekly Dec 7-13 and Laszlo are <12 h old: not judged. Best times (Mon): Monday 16:00 tops at 3,268, the rest <720; one outlier window, no slot moved.",
+  "stablecoin_fact_check": {
+   "claim": "Dec 7 19:00 Academy: stablecoins shrank by $34B since May (record $312B May 17 -> $278B Dec 6), -$17B since Nov 1, USDT 62% / USDC 25% / others 13%, $1,000 on May 17: USDT $999 vs BTC $561",
+   "result": "correct (no change)",
+   "sources": [
+    "DefiLlama stablecoincharts/all (peggedUSD), fetched Dec 7: max of the series $312.26B on May 17 2026 (also the all-time max), Nov 1 $295.12B, Dec 6 $278.10B: -$34.16B and -$17.0B. Shares: USDT $171.8B, USDC $68.8B (61.8% / 24.7% of $278.1B)",
+    "CoinGecko: Stablecoins category market cap $277.7B (Dec 6 22:49 UTC); tether + usd-coin history May 17 $189.8B + $77.0B = $266.7B -> Dec 6 $172.5B + $68.8B = $241.3B (-$25.4B for the two, same direction and peak date)",
+    "Press (crypto.news / Yellow via CoinDesk Data, CEX.IO, Jun-Jul 2026): stablecoin market peaked in May 2026, then first contraction since 2023. CoinDesk's broader measure puts the May peak near $320-323B, so the $312B record and the -$34B are DefiLlama's USD-stablecoin series (named in the first comment); other providers show a similar or larger drop, never a smaller one",
+    "BTC: Hotcoin daily close May 17 $78,051.42 (klines) -> $561 at the Dec 6 15:48 Hotcoin price $43,823"
+   ],
+   "note": "Not an error but stale: $BTC rose ~4% after the post was built (Hotcoin $45,750 at Dec 7 06:54), so 'Today: $561' / TikTok 'is $561 now' reads ~$586 at this price. Correct as of its fetch time and labelled Hotcoin price / price only, so not replaced; rule added for future posts (changes)."
+  },
+  "public_text": {
+   "checked": 44,
+   "competitor_hits": 0,
+   "missing_cashtags": 1,
+   "fixed": 0,
+   "detail": "No competitor exchange as a source, price label, chart label or logo in any caption, first comment or slide (desk renders checked visually: 2009 coins, stablecoins, Laszlo, nmath test). Desk posts: all four specs PASS; every scheduled post in the next 36 h passes (stablecoin captions carry $USDT/$USDC/$BTC, first comment: DefiLlama/CoinGecko + Hotcoin price; SNXX notice has $SNXX; LinkedIn hiring Reel names no asset). One team post (published, not touched): Telegram 'How far the top 12 coins are from their all-time highs' https://t.me/c/2399913285/6174 (Dec 6 16:59) names HYPE and TRX without $HYPE/$TRX (its cashtag line covers $BTC $ETH $ADA $DOGE). USDT as a reward unit in the Spot #25 / Early Bird posts not counted (same as Dec 6)."
+  },
+  "findings": [
+   "W50 nmath (experiment, not undone): looks right on the scene (tags clear of faces, sum strip readable, crossed-out 'Dec 1' pill clean). Visual/maths problem: the sum strips were not true as written: '$1,000 × −5% = $950' and '$1,000 × −14.9% = $851' (× a % gives −$50 / −$149) and '$64.3B − $35.5B = −$28.8B' (that is +$28.8B). Every nmath this week is copied from this example, so it was fixed (see changes). Smaller notes: 2-word chip labels wrap to 2 lines ('WORTH AT THE / LOW'); on the Story copy the chip labels are ~10 px tall and unreadable at phone size (the numbers still read).",
+   "Stablecoin Academy (queued 19:00): Ardoino's face clear, USDT badge real logo, donut + photo fills slide 2, nchart record/now pins clean, no clipped text, Story fine. Slide 4 is the 2-cell ngrid number stack W50 replaces with nmath (built before W50 shipped, not an error, not touched). Cover packs two ideas; simpler: '$34B LEFT STABLECOINS SINCE MAY', the caption's line 1. The nchart y-range starts near $278B, so an 11% drop fills the slide height; fine for a 'since May' story, but don't read it as a crash.",
+   "2009 coins news (published): cover tight on the coin, 9,450 BTC / $405M slide clear, '0 sent to an exchange' card strong, P2PK row card readable, CTA fine. Hook clear; shorter: '$400M OF 2009 BITCOIN JUST MOVED'.",
+   "Laszlo WHAT IF (published): reveal counts and end card fine; cover hook still one small white line (already in W50 'cover text too small'); caption line 1 'Two pizzas cost him 10,000 $BTC. Today that's $438M' is the stronger hook and should be the cover next time.",
+   "Weekly Dec 7-13 published 19:00 on IG/FB/TikTok/Story + Research X 20:30 as checked yesterday."
+  ],
+  "changes": [
+   "render.py: WARNING slide N nmath: sum row R does not check, when a sum strip is not true as written (sign included, 1.5% tolerance, 5% with '~'); +/− with a % term = change the left value by that %. Fixed the example posts/_test-nmath (now '$35.5B − $64.3B = −$28.8B', '$1,000 − 5% = $950', '$1,000 − 14.9% = $851'), re-rendered media/_test-nmath and looked at it: correct, no warnings; a scratch copy of the old spec fires 3 warnings (deleted). No other post uses nmath. PLAYBOOK §4 nmath + STYLE_NOTES W50 example and changelog updated.",
+   "STYLE_NOTES Hooks rule: a live price on a post published 12 h+ after it was fetched carries its date ('Dec 6: $561'), never 'today'/'now' (the 15:40 run builds the next day's Academy ~27 h ahead; Dec 7 stablecoins $561 vs ~$586 now). Rule only; the queued post was not touched."
+  ],
+  "owner_decision": "Still open from Dec 6: should the Dec 5 cashtag rule (and lint) go to the team's own posters too (today: Telegram top-12 post without $HYPE/$TRX)?",
+  "skipped": false
  }
 ]

@@ -143,7 +143,9 @@ Crypto prices: Hotcoin first (`tools/hotcoin_price.py`), other sources only as a
   **Rotation (W50):** use it for the slide that does the math (cost minus value, $1,000 x a move, a fee, a breakeven) instead of
   the 2-cell `ngrid` number stack, which ran on 8 of 14 carousels Nov 30-Dec 6 (ngrid on 13 of 14). Keep the 2-cell ngrid for
   a real then/now photo pair only. Max ONE nmath per post, next to nchart / nquote / a 3-4 cell ngrid, so 3 layouts rotate.
-  Every number in a sum must check (do the sum yourself; rounding shown as "~"). Real photos only, no drawn objects or logos on
+  Every number in a sum must check (do the sum yourself; rounding shown as "~"). render.py warns (`WARNING slide N nmath: sum row R does not check`)
+  when a row is not true as written, sign included (daily review Dec 7): a % change is "$1,000 − 5% = $950" (`"-"` + `"5%"`;
+  +/− with a % term changes the left value by that %), never "× −5%" (= −$50); a loss is worth − paid = −$28.8B, not paid − worth. Real photos only, no drawn objects or logos on
   the tags; cashtags in tag text are fine ($BTC).
 - **No source line on the slides (owner, Oct 29).** Keep `source` in post.json for the log, and put sources in the first comment / caption. Slide `source` is copied to the first comment, so it names no exchange (owner, Dec 5; the lint checks it): internal price checks go in the top-level `sources` list only.
 - **Collision check (owner, Oct 29):** render.py prints `WARNING slide N collision: ...` for overlapping boxes, cut-off text and anything off the slide edge. A post with any warning is not finished: shorten the text or change the layout, re-render, and only schedule when render.py prints no WARNING lines. Still look at the contact sheet yourself.

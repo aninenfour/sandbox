@@ -165,7 +165,7 @@ stop on its ERRORs. Save every caption you schedule in the spec's `"captions"` b
 - **New slide kind `nmath` (style review W50).** Before: the 2-cell ngrid stack (green label pill, giant number, multiple
   pill, giant number) on 8 of 14 carousels in one week, so every post looked the same from slide 2 on. After: the photo stays
   full-bleed, the key count hangs on it as a shop tag ("STRATEGY HOLDS / 852,500 $BTC"), and the math runs as a sum strip at
-  the bottom: "$64.3B PAID − $35.5B WORTH AT THE LOW = −$28.8B PAPER LOSS", with "Dec 1: −$13.4B" crossed out above the
+  the bottom: "$35.5B WORTH AT THE LOW − $64.3B PAID = −$28.8B PAPER LOSS", with "Dec 1: −$13.4B" crossed out above the
   result. Before/after: research/2026-W50/before_after.jpg. PLAYBOOK §4 has the spec and rotation.
 - **Hooks for next week (W50 viral check, Nov 29-Dec 6: YouTube scan of 14 creators, latest 12 Shorts each; ShortsIntel
   #financetok, checked Dec 2):**
@@ -213,6 +213,11 @@ stop on its ERRORs. Save every caption you schedule in the spec's `"captions"` b
   under covers with no question (W49: the same line every day sank Academy).
   Before: "So, let's break it down. Since 1950 the S&P 500 ended December higher in 55 of 76 years."
   After: "Since 1950 the S&P 500 ended December higher in 55 of 76 years."
+- **A live price that goes out a day later gets its date, not "today" (daily review Dec 7).** The 15:40 run builds the next
+  day's 19:00 Academy ~27 h ahead; on a crash week $BTC moves 5-10% in that time. The Dec 7 stablecoin post says "$1,000 on
+  May 17. Today: $561" (Hotcoin price Dec 6 15:48, $43.8K); at the Dec 7 06:54 Hotcoin price ($45.7K) it is $586. When the
+  post publishes 12 h+ after the price was fetched, write the date on the slide and in every caption, e.g. "Dec 6: $561"
+  / "was $561 on Dec 6", never "today" / "now". Same-day posts (news 10:00, Reels 21:30 from the 15:40 run) keep "today".
 
 Examples (before → better):
 - "Ledger's answer to / tampered wallets / is an Android / $849 phone / that ships in 2027" → "Ledger's fix for / $86M wallet drain? / A $849 / PHONE / shipping in 2027"
@@ -229,6 +234,7 @@ Examples (before → better):
   Before: "Microsoft: +50% since June". After: "+50% since June. Can Microsoft keep it?", with the slides answering from history (past earnings-week moves, distance to the record).
 
 ## Changelog
+- 2026-12-07 (daily review): render.py `WARNING slide N nmath: sum row R does not check` (each sum strip must be true as written, sign included; PLAYBOOK §4 nmath). The W50 example showed "$1,000 × −5% = $950" and "$64.3B − $35.5B = −$28.8B"; fixed in posts/_test-nmath (now "$1,000 − 5% = $950", "$35.5B − $64.3B = −$28.8B") and re-rendered, no warnings. Rule: a live price on a post published 12 h+ after it was fetched carries its date, not "today" (Hooks section). Rule only; the queued Dec 7 Academy was not touched (correct as of its stated fetch time).
 - 2026-12-07 (weekly learning W50): `nmath` slide (news2.py, render.py counts it as an Academy chapter): full-bleed photo + pinned hang-tags + sum strip, replaces the 2-cell ngrid number stack (8 of 14 carousels Nov 30-Dec 6). W50 hooks (price tag on the thing for WHAT IF; the live move first on big-move days; the real question + the answer sum for Academy). WHAT IF cover hook too small (noted). Before/after: research/2026-W50/before_after.jpg.
 - 2026-12-05 (owner, mandatory): no competitor exchange names/prices in any public text, cashtags on every asset, viral hook-first copy (Research X too). Hotcoin market data API found (api.hotcoinfin.com) → tools/hotcoin_price.py is the first price source; tools/lint_public_text.py guards every renderer and the captions.
 - 2026-12-05 (owner follow-up): competitors may be named as the news itself ("Binance crash"); never as the price/data source ("data from Coinbase"). Published posts stay up (no deletes). Lint: news mention = WARNING, source use = ERROR.

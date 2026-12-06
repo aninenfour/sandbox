@@ -259,6 +259,45 @@ def main():
                       f'({ser[-1]:g}); the "since" date is missing or the series mixes closes with an intraday low/high. '
                       'Use one price basis (closes with the close, intraday lows with the low) and mark that point '
                       '(PLAYBOOK §4 nchart)', file=sys.stderr)
+    # nmath sum lint (daily review Dec 7): every sum strip must be true as written, sign included. The W50 example showed
+    # "$1,000 x -5% = $950" ($1,000 x -5% is -$50) and "$64.3B - $35.5B = -$28.8B" (that's +$28.8B). Say a % change as
+    # "$1,000 - 5% = $950" (+/- with a % term = change the left value by that %), and put a loss as worth - paid.
+    def _num(v):
+        m = re.fullmatch(r'([+\-−]?)\$?([\d,]*\.?\d+)([KMBT%]?)', re.sub(r'[\s\[\]{}~]', '', str(v)))
+        if not m:
+            return None
+        n = float(m.group(2).replace(',', '')) * {'K': 1e3, 'M': 1e6, 'B': 1e9, 'T': 1e12}.get(m.group(3), 1)
+        return (-n if m.group(1) in ('-', '−') else n), m.group(3) == '%'
+    for n, x in enumerate(spec.get('slides', []), 1):
+        if x.get('kind') != 'nmath':
+            continue
+        for r, row in enumerate(x.get('eq', []), 1):
+            if '=' not in row:
+                continue
+            k = row.index('=')
+            lhs, res = row[:k], next((t for t in row[k + 1:] if isinstance(t, dict)), None)
+            vals = [_num(t['v']) if isinstance(t, dict) else t for t in lhs]
+            if res is None or _num(res['v']) is None or any(v is None for v in vals) or not vals or isinstance(vals[0], str):
+                continue
+            acc, pct0 = vals[0]
+            ok = not pct0
+            for op, term in zip(vals[1::2], vals[2::2]):
+                if not isinstance(op, str) or isinstance(term, str):
+                    ok = False
+                    break
+                v, pct = term
+                if pct:
+                    v /= 100
+                    acc = {'-': acc * (1 - v), '−': acc * (1 - v), '+': acc * (1 + v), 'x': acc * v, '*': acc * v}.get(op, acc / v if v else 0)
+                else:
+                    acc = {'-': acc - v, '−': acc - v, '+': acc + v, 'x': acc * v, '*': acc * v}.get(op, acc / v if v else 0)
+            want = _num(res['v'])[0]
+            tol = 0.05 if '~' in str(res['v']) else 0.015
+            if ok and abs(acc - want) > tol * max(abs(want), 1e-9):
+                fmt = next((f'{acc / d:,.3g}{u}' for d, u in ((1e12, 'T'), (1e9, 'B'), (1e6, 'M'), (1e3, 'K')) if abs(acc) >= d), f'{acc:,.4g}')
+                print(f'WARNING slide {n} nmath: sum row {r} does not check: the left side gives {fmt}, the result chip says '
+                      f'{res["v"]}. Fix the sign/order or the operator (a % change is "- 5%", not "x -5%"; a loss is worth - paid) '
+                      '(PLAYBOOK §4 nmath)', file=sys.stderr)
     files = []
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path='/opt/pw-browsers/chromium')
