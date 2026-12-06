@@ -912,8 +912,9 @@
   "topic": "Academy: $34B left stablecoins since May",
   "hook": "$34B left stablecoins since May. What are they?",
   "status": "scheduled",
-  "publer_id": "6b1515209cd8e0a6cd881749",
+  "publer_id": "6b15e89890966dc1c9146468",
   "doc_row": true,
-  "media_commit": "a4c4ba07b1b7be14ba1fd36285aad09378493c64"
+  "media_commit": "796c3a6a7e3459b0343c58ebbd4735ae633183b0",
+  "note": "Dec 7 fix: replaced draft 6b1515209cd8e0a6cd881749 (caption dated: was $561 on Dec 6; slide 4 'On Dec 6:')"
  }
 ]

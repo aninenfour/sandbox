@@ -3765,7 +3765,7 @@
   "id": "2026-12-07-academy-stablecoins",
   "type": "academy",
   "slot": "2026-12-07T19:00:00+08:00",
-  "title": "Crypto 101: Stablecoins shrank by $34B since May (record $312.3B May 17 to $278.1B Dec 6, DefiLlama; -$17B since Nov 1). What is a stablecoin (USDT 62%, USDC 25%, others 13%). $1,000 on May 17: USDT $999 vs BTC $561 (Hotcoin $78,051 to $43,823)",
+  "title": "Crypto 101: Stablecoins shrank by $34B since May (record $312.3B May 17 to $278.1B Dec 6, DefiLlama; -$17B since Nov 1). What is a stablecoin (USDT 62%, USDC 25%, others 13%). $1,000 on May 17, on Dec 6: USDT $999 vs BTC $561 (Hotcoin $78,051 to $43,823)",
   "status": "scheduled",
   "variant": "a",
   "platforms": [
@@ -3776,19 +3776,19 @@
    "x_research 20:30 (slides 01-04)"
   ],
   "publer_ids": {
-   "ig": "6b15150e9cd8e0a6cd881731",
+   "ig": "6b15e89696a28993c2084188",
    "ig_story": "6b15151b96a28993c2064186",
-   "fb": "6b15151c9cd8e0a6cd881744",
-   "tiktok": "6b1515209cd8e0a6cd881749",
-   "x_research": "6b1515219cd8e0a6cd88174b"
+   "fb": "6b15e89796a28993c208418e",
+   "tiktok": "6b15e89890966dc1c9146468",
+   "x_research": "6b15e8a59cd8e0a6cd8a1974"
   },
   "sources": [
    "Total USD stablecoin supply (DefiLlama stablecoincharts/all, peggedUSD): record $312.26B May 17 2026; $295.12B Nov 1; $278.06B Dec 6 2026 (-$34.2B, -11%; -$17.1B since Nov 1). CoinGecko Stablecoins category market cap $277.4B Dec 6 (0.2% apart)",
    "Shares Dec 6 (DefiLlama): USDT $171.79B (61.8%), USDC $68.70B (24.7%), others 13.5%. CoinGecko market caps: USDT $172.5B, USDC $68.8B",
    "$1,000 May 17 2026 -> Dec 6: BTC Hotcoin daily close May 17 $78,051.42, Hotcoin last $43,823.45 (Dec 6 15:48 UTC+8) = $561.5; CoinMetrics May 17 $77,498 + CoinGecko $43,853 = $565.9 (0.8% apart). USDT CoinGecko $0.9992 -> $999"
   ],
-  "note": "Calendar topic (Mon Dec 7: Crypto 101 stablecoin) kept, with a live hook: supply down $34B from the May record during the crash. 4 slides (nhero, tslide donut + photo, nchart, ngrid), no CTA, variant a (Dec 5 was b). Slide 4 copy shortened after the first render ('Price only' highlight wrapped). Commons rate-limited (Allaire photo skipped, Unsplash used).",
+  "note": "Calendar topic (Mon Dec 7: Crypto 101 stablecoin) kept, with a live hook: supply down $34B from the May record during the crash. 4 slides (nhero, tslide donut + photo, nchart, ngrid), no CTA, variant a (Dec 5 was b). Slide 4 copy shortened after the first render ('Price only' highlight wrapped). Commons rate-limited (Allaire photo skipped, Unsplash used). Dec 7 07:00 fix (STYLE_NOTES dated live prices): slide 4 'Today:' -> 'On Dec 6:' (BTC $561 fetched Dec 6 15:48, ~$586 at Dec 7 price), TikTok caption 'is $561 now' -> 'was $561 on Dec 6', first comment 'vs today' -> 'vs Dec 6', X '$278B now' -> '$278B on Dec 6' (X rejected the unchanged text as a duplicate). Re-rendered 04 + tt/04; IG/FB/TikTok/X old posts moved to drafts (ig 6b15150e9cd8e0a6cd881731, fb 6b15151c9cd8e0a6cd881744, tiktok 6b1515209cd8e0a6cd881749, x_research 6b1515219cd8e0a6cd88174b), replacements scheduled same slots. Story unchanged (cover only).",
   "doc_row": true,
-  "media_commit": "a4c4ba07b1b7be14ba1fd36285aad09378493c64"
+  "media_commit": "796c3a6a7e3459b0343c58ebbd4735ae633183b0"
  }
 ]
