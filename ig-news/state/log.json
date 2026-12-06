@@ -3845,5 +3845,45 @@
   ],
   "media_commit": "93ee323f2e513b0d44b9d3cf78c4afe884640ba3",
   "note": "07:40 run Mon Dec 7. Lint PASS; render.py no warnings after moving the Dec 5 chart mark above the line. Prices = Hotcoin (fetched 07:45, post 10:00/11:00 < 12 h, still dated 'Dec 7'). Competitors not named anywhere. Vitalik face on cover (he commented publicly on the warning: The Block, Decrypt); no Vitalik quote used (single-source wording)."
+ },
+ {
+  "id": "2026-12-07-dotmatrix-fedweek",
+  "type": "dotmatrix",
+  "slot": "2026-12-07T16:00:00+08:00",
+  "title": "DOT MATRIX #6: Monday coffee, first chart / Fed week. Watch it live / Ethereum, never closed / Gold, stocks, one account / Your market, in your pocket / end card Trade crypto on Hotcoin + Download Hotcoin (15.2 s)",
+  "status": "scheduled",
+  "scenes": [
+   "coffee cup cutout (posts/2026-12-01-dotmatrix-coffee/coffee.png)",
+   "candle chart seed 41",
+   "ETH logo (posts/2026-12-01-dotmatrix-coffee/eth.png)",
+   "gold bars cutout (posts/2026-11-29-dotmatrix-clock/gold.png)",
+   "phone in hands cutout (assets/dotmotion/phone.png, screen glow)",
+   "Hotcoin symbol end card"
+  ],
+  "platforms": [
+   "ig_reel 16:00 (v916)",
+   "tiktok 16:00 (v916_tiktok)",
+   "fb video 16:00 (v169)",
+   "x Hotcoin 16:00 (v169)",
+   "telegram 16:00 (v169)"
+  ],
+  "publer_ids": {
+   "ig": "6b15f58d96a28993c2085670",
+   "tiktok": "6b15f59d96a28993c20856a5",
+   "fb": "6b15f5a196a28993c20856aa",
+   "x": "6b15f5a590966dc1c9147dd0",
+   "telegram": "6b15f5a996a28993c20856bb"
+  },
+  "music": "Mixkit 160 'Minimal Emotion' by Alejandro Magaña (A. M.), from 0.0 s, -14 LUFS (Mixkit free licence; first use, mp3 gitignored)",
+  "media_commit": "1838a7c8bd19042d3d366af0c653ad14c06f5ec0",
+  "note": "07:40 run Dec 7 (due: last was Dec 5). No subject repeated from Dec 5 (clock/BTC/bull/laptop). Copy shortened after stills (3-line wraps). Frame 0 = lit coffee + line; contact sheets + safezones checked; TikTok post image = coffee cover. Videos attached by SHA-pinned media_url (upload_publer_media_from_url returned no id for video). Lint PASS. Fed timing per the Dec 6 weekly preview (decision Thu Dec 10 03:00 UTC+8); copy says 'this week' only."
+ },
+ {
+  "id": "2026-12-07-memereact-skip",
+  "type": "reel-memereact",
+  "slot": "2026-12-07T12:30:00+08:00",
+  "title": "MEME REACT not made",
+  "status": "skipped",
+  "note": "Dec 7 news (Ethereum Foundation BN254 warning) has no clear mood: EF says withdraw calmly, ordinary ETH safe, ETH +11% from Saturday's close; the 'market shrugs' angle is weak and quantum/crypto-math fear has run all week (crash meme already sent Dec 4)."
  }
 ]

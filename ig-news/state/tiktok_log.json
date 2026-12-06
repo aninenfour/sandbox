@@ -927,5 +927,16 @@
   "publer_id": "6b15f4149cd8e0a6cd8a2d93",
   "doc_row": false,
   "media_commit": "93ee323f2e513b0d44b9d3cf78c4afe884640ba3"
+ },
+ {
+  "id": "2026-12-07-dotmatrix-fedweek",
+  "slot": "2026-12-07T16:00:00+08:00",
+  "format": "video",
+  "topic": "DOT MATRIX #6: Fed week",
+  "hook": "The Fed decides this week. $BTC won't wait",
+  "status": "scheduled",
+  "publer_id": "6b15f59d96a28993c20856a5",
+  "doc_row": false,
+  "media_commit": "1838a7c8bd19042d3d366af0c653ad14c06f5ec0"
  }
 ]
