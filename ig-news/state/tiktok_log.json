@@ -916,5 +916,16 @@
   "doc_row": true,
   "media_commit": "796c3a6a7e3459b0343c58ebbd4735ae633183b0",
   "note": "Dec 7 fix: replaced draft 6b1515209cd8e0a6cd881749 (caption dated: was $561 on Dec 6; slide 4 'On Dec 6:')"
+ },
+ {
+  "id": "2026-12-07-ef-bn254-warning",
+  "slot": "2026-12-07T10:02:00+08:00",
+  "format": "photo",
+  "topic": "News: Ethereum Foundation BN254 warning, Tornado Cash",
+  "hook": "~$427M in $ETH sits on math Ethereum's team calls unsafe",
+  "status": "scheduled",
+  "publer_id": "6b15f4149cd8e0a6cd8a2d93",
+  "doc_row": false,
+  "media_commit": "93ee323f2e513b0d44b9d3cf78c4afe884640ba3"
  }
 ]
