@@ -1,0 +1,98 @@
+{
+  "id": "2026-12-07-dotmatrix-fedweek",
+  "out_dir": "ig-news/media/2026-12-07-dotmatrix-fedweek",
+  "music": {
+    "path": "ig-news/assets/music/160.mp3",
+    "start": 0.0,
+    "credit": "Music: \"Minimal Emotion\" by Alejandro Magaña (A. M.) (Mixkit, Mixkit Stock Music Free License)"
+  },
+  "scenes": [
+    {
+      "subject": {
+        "type": "photo",
+        "cutout": "ig-news/posts/2026-12-01-dotmatrix-coffee/coffee.png",
+        "equalize": 0.6,
+        "floor": 0.18
+      },
+      "text": "Monday coffee,\nfirst chart",
+      "accent": "chart",
+      "dur": 2.6
+    },
+    {
+      "subject": {
+        "type": "chart",
+        "seed": 41
+      },
+      "text": "Fed week.\nWatch it live",
+      "accent": "live",
+      "dur": 2.4,
+      "reveal": "scan_lr"
+    },
+    {
+      "subject": {
+        "type": "photo",
+        "cutout": "ig-news/posts/2026-12-01-dotmatrix-coffee/eth.png",
+        "equalize": 0.8,
+        "floor": 0.2
+      },
+      "text": "Ethereum,\nnever closed",
+      "accent": "Ethereum,",
+      "dur": 2.4,
+      "reveal": "sparkle"
+    },
+    {
+      "subject": {
+        "type": "photo",
+        "cutout": "ig-news/posts/2026-11-29-dotmatrix-clock/gold.png",
+        "equalize": 0.6,
+        "floor": 0.18
+      },
+      "text": "Gold, stocks,\none account",
+      "accent": "Gold,",
+      "dur": 2.4,
+      "reveal": "scan_tb"
+    },
+    {
+      "subject": {
+        "type": "photo",
+        "cutout": "ig-news/assets/dotmotion/phone.png",
+        "crop": [
+          0,
+          0,
+          1,
+          0.62
+        ],
+        "fade": 0.16,
+        "equalize": 0.55,
+        "floor": 0.18,
+        "detail": 1.1,
+        "screen": [
+          0.3528,
+          0.3677,
+          0.6428,
+          0.4505
+        ]
+      },
+      "text": "Your market,\nin your pocket",
+      "accent": "pocket",
+      "dur": 2.4,
+      "reveal": "ripple"
+    },
+    {
+      "end": true,
+      "text": "Trade crypto\non Hotcoin",
+      "accent": "Hotcoin",
+      "pill": "Download Hotcoin",
+      "dur": 3.2,
+      "reveal": "ripple"
+    }
+  ],
+  "captions": {
+    "ig": "The Fed decides this week. $BTC won't wait 🟩\n\nNew week, new chart. $BTC, $ETH, gold and stocks, live in one app.\n\nWatching the Fed this week? Yes/No\n\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Crypto #Bitcoin #Fed #Trading #Hotcoin",
+    "fb": "The Fed decides this week. $BTC won't wait 🟩\n\nNew week, new chart. $BTC, $ETH, gold and stocks, live in one app.\n\nWatching the Fed this week? Yes/No\n\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Crypto #Bitcoin #Fed #Trading #Hotcoin",
+    "tiktok": "The Fed decides this week. $BTC won't wait 🟩 New week, new chart: $BTC, $ETH, gold and stocks, live. Watching the Fed this week? Yes/No Not financial advice. #crypto #bitcoin #fed #trading #fintok",
+    "x_main": "Fed week.\n$BTC and $ETH trade through all of it.\n\nWatching the decision live? 👀\n\n#Crypto #Fed",
+    "tg": "The Fed decides this week. $BTC won't wait 🟩\nNew week, new chart. Watching the decision live? 👇",
+    "first_comment": "Music: \"Minimal Emotion\" by Alejandro Magaña (A. M.), Mixkit Stock Music Free License\nNot financial advice."
+  }
+}
