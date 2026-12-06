@@ -220,5 +220,18 @@
       "Telegram"
     ],
     "note": "single campaign (TradFi ended Dec 4)"
+  },
+  {
+    "date": "2026-12-06",
+    "time": "13:47 UTC+8 (scheduled), Telegram 13:49",
+    "slugs": [
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "grain-lime",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ]
   }
 ]
