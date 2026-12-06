@@ -181,7 +181,7 @@ const page = (C, c, i) => `<!doctype html><html><head><meta charset="utf-8">
 const only = process.argv[2];
 fs.mkdirSync(DIR + 'out', {recursive: true}); fs.mkdirSync(DIR + 'tall', {recursive: true});
 const b = await chromium.launch();
-const p = await b.newPage({viewport: {width: W, height: H}, deviceScaleFactor: 1});
+const p = await b.newPage({viewport: {width: W, height: H}, deviceScaleFactor: +(process.env.SCALE || 1)});
 for (const [name, C] of Object.entries(DESIGNS)) {
   if (only && only !== name) continue;
   for (const [i, c] of CARDS(C).entries()) {
