@@ -1,0 +1,211 @@
+{
+ "type": "news",
+ "style": "v2",
+ "date": "DEC 7",
+ "score": {
+  "hook": 3,
+  "relevance": 3,
+  "freshness": 3,
+  "visual": 3,
+  "total": 12
+ },
+ "sources": [
+  "Ethereum Foundation blog, Dec 6 2026, 'A security warning about the BN254 curve' (primary): 'BN254 should now be treated as insecure, including against classical, non-quantum attackers.' 'Ethereum L1 is not at risk. ETH and tokens held in ordinary wallets are not affected and need no action.' 'Tornado Cash users are recommended to calmly withdraw their funds in the coming weeks.' Never share your note; RAILGUN and Privacy Pools also depend on BN254; rollups, bridges, apps with BN254 proofs should re-examine defence in depth",
+  "Decrypt Dec 6 ('Tornado Cash Users Told to Calmly Withdraw Funds as Ethereum Foundation Flags BN254 Flaw'): EF researchers Justin Drake and Antonio Sanso; same quotes; Buterin: keep less money in pairing-based privacy protocols",
+  "The Block Dec 6 ('Vitalik Buterin says cryptography behind Ethereum's validators is no longer comfortably safe'): EF warned Tornado Cash users to withdraw; Buterin on BLS12-381; ETH ~$1,450 at 3:15 pm ET, +10% 24h; Cointelegraph Hodler's Digest Dec 7 repeats the EF quote",
+  "Tornado Cash ETH pool balances, eth_getBalance at latest block Dec 7 ~07:45 UTC+8 (publicnode RPC; 0.1/10/100 pools re-checked on 1rpc.io): 0.1 ETH pool 652.4, 1 ETH 4,207, 10 ETH 22,420, 100 ETH 271,300 = 298,579.4 ETH. DefiLlama Tornado Cash Ethereum: WETH 301,082.7, TVL $445.4M (internal check)",
+  "ETH price: Hotcoin eth_usdt last $1,431.89 (Dec 7 07:45 UTC+8), 24h +8.23%; CoinGecko $1,429.89 +8.2% (internal check). 298,579 x $1,431 = $427.3M -> '~$427M'. Hotcoin daily closes Oct 29 $2,368 -> Dec 5 $1,287.55 (lowest close) -> Dec 7 $1,431.6 (+11.2%)"
+ ],
+ "photo_credits": [
+  "Vitalik Buterin at TechCrunch Disrupt London 2015: John Phillips / TechCrunch, CC BY 2.0 (Wikimedia Commons)",
+  "Ethereum coin: Vitaly Mazur / Unsplash (4npbccycf4U)",
+  "ETH logo: assets/logos/ETH.svg"
+ ],
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "vitalik_tc.jpg",
+   "photo_pos": "62% 30%",
+   "tag": "BREAKING",
+   "badge": {
+    "src": "ETH.svg",
+    "pos": "tr",
+    "fit": "62%",
+    "bg": "#fff",
+    "size": 240
+   },
+   "headline": "[Ethereum Foundation] tells Tornado Cash users to {get out}"
+  },
+  {
+   "kind": "nmath",
+   "photo": "ethcoin.jpg",
+   "photo_pos": "50% 40%",
+   "tag": "WHAT'S AT STAKE",
+   "title": "What sits on the {weak} math",
+   "tags": [
+    {
+     "x": 800,
+     "y": 420,
+     "l": "100 ETH pool",
+     "v": "271,300 $ETH",
+     "rot": 5,
+     "drop": 60
+    },
+    {
+     "x": 250,
+     "y": 700,
+     "l": "10 ETH pool",
+     "v": "22,420 $ETH",
+     "dark": true,
+     "rot": -5,
+     "drop": 50
+    }
+   ],
+   "eq": [
+    [
+     {
+      "v": "~299K",
+      "l": "$ETH in 4 pools"
+     },
+     "x",
+     {
+      "v": "$1,431",
+      "l": "Hotcoin price, Dec 7"
+     },
+     "=",
+     {
+      "v": "~$427M",
+      "l": "Behind BN254",
+      "neg": true
+     }
+    ]
+   ],
+   "text": "On-chain pool balances, Dec 7.",
+   "source": "Tornado Cash ETH pool balances on-chain, Dec 7; $ETH Hotcoin price"
+  },
+  {
+   "kind": "nrows",
+   "tag": "WHO HAS TO ACT",
+   "title": "Your $ETH wallet is fine",
+   "rows": [
+    {
+     "emoji": "🌪️",
+     "l": "Tornado Cash users",
+     "sub": "withdraw calmly, in the coming weeks",
+     "v": "Withdraw",
+     "neg": true
+    },
+    {
+     "emoji": "🛡️",
+     "l": "Railgun, Privacy Pools",
+     "sub": "also use BN254: follow their guidance",
+     "v": "Check"
+    },
+    {
+     "emoji": "🌉",
+     "l": "Rollups and bridges",
+     "sub": "with BN254 proofs: re-check defenses",
+     "v": "Review"
+    },
+    {
+     "logo": "ETH.svg",
+     "l": "$ETH in normal wallets",
+     "sub": "Ethereum Foundation: not affected",
+     "v": "Safe",
+     "pos": true
+    }
+   ],
+   "text": [
+    "Never share your Tornado note. Watch for [fake recovery sites]."
+   ],
+   "source": "Ethereum Foundation blog, Dec 6"
+  },
+  {
+   "kind": "nchart",
+   "tag": "THE MARKET",
+   "title": "$ETH {still} bounced",
+   "series": [
+    2368.0,
+    2227.86,
+    2250.89,
+    2266.99,
+    2273.85,
+    2299.42,
+    2425.77,
+    2251.84,
+    2230.92,
+    2237.19,
+    2242.03,
+    2147.55,
+    2025.19,
+    2075.26,
+    2008.94,
+    1936.08,
+    1841.06,
+    1810.95,
+    1820.0,
+    1786.5,
+    1769.41,
+    1781.96,
+    1654.23,
+    1684.61,
+    1718.41,
+    1774.67,
+    1677.92,
+    1648.55,
+    1692.29,
+    1672.92,
+    1651.06,
+    1659.89,
+    1634.57,
+    1699.61,
+    1668.0,
+    1610.57,
+    1557.64,
+    1287.55,
+    1436.53,
+    1431.88
+   ],
+   "dates": [
+    "Oct 29",
+    "Nov 18",
+    "Dec 7"
+   ],
+   "photo": "vitalik_tc.jpg",
+   "logo": "ETH.svg",
+   "marks": [
+    {
+     "i": 0,
+     "label": "OCT 29 CLOSE",
+     "v": "$2,368",
+     "at": "below"
+    },
+    {
+     "i": 37,
+     "label": "DEC 5 CLOSE",
+     "v": "$1,288",
+     "neg": true,
+     "at": "above",
+     "lead": 150
+    }
+   ],
+   "head": {
+    "label": "DEC 7",
+    "v": "$1,431"
+   },
+   "text": "Up 11% from Saturday's close.",
+   "source": "$ETH daily closes, Hotcoin price"
+  },
+  {
+   "kind": "end"
+  }
+ ],
+ "captions": {
+  "ig": "~$427M in $ETH sits on math Ethereum's team now calls unsafe 👇\n\n🌪️ The Ethereum Foundation told Tornado Cash users to withdraw, calmly, in the coming weeks\n🔐 Normal $ETH wallets are not affected. No action needed\n\nWould you pull your funds out? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Ethereum #ETH #CryptoNews #Privacy #Hotcoin",
+  "fb": "~$427M in $ETH sits on math Ethereum's team now calls unsafe 👇\n\n🌪️ The Ethereum Foundation told Tornado Cash users to withdraw, calmly, in the coming weeks\n🔐 Normal $ETH wallets are not affected. No action needed\n\nWould you pull your funds out? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Ethereum #ETH #CryptoNews #Privacy #Hotcoin",
+  "story": "New post: ~$427M in $ETH on math now called unsafe",
+  "tiktok": "~$427M in $ETH sits on math Ethereum's team calls unsafe 👇 Tornado Cash users told to withdraw. Normal $ETH wallets: no action. Would you pull out? Yes/No Not financial advice. #ethereum #crypto #eth #privacy #fintok",
+  "x_research": "Ethereum's own team just called part of its math unsafe.\n\n~$427M in $ETH sits in Tornado Cash on top of it.\nUsers told: withdraw, calmly.\nNormal wallets: no action.\n\nWould you pull out? 👇\n\n#Ethereum #Privacy",
+  "first_comment": "Sources: Ethereum Foundation blog (Dec 6), The Block, Decrypt. Pool balances: on-chain data, Dec 7. $ETH: Hotcoin price, Dec 7.\nPhotos: John Phillips / TechCrunch (CC BY 2.0, Wikimedia Commons), Vitaly Mazur / Unsplash.\nNot financial advice."
+ }
+}
