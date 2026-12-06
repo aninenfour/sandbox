@@ -3730,5 +3730,65 @@
   "title": "DOT MATRIX not due",
   "status": "skipped",
   "note": "Last one Dec 5 (#5); next due Mon Dec 7 16:00 (built by the Dec 7 07:40 run)."
+ },
+ {
+  "id": "2026-12-06-whatif-laszlo-pizza-btc",
+  "type": "reel-whatif-b2",
+  "slot": "2026-12-06T21:30:00+08:00",
+  "title": "WHAT IF B2: Laszlo Hanyecz paid 10,000 BTC for two Papa John's pizzas (May 22 2010, ~$41 then). Kept: $438M at the Hotcoin price ($43,823, Dec 6 15:48 UTC+8), 10.7M x; peak Oct 6 2025 $1.25B",
+  "status": "scheduled",
+  "music": "Lo-Fi 02 (Lily J, Mixkit) #764",
+  "platforms": [
+   "ig_reel",
+   "fb_reel",
+   "ig_story(21:35, story.mp4 17.2 s)",
+   "tiktok(tiktok.mp4, no CTA)",
+   "x_main(story_x45.mp4, no CTA)"
+  ],
+  "publer_ids": {
+   "ig_reel": "6b15155590966dc1c912710d",
+   "fb_reel": "6b15155a9cd8e0a6cd881773",
+   "ig_story": "6b15155f96a28993c20641ed",
+   "tiktok": "6b1515649cd8e0a6cd881775",
+   "x_main": "6b1515679cd8e0a6cd8817ac"
+  },
+  "sources": [
+   "Purchase May 22 2010, 10,000 BTC, two Papa John's pizzas, about $41 then: Fortune; Quartz + Gulf News ($41, pizzas ~$25); CBS News 2019; CoinDesk Learn",
+   "Value now: Hotcoin btc_usdt $43,823.45 x 10,000 = $438.2M; CoinGecko $43,853 (0.07% apart)",
+   "Series (internal): CoinMetrics community PriceUSD Jul 18 2010-Sep 12 2011, Bitstamp daily closes Sep 13 2011-Dec 5 2026, Hotcoin last Dec 6. Peak Oct 6 2025 $124,728 Bitstamp / $124,824 CoinMetrics"
+  ],
+  "note": "Publer check first: no 21:30 Laszlo Reel was scheduled on any channel, so built today (calendar topic). No exchange named in public text: card source = 'Fortune' + 'Hotcoin price'. Face cut-out from the LADbible og image (60 Minutes still, 1440 px, rembg birefnet-portrait); Papa John's logo from Commons SVG in a white round badge; bg = Laszlo's own 2010 pizza photo (Bitcoin Wiki). Checked cover, contact sheet, VS + card frames, TikTok/X end frames; frame 0 fill 23%; Publer thumbnails = cover. 17.2 s Reel, 14.6 s TikTok/X. All 5 posts via commit-pinned media_url.",
+  "doc_row": false,
+  "media_commit": "70fbf3079e4bdc30c70f6ede6893ff209e2d160c"
+ },
+ {
+  "id": "2026-12-07-academy-stablecoins",
+  "type": "academy",
+  "slot": "2026-12-07T19:00:00+08:00",
+  "title": "Crypto 101: Stablecoins shrank by $34B since May (record $312.3B May 17 to $278.1B Dec 6, DefiLlama; -$17B since Nov 1). What is a stablecoin (USDT 62%, USDC 25%, others 13%). $1,000 on May 17: USDT $999 vs BTC $561 (Hotcoin $78,051 to $43,823)",
+  "status": "scheduled",
+  "variant": "a",
+  "platforms": [
+   "ig_feed 19:00",
+   "ig_story 19:05",
+   "fb 19:00",
+   "tiktok_photo 19:02 (tt/ 1080x1350)",
+   "x_research 20:30 (slides 01-04)"
+  ],
+  "publer_ids": {
+   "ig": "6b15150e9cd8e0a6cd881731",
+   "ig_story": "6b15151b96a28993c2064186",
+   "fb": "6b15151c9cd8e0a6cd881744",
+   "tiktok": "6b1515209cd8e0a6cd881749",
+   "x_research": "6b1515219cd8e0a6cd88174b"
+  },
+  "sources": [
+   "Total USD stablecoin supply (DefiLlama stablecoincharts/all, peggedUSD): record $312.26B May 17 2026; $295.12B Nov 1; $278.06B Dec 6 2026 (-$34.2B, -11%; -$17.1B since Nov 1). CoinGecko Stablecoins category market cap $277.4B Dec 6 (0.2% apart)",
+   "Shares Dec 6 (DefiLlama): USDT $171.79B (61.8%), USDC $68.70B (24.7%), others 13.5%. CoinGecko market caps: USDT $172.5B, USDC $68.8B",
+   "$1,000 May 17 2026 -> Dec 6: BTC Hotcoin daily close May 17 $78,051.42, Hotcoin last $43,823.45 (Dec 6 15:48 UTC+8) = $561.5; CoinMetrics May 17 $77,498 + CoinGecko $43,853 = $565.9 (0.8% apart). USDT CoinGecko $0.9992 -> $999"
+  ],
+  "note": "Calendar topic (Mon Dec 7: Crypto 101 stablecoin) kept, with a live hook: supply down $34B from the May record during the crash. 4 slides (nhero, tslide donut + photo, nchart, ngrid), no CTA, variant a (Dec 5 was b). Slide 4 copy shortened after the first render ('Price only' highlight wrapped). Commons rate-limited (Allaire photo skipped, Unsplash used).",
+  "doc_row": false,
+  "media_commit": "a4c4ba07b1b7be14ba1fd36285aad09378493c64"
  }
 ]
