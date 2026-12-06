@@ -3626,7 +3626,7 @@
   "type": "weekly",
   "slot": "2026-12-06T19:00:00+08:00",
   "title": "What's on this week Dec 7-13: Lululemon (Wed), Fed decision 03:00 + Broadcom 06:00 + US CPI 21:30 (Thu), Costco + US funding deadline (Fri)",
-  "status": "scheduled",
+  "status": "published",
   "layouts": [
    "wcover",
    "wday",
@@ -3664,7 +3664,8 @@
   ],
   "note": "4 slides (cover + 3 days), no CTA, per owner rule for Academy-slot carousels. GameStop (unconfirmed date), RBA, AutoZone left out. Hike expectation from CNBC + Cannon Trading. Cover: Fed Chair Kevin Warsh official portrait (Commons API was rate-limited; file via Wikipedia summary + thumb host). extra_templates wday: 'last': true hides the Swipe hint. Media commit 20d78c8.",
   "commit": "20d78c8ed1537b1f6054ce88143e8dc911ffb9ec",
-  "doc_row": true
+  "doc_row": true,
+  "ig_url": "https://www.instagram.com/p/Dgmsveem5rT/"
  },
  {
   "id": "2026-12-06-2009-bitcoin-wakes",
@@ -3683,7 +3684,7 @@
    "Ripple CEO: quantum-safe XRP by 2027 (Decrypt): 8/12",
    "Kraken parent gets OCC trust bank approval: competitor news, skipped"
   ],
-  "status": "scheduled",
+  "status": "published",
   "layouts": [
    "nhero",
    "ngrid",
@@ -3713,7 +3714,8 @@
    "BTC 7-day: Hotcoin daily close Nov 29 $59,984 -> Dec 6 07:43 $42,867 = -28.5%; CoinGecko Nov 30 00:00 UTC $59,963 -> $42,847 (internal check)"
   ],
   "media_commit": "a7bcac79eca9fbba9dae9aa0476e754b8fa0fcd4",
-  "note": "Lint PASS; render no warnings. Prices Hotcoin (public), CoinGecko internal check only. No faces available (holder unknown): object photos. Tonight's 21:30 WHAT IF (calendar: Laszlo pizza, 10,000 BTC) not pre-empted: no pizza mention in this post."
+  "note": "Lint PASS; render no warnings. Prices Hotcoin (public), CoinGecko internal check only. No faces available (holder unknown): object photos. Tonight's 21:30 WHAT IF (calendar: Laszlo pizza, 10,000 BTC) not pre-empted: no pizza mention in this post.",
+  "ig_url": "https://www.instagram.com/p/Dglu7GxCI_l/"
  },
  {
   "id": "2026-12-06-memereact-skip",
@@ -3736,7 +3738,7 @@
   "type": "reel-whatif-b2",
   "slot": "2026-12-06T21:30:00+08:00",
   "title": "WHAT IF B2: Laszlo Hanyecz paid 10,000 BTC for two Papa John's pizzas (May 22 2010, ~$41 then). Kept: $438M at the Hotcoin price ($43,823, Dec 6 15:48 UTC+8), 10.7M x; peak Oct 6 2025 $1.25B",
-  "status": "scheduled",
+  "status": "published",
   "music": "Lo-Fi 02 (Lily J, Mixkit) #764",
   "platforms": [
    "ig_reel",
@@ -3759,7 +3761,8 @@
   ],
   "note": "Publer check first: no 21:30 Laszlo Reel was scheduled on any channel, so built today (calendar topic). No exchange named in public text: card source = 'Fortune' + 'Hotcoin price'. Face cut-out from the LADbible og image (60 Minutes still, 1440 px, rembg birefnet-portrait); Papa John's logo from Commons SVG in a white round badge; bg = Laszlo's own 2010 pizza photo (Bitcoin Wiki). Checked cover, contact sheet, VS + card frames, TikTok/X end frames; frame 0 fill 23%; Publer thumbnails = cover. 17.2 s Reel, 14.6 s TikTok/X. All 5 posts via commit-pinned media_url.",
   "doc_row": true,
-  "media_commit": "70fbf3079e4bdc30c70f6ede6893ff209e2d160c"
+  "media_commit": "70fbf3079e4bdc30c70f6ede6893ff209e2d160c",
+  "ig_url": "https://www.instagram.com/reel/Dgm9_MwhHwA/"
  },
  {
   "id": "2026-12-07-academy-stablecoins",
