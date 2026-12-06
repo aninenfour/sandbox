@@ -39,3 +39,4 @@ whatever the chart type (bars, table, waffle, quadrant, heatmap...):
 | 2026-12-03 | Return heatmap, 20 coins x 24H/7D/30D/1Y (art template) | Top 20 coins: 20 of 20 down over 30 days, only TRX, HYPE, ZEC, NEAR up on the year (CoinGecko) | X, FB, LinkedIn, TG | 15 parthenon |
 | 2026-12-04 | Line chart with area fill (art template) | ETH/BTC monthly close Jan 2019 to Nov 2026: -66% from Nov 2021 peak 0.0812 to 0.0279 (CMC data-api) | X, FB, LinkedIn, TG | 09 draped statue |
 | 2026-12-05 | 5-slide carousel: cover chart + 4 timeline slides (art template, stone-BTC halftone bg) | How BTC got to -45% in 30 days: Nov ETF outflows, Dec 2 PQC call, Dec 3 -12%, Dec 4 flush to $42K, F&G 2 (CoinGecko, CMC, news) | X (4 imgs + slide 5 in reply), FB, TG, IG (posted 12:11, owner request) | btc1 (new) |
+| 2026-12-06 | Ranked bars, distance from ATH (art template) | Top 12 coins below their ATH: BTC -65%, 9 of 12 down more, ADA -96% | X, FB, LinkedIn, TG | 07 colosseum |
