@@ -1,0 +1,62 @@
+{
+  "name": "thennow-ep4-frontdesk-1952",
+  "src": "OfficeCo1952.mp4",
+  "source_note": "Office Courtesy: Meeting the Public (Encyclopaedia Britannica Films, 1952), Prelinger Archives, archive.org/details/OfficeCo1952, CC public domain mark",
+  "transcript": "OfficeCo1952.txt.json",
+  "segments": [
+    [
+      259.12,
+      276.85
+    ],
+    [
+      349.03,
+      359.15
+    ],
+    [
+      373.31,
+      387.85
+    ]
+  ],
+  "flags": [
+    [
+      271.5,
+      "Judges a client by his clothes"
+    ],
+    [
+      353.2,
+      "Interrogates instead of helping"
+    ],
+    [
+      378.6,
+      "Lies to get rid of him"
+    ]
+  ],
+  "endDur": 6.5,
+  "card": {
+    "kicker": "HIRING, THEN AND NOW · EP 4",
+    "head1": "Front desk, 1952.",
+    "head2": "Count the red flags.",
+    "year": "1952",
+    "end": {
+      "h1": "Same front desk in 2026.",
+      "h2": "Do this instead:",
+      "tips": [
+        "Treat every visitor like your best client",
+        "Ask what they need, kindly",
+        "Be honest about the wait"
+      ],
+      "bgAt": 618.0,
+      "bgX": 0.5,
+      "bgY": 30
+    },
+    "scoreLabel": "FRONT DESK SCORECARD"
+  },
+  "sub_fix": {
+    "that,": "that",
+    "ma": "man?",
+    "'am?": "",
+    "Yeah.": "",
+    "waiting": "waiting?",
+    "there?": ""
+  }
+}

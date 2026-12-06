@@ -44,7 +44,7 @@ window.draw = (t, frame) => {
     // scorecard
     const CY = 1052; x.fillStyle = INK; rr(60, CY, 960, 248, 22); x.fill();
     const on = CFG.flags.filter(f => t >= f[0]).length;
-    txt('INTERVIEW SCORECARD', 96, CY + 40, '700 21px "JetBrains Mono"', 'rgba(243,240,232,.6)');
+    txt(CFG.scoreLabel || 'INTERVIEW SCORECARD', 96, CY + 40, '700 21px "JetBrains Mono"', 'rgba(243,240,232,.6)');
     const ca = clamp((t - (CFG.flags[on - 1] || [0])[0]) / 0.25), pulse = on ? 1 + 0.25 * Math.sin(Math.PI * clamp((t - CFG.flags[on - 1][0]) / 0.35)) : 1;
     x.save(); x.translate(984, CY + 40); x.scale(pulse, pulse); txt(`RED FLAGS ${on}/${CFG.flags.length}`, 0, 0, '800 24px "JetBrains Mono"', on ? RED : 'rgba(243,240,232,.6)', 1, 'right'); x.restore();
     CFG.flags.forEach(([ft, s], i) => { const y = CY + 98 + i * 58, k = clamp((t - ft) / 0.3);
