@@ -223,3 +223,10 @@
 - 05/12 16:14 check 3: no new announcements. Early Bird page unchanged (ends 07/12 08:00 UTC = 05:00 Brasília, first come, no sold-out notice): Sun 18:47 last call stays (says 'enquanto o pool durar'). Evening: 19:41 poll. Sun: GM, Agenda da semana (text-only test), Early Bird last call 18:47, SNXX reminder 20:13. Mon 07/12: weekly review + #Hotcoin9years Solo x Equipe poll.
 - 06/12 07:43 check 1: no new announcements. Macro verified: BLS CPI Nov 2026 = Dec 10 08:30 ET (10:30 Brasília); FOMC Dec 8-9 (SEP meeting). Agenda posted text-only as the planned test (compare vs image Agendas 22/11, 29/11 at the Monday review). Placar at check 2.
 - 06/12 owner: killer top-gainers post with LINYO (@linyofinance). New script top_gainers.mjs. LINYO listed 06/12 06:00 UTC (Hotcoin announcement hotcoin-global-listing-linyo), not on CoinGecko/DexScreener: Hotcoin ticker is the source, change labelled 'desde a estreia'. LINYO logo = official coin image from linyo.one (site linked by Hotcoin's announcement); GNR has no logo source -> monogram. Scheduled 10:17; it replaces today's Placar (same idea), so no Placar at check 2.
+
+### 06/12 09:10 BRT: top gainers LINYO (owner: post now, all channels)
+- PT X: https://x.com/1895401255163576320/status/2129548918820123126 (top-gainers-v2.jpg, link in reply)
+- EN main X: https://x.com/1065817584396713984/status/2129549254410563587 (top-gainers-en.jpg, link in reply)
+- EN Telegram Hotcoin Announcements: https://t.me/c/2399913285/6175
+- EN Facebook Hotcoin: https://www.facebook.com/107965200554050_1690254216226679
+- Scheduled PT copy (10:17) deleted before posting now. Data: Hotcoin ticker 09:01 BRT (PT) / 20:06 UTC+8 (EN).
