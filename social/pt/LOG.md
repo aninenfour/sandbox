@@ -129,6 +129,7 @@
 | 05/12 | 15:23 | Meme (real template) | Is This a Pigeon: eu x uma vela verde de 1% = bull run? | scheduled |
 | 05/12 | 19:41 | Banger poll | sábado à noite: sair / olhar gráfico / os dois / dormir | scheduled |
 | 06/12 | 09:13 | GM | calçadão de ondas no Rio: linha pelo meio-fio até a curva | scheduled |
+| 06/12 | 10:17 | TOP GAINERS board (owner request) | LINYO +235% desde a estreia (03:00, @linyofinance), STRK +73%, ARX +39%, GNR +37%, MET +22% (09:01) | scheduled |
 | 06/12 | 11:47 | Agenda (TEXT-ONLY test) | Early Bird 07/12 05:00, Fed 09/12, CPI 10/12 10:30, P2P 12/12 20:59, Spot #25 14/12 12:59 | scheduled |
 | 06/12 | 18:47 | #Hotcoin9 (text) | Early Bird last call (seg 07/12 05:00) | scheduled |
 | 06/12 | 20:13 | Atualização rápida (text) | SNXX grupamento 1:8: futuros param seg 07/12 03:30, fecham 04:00; spot SNXXB sai 05:00 (links in reply) | scheduled |
@@ -221,3 +222,4 @@
 - 05/12 12:08 check 2: BTC -16.7% in 24h (Hotcoin 42,860; CoinGecko 42,720 -16.75%; reference 24h high 51,464 low 40,833; ETH -16.4%; F&G 9). Team had not posted it on PT: update 12:23. Placar UAI UnifAI (CoinGecko +38.9%); skipped O and URNA (no CoinGecko match). Meme caption changed to fit the day ('BTC -17% em 24h e a gente comemorando vela verde de 1%'). No new announcements. Ours today: 7.
 - 05/12 16:14 check 3: no new announcements. Early Bird page unchanged (ends 07/12 08:00 UTC = 05:00 Brasília, first come, no sold-out notice): Sun 18:47 last call stays (says 'enquanto o pool durar'). Evening: 19:41 poll. Sun: GM, Agenda da semana (text-only test), Early Bird last call 18:47, SNXX reminder 20:13. Mon 07/12: weekly review + #Hotcoin9years Solo x Equipe poll.
 - 06/12 07:43 check 1: no new announcements. Macro verified: BLS CPI Nov 2026 = Dec 10 08:30 ET (10:30 Brasília); FOMC Dec 8-9 (SEP meeting). Agenda posted text-only as the planned test (compare vs image Agendas 22/11, 29/11 at the Monday review). Placar at check 2.
+- 06/12 owner: killer top-gainers post with LINYO (@linyofinance). New script top_gainers.mjs. LINYO listed 06/12 06:00 UTC (Hotcoin announcement hotcoin-global-listing-linyo), not on CoinGecko/DexScreener: Hotcoin ticker is the source, change labelled 'desde a estreia'. LINYO logo = official coin image from linyo.one (site linked by Hotcoin's announcement); GNR has no logo source -> monogram. Scheduled 10:17; it replaces today's Placar (same idea), so no Placar at check 2.
