@@ -14,7 +14,7 @@ const img = (f) => 'data:image/' + (f.endsWith('.png') ? 'png' : 'jpeg') + ';bas
 const L = 'data:image/png;base64,' + fs.readFileSync('/home/user/sandbox/hotcoin-tradfi/public/brand/logo-official-white.png').toString('base64');
 const LIME = '#B8F26A', INK = '#0B0E11';
 const max = Math.max(...c.rows.map((r) => r.pct));
-const fmt = (v) => '+' + v.toFixed(1).replace('.', ',') + '%';
+const fmt = (v) => '+' + (c.lang === 'en' ? v.toFixed(1) : v.toFixed(1).replace('.', ',')) + '%';
 const logo = (r, s) => r.logo
   ? `<img src="${img(r.logo)}" style="width:${s}px;height:${s}px;border-radius:50%;object-fit:cover">`
   : `<div class="mm" style="width:${s}px;height:${s}px;border-radius:50%;background:#1B2025;border:2px solid #2E353B;display:flex;align-items:center;justify-content:center;font-size:${Math.round(s * .3)}px;font-weight:700;color:#fff">${r.sym.slice(0, 3)}</div>`;
@@ -37,12 +37,12 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
   <img src="${L}" style="height:40px">
   <div class="mm" style="font-size:19px;letter-spacing:2px;color:rgba(255,255,255,.7)">${c.stamp}</div>
 </div>
-<div class="b" style="position:absolute;left:72px;top:150px;font-size:76px;font-weight:800;letter-spacing:-2px;line-height:.98">Maiores altas<br>da Hotcoin hoje.</div>
+<div class="b" style="position:absolute;left:72px;top:150px;font-size:76px;font-weight:800;letter-spacing:-2px;line-height:.98">${c.title || 'Maiores altas<br>da Hotcoin hoje.'}</div>
 <img src="${img(c.hero.logo)}" style="position:absolute;right:48px;top:118px;width:300px;filter:drop-shadow(0 30px 50px rgba(242,190,40,.35))">
 <div style="position:absolute;left:72px;right:72px;top:440px;border-radius:28px;padding:34px 40px;background:linear-gradient(135deg,rgba(242,190,40,.14),rgba(255,255,255,.03));border:1.5px solid rgba(242,190,40,.45)">
   <div style="display:flex;align-items:center;gap:16px">
     <div class="b" style="font-size:54px;font-weight:800">$${c.hero.sym}</div>
-    <div class="mm" style="font-size:18px;font-weight:700;color:${INK};background:${LIME};padding:7px 12px;border-radius:8px;letter-spacing:1px">NOVO</div>
+    <div class="mm" style="font-size:18px;font-weight:700;color:${INK};background:${LIME};padding:7px 12px;border-radius:8px;letter-spacing:1px">${c.newTag || 'NOVO'}</div>
   </div>
   <div class="b" style="font-size:188px;font-weight:800;letter-spacing:-6px;line-height:.95;color:${LIME};margin-top:6px">${heroPct}</div>
   <div class="i" style="font-size:28px;color:rgba(255,255,255,.75);margin-top:8px">${c.hero.sub}</div>
