@@ -230,3 +230,4 @@
 - EN Telegram Hotcoin Announcements: https://t.me/c/2399913285/6175
 - EN Facebook Hotcoin: https://www.facebook.com/107965200554050_1690254216226679
 - Scheduled PT copy (10:17) deleted before posting now. Data: Hotcoin ticker 09:01 BRT (PT) / 20:06 UTC+8 (EN).
+- 06/12 12:08 check 2: no new announcements (newest on both lists: SNXX 03/12). Placar replaced by the LINYO top-gainers post (09:10). No events ended today. BTC bounce verified: Hotcoin 46,015.93 +7.36% 24h, CoinGecko 45,884 +7.3%, F&G 8 (alternative.me, 06/12): text post 13:07. Ours today: GM, top gainers, Agenda, BTC text, Early Bird last call 18:47, SNXX 20:13 = 6.
