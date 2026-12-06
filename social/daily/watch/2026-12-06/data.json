@@ -1,0 +1,79 @@
+{
+ "date": "DEC 6",
+ "dow": "SUN",
+ "template": "gallery",
+ "window": "Prices at Dec 6 12:52 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Fell below $41K Saturday, lowest since Jan 2024",
+   "last": 44229.03,
+   "ch": -0.55,
+   "vol": 2445194803.77,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "STRK",
+   "name": "Starknet",
+   "kind": "crypto",
+   "handle": "@Starknet",
+   "why": "Post-quantum L1 plan, testnet due within 45 days",
+   "last": 0.05565,
+   "ch": 41.96,
+   "vol": 1827063.28,
+   "logo": "strk",
+   "bg": "#0c0c4f",
+   "glow": "#0c0c4f"
+  },
+  {
+   "sym": "ETH",
+   "name": "Ethereum",
+   "kind": "crypto",
+   "handle": "@ethereum",
+   "why": "Down about 30% this week as quantum fears hit crypto",
+   "last": 1397.31,
+   "ch": -0.43,
+   "vol": 589909747.17,
+   "logo": "eth",
+   "bg": "#ffffff",
+   "glow": "#62688f"
+  },
+  {
+   "sym": "AVGOB",
+   "name": "Broadcom",
+   "kind": "tradfi",
+   "handle": "@Broadcom",
+   "why": "Week ahead: Q4 results Wed Dec 9 after the US close",
+   "last": 315.63,
+   "ch": -0.31,
+   "vol": 892970.36,
+   "logo": "avgob",
+   "bg": "#cc092f",
+   "glow": "#cc092f"
+  },
+  {
+   "sym": "XAUT",
+   "name": "Tether Gold",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "Week ahead: Fed Dec 10 03:00, CPI Dec 10 21:30 UTC+8",
+   "last": 3752.61,
+   "ch": -0.02,
+   "vol": 30024999.09,
+   "logo": "xaut",
+   "bg": "#ffffff",
+   "glow": "#d3b25b"
+  }
+ ],
+ "bg": {
+  "id": "03",
+  "side": "r",
+  "x": -400,
+  "layout": "panel"
+ }
+}

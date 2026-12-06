@@ -1,0 +1,9 @@
+{
+ "items": [
+  {"sym": "BTC", "kind": "crypto", "handle": "", "why": "Fell below $41K Saturday, lowest since Jan 2024"},
+  {"sym": "STRK", "kind": "crypto", "why": "Post-quantum L1 plan, testnet due within 45 days"},
+  {"sym": "ETH", "kind": "crypto", "why": "Down about 30% this week as quantum fears hit crypto"},
+  {"sym": "AVGOB", "kind": "tradfi", "why": "Week ahead: Q4 results Wed Dec 9 after the US close"},
+  {"sym": "XAUT", "kind": "tradfi", "why": "Week ahead: Fed Dec 10 03:00, CPI Dec 10 21:30 UTC+8"}
+ ]
+}
