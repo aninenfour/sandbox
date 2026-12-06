@@ -54,6 +54,12 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
 - Dec 5 (Sat): 13:00 native poll "Which first-job mistake costs people the most?" (3 days), follows ep 3.
   The Nov 28 poll closes today 13:00: read its result in LinkedIn for Monday's review.
 
+- Dec 6 (Sun, rest day): no posts. Made hiring ep 4 "Front desk, 1952" (Office Courtesy: Meeting the Public, EBF
+  1952; 49 s; flags: judges a client by his clothes, interrogates a supplier, lies to get rid of him). Scheduled
+  Mon Dec 7 21:00 (the Saturday-21:00 ep 1 slot did best). Scorecard label now set per episode (card.scoreLabel).
+  Mon 13:00 left open for the weekly review (new hiring carousel if Moledao roles changed, else a 101).
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - "Hiring, then and now" episodes (every 3 days): ep 2 Tue Dec 1 18:00 (the clock-watcher, How to Keep a Job 1949,
-  ~6:05 to 6:40), ep 3 Fri Dec 4 13:00 (scheduled), ep 4 Mon Dec 7, ep 5 Thu Dec 10. Transcripts in linkedin/videos/src/pd/*.txt.
+  ~6:05 to 6:40), ep 3 Fri Dec 4 (live), ep 4 Mon Dec 7 21:00 (scheduled), ep 5 Thu Dec 10 (I Want to Be a Secretary 1941
+  or Selling as a Career 1953). Transcripts in linkedin/videos/src/pd/*.txt.
