@@ -1,0 +1,59 @@
+{
+ "window": "24H to Dec 6 22:04 (UTC+8)",
+ "date": "DEC 6",
+ "day": "2026-12-06",
+ "template": "podium",
+ "gainers": [
+  {
+   "sym": "LINYO",
+   "name": "",
+   "ch": 235.96,
+   "vol": 986681.03,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "STRK",
+   "name": "Starknet",
+   "ch": 63.62,
+   "vol": 1409052.25,
+   "handle": "@Starknet",
+   "logo": "strk",
+   "bg": "#0c0c4f",
+   "glow": "#0c0c4f"
+  },
+  {
+   "sym": "GNR",
+   "name": "",
+   "ch": 41.35,
+   "vol": 1193624.82,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "ARX",
+   "name": "Arcium",
+   "ch": 30.56,
+   "vol": 541677.67,
+   "handle": "@Arcium",
+   "logo": "arx",
+   "bg": "#6d45ff",
+   "glow": "#6d45ff"
+  },
+  {
+   "sym": "RAY",
+   "name": "Raydium",
+   "ch": 24.24,
+   "vol": 626991.13,
+   "handle": "@Raydium",
+   "logo": "ray",
+   "bg": "#131b35",
+   "glow": "#397bff"
+  }
+ ],
+ "link": "📊 $LINYO live price and chart: https://www.hotcoin.com/en_US/price/linyo/"
+}
