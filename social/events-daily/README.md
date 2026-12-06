@@ -30,3 +30,11 @@ A cutout that was cropped (for example Ronaldinho cut at the shirt hem) must nev
 and prints `NEEDS REVIEW` for a cut on any other side or a missing check. Never post a poster with a NEEDS REVIEW line,
 and look at every poster at full size before posting: edges, cuts, overlaps.
 - Person posters: use the official studio photos in art/r10/ (owner, Dec 6), not crops of the campaign banner. White-background photos skip the hole fill in cutout-solid.py so gaps under the arms stay transparent.
+
+## Ambassador key visual (owner, Dec 6: "from now on only like that")
+Any campaign with a `kv` block in events.json (Ronaldinho campaigns) is posted ONLY with the key-visual template
+`proto/kv.mjs`, never with grain.mjs, paper cutouts or collage layouts:
+`python3 proto/person-cut.py <NN>` (cuts the studio photo from `social/brand-assets/r10/`), then
+`PW_PATH=... node proto/kv.mjs <slug> <win|amount|lime> <NN>`.
+Rotate the pose day by day through `kv.photos` (never the same two days running), alternate dark (`win` or `amount`)
+and `lime` like the other posters. Hero cropped at the waist, dissolving into the base; never full body, never floating.

@@ -181,6 +181,16 @@
       ]
     ],
     "foot": "Tap Join Now first. All three events combine.",
-    "x": "🏆 Spot All-Round Challenge #25 with Ronaldinho: 300,000 USDT pool, up to 8,888 USDT for 1st. Ends {endShort}"
+    "x": "🏆 Spot All-Round Challenge #25 with Ronaldinho: 300,000 USDT pool, up to 8,888 USDT for 1st. Ends {endShort}",
+    "kv": {
+      "photos": [
+        "10",
+        "09",
+        "08",
+        "02",
+        "07"
+      ],
+      "title": "HOTCOIN AMBASSADOR"
+    }
   }
 }

@@ -14,7 +14,9 @@ const lime = variant === 'lime';
 const INK = '#07090A', LIME = '#B8F26A', G = '#7EC25A';
 const bg = lime ? LIME : INK, fg = lime ? INK : '#F2F0E8', acc = lime ? INK : LIME;
 const WM = b64(`${ROOT}/hotcoin-tradfi/public/brand/logo-official-${lime ? 'black' : 'white'}.png`);
-const PERSON = b64(`${DIR}/art/r10/cut-${photo}.png`), SIG = b64(`${DIR}/art/r10/signature.png`);
+const PERSON = b64(`${DIR}/art/r10/cut-${photo}.png`)
+// per-photo framing: waist-up shots use their full height, full-body shots are scaled so the upper body fills the frame
+const FR = {'10': [250, 1500, 42], '09': [300, 2350, 46], '08': [330, 2300, 50], '02': [300, 2350, 46], '06': [300, 2300, 48], '04': [300, 2300, 50], '07': [290, 2350, 48], '05': [300, 2300, 50], '01': [300, 2300, 50], '03': [300, 2300, 44]}[photo] || [300, 2300, 48], SIG = b64(`${DIR}/../brand-assets/r10/signature.png`);
 const amount = (c.headline.match(/[\d,]+/) || ['8,888'])[0];
 const giant = variant === 'amount' ? amount : 'WIN';
 // diagonal strokes (the slash of the Hotcoin "7"), fanned behind the hero, fading out
@@ -27,7 +29,7 @@ body>*{position:absolute}.m{font-family:'JetBrains Mono'}</style></head><body>
 <svg width="1080" height="1350" style="left:0;top:0;-webkit-mask-image:radial-gradient(ellipse 55% 50% at 64% 45%,#000 30%,transparent 75%)">${strokes}</svg>
 <div style="left:0;right:0;top:120px;text-align:center;font-weight:900;font-size:${giant.length > 3 ? 360 : 470}px;letter-spacing:-${giant.length > 3 ? 16 : 20}px;line-height:.82;
  background:linear-gradient(180deg,${lime ? 'rgba(11,14,17,.9)' : LIME} 0%,${lime ? 'rgba(11,14,17,.15)' : 'rgba(184,242,106,.12)'} 78%);-webkit-background-clip:text;color:transparent">${giant}</div>
-<img src="${PERSON}" style="left:50%;transform:translateX(-42%);top:250px;height:1500px;filter:drop-shadow(0 0 60px ${lime ? 'rgba(0,0,0,.25)' : 'rgba(126,194,90,.28)'}) drop-shadow(0 30px 40px rgba(0,0,0,.5))">
+<img src="${PERSON}" style="left:50%;transform:translateX(-${FR[2]}%);top:${FR[0]}px;height:${FR[1]}px;filter:drop-shadow(0 0 60px ${lime ? 'rgba(0,0,0,.25)' : 'rgba(126,194,90,.28)'}) drop-shadow(0 30px 40px rgba(0,0,0,.5))">
 <div style="left:0;right:0;bottom:0;height:560px;background:linear-gradient(180deg,${lime ? 'rgba(184,242,106,0)' : 'rgba(7,9,10,0)'} 0%,${bg} 52%)"></div>
 <img src="${WM}" style="left:64px;top:60px;height:38px">
 <div style="left:64px;bottom:316px;text-align:left">
