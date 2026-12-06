@@ -3758,7 +3758,7 @@
    "Series (internal): CoinMetrics community PriceUSD Jul 18 2010-Sep 12 2011, Bitstamp daily closes Sep 13 2011-Dec 5 2026, Hotcoin last Dec 6. Peak Oct 6 2025 $124,728 Bitstamp / $124,824 CoinMetrics"
   ],
   "note": "Publer check first: no 21:30 Laszlo Reel was scheduled on any channel, so built today (calendar topic). No exchange named in public text: card source = 'Fortune' + 'Hotcoin price'. Face cut-out from the LADbible og image (60 Minutes still, 1440 px, rembg birefnet-portrait); Papa John's logo from Commons SVG in a white round badge; bg = Laszlo's own 2010 pizza photo (Bitcoin Wiki). Checked cover, contact sheet, VS + card frames, TikTok/X end frames; frame 0 fill 23%; Publer thumbnails = cover. 17.2 s Reel, 14.6 s TikTok/X. All 5 posts via commit-pinned media_url.",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "70fbf3079e4bdc30c70f6ede6893ff209e2d160c"
  },
  {
@@ -3788,7 +3788,7 @@
    "$1,000 May 17 2026 -> Dec 6: BTC Hotcoin daily close May 17 $78,051.42, Hotcoin last $43,823.45 (Dec 6 15:48 UTC+8) = $561.5; CoinMetrics May 17 $77,498 + CoinGecko $43,853 = $565.9 (0.8% apart). USDT CoinGecko $0.9992 -> $999"
   ],
   "note": "Calendar topic (Mon Dec 7: Crypto 101 stablecoin) kept, with a live hook: supply down $34B from the May record during the crash. 4 slides (nhero, tslide donut + photo, nchart, ngrid), no CTA, variant a (Dec 5 was b). Slide 4 copy shortened after the first render ('Price only' highlight wrapped). Commons rate-limited (Allaire photo skipped, Unsplash used).",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "a4c4ba07b1b7be14ba1fd36285aad09378493c64"
  }
 ]

@@ -902,7 +902,7 @@
   "hook": "Two pizzas cost him 10,000 $BTC. Today that's $438M",
   "status": "scheduled",
   "publer_id": "6b1515649cd8e0a6cd881775",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "70fbf3079e4bdc30c70f6ede6893ff209e2d160c"
  },
  {
@@ -913,7 +913,7 @@
   "hook": "$34B left stablecoins since May. What are they?",
   "status": "scheduled",
   "publer_id": "6b1515209cd8e0a6cd881749",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "a4c4ba07b1b7be14ba1fd36285aad09378493c64"
  }
 ]
