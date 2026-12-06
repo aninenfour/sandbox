@@ -18,6 +18,8 @@ for slug in sys.argv[1:]:
     msk = np.zeros((h + 4, w + 4), np.uint8)
     cv2.floodFill(ff, msk, (0, 0), 255); ff = ff[1:-1, 1:-1]
     m = m | cv2.bitwise_not(ff)                       # fill holes
+    if bg.mean() > 225:  # studio photo on white: holes are real gaps (arm/body); keep rembg's mask and drop near-white pixels
+        m = (a > 128).astype(np.uint8) * 255
     m = cv2.GaussianBlur(m, (0, 0), 1.5)
     rgba = np.dstack([np.array(im), m]); out = Image.fromarray(rgba, 'RGBA'); out = out.crop(out.getbbox())
     out.save(f'art/solid-{slug}.png'); print(slug, out.size)

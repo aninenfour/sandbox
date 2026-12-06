@@ -29,3 +29,4 @@ A cutout that was cropped (for example Ronaldinho cut at the shirt hem) must nev
 `proto/grain.mjs` then bleeds a bottom cut off the bottom edge of the poster (figure stands on the frame, no floor shadow)
 and prints `NEEDS REVIEW` for a cut on any other side or a missing check. Never post a poster with a NEEDS REVIEW line,
 and look at every poster at full size before posting: edges, cuts, overlaps.
+- Person posters: use the official studio photos in art/r10/ (owner, Dec 6), not crops of the campaign banner. White-background photos skip the hole fill in cutout-solid.py so gaps under the arms stay transparent.
