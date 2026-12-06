@@ -1,6 +1,7 @@
 # Usage (from social/events-daily): python3 proto/cutout-solid.py <slug> [...] -> art/solid-<slug>.png (needs rembg[cpu], opencv)
 # Solid cutout: rembg mask with interior holes filled, so dark glass stays opaque (no lost elements).
-import sys, numpy as np, cv2
+import sys, os, numpy as np, cv2
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rembg import remove, new_session
 from PIL import Image
 s = new_session('isnet-general-use')
@@ -20,3 +21,4 @@ for slug in sys.argv[1:]:
     m = cv2.GaussianBlur(m, (0, 0), 1.5)
     rgba = np.dstack([np.array(im), m]); out = Image.fromarray(rgba, 'RGBA'); out = out.crop(out.getbbox())
     out.save(f'art/solid-{slug}.png'); print(slug, out.size)
+    import json, cutcheck; cut = cutcheck.sides(f'art/solid-{slug}.png'); json.dump({'cut': cut}, open(f'art/solid-{slug}.json', 'w')); print('  cut edges:', cut or 'none')

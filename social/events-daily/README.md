@@ -22,3 +22,10 @@ Vary the elements from time to time (owner: "we can play with those elements").
 ## Telegram (from Nov 25)
 Also schedule to Telegram "Hotcoin Announcements" 2 minutes after the Facebook time: Facebook caption (full details + links),
 hashtags OK at the end, no @handles, same poster images (first poster only if Telegram rejects several).
+
+## Cut-edge rule (owner, Dec 6)
+A cutout that was cropped (for example Ronaldinho cut at the shirt hem) must never show a hard edge floating on the poster.
+`proto/cutout-solid.py` now runs `proto/cutcheck.py`, which marks perfectly straight crop lines in `art/solid-<slug>.json`.
+`proto/grain.mjs` then bleeds a bottom cut off the bottom edge of the poster (figure stands on the frame, no floor shadow)
+and prints `NEEDS REVIEW` for a cut on any other side or a missing check. Never post a poster with a NEEDS REVIEW line,
+and look at every poster at full size before posting: edges, cuts, overlaps.

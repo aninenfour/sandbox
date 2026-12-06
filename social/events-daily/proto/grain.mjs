@@ -16,7 +16,7 @@ const THEMES = {
 };
 // chrome candlestick: body + wicks with metallic gradient
 const candle = (x, y, h, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="13" y="-34" width="4" height="${h + 68}" fill="url(#chr)"/><rect x="0" y="0" width="30" height="${h}" rx="3" fill="url(#chr)"/><rect x="0" y="0" width="30" height="${h}" rx="3" fill="url(#hl)"/></g>`;
-const page = (c, art, T, v) => `<!doctype html><html><head><meta charset="utf-8"><style>@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=block');
+const page = (c, art, T, v, cut = []) => `<!doctype html><html><head><meta charset="utf-8"><style>@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=block');
 *{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1350px;background:${T.bg};font-family:'Inter Tight',sans-serif;overflow:hidden;position:relative}
 canvas,svg,img{position:absolute}</style></head><body>
 <svg width="1080" height="1350" style="left:0;top:0">
@@ -30,8 +30,10 @@ canvas,svg,img{position:absolute}</style></head><body>
 <svg width="1080" height="1350" style="left:0;top:0">
  ${[[120, 560, 120, .9], [190, 640, 80, .75], [860, 500, 150, .95], [940, 430, 100, .8], [990, 600, 70, .65]].map(a => candle(...a)).join('')}
 </svg>
-<div style="position:absolute;left:50%;top:1215px;width:760px;height:70px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)"></div>
-<img src="${art}" style="left:50%;top:440px;transform:translateX(-50%);width:840px;height:800px;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))">
+${cut.includes('bottom')
+  ? `<img src="${art}" style="left:50%;top:430px;transform:translateX(-50%);width:900px;height:920px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))">`
+  : `<div style="position:absolute;left:50%;top:1215px;width:760px;height:70px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)"></div>
+<img src="${art}" style="left:50%;top:440px;transform:translateX(-50%);width:840px;height:800px;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))">`}
 <img src="${T.wm}" style="left:72px;top:68px;height:40px">
 <div style="position:absolute;left:72px;right:72px;top:150px">
  <div style="font-weight:600;font-size:50px;letter-spacing:-1px;color:${T.title}">${c.short}</div>
@@ -58,8 +60,12 @@ canvas,svg,img{position:absolute}</style></head><body>
 </script></body></html>`;
 const out = `${DIR}/out/proto`; fs.mkdirSync(out, {recursive: true});
 const br = await chromium.launch(); const p = await br.newPage({viewport: {width: 1080, height: 1350}, deviceScaleFactor: 2});
+const cutOf = s => { try { return JSON.parse(fs.readFileSync(`${DIR}/art/solid-${s}.json`, 'utf8')).cut; } catch { return null; } };
+for (const s of slugs) { const c = cutOf(s);
+  if (c === null) console.log(`NEEDS REVIEW: ${s} has no cut check (run proto/cutcheck.py ${s})`);
+  else if (c.some(x => x !== 'bottom')) console.log(`NEEDS REVIEW: ${s} has a hard cut edge on ${c.filter(x => x !== 'bottom').join(', ')}; fix the art before posting`); }
 for (const th of Object.keys(THEMES)) for (const [i, s] of slugs.entries()) {
-  await p.setContent(page(DATA[s], b64(`${DIR}/art/solid-${s}.png`), THEMES[th], i % 2), {waitUntil: 'networkidle'});
+  await p.setContent(page(DATA[s], b64(`${DIR}/art/solid-${s}.png`), THEMES[th], i % 2, cutOf(s) || []), {waitUntil: 'networkidle'});
   await p.waitForSelector('body[data-done]'); await p.waitForTimeout(200);
   await p.screenshot({path: `${out}/grain-${th}-${s}.png`});
 }
