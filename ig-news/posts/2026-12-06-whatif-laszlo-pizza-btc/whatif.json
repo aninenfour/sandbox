@@ -1,0 +1,72 @@
+{
+ "look": "b2",
+ "person": "Laszlo",
+ "pronoun": "he",
+ "verb": "paid",
+ "amount": 41,
+ "amount_label": "10,000 BTC",
+ "hook": [
+  "Laszlo paid 10,000 BTC",
+  "for two pizzas"
+ ],
+ "object": "for two pizzas",
+ "question": [
+  "What if he just kept",
+  "the {Bitcoin}?"
+ ],
+ "object_logo": "papajohns_round.png",
+ "object_label": "2 Papa John's pizzas",
+ "object_amount_label": "10,000 BTC",
+ "asset": {
+  "name": "Bitcoin",
+  "ticker": "BTC",
+  "logo": "BTC.svg"
+ },
+ "asset_label": "Keep the Bitcoin",
+ "asset_amount_label": "10,000 BTC",
+ "date": "2010-05-22",
+ "series_file": "series.json",
+ "log": true,
+ "since_label": "since May 2010",
+ "worth_label": "His 10,000 BTC ($41 then) are worth",
+ "result": {
+  "value": "$438M",
+  "mult": "10.7M x",
+  "chip_text": "more than he paid"
+ },
+ "source": "$41 on May 22, 2010 (Fortune). Today: Hotcoin price. Price only. Not financial advice.",
+ "bg": [
+  {
+   "src": "bg_pizza2010.jpg",
+   "fx": 0.5
+  },
+  "bg_screens.jpg",
+  "bg_bokeh.jpg"
+ ],
+ "cutout": "laszlo_cut.png",
+ "cutout_box": {
+  "x": 20,
+  "y": 290,
+  "w": 1040
+ },
+ "captions": {
+  "ig": "Two pizzas cost him 10,000 $BTC. Today that's $438M 👇\n\n🍕 May 22, 2010: Laszlo Hanyecz paid 10,000 $BTC for two Papa John's pizzas. About $41 back then\n📈 At the Oct 2025 peak, those coins were worth $1.25B\n\nWould you have kept the coins? Yes/No\n\nPrice only. Not financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #BitcoinPizzaDay #WhatIf #Crypto #Hotcoin",
+  "fb": "Two pizzas cost him 10,000 $BTC. Today that's $438M 👇\n\n🍕 May 22, 2010: Laszlo Hanyecz paid 10,000 $BTC for two Papa John's pizzas. About $41 back then\n📈 At the Oct 2025 peak, those coins were worth $1.25B\n\nWould you have kept the coins? Yes/No\n\nPrice only. Not financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Bitcoin #BitcoinPizzaDay #WhatIf #Crypto #Hotcoin",
+  "tiktok": "Two pizzas cost him 10,000 $BTC. Today that's $438M 👇 Laszlo paid it on May 22, 2010, about $41 back then. Would you have kept the coins? Yes/No Not financial advice. #bitcoin #crypto #btc #bitcoinpizza #fintok",
+  "story": "New Reel: two pizzas cost him 10,000 $BTC",
+  "x": "Two pizzas cost him 10,000 $BTC.\n\nMay 2010: about $41.\nToday: $438M.\n\nWould you have kept the coins? 👇\n\n#Bitcoin #WhatIf",
+  "first_comment": "Sources: Fortune, CBS News, Quartz (the May 22, 2010 purchase: 10,000 $BTC for two Papa John's pizzas, about $41 then). $BTC daily closes, today's value at Hotcoin price ($43.8K).\nPhotos: Laszlo Hanyecz (CBS 60 Minutes still, via LADbible); 2010 pizza photo: Laszlo Hanyecz, Bitcoin Wiki; trading desk: Jakub Zerdzicki / Unsplash; green bokeh: Amit Sen / Unsplash. Logo: Papa John's (Wikimedia Commons).\nMusic: {music}\nPrice only. Not financial advice."
+ },
+ "sources": [
+  "Purchase: May 22 2010, Laszlo Hanyecz, 10,000 BTC for two Papa John's pizzas (bought via Jeremy Sturdivant 'jercos'), worth about $41 then: Fortune (pizza-bitcoin-day-story-laszlo-hanyecz-papa-johns-pizzas-value), Quartz + Gulf News ($41; the pizzas cost ~$25), CBS News 2019, CoinDesk Learn",
+  "Today: Hotcoin btc_usdt last $43,823.45 (Dec 6 2026 15:48 UTC+8) x 10,000 = $438.2M; CoinGecko $43,853 (0.07% apart). Multiple 438.2M / 41 = 10.69M x",
+  "Series: CoinMetrics community PriceUSD 2010-07-18..2011-09-12 (first $0.0858), Bitstamp daily closes 2011-09-13..2026-12-05 (internal only). Peak Oct 6 2025 close $124,728 (Bitstamp) / $124,824 (CoinMetrics) -> $1.25B"
+ ],
+ "photo_credits": [
+  "Laszlo Hanyecz: CBS 60 Minutes still via LADbible (og image, Dec 10 2024 article)",
+  "2010 pizza photo: Laszlo Hanyecz, Bitcoin Wiki (en.bitcoin.it Laszlospizza.jpg)",
+  "Papa John's logo: Wikimedia Commons (Papa John's Logo 2019.svg)",
+  "Trading desk: Jakub Zerdzicki / Unsplash",
+  "Green bokeh: Amit Sen / Unsplash"
+ ]
+}
