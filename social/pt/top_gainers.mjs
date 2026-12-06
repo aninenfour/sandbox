@@ -35,7 +35,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1.4px,transparent 1.5px);background-size:24px 24px"></div>
 <div style="position:absolute;left:72px;right:72px;top:64px;display:flex;justify-content:space-between;align-items:center">
   <img src="${L}" style="height:40px">
-  <div class="mm" style="font-size:19px;letter-spacing:2px;color:rgba(255,255,255,.7)">${c.stamp}</div>
+  ${c.stamp ? `<div class="mm" style="font-size:19px;letter-spacing:2px;color:rgba(255,255,255,.7)">${c.stamp}</div>` : ''}
 </div>
 <div class="b" style="position:absolute;left:72px;top:150px;font-size:76px;font-weight:800;letter-spacing:-2px;line-height:.98">${c.title || 'Maiores altas<br>da Hotcoin hoje.'}</div>
 <img src="${img(c.hero.logo)}" style="position:absolute;right:48px;top:118px;width:300px;filter:drop-shadow(0 30px 50px rgba(242,190,40,.35))">
@@ -48,7 +48,10 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
   <div class="i" style="font-size:28px;color:rgba(255,255,255,.75);margin-top:8px">${c.hero.sub}</div>
 </div>
 <div style="position:absolute;left:72px;right:72px;top:${c.rowsTop || 870}px;display:grid;gap:22px">${rows}</div>
-<div class="i" style="position:absolute;left:72px;bottom:58px;font-size:24px;color:rgba(255,255,255,.55)">${c.foot}</div>
+${c.cta ? `<div style="position:absolute;left:72px;right:72px;bottom:56px;display:flex;align-items:center;justify-content:space-between;padding-top:26px;border-top:1.5px solid rgba(255,255,255,.1)">
+  <div class="mm" style="font-size:22px;letter-spacing:1px;color:rgba(255,255,255,.75)">hotcoin.com</div>
+  <div class="b" style="font-size:30px;font-weight:800;color:${INK};background:${LIME};padding:16px 30px;border-radius:999px">${c.cta} →</div>
+</div>` : `<div class="i" style="position:absolute;left:72px;bottom:58px;font-size:24px;color:rgba(255,255,255,.55)">${c.foot || ''}</div>`}
 </body></html>`;
 const br = await chromium.launch(); const pg = await br.newPage({viewport: {width: 1080, height: 1350}, deviceScaleFactor: 2});
 await pg.setContent(html, {waitUntil: 'networkidle'}); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(400);
