@@ -45,6 +45,16 @@ const L = {
    <div style="left:0;right:0;top:236px;text-align:center;font-weight:700;font-size:46px;color:${T.title}">Up to</div>
    <div style="left:140px;top:660px;width:800px;height:690px;overflow:hidden;filter:drop-shadow(0 30px 50px rgba(0,0,0,.5))"><img src="${P('08')}" style="left:50%;transform:translateX(-50%);top:0;height:1220px"></div>`),
 };
+
+const paper = (n, rot, h, right, bottom) => `<img src="${b64(`${DIR}/art/r10/paper-${n}.png`)}" style="right:${right}px;bottom:${bottom}px;height:${h}px;transform:rotate(${rot}deg);transform-origin:bottom center;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))">`;
+const bgShapes = `<svg width="1080" height="1350" style="left:0;top:0">${chr}<circle cx="820" cy="900" r="460" fill="${T.b1}"/><circle cx="1010" cy="330" r="140" fill="${T.b2}"/>${candle(90, 860, 140)}${candle(160, 950, 90)}</svg>`;
+Object.assign(L, {
+  P10: base(`${bgShapes}${titleBlock(160, 620)}${paper('10', -3, 820, 20, 70)}`),
+  P09: base(`${bgShapes}${titleBlock(160, 620)}${paper('09', 2.5, 860, 70, 70)}`),
+  P08: base(`${bgShapes}${titleBlock(160, 620)}${paper('08', -2.5, 700, 50, 80)}`),
+  P02: base(`${bgShapes}${titleBlock(160, 620)}${paper('02', 3, 820, 50, 70)}`),
+});
+for (const k of ['A', 'B', 'C', 'D']) if (!process.env.ALL) delete L[k];
 const out = `${DIR}/out/person`; fs.mkdirSync(out, {recursive: true});
 const br = await chromium.launch(); const p = await br.newPage({viewport: {width: 1080, height: 1350}, deviceScaleFactor: 2});
 for (const [k, h] of Object.entries(L)) { await p.setContent(h, {waitUntil: 'networkidle'}); await p.waitForTimeout(300); await p.screenshot({path: `${out}/${slug}-${theme}-${k}.png`}); }
