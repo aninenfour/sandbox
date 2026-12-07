@@ -3812,7 +3812,7 @@
    "$BTC +8% 24h back to $46K: pure price recap, skipped",
    "Payward/Kraken OCC trust charter: competitor news, skipped"
   ],
-  "status": "scheduled",
+  "status": "published",
   "layouts": [
    "nhero",
    "nmath",
@@ -3847,7 +3847,8 @@
    "ETH logo: assets/logos/ETH.svg"
   ],
   "media_commit": "93ee323f2e513b0d44b9d3cf78c4afe884640ba3",
-  "note": "07:40 run Mon Dec 7. Lint PASS; render.py no warnings after moving the Dec 5 chart mark above the line. Prices = Hotcoin (fetched 07:45, post 10:00/11:00 < 12 h, still dated 'Dec 7'). Competitors not named anywhere. Vitalik face on cover (he commented publicly on the warning: The Block, Decrypt); no Vitalik quote used (single-source wording)."
+  "note": "07:40 run Mon Dec 7. Lint PASS; render.py no warnings after moving the Dec 5 chart mark above the line. Prices = Hotcoin (fetched 07:45, post 10:00/11:00 < 12 h, still dated 'Dec 7'). Competitors not named anywhere. Vitalik face on cover (he commented publicly on the warning: The Block, Decrypt); no Vitalik quote used (single-source wording).",
+  "ig_url": "https://www.instagram.com/p/DgoTs1jG75C/"
  },
  {
   "id": "2026-12-07-dotmatrix-fedweek",
@@ -3888,5 +3889,59 @@
   "title": "MEME REACT not made",
   "status": "skipped",
   "note": "Dec 7 news (Ethereum Foundation BN254 warning) has no clear mood: EF says withdraw calmly, ordinary ETH safe, ETH +11% from Saturday's close; the 'market shrugs' angle is weak and quantum/crypto-math fear has run all week (crash meme already sent Dec 4)."
+ },
+ {
+  "id": "2026-12-07-reel-skip",
+  "type": "reel",
+  "slot": "2026-12-07T21:30:00+08:00",
+  "title": "No 21:30 Reel on Monday",
+  "status": "skipped",
+  "note": "PLAYBOOK §7b/§7f: WHAT IF only Wed + Sun, tier list Sat, IN COMMON stopped (Mon/Fri 21:30 free of story Reels). Nothing built."
+ },
+ {
+  "id": "2026-12-08-academy-index-vs-stocks",
+  "type": "academy",
+  "slot": "2026-12-08T19:00:00+08:00",
+  "title": "Stocks 101: Only 4% of US stocks made all the market's gains (Bessembinder JFE 2018: 1,092 of ~26,000 stocks, 1926-2016; 58% lost to T-bills). $SPY in one fund: Dec 2016 $223.53 -> Dec 7 $728.01 Hotcoin price (spyb_usdt), $10,000 x 3.26 = $32.6K; one stock (Bed Bath & Beyond, shares cancelled 2023): $10,000 - 100% = $0. Jack Bogle cover (index fund turned 50 Aug 31 2026)",
+  "status": "scheduled",
+  "variant": "b",
+  "layouts": [
+   "nhero",
+   "tslide-stats",
+   "nchart",
+   "nmath"
+  ],
+  "experiment": "W50 nmath on 3 of 6 Academy posts: 1 of 3 (Dec 7 Academy had none). Sums: 10,000 x 3.26 = 32,600 ($32.6K; exact 728.01/223.53 = 3.257 -> $32,569); 10,000 - 100% = 0. render.py nmath check silent.",
+  "platforms": [
+   "ig_feed 19:00",
+   "ig_story 19:05",
+   "fb 19:00",
+   "tiktok_photo 19:02 (tt/ 1080x1350)",
+   "x_research 20:30 (slides 01-04)"
+  ],
+  "publer_ids": {
+   "ig": "6b1665af96a28993c209587d",
+   "ig_story": "6b1665c296a28993c20958a4",
+   "fb": "6b1665bf90966dc1c9155d4c",
+   "tiktok": "6b1665c89cd8e0a6cd8b1f18",
+   "x_research": "6b1665cc96a28993c20958d6"
+  },
+  "sources": [
+   "Bessembinder, 'Do stocks outperform Treasury bills?', Journal of Financial Economics 129(3), 2018 (abstract via EconPapers): best-performing 4% of listed companies explain the net gain of the entire US stock market since 1926",
+   "ASU W. P. Carey news release Sep 17 2018: 1,092 companies = 4.3% of nearly 26,000 stocks created all ~$35T of wealth above T-bills 1926-2016; 58% of stocks failed to beat T-bills over their lives. Bloomberg Feb 1 2017 'Most U.S. Stocks Can't Even Beat a T-Bill': 58%",
+   "SPY monthly closes Dec 2016-Nov 2026: Yahoo Finance (Dec 30 2016 $223.53, Mar 31 2020 $257.75, Sep 30 2022 $357.18, Dec 4 2026 $728.08). Cross-check FRED SP500 index: 2,238.83 / 2,584.59 / 3,585.62 / Dec 3 7,405.98 (SPY/index ratio 0.0996-0.0998 at every point); Nasdaq SPY Dec 4 2026 close $728.08; convextrade SPY 2016 close $223.53",
+   "SPY now: Hotcoin price spyb_usdt $728.01 (Dec 7 2026 15:42 UTC+8), = Nasdaq SPY Dec 4 close $728.08. $10,000 x 728.01/223.53 = $32,569 (3.257x, shown 3.26 = $32.6K). Post goes out Dec 8 19:00, so the price carries its date (Dec 7)",
+   "Bed Bath & Beyond: Chapter 11 filed Apr 23 2023; plan cancelled all equity with no recovery, effective Sep 29 2023 (FINRA UPC #41-2023 BBBYQ; Law360 Sep 12 2023 'Bed Bath & Beyond Wins Ch. 11 Exit Plan Erasing Shares'; ABI)",
+   "Index fund 1976: Vanguard press release (50th anniversary of Vanguard 500 Index Fund, opened Aug 31 1976 as First Index Investment Trust); Morningstar 'The Index Fund Turns 50'"
+  ],
+  "photo_credits": [
+   "Jack Bogle: Bill Cramer, Wikimedia Commons, CC BY-SA 4.0",
+   "Bed Bath & Beyond store closing, Valdosta: Michael Rivera, Wikimedia Commons, CC BY-SA 4.0",
+   "Wall Street building: Tomas Eidsvold / Unsplash (Vhr4lk8gNBk)",
+   "Man at laptop: Zan Lazarevic / Unsplash (AmEeEB1g3XQ)"
+  ],
+  "note": "Built by the Dec 7 15:40 run. Calendar topic for Tue Dec 8 (Stocks 101: index funds vs single stocks; W50 hook: question + answer number, sum on nmath). No overlap with the Dec 8 CHART LESSON (support and resistance, BTC daily). Live price: SPYB Hotcoin $728.01 fetched Dec 7 15:42 UTC+8, post goes out ~27 h later, so slides and captions say 'Dec 7', never 'today'. Respect line for Jack Bogle (d. 2019) on every channel (owner Dec 2). First render: slide 2 title wrapped 'T-/bills' -> 'safe bonds'; slide 3 marks collided at the bottom -> both above + lead 110; slide 4 'Price only' wrapped -> shorter line; SPY.png logo dropped (origin unclear, owner Dec 4: no drawn logos). Final render: no WARNING lines. Publer media upload timed out once (no posts created), retried OK.",
+  "doc_row": false,
+  "media_commit": "856a3f9829e294ce3b1d65b001fdafb8b2c2ca5f"
  }
 ]

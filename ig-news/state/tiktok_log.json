@@ -923,10 +923,11 @@
   "format": "photo",
   "topic": "News: Ethereum Foundation BN254 warning, Tornado Cash",
   "hook": "~$427M in $ETH sits on math Ethereum's team calls unsafe",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b15f4149cd8e0a6cd8a2d93",
   "doc_row": true,
-  "media_commit": "93ee323f2e513b0d44b9d3cf78c4afe884640ba3"
+  "media_commit": "93ee323f2e513b0d44b9d3cf78c4afe884640ba3",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7716376849030319380"
  },
  {
   "id": "2026-12-07-dotmatrix-fedweek",
@@ -938,5 +939,16 @@
   "publer_id": "6b15f59d96a28993c20856a5",
   "doc_row": true,
   "media_commit": "1838a7c8bd19042d3d366af0c653ad14c06f5ec0"
+ },
+ {
+  "id": "2026-12-08-academy-index-vs-stocks",
+  "slot": "2026-12-08T19:02:00+08:00",
+  "format": "photo",
+  "topic": "Academy: Only 4% of US stocks made all the gains",
+  "hook": "Only 4% of US stocks made all the market's gains",
+  "status": "scheduled",
+  "publer_id": "6b1665c89cd8e0a6cd8b1f18",
+  "doc_row": false,
+  "media_commit": "856a3f9829e294ce3b1d65b001fdafb8b2c2ca5f"
  }
 ]
