@@ -51,6 +51,9 @@ const COVERS = [
   {id: 'fri-liq', theme: 'dark', v: 1, title: 'Hotcoin 101 · Bitcoin on Dec 3', head: 'A <b class="ch">10x</b> long?<br>Gone by 17:00',
    sub: 'Bitcoin fell 10.3% in a day. Here is the math.', obj: null,
    candles: [[560, 600, 130, 1.5, '#E5484D'], [670, 700, 120, 1.5, '#E5484D'], [780, 660, 90, 1.5, '#17A86B'], [890, 800, 170, 1.5, '#E5484D'], [1000, 960, 150, 1.5, '#E5484D']], swipe: true},
+  {id: 'mon-hiring2', theme: 'lime', v: 0, title: 'Hotcoin is hiring · 15 open roles', head: '<b class="ch">3</b> new roles<br>in BD',
+   sub: 'Futures BD, Listing BD and a C2C lead.', obj: {n: 'hand', x: 440, y: 660, w: 640, rot: -6},
+   candles: [[90, 820, 110, .85], [170, 900, 70, .7]], swipe: true},
 ];
 
 

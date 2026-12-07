@@ -168,7 +168,36 @@ const LIQ_DECK = {cover: `${ROOT}/linkedin/covers/out/fri-liq.png`, white: true,
      ${check('01', 'Liquidation price', 'beyond a normal bad day, not inside it')}${check('02', 'Position size', 'lose at most 1% of the account if the stop hits')}${check('03', 'Stop loss', 'well before liquidation, never at it')}
      <div style="margin-top:auto;border-top:2px solid #0B0E11;padding-top:40px"><div class="h" style="font-size:60px;margin-top:0">Follow Hotcoin for a<br><span class="g">101</span> every week.</div></div>`,
   ]};
+// hiring2 (Dec 7): Moledao rescan Dec 7, 2026 (linkedin/carousels/moledao-scan-2026-12-07.json): 17 listings, 15 roles.
+// New Dec 4: Futures BD, Spot BD (Listing BD), C2C Business Lead (job pages read Dec 7). Gone: part-time PT-BR translator.
+const NEWROLE = (r, pay, xp, what) => `<div style="padding:44px 0;border-top:1px solid #DADDE0">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px"><div style="font-weight:800;font-size:52px;letter-spacing:-1.4px">${r}</div><div style="font-family:'JetBrains Mono';font-weight:700;font-size:26px;color:#17A86B;white-space:nowrap">${pay}</div></div>
+  <div style="font-family:'JetBrains Mono';font-weight:700;font-size:20px;letter-spacing:2px;color:#8A9096;margin-top:10px">REMOTE · ${xp}</div>
+  <div style="font-weight:600;font-size:33px;color:#5B6168;margin-top:12px;line-height:1.3">${what}</div></div>`;
+const OPEN = (rows, pad = 21) => `<div style="margin-top:36px;border-top:2px solid #0B0E11">${rows.map(([r, w, p]) => `<div style="display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:${pad}px 0;border-bottom:1px solid #DADDE0;align-items:baseline">
+  <div style="font-weight:700;font-size:34px;letter-spacing:-.6px">${r}</div><div style="font-family:'JetBrains Mono';font-weight:700;font-size:26px;text-align:right">${p}</div>
+  <div style="font-family:'JetBrains Mono';font-weight:700;font-size:18px;letter-spacing:2px;color:#8A9096">${w}</div></div>`).join('')}</div>`;
+const HIRING2_DECK = {cover: `${ROOT}/linkedin/covers/out/mon-hiring2.png`, white: true, slides: [
+    `<div class="k">New this week · posted Dec 4</div><div class="h" style="margin-bottom:26px">Three new<br>BD roles.</div>
+     ${NEWROLE('Futures BD', 'Negotiable', '1 TO 3 YEARS', 'Grow our futures business with KOLs, trading teams and communities worldwide.')}
+     ${NEWROLE('Spot BD (Listing BD)', 'Negotiable', '1 TO 3 YEARS', 'Find strong projects, run the due diligence, bring their tokens to Hotcoin.')}
+     ${NEWROLE('C2C Business Lead', '¥12K to 30K/mo', '3 TO 5 YEARS', 'Own fiat deposits and withdrawals: recruit merchants, build and lead the team.')}`,
+    `<div class="k">Still open · 7 roles</div><div class="h" style="font-size:72px">BD and operations.</div>${OPEN([
+      ['BD Leader', 'REMOTE', '$3K to 5K'], ['Overseas Contract BD, Europe and US', 'REMOTE', '$2K to 5K'],
+      ['Overseas Derivatives Operations', 'REMOTE', '$5K to 10K'], ['Overseas Futures Operations', 'REMOTE', 'Negotiable'],
+      ['Channel Business Operations', 'REMOTE', '$1.6K to 2.8K'], ['User Growth Operations', 'REMOTE', 'Negotiable'],
+      ['Web3 Growth Operations', 'SHENZHEN', '$3K to 5K']])}
+     <div class="s" style="margin-top:auto">Monthly pay, as listed on Moledao.</div>`,
+    `<div class="k">Still open · 5 roles</div><div class="h" style="font-size:72px">Product, support, interns.</div>${OPEN([
+      ['Web3 Product Manager', 'SHENZHEN', '$3K to 5K'], ['CEX Customer Service', 'CHINA', '$1.2K to 2K'],
+      ['Operations Intern / Assistant', 'REMOTE', '$500 to 1.2K'], ['Growth Operations Intern', 'REMOTE', '$200 to 500'],
+      ['SEO and Brand Content Intern', 'REMOTE', '$200 to 500']], 36)}
+     <div class="s" style="margin-top:auto">New to crypto? The three intern roles are the way in.</div>`,
+    `<div class="k">How to apply</div><div class="h">15 roles.<br>One link.</div><div class="s">Full descriptions and the apply button:<br><b style="color:#0B0E11">moledao.io/companies/hotcoin/jobs</b></div>
+     <div style="margin-top:auto;display:flex;gap:40px;align-items:flex-end"><img src="${b64(`${DIR}/out/hiring-qr.png`)}" style="width:300px;height:300px;border-radius:16px;background:#fff;padding:18px;border:2px solid #0B0E11"><div class="s" style="margin:0 0 10px">Scan to see every role.<br>Or DM us the role name<br>and your CV.</div></div>`,
+  ]};
 const DECKS = {
+  hiring2: HIRING2_DECK,
   liq: LIQ_DECK,
   teams: {cover: `${ROOT}/linkedin/covers/out/thu-careers.png`, slides: [
     `<div class="k">Behind one screen · teams 1 to 4</div><div class="h" style="margin-bottom:56px">Keep it safe.<br>Keep it fair.</div>

@@ -3,3 +3,4 @@ Public copies of images already posted on the Hotcoin LinkedIn page, used as a p
 - 2026-12-04: thennow-ep3.mp4 (Hiring, then and now, ep 3, from Office Etiquette 1950, Prelinger Archives, public domain)
 - 2026-12-04: liq-01..06.jpg (Hotcoin 101: what 10x did on Dec 3, BTC/USDT data from Binance public klines)
 - 2026-12-07: thennow-ep4.mp4 (Hiring, then and now, ep 4, from Office Courtesy: Meeting the Public 1952, Prelinger Archives, public domain)
+- 2026-12-07: hiring2-01..05.jpg (hiring carousel, Moledao rescan Dec 7: 15 roles, 3 new BD roles)
