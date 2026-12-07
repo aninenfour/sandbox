@@ -580,7 +580,12 @@ const GAL_LOGO = '<img src="/hotcoin-tradfi/public/brand/logo-official-white.png
 const W_GAL = () => {
   const b = D.bg || {id: '04', side: 'l', x: -150, layout: 'split'}, L = b.side !== 'r', lay = b.layout || 'split';
   const url = `/social/daily/bg/set/green/${b.id}.jpg`;
-  const edge = (h) => `url(${url}) ${L ? 'left' : 'right'} ${b.x}px top 0/auto ${h}px no-repeat`;
+  // b.x is tuned at 1080 px image height (bgset.py): scale it to the layout's height, and never push the image so far
+  // that it stops covering the 1080 px canvas (hero at 720 px used the raw -300 and left a bare strip, Dec 7 2026).
+  const edge = (h) => {
+    const x = Math.max(Math.round(b.x * h / 1080), Math.ceil(1080 - 2576 / 1449 * h));
+    return `url(${url}) ${L ? 'left' : 'right'} ${Math.min(x, 0)}px top 0/auto ${h}px no-repeat`;
+  };
   const away = L ? 90 : 270;  // gradient direction from the subject towards the text
   const rows = (o) => (D.items || []).map((g, i) => athRow(g, i, o)).join('');
   const pill = `<div class="pill"><span class="dot"></span>${D.window}</div>`;
