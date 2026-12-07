@@ -59,7 +59,21 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   Mon Dec 7 21:00 (the Saturday-21:00 ep 1 slot did best). Scorecard label now set per episode (card.scoreLabel).
   Mon 13:00 left open for the weekly review (new hiring carousel if Moledao roles changed, else a 101).
 
+- Dec 7 (Monday review): week 2 (Nov 30 to Dec 6) by Publer reach, our own posts. Top 3: archive part 2 28,
+  "10x" liquidation carousel 19 (4 clicks), funding rate 101 17. Bottom 3: "8 teams" careers carousel 2 (11 clicks,
+  1 repost; unchanged since Dec 5, so not sync lag), TradFi event 10, ep 3 12. Team posts: top-20 red month 39,
+  Buffett clip 29, Spot challenge 28. Followers gained: not available from Publer; still need the admin count.
+  The Nov 28 poll result is not readable through Publer; check it in LinkedIn.
+  Moledao rescan: 17 listings, 15 roles (was 13). New Dec 4: Futures BD, Spot BD (Listing BD), C2C Business Lead.
+  Gone: part-time Brazilian Portuguese translator. Scan in linkedin/carousels/moledao-scan-2026-12-07.json.
+  13:00 hiring carousel 2 "3 new roles in BD" (5 slides, lime cover, QR to Moledao) scheduled; ep 4 caption updated
+  to "14 other roles". 21:00 ep 4 scheduled. Tracker row 21 (rev 40). STRATEGY.md: week 3 changes added.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
-- "Hiring, then and now" episodes (every 3 days): ep 2 Tue Dec 1 18:00 (the clock-watcher, How to Keep a Job 1949,
-  ~6:05 to 6:40), ep 3 Fri Dec 4 (live), ep 4 Mon Dec 7 21:00 (scheduled), ep 5 Thu Dec 10 (I Want to Be a Secretary 1941
-  or Selling as a Career 1953). Transcripts in linkedin/videos/src/pd/*.txt.
+- "Hiring, then and now" episodes (every 3 days, always 21:00): ep 4 Mon Dec 7 (scheduled), ep 5 Thu Dec 10 (I Want
+  to Be a Secretary 1941 or Selling as a Career 1953), ep 6 Sat Dec 12 (moved up from Sun). Transcripts in
+  linkedin/videos/src/pd/*.txt.
+- Week 3 plan (Beijing): Tue Dec 8 13:00 Data Desk, 21:00 archive or history clip. Wed Dec 9 13:00 Why Hotcoin or
+  behind the scenes, 21:00 Hotcoin 101 on that week's market move. Thu Dec 10 13:00 Data Desk or Geo Desk, 21:00 ep 5.
+  Fri Dec 11 13:00 bots and tools, 21:00 Hotcoin 101. Sat Dec 12 13:00 poll, 21:00 ep 6. Sun Dec 13 rest.
+  No promo posts of our own unless a new campaign launches (week 3 rule).

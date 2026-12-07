@@ -32,6 +32,22 @@ Week 2 changes (Monday review, Nov 30; from week 1 numbers, Publer reach on Nov 
 - Topic beats format: the 1% how-to video reached 12, the interview video 45. Keep how-to videos, but hook them to
   work and career angles where possible (e.g. "the risk rule a trading desk would hire you for").
 
+Week 3 changes (Monday review, Dec 7; from week 2 numbers, Publer reach Nov 30 to Dec 6, 22 page posts):
+- Week 2 was flat: our own posts reached 10 to 28 each (avg about 15), against 318 for the week 1 roles carousel.
+  Small samples, so these are directions, not proof.
+- Careers: the plain roles list wins, the explainer did not. "8 teams behind every exchange" still shows reach 2
+  (11 clicks, 1 repost, a week later) while the week 1 roles carousel reached 318. So careers carousels lead with
+  the role names and pay on slide 1 (the Dec 7 carousel does this) and skip the industry framing.
+- Hiring episodes at 13:00 or 18:00 stalled at 12 to 13 reach (ep 2, ep 3); ep 1 at Sat 21:00 reached 78. All
+  episodes now go out at 21:00, and the one that falls on a Sunday moves to Saturday 21:00.
+- History clips travel: archive part 2 (22:30) was our best own post at 28. Keep one archive or history clip a week,
+  at 21:00.
+- Hotcoin 101 holds (liquidation carousel 19 reach, 4 clicks; funding rate 17). Keep one a week, built on that
+  week's real market move, at 21:00.
+- Event and promo posts stay at the bottom (TradFi event 10, team promo videos 8). The team already posts promos, so
+  we add none unless a new campaign launches; our slots go to careers, 101 and history.
+- Still missing: follower counts. Publer does not give page followers; ask the team for the LinkedIn admin number.
+
 ## 1. Where we start (Publer, Aug 27 to Nov 25, 2026)
 - 100 LinkedIn posts in 90 days, most mirrored from X. Best post: 9 engagements. Many posts: 0.
 - What worked: #Hotcoin101 education (position sizing 9, candles 8, blockchain 7), the Bitcoin whitepaper anniversary (4).
