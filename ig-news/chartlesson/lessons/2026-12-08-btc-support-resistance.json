@@ -1,0 +1,160 @@
+{
+  "id": "2026-12-08-chartlesson-btc-support-resistance",
+  "episode": 3,
+  "topic": "How to read [support] and resistance",
+  "asset": {
+    "symbol": "BTCUSDT",
+    "hotcoin": "btc_usdt",
+    "pair": "BTC/USDT",
+    "name": "Bitcoin",
+    "ticker": "BTC",
+    "logo": "BTC.svg",
+    "yahoo": "BTC-USD",
+    "coingecko": "bitcoin"
+  },
+  "interval": "1d",
+  "start": "2026-02-01",
+  "scale": "linear",
+  "indicators": [],
+  "steps": [
+    {
+      "title": "$BTC broke a floor that held since June",
+      "note": [
+        "Support = a floor where buyers step in.",
+        "Resistance = a ceiling where sellers do."
+      ],
+      "dur": 3.6,
+      "marks": [
+        {
+          "type": "hline",
+          "v": 58000,
+          "color": "red",
+          "text": "~$58K floor",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "title": "A ceiling and a floor",
+      "focus": [
+        "2026-06-01",
+        "2026-09-10"
+      ],
+      "note": [
+        "Jul to mid Aug: $BTC turned back near $65.5K.",
+        "It bounced near $62K. Then it broke out."
+      ],
+      "marks": [
+        {
+          "type": "hline",
+          "v": 65500,
+          "color": "red",
+          "text": "resistance ~$65.5K",
+          "at": 0.6
+        },
+        {
+          "type": "hline",
+          "v": 62000,
+          "color": "green",
+          "text": "support ~$62K",
+          "at": 1.6
+        },
+        {
+          "type": "ring",
+          "t": "2026-08-20",
+          "on": "high",
+          "color": "green",
+          "text": "breakout",
+          "sub": "{close:k} close",
+          "at": 3.6
+        }
+      ],
+      "dur": 8.0
+    },
+    {
+      "title": "An old ceiling can become a floor",
+      "focus": [
+        "2026-04-01",
+        "2026-11-10"
+      ],
+      "note": [
+        "April and May: $80K was a ceiling.",
+        "September and October: it held as a floor."
+      ],
+      "marks": [
+        {
+          "type": "hline",
+          "v": 80000,
+          "color": "orange",
+          "text": "~$80K",
+          "at": 0.4
+        },
+        {
+          "type": "vband",
+          "t": "2026-04-17",
+          "t2": "2026-05-26",
+          "color": "red",
+          "text": "ceiling",
+          "at": 1.4
+        },
+        {
+          "type": "vband",
+          "t": "2026-09-19",
+          "t2": "2026-10-29",
+          "color": "green",
+          "text": "floor",
+          "at": 3.0
+        }
+      ],
+      "dur": 7.5
+    },
+    {
+      "title": "A broken floor can become a ceiling",
+      "focus": [
+        "2026-05-25",
+        null
+      ],
+      "note": [
+        "The ~$58K floor held in June and November.",
+        "It broke on Dec 3. Dec 5 low: {low@2026-12-05:k}."
+      ],
+      "marks": [
+        {
+          "type": "hline",
+          "v": 58000,
+          "color": "red",
+          "text": "old floor ~$58K",
+          "at": 0.4
+        },
+        {
+          "type": "ring",
+          "t": "2026-12-05",
+          "on": "low",
+          "color": "red",
+          "text": "Dec 5 low",
+          "sub": "{low:k}",
+          "at": 2.4,
+          "side": "left"
+        }
+      ],
+      "dur": 8.0
+    }
+  ],
+  "sowhat": {
+    "title": "So what does it mean?",
+    "points": [
+      "Support and resistance are [zones], not exact prices.",
+      "The more times a level holds, the more people watch it.",
+      "A broken floor often [turns into a ceiling]."
+    ],
+    "footer": "Not a prediction. Just what the chart shows."
+  },
+  "cta": "Track $BTC live on Hotcoin",
+  "captions": {
+    "ig": "$BTC broke a floor that held since June 👇\n\n📉 The ~$58K floor gave way on Dec 3. Dec 5 low: $40.9K\n🔁 Old floors often turn into ceilings. This one now sits above price\n\nBack above $58K by New Year? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #ChartLesson #TechnicalAnalysis #CryptoTrading #Hotcoin",
+    "tiktok": "$BTC broke a floor that held since June 👇 The ~$58K zone gave way Dec 3. Dec 5 low: $40.9K. Old floors often turn into ceilings. Back above $58K by New Year? Yes/No Not financial advice. #bitcoin #crypto #trading #technicalanalysis #fintok",
+    "x_research": "$BTC broke a floor that held since June.\n\n~$58K gave way on Dec 3.\nOld floors often become ceilings.\n\nBack above it by New Year? 👇\n\n#Bitcoin #ChartLesson",
+    "tg": "$BTC broke a floor that held since June 📊\nChart lesson #3: support and resistance in 38 seconds. Back above $58K by New Year? 👇 Not financial advice.",
+    "first_comment": "Data: $BTC daily candles since Feb 2026, Hotcoin price, cross-checked with Yahoo Finance and CoinGecko.\nMusic: \"Sleepy Cat\" by Alejandro Magaña (A. M.), Mixkit free licence\nNot financial advice."
+  }
+}

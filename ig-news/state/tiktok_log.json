@@ -911,11 +911,12 @@
   "format": "photo",
   "topic": "Academy: $34B left stablecoins since May",
   "hook": "$34B left stablecoins since May. What are they?",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b15e89890966dc1c9146468",
   "doc_row": true,
   "media_commit": "796c3a6a7e3459b0343c58ebbd4735ae633183b0",
-  "note": "Dec 7 fix: replaced draft 6b1515209cd8e0a6cd881749 (caption dated: was $561 on Dec 6; slide 4 'On Dec 6:')"
+  "note": "Dec 7 fix: replaced draft 6b1515209cd8e0a6cd881749 (caption dated: was $561 on Dec 6; slide 4 'On Dec 6:')",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7716516445131214086"
  },
  {
   "id": "2026-12-07-ef-bn254-warning",
@@ -935,10 +936,11 @@
   "format": "video",
   "topic": "DOT MATRIX #6: Fed week",
   "hook": "The Fed decides this week. $BTC won't wait",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b15f59d96a28993c20856a5",
   "doc_row": true,
-  "media_commit": "1838a7c8bd19042d3d366af0c653ad14c06f5ec0"
+  "media_commit": "1838a7c8bd19042d3d366af0c653ad14c06f5ec0",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7716469328291433746"
  },
  {
   "id": "2026-12-08-academy-index-vs-stocks",
@@ -950,5 +952,15 @@
   "publer_id": "6b1665c89cd8e0a6cd8b1f18",
   "doc_row": true,
   "media_commit": "856a3f9829e294ce3b1d65b001fdafb8b2c2ca5f"
+ },
+ {
+  "id": "2026-12-08-nvidia-down-46",
+  "slot": "2026-12-08T10:02:00+08:00",
+  "format": "photo",
+  "topic": "News: Nvidia down 46% since October, Huang back",
+  "hook": "Jensen's back. $NVDA is still down 46% since October",
+  "status": "scheduled",
+  "doc_row": false,
+  "media_commit": "4a45d3a2112a6614f6d9509d95c98e9aea2d4c5d"
  }
 ]

@@ -3769,7 +3769,7 @@
   "type": "academy",
   "slot": "2026-12-07T19:00:00+08:00",
   "title": "Crypto 101: Stablecoins shrank by $34B since May (record $312.3B May 17 to $278.1B Dec 6, DefiLlama; -$17B since Nov 1). What is a stablecoin (USDT 62%, USDC 25%, others 13%). $1,000 on May 17, on Dec 6: USDT $999 vs BTC $561 (Hotcoin $78,051 to $43,823)",
-  "status": "scheduled",
+  "status": "published",
   "variant": "a",
   "platforms": [
    "ig_feed 19:00",
@@ -3792,7 +3792,8 @@
   ],
   "note": "Calendar topic (Mon Dec 7: Crypto 101 stablecoin) kept, with a live hook: supply down $34B from the May record during the crash. 4 slides (nhero, tslide donut + photo, nchart, ngrid), no CTA, variant a (Dec 5 was b). Slide 4 copy shortened after the first render ('Price only' highlight wrapped). Commons rate-limited (Allaire photo skipped, Unsplash used). Dec 7 07:00 fix (STYLE_NOTES dated live prices): slide 4 'Today:' -> 'On Dec 6:' (BTC $561 fetched Dec 6 15:48, ~$586 at Dec 7 price), TikTok caption 'is $561 now' -> 'was $561 on Dec 6', first comment 'vs today' -> 'vs Dec 6', X '$278B now' -> '$278B on Dec 6' (X rejected the unchanged text as a duplicate). Re-rendered 04 + tt/04; IG/FB/TikTok/X old posts moved to drafts (ig 6b15150e9cd8e0a6cd881731, fb 6b15151c9cd8e0a6cd881744, tiktok 6b1515209cd8e0a6cd881749, x_research 6b1515219cd8e0a6cd88174b), replacements scheduled same slots. Story unchanged (cover only).",
   "doc_row": true,
-  "media_commit": "796c3a6a7e3459b0343c58ebbd4735ae633183b0"
+  "media_commit": "796c3a6a7e3459b0343c58ebbd4735ae633183b0",
+  "ig_url": "https://www.instagram.com/p/DgpRk73CrTm/"
  },
  {
   "id": "2026-12-07-ef-bn254-warning",
@@ -3855,7 +3856,7 @@
   "type": "dotmatrix",
   "slot": "2026-12-07T16:00:00+08:00",
   "title": "DOT MATRIX #6: Monday coffee, first chart / Fed week. Watch it live / Ethereum, never closed / Gold, stocks, one account / Your market, in your pocket / end card Trade crypto on Hotcoin + Download Hotcoin (15.2 s)",
-  "status": "scheduled",
+  "status": "published",
   "scenes": [
    "coffee cup cutout (posts/2026-12-01-dotmatrix-coffee/coffee.png)",
    "candle chart seed 41",
@@ -3880,7 +3881,8 @@
   },
   "music": "Mixkit 160 'Minimal Emotion' by Alejandro Magaña (A. M.), from 0.0 s, -14 LUFS (Mixkit free licence; first use, mp3 gitignored)",
   "media_commit": "1838a7c8bd19042d3d366af0c653ad14c06f5ec0",
-  "note": "07:40 run Dec 7 (due: last was Dec 5). No subject repeated from Dec 5 (clock/BTC/bull/laptop). Copy shortened after stills (3-line wraps). Frame 0 = lit coffee + line; contact sheets + safezones checked; TikTok post image = coffee cover. Videos attached by SHA-pinned media_url (upload_publer_media_from_url returned no id for video). Lint PASS. Fed timing per the Dec 6 weekly preview (decision Thu Dec 10 03:00 UTC+8); copy says 'this week' only."
+  "note": "07:40 run Dec 7 (due: last was Dec 5). No subject repeated from Dec 5 (clock/BTC/bull/laptop). Copy shortened after stills (3-line wraps). Frame 0 = lit coffee + line; contact sheets + safezones checked; TikTok post image = coffee cover. Videos attached by SHA-pinned media_url (upload_publer_media_from_url returned no id for video). Lint PASS. Fed timing per the Dec 6 weekly preview (decision Thu Dec 10 03:00 UTC+8); copy says 'this week' only.",
+  "ig_url": "https://www.instagram.com/reel/Dgo9IMOS1Pn/"
  },
  {
   "id": "2026-12-07-memereact-skip",
@@ -3943,5 +3945,58 @@
   "note": "Built by the Dec 7 15:40 run. Calendar topic for Tue Dec 8 (Stocks 101: index funds vs single stocks; W50 hook: question + answer number, sum on nmath). No overlap with the Dec 8 CHART LESSON (support and resistance, BTC daily). Live price: SPYB Hotcoin $728.01 fetched Dec 7 15:42 UTC+8, post goes out ~27 h later, so slides and captions say 'Dec 7', never 'today'. Respect line for Jack Bogle (d. 2019) on every channel (owner Dec 2). First render: slide 2 title wrapped 'T-/bills' -> 'safe bonds'; slide 3 marks collided at the bottom -> both above + lead 110; slide 4 'Price only' wrapped -> shorter line; SPY.png logo dropped (origin unclear, owner Dec 4: no drawn logos). Final render: no WARNING lines. Publer media upload timed out once (no posts created), retried OK.",
   "doc_row": true,
   "media_commit": "856a3f9829e294ce3b1d65b001fdafb8b2c2ca5f"
+ },
+ {
+  "id": "2026-12-08-nvidia-down-46",
+  "type": "news",
+  "slot": "2026-12-08T10:00:00+08:00",
+  "title": "Jensen is back. Nvidia is down 46% since October: $NVDA Hotcoin price Oct 6 close $241.59 (highest) to $130.66 (Dec 8 07:45 UTC+8), Yahoo Oct 6 record close $239.24 / Dec 7 $130.87 (internal). Huang resigned Nov 12, reinstated Nov 23; Dec 4 Nvidia will miss 10-Q deadline, material weaknesses; shareholder suits; lawmakers on secret China conditions in 2020 Mellanox deal; Huang before Congress Thu. nmath $1,000 - 46% = $540",
+  "score": 11,
+  "status": "scheduled",
+  "layouts": [
+   "nhero",
+   "nchart",
+   "nrows",
+   "nmath"
+  ],
+  "platforms": [
+   "ig",
+   "ig_story",
+   "fb",
+   "tiktok",
+   "x_research"
+  ],
+  "sources": [
+   "Decrypt Dec 7 (NVDA -6.46% to $129.84, ~-46% from Oct peak above $240, reinstated Nov 23, derivative complaint Dec 4, 10-Q late, material weaknesses, CBS Mellanox)",
+   "Reuters via The National Dec 4, Axios Dec 4, Motley Fool Dec 4, stockanalysis.com (10-Q delay, material weaknesses, -7.8% Fri)",
+   "Bloomberg Law (shareholder suits)",
+   "Al Jazeera / The Next Web Dec 3 (Moolenaar: secret Mellanox arrangement)",
+   "Hotcoin nvdab_usdt daily closes; Yahoo NVDA internal check"
+  ],
+  "publer": {
+   "ig": "scheduled 10:00",
+   "ig_story": "10:05",
+   "fb": "10:00",
+   "tiktok": "10:02",
+   "x_research": "11:00"
+  },
+  "media_commit": "4a45d3a2112a6614f6d9509d95c98e9aea2d4c5d",
+  "note": "07:40 run Dec 8. Score 11 (hook 3, relevance 2, fresh 3, visual 3). W50 nmath experiment: news post 2 of 3 this week (Dec 7, Dec 8). Skipped: Tesla-SpaceX merger talks end (Hotcoin Research X + main X posted it Dec 8 00:48/01:12, 48 h rule); Binance moves $15B BTC to new wallets + Bitcoin Security Consortium quantum pledge (5th quantum story in 6 days, 10/12); early miner $714M (2009 coins covered Dec 6); Strategy 500 BTC (Saylor covered Dec 5); Nestle $80M ransom (9/12). Allegations about Huang's private life not repeated: 'press reports about his conduct' only. Photos: Anders Eidesvik, Wikimedia Commons, CC BY-SA 4.0 (Stanford Apr 30 2026, files 011/036/008)."
+ },
+ {
+  "id": "2026-12-08-memereact-skip",
+  "type": "reel-memereact",
+  "slot": "2026-12-08T12:30:00+08:00",
+  "title": "MEME REACT not made",
+  "status": "skipped",
+  "note": "No big market story with one clear mood: $BTC rebounding (+3% 24h) after the Dec 5 low, and the day's lead (Nvidia) is a CEO-conduct scandal, not a joke for a meme. Last meme Dec 4."
+ },
+ {
+  "id": "2026-12-08-dotmatrix-skip",
+  "type": "dotmatrix",
+  "slot": "2026-12-08T16:00:00+08:00",
+  "title": "DOT MATRIX not due",
+  "status": "skipped",
+  "note": "Last one Dec 7 (16:00); next due Wed Dec 9 (every 2 days, §7e)."
  }
 ]

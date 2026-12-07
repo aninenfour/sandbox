@@ -1,0 +1,75 @@
+{
+ "id": "2026-12-08-chartlesson-btc-support-resistance",
+ "topic": "How to read [support] and resistance",
+ "duration_s": 37.6,
+ "music": {
+  "mixkit_id": "135",
+  "credit": "Music: \"Sleepy Cat\" by Alejandro Magaña (A. M.) (Mixkit)",
+  "start": 0.0,
+  "lufs": -21.9
+ },
+ "data_source": "Hotcoin btc_usdt 1d (api.hotcoinfin.com)",
+ "fetched": "2026-12-07T23:49:22+00:00",
+ "check": {
+  "bar": "2026-12-07",
+  "source": "Hotcoin btc_usdt 1d",
+  "src_close": 47616.3,
+  "yahoo_close": 47659.45,
+  "coingecko_close": 47607.27,
+  "flags": []
+ },
+ "copy": {
+  "steps": [
+   {
+    "title": "$BTC broke a floor that held since June",
+    "note": [
+     "Support = a floor where buyers step in.",
+     "Resistance = a ceiling where sellers do."
+    ],
+    "marks": [
+     "~$58K floor "
+    ]
+   },
+   {
+    "title": "A ceiling and a floor",
+    "note": [
+     "Jul to mid Aug: $BTC turned back near $65.5K.",
+     "It bounced near $62K. Then it broke out."
+    ],
+    "marks": [
+     "resistance ~$65.5K ",
+     "support ~$62K ",
+     "breakout $72.5K close"
+    ]
+   },
+   {
+    "title": "An old ceiling can become a floor",
+    "note": [
+     "April and May: $80K was a ceiling.",
+     "September and October: it held as a floor."
+    ],
+    "marks": [
+     "~$80K ",
+     "ceiling ",
+     "floor "
+    ]
+   },
+   {
+    "title": "A broken floor can become a ceiling",
+    "note": [
+     "The ~$58K floor held in June and November.",
+     "It broke on Dec 3. Dec 5 low: $40.9K."
+    ],
+    "marks": [
+     "old floor ~$58K ",
+     "Dec 5 low $40.9K"
+    ]
+   }
+  ],
+  "sowhat": [
+   "Support and resistance are [zones], not exact prices.",
+   "The more times a level holds, the more people watch it.",
+   "A broken floor often [turns into a ceiling]."
+  ]
+ }
+}
