@@ -405,3 +405,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - PT meme 05/12: 'Is This a Pigeon?' template (anime screenshot via imgflip 1o00in), real meme template per owner rule 15/11.
 - PT GM 06/12 (Rio waterfront wave-pattern sidewalk): Ben Tripp, Unsplash dqB0kX4O8_w, Unsplash License. Mono + grain, lime line along the curb.
 - PT GM 07/12 (Paraty historic centre, cobblestone street): Mauro Lima, Unsplash s7CDAKdbgIw, Unsplash License. Mono + grain, lime line up the street to the bend.
+- PT meme 07/12 (coffee pour-over at night): Beau Carpenter, Unsplash KGR2u2rG6c4, Unsplash License. Mono + grain, no people.
