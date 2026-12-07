@@ -30,7 +30,9 @@ sparkle (how the dots assemble), origin [x,y] (0..1 of the subject box, for ripp
 Motion: scene 1 is fully lit at frame 0 (cover rule) with a light pulse; every later scene assembles dot by dot
 out of the previous one (each LED flashes white, then settles), the lit layer drifts/zooms slowly over the static
 "off" LED board (parallax), copy slides up line by line, a few LEDs twinkle. Grid = 12 px everywhere.
-Safe zones (9:16): nothing key in the top 220 px, bottom 440 px, or right 160 px below y=700.
+Layout (9:16, owner Dec 7 "hero bigger, text low, no empty footer", numbers in tools/safezones.py): top reserve 180 px,
+subject box y 240..1380 full width, copy anchored low (last baseline y 1620), bottom reserve 280 px (caption overlay),
+right 140 px clear below y=1000 for copy. The 16:9 cut keeps its own layout.
 """
 import argparse, json, math, os, subprocess, sys, tempfile
 from multiprocessing import Pool
@@ -51,8 +53,8 @@ WHITE = np.array((244, 255, 236), np.float32)
 
 # layout per format: subject box (x0, y0, x1, y1), text column, logo position
 LAYOUT = {
-    '916': dict(W=1080, H=1920, box=(30, 280, 1000, 1150), tx=72, tw=830, tsize=96, tbase=1415, talign='bottom',
-                logo=(72, 236, 40), end_sym=(540, 700, 470), end_tx=540, end_tw=760, end_size=96, end_base=1170,
+    '916': dict(W=1080, H=1920, box=(30, 240, 1050, 1380), tx=72, tw=830, tsize=96, tbase=1620, talign='bottom',
+                logo=(72, 196, 40), end_sym=(540, 860, 680), end_tx=540, end_tw=760, end_size=96, end_last=1620,
                 end_center=True),
     '169': dict(W=1920, H=1080, box=(60, 80, 1000, 1000), tx=1072, tw=780, tsize=96, tmid=560, talign='middle',
                 logo=(1072, 150, 44), end_sym=(520, 540, 540), end_tx=1072, end_tw=780, end_size=104, end_base=None,
@@ -355,8 +357,9 @@ class Movie:
         f, size, lines = text_lines(text, size, maxw)
         lh = size * 1.1
         items = []
-        if end and L['end_center']:
-            base0 = L['end_base']
+        if end and L['end_center']:     # block anchored low: last line (or the pill under it) ends at end_last
+            pill_h = (size * .55 + 54 * 2.05) if pill else 0
+            base0 = L['end_last'] - lh * (len(lines) - 1) - pill_h
         elif end or L['talign'] == 'middle':
             block = lh * (len(lines) - 1) + size * .75 + ((size * 2.05 + 50) if pill else 0)
             base0 = L.get('tmid', 540) - block / 2 + size * .75
@@ -526,11 +529,8 @@ def contact(video, out, cols=6, every=.5, tw=None):
 
 
 def safezones(cover, out):
-    im = Image.open(cover).convert('RGBA')
-    ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    d.rectangle([0, 0, 1080, 220], fill=(255, 0, 0, 70)); d.rectangle([0, 1480, 1080, 1920], fill=(255, 0, 0, 70))
-    d.rectangle([920, 700, 1080, 1480], fill=(255, 0, 0, 70))
-    Image.alpha_composite(im, ov).convert('RGB').save(out, quality=88)
+    import safezones as sz      # tools/safezones.py: the Dec 7 rule (top 180, bottom 280, right 140, 4:5 grid lines)
+    sz.draw(cover, out)
 
 
 def main():
