@@ -1,0 +1,69 @@
+{
+ "id": "2026-12-05-chartlesson-btc-rsi",
+ "topic": "How to read [RSI]: overbought and oversold",
+ "duration_s": 36.4,
+ "music": {
+  "mixkit_id": "135",
+  "credit": "Music: \"Sleepy Cat\" by Alejandro Magaña (A. M.) (Mixkit)",
+  "start": 0.0,
+  "lufs": -21.8
+ },
+ "data_source": "Binance BTCUSDT 1w (data-api.binance.vision)",
+ "fetched": "2026-12-04T23:48:00+00:00",
+ "check": {
+  "bar": "2026-11-23",
+  "binance_close": 60013.02,
+  "yahoo_close": 59959.48,
+  "coingecko_close": 59962.54,
+  "flags": []
+ },
+ "copy": {
+  "steps": [
+   {
+    "title": "Weekly candles since 2020",
+    "note": [
+     "The purple line under the chart is RSI.",
+     "It runs from 0 to 100."
+    ],
+    "marks": []
+   },
+   {
+    "title": "RSI measures how fast price moved",
+    "note": [
+     "Above 70 = overbought: a very fast climb.",
+     "Under 30 = oversold: a very fast drop."
+    ],
+    "marks": [
+     "RSI 95 ",
+     "RSI 26 "
+    ]
+   },
+   {
+    "title": "Overbought can stay overbought",
+    "note": [
+     "Late 2020, RSI stayed above 80 for 9 weeks.",
+     "Price kept climbing for months after."
+    ],
+    "marks": [
+     "RSI above 80 "
+    ]
+   },
+   {
+    "title": "Where we are now",
+    "note": [
+     "This week so far: RSI 26. Oversold.",
+     "It was under 30 in Feb 2026 too."
+    ],
+    "marks": [
+     "under 30 ",
+     "now 26 "
+    ]
+   }
+  ],
+  "sowhat": [
+   "RSI tells you how [stretched] a move is, not where price goes next.",
+   "Overbought and oversold can [last for weeks].",
+   "Use it with the trend, not alone."
+  ]
+ }
+}

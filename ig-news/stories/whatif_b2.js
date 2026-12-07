@@ -8,7 +8,10 @@
 //           right with a glowing head, dates, source)
 //         4 end card (real Hotcoin symbol, "Trade X on Hotcoin", Download button, link in bio). variant "nocta" (TikTok, X):
 //           no CTA text, no button: symbol + @hotcoinex only, shorter.
-// Safe zones: key content inside y 220..1480 and x <= 920 below y=700. Frame 0 = the finished hook (thumbnail).
+// Layout (owner, Dec 7 "hero bigger, text low, no empty footer", numbers in tools/safezones.py): top reserve 180, hero
+// (person cut-out x1.25, VS circles, glass card) fills y ~220..1350+, headlines anchored low (last baseline ~1620),
+// bottom reserve 280 (caption overlay), x <= 940 below y=1000, headline inside the 4:5 grid crop y 285..1635.
+// Frame 0 = the finished hook (thumbnail).
 // window.SPEC is prepared by whatif_b2.py (texts resolved, images as data URIs, series as [[date, value in $]]).
 const S = window.SPEC, W = 1080, H = 1920, G = '126,194,90';
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -57,25 +60,26 @@ const shade = {
   c: 'radial-gradient(60% 30% at 50% 50%,rgba(3,5,4,.55),rgba(3,5,4,.2)),linear-gradient(180deg,rgba(3,5,4,.55) 0%,rgba(3,5,4,.35) 45%,rgba(3,5,4,.8) 80%,#030504 100%)',
   3: 'radial-gradient(70% 22% at 45% 62%,rgba(3,5,4,.85),rgba(3,5,4,0)),linear-gradient(180deg,rgba(3,5,4,.35) 0%,rgba(3,5,4,.25) 40%,rgba(3,5,4,.7) 75%,rgba(3,5,4,.92) 100%)'};
 const bgOp = {1: .55, c: .6, 2: .55, 3: .85};
-const cut = S.cutout || {};
+const cut0 = S.cutout || {}, CK = S.cutout_scale ?? 1.25;   // cutout_box is in the pre-Dec 7 frame: zoom x1.25 around its top centre
+const cw0 = cut0.w ?? 1040, cut = {w: cw0 * CK, x: (cut0.x ?? 20) - cw0 * (CK - 1) / 2, y: (cut0.y ?? 290) - 60};
 const badge = I.object_logo ? `<img src="${I.object_logo}" style="display:inline-block;width:92px;height:92px;border-radius:50%;vertical-align:-6px;margin-left:22px;object-fit:cover;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 10px 30px rgba(0,0,0,.55)">` : '';
 const hook = S.hook.map((l, i) => `<span class="line hk" style="font:700 ${S.hook_px}px/1.04 'Inter Display';letter-spacing:-.035em"><span class="grad">${esc(l)}</span>${i === S.hook.length - 1 ? badge : ''}</span>`).join('');
 const ques = S.question.map(l => `<span class="line qq" style="font:700 ${S.question_px}px/1.06 'Inter Display';letter-spacing:-.03em;color:#f3f6f1">${accent(l)}</span>`).join('');
-const VD = 300;   // VS circle diameter
+const VD = 400;   // VS circle diameter (Dec 7: bigger hero)
 const circ = (id, img, fallback, ring) => `<div id="${id}" class="a" style="top:0;left:0;width:${VD}px;height:${VD}px;border-radius:50%;overflow:hidden;display:grid;place-items:center;
   background:#0b0f0c;box-shadow:${ring}">${img ? `<img src="${img}" style="width:100%;height:100%;object-fit:cover">` : `<span style="font:800 96px 'Inter Display'">${esc(fallback)}</span>`}</div>`;
 const vlabel = (id, x, name, amt) => `<div id="${id}" class="a" style="left:${x - 210}px;width:420px;top:${S.vs_top + VD + 40}px;text-align:center">
   <span class="line" style="font:700 36px/1.2 'Inter Display';letter-spacing:-.01em;color:#eef2ec">${esc(name)}</span>
   <span class="line mute" style="font:600 32px/1.3 'Inter';margin-top:4px">${esc(amt)}</span></div>`;
-const LX = 250, RX = 742;   // circle centres (right edge 892 < 920: safe zone)
-const rings = [[300, 450, 380, .32], [210, 360, 560, .26], [110, 260, 760, .2], [0, 150, 980, .14]]
+const LX = 250, RX = 790;   // circle centres (circles sit above y=1000, so the right button strip is free)
+const rings = [[300, 630, 380, .32], [210, 540, 560, .26], [110, 440, 760, .2], [0, 330, 980, .14]]
   .map(([x, y, d, o]) => `<div class="a ring" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;border:1px solid rgba(${G},${o})"></div>`).join('');
 document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
 document.body.innerHTML = `
 <div id="bgs" class="l">
   ${[1, 'c', 2, 3].map(n => `<div id="bg${n}" class="l"><div class="bg" id="bgi${n}" style="background-image:url(${I['bg' + n]});opacity:${bgOp[n]};${n === 'c' && S.bgc_blur ? `filter:blur(${S.bgc_blur}px);` : ''}"></div><div class="l" style="background:${shade[n]}"></div></div>`).join('')}
-  <div id="refl" class="l"><div class="a" style="left:110px;top:1430px;height:170px;width:760px;background:radial-gradient(50% 50% at 50% 0%,rgba(${G},.22),rgba(${G},0));filter:blur(18px)"></div>
-    <div class="a" style="left:90px;top:1424px;width:800px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)"></div></div>
+  <div id="refl" class="l"><div class="a" style="left:110px;top:1610px;height:120px;width:760px;background:radial-gradient(50% 50% at 50% 0%,rgba(${G},.22),rgba(${G},0));filter:blur(18px)"></div>
+    <div class="a" style="left:90px;top:1604px;width:800px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)"></div></div>
   <div id="grain" class="grain" style="background-image:url(${I.grain})"></div><div class="vig"></div>
 </div>
 <div id="s1" class="l">
@@ -97,47 +101,47 @@ document.body.innerHTML = `
 </div>
 <div id="s2" class="l">
   <div class="l" style="background:radial-gradient(ellipse at 50% 120%,rgba(${G},.10),transparent 60%)"></div>
-  <div id="glow2" class="glow" style="left:140px;top:520px;width:800px;height:700px;background:rgba(${G},.22)"></div>
+  <div id="glow2" class="glow" style="left:140px;top:560px;width:800px;height:860px;background:rgba(${G},.22)"></div>
   <div id="card" class="a" style="left:0;top:0;width:${W}px;height:${H}px">
-    <div class="glass" style="left:60px;top:360px;width:860px;height:1060px"></div>
-    <div class="a c2" style="left:110px;top:412px;display:flex;align-items:center;gap:20px;font:600 34px 'Inter';color:#e8ede6">
+    <div class="glass" style="left:60px;top:270px;width:860px;height:1330px"></div>
+    <div class="a c2" style="left:110px;top:322px;display:flex;align-items:center;gap:20px;font:600 34px 'Inter';color:#e8ede6">
       <img src="${I.asset_logo}" style="width:64px;height:64px;object-fit:contain;${S.asset.logo_round ? 'border-radius:50%;background:#fff;' : ''}">${esc(S.asset.name)}<span class="mute" style="font-weight:500">&nbsp;${esc(S.since_label)}</span></div>
-    <div class="a c2" style="left:110px;top:526px;font:600 40px 'Inter';letter-spacing:-.01em;color:#d9e2d6;white-space:nowrap">${esc(S.worth_label)}</div>
-    <div id="num" class="a grad" style="left:102px;top:600px;font:800 ${S.num_px}px/1 'Inter Display';letter-spacing:-.05em;white-space:nowrap">${esc(S.result.value)}</div>
-    <div id="chip" class="a" style="left:110px;top:880px;display:flex;gap:18px;align-items:center;transform-origin:0 50%">
+    <div class="a c2" style="left:110px;top:436px;font:600 40px 'Inter';letter-spacing:-.01em;color:#d9e2d6;white-space:nowrap">${esc(S.worth_label)}</div>
+    <div id="num" class="a grad" style="left:102px;top:510px;font:800 ${S.num_px}px/1 'Inter Display';letter-spacing:-.05em;white-space:nowrap">${esc(S.result.value)}</div>
+    <div id="chip" class="a" style="left:110px;top:790px;display:flex;gap:18px;align-items:center;transform-origin:0 50%">
       <span style="padding:14px 26px;border-radius:999px;background:${S.result.neg ? '#E5322D' : '#7EC25A'};color:#06140a;font:800 40px 'Inter Display'">${S.result.neg ? '&#9660;' : '&#9650;'} ${esc(S.result.mult)}</span>
       <span class="mute" style="font:500 32px 'Inter'">${esc(S.result.chip_text)}</span></div>
-    <svg id="chart" class="a" style="left:110px;top:1000px;overflow:visible" width="760" height="380" viewBox="0 0 760 380">
+    <svg id="chart" class="a" style="left:110px;top:920px;overflow:visible" width="760" height="540" viewBox="0 0 760 540">
       <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EC25A" stop-opacity=".40"/><stop offset="1" stop-color="#7EC25A" stop-opacity="0"/></linearGradient>
         <filter id="gl" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
         <filter id="hg" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="10"/></filter></defs>
-      ${[100, 200, 300].map(y => `<line x1="0" x2="760" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)" stroke-width="2"/>`).join('')}
+      ${[135, 270, 405].map(y => `<line x1="0" x2="760" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)" stroke-width="2"/>`).join('')}
       <path id="area" fill="url(#ar)"/><path id="lglow" fill="none" stroke="#7EC25A" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" opacity=".55" filter="url(#gl)"/>
       <path id="lpath" fill="none" stroke="#c9f2b0" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
       <circle id="h0" r="34" fill="#7EC25A" opacity=".5" filter="url(#hg)"/><circle id="h1" r="20" fill="#7EC25A" opacity=".3"/><circle id="h2" r="10" fill="#fff"/>
     </svg>
-    <div id="d0" class="a mute" style="left:110px;top:1376px;font:600 24px 'Inter';letter-spacing:.12em">${esc(S.date0)}</div>
-    <div id="d1" class="a mute" style="right:${W - 870}px;top:1376px;font:600 24px 'Inter';letter-spacing:.12em;text-align:right">${esc(S.date1)}</div>
-    <div id="src" class="a" style="left:72px;top:1452px;width:850px;font:500 20px 'Inter';color:#6a7469;white-space:nowrap;overflow:hidden">${esc(S.source)}</div>
+    <div id="d0" class="a mute" style="left:110px;top:1466px;font:600 24px 'Inter';letter-spacing:.12em">${esc(S.date0)}</div>
+    <div id="d1" class="a mute" style="right:${W - 870}px;top:1466px;font:600 24px 'Inter';letter-spacing:.12em;text-align:right">${esc(S.date1)}</div>
+    <div id="src" class="a" style="left:110px;top:1522px;width:770px;font:500 20px/1.3 'Inter';color:#6a7469">${esc(S.source)}</div>
   </div>
 </div>
 <div id="s3" class="l">
-  <div id="glow3" class="glow" style="left:190px;top:340px;width:600px;height:600px;background:rgba(${G},.30)"></div>
-  <div id="rings" class="l" style="transform-origin:490px 640px">${rings}</div>
-  <div id="tile" class="glass" style="left:370px;top:520px;width:240px;height:240px;border-radius:64px;display:grid;place-items:center"><img src="${I.symbol}" style="width:128px"></div>
-  <div id="cta1" class="a" style="left:72px;width:848px;top:980px;text-align:center;font:700 ${S.cta_px}px/1.02 'Inter Display';letter-spacing:-.035em">
+  <div id="glow3" class="glow" style="left:190px;top:520px;width:600px;height:600px;background:rgba(${G},.30)"></div>
+  <div id="rings" class="l" style="transform-origin:490px 820px">${rings}</div>
+  <div id="tile" class="glass" style="left:350px;top:680px;width:280px;height:280px;border-radius:72px;display:grid;place-items:center"><img src="${I.symbol}" style="width:150px"></div>
+  <div id="cta1" class="a" style="left:72px;width:848px;top:${1416 - 2 * S.cta_px * 1.02 - 40}px;text-align:center;font:700 ${S.cta_px}px/1.02 'Inter Display';letter-spacing:-.035em">
     <span class="grad line">${esc(S.cta[0])}</span><span class="line" style="color:#7EC25A">${esc(S.cta[1])}</span></div>
-  <div id="btn" class="a" style="left:150px;width:680px;top:1236px;height:124px;border-radius:999px;background:linear-gradient(180deg,#9ad677,#6fb24c);
+  <div id="btn" class="a" style="left:150px;width:680px;top:1416px;height:124px;border-radius:999px;background:linear-gradient(180deg,#9ad677,#6fb24c);
     box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 20px 60px rgba(${G},.45);display:flex;align-items:center;justify-content:center;gap:22px;
     font:700 44px 'Inter Display';color:#06140a">Download Hotcoin <span style="font-size:40px">&#8594;</span></div>
-  <div id="link" class="a mute" style="left:72px;width:848px;top:1394px;text-align:center;font:500 30px 'Inter'">Link in bio &nbsp;&middot;&nbsp; @hotcoinex</div>
-  <div id="handle" class="a" style="left:72px;width:848px;top:880px;text-align:center;font:600 44px 'Inter';color:#d9e2d6">@hotcoinex</div>
-  <img id="word" class="a" src="${I.wordmark}" style="left:72px;top:240px;height:46px">
+  <div id="link" class="a mute" style="left:72px;width:848px;top:1576px;text-align:center;font:500 30px 'Inter'">Link in bio &nbsp;&middot;&nbsp; @hotcoinex</div>
+  <div id="handle" class="a" style="left:72px;width:848px;top:1040px;text-align:center;font:600 44px 'Inter';color:#d9e2d6">@hotcoinex</div>
+  <img id="word" class="a" src="${I.wordmark}" style="left:72px;top:200px;height:46px">
 </div>
-<div id="pill" class="pill" style="left:72px;top:240px"><i></i>What if</div>`;
+<div id="pill" class="pill" style="left:72px;top:200px"><i></i>What if</div>`;
 
 // ---- chart geometry (series already downsampled by whatif_b2.py)
-const PTS = S.series, N = PTS.length, CW = 760, CH = 380;
+const PTS = S.series, N = PTS.length, CW = 760, CH = 540;
 const vals = PTS.map(p => p[1]), lo = S.log ? Math.log(Math.min(...vals)) : Math.min(...vals), hi = S.log ? Math.log(Math.max(...vals)) : Math.max(...vals);
 const XY = PTS.map((p, i) => [i / (N - 1) * CW, CH - 34 - ((S.log ? Math.log(p[1]) : p[1]) - lo) / (hi - lo || 1) * (CH - 54)]);
 function partial(k) {  // points up to fraction k of the x-axis, with an interpolated head

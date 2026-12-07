@@ -32,7 +32,9 @@ Spec (whatif.json, "look": "b2"); paths are relative to the spec file, logo name
   bg [scene1 story photo, card trading screens, end green bokeh]: path (graded here: blur + black/green duotone)
     or {"src": path, "graded": true} for an already graded 1080x1920 file; optional "fx" (0..1 crop x), "blur"
   bg_choice (optional, same forms): background of the VS scene; default = the scene 1 photo, blurred harder (same family)
-  cutout "bezos_cut.png" (transparent PNG of the person) + optional cutout_box {"x": -30, "y": 330, "w": 1110}
+  cutout "bezos_cut.png" (transparent PNG of the person) + optional cutout_box {"x": 20, "y": 290, "w": 1040} (pre-Dec 7
+    frame: the template zooms it x1.25 around its top centre and lifts it 60 px, so the person fills y ~230..1350;
+    "cutout_scale": 1 turns the zoom off)
 """
 import base64, json, math, pathlib, shutil, subprocess, sys, urllib.request, wave
 from datetime import datetime, timezone
@@ -41,6 +43,7 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent
 W, H, FPS, SR = 1080, 1920, 30, 44100
+CROP45_Y = 285   # tools/safezones.py GRID45: the 4:5 cut keeps the low headline
 LUFS = -14
 FONT = '/usr/share/fonts/opentype/inter/'
 MIME = {'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml'}
@@ -160,6 +163,7 @@ def resolve(spec_path):
                                        f"{datetime.fromisoformat(d1).strftime('%b %-d %Y')}. Price only. Not financial advice.",
         'cta': sp.get('cta') or [f"Trade {a['name']}", 'on Hotcoin'],
         'cutout': sp.get('cutout_box', {}),
+        'cutout_scale': sp.get('cutout_scale', 1.25),
     }
     out['hook_px'] = fit(hook, 112, 70, 860, 'Bold', -.035, extra_last=118 if logo else 0)
     out['question_px'] = fit(question, 92, 60, 840, 'Bold', -.03)
@@ -167,9 +171,11 @@ def resolve(spec_path):
     out['num_px'] = fit([max(counts + [res['value']], key=lambda x: text_w(x, 100, 'ExtraBold', -.05))], 250, 120, 760, 'ExtraBold', -.05)  # widest count-up string fits
     out['cta_px'] = fit(out['cta'], 96, 64, 820, 'Bold', -.035)
     block = len(hook) * out['hook_px'] * 1.04
-    out['hook_top'] = round(min(1110, 1450 - block))
-    # scene 2 (VS): headline block, then the circles (300 px) and their labels; all inside y 220..1480, x <= 920
-    out['q_top'] = 580; out['vs_top'] = round(580 + len(question) * out['question_px'] * 1.06 + 110)
+    # Dec 7 rule: hook anchored low, last baseline ~y 1610 (tools/safezones.py). 70 px = frame-0 settle offset (26 px)
+    # + the logo badge on the last line + descenders, so the 4:5 grid crop (to y 1635) keeps the whole hook
+    out['hook_top'] = round(1640 - 70 - block)
+    # scene 2 (VS): big circles (380 px) + labels up top as the hero, the question anchored low (ends ~y 1640)
+    out['vs_top'] = 540; out['q_top'] = round(1640 - 24 - len(question) * out['question_px'] * 1.06)
     if not sp.get('object_label'): raise SystemExit('spec needs object_label (name under the VS circle, e.g. "The Washington Post")')
     out['vs'] = {'left_label': sp['object_label'], 'left_amount': sp.get('object_amount_label') or amount_label,
                  'right_label': sp.get('asset_label') or a['name'], 'right_amount': sp.get('asset_amount_label') or amount_label,
@@ -271,7 +277,7 @@ def main(argv):
     sheet.save(out / 'contact.jpg', quality=85)
     Image.open(frames / '0000.jpg').save(out / 'cover.jpg', quality=92)
     Image.open(frames / '0000.jpg').save(out / 'thumb_tiktok.jpg', quality=90)
-    Image.open(frames / '0000.jpg').crop((0, 180, W, 1530)).save(out / 'cover_45.jpg', quality=92)
+    Image.open(frames / '0000.jpg').crop((0, CROP45_Y, W, CROP45_Y + 1350)).save(out / 'cover_45.jpg', quality=92)
     a = np.asarray(Image.open(frames / '0000.jpg').convert('L').resize((108, 192)), float)
     f0 = float((np.abs(a - np.median(a)) > 40).mean())
     # dark B2 covers score lower than the old light ones (black lower third by design, safe zone): Bezos test = 21%
@@ -287,7 +293,7 @@ def main(argv):
     assert dur <= 59, 'IG Story limit'
     shutil.copy(out / 'reel.mp4', out / 'story.mp4')            # <= 59 s: the IG Story uses the same file
     encode(frames_nc, wav_nc, dnc, out / 'tiktok.mp4')
-    encode(frames_nc, wav_nc, dnc, out / 'story_x45.mp4', vf='crop=1080:1350:0:180')
+    encode(frames_nc, wav_nc, dnc, out / 'story_x45.mp4', vf=f'crop=1080:1350:0:{CROP45_Y}')   # IG grid 4:5 crop y 285..1635
     wav.unlink(); wav_nc.unlink(); shutil.rmtree(work)
     print(f'{out}/reel.mp4 {dur:.1f}s (story.mp4 = same), tiktok.mp4 + story_x45.mp4 {dnc:.1f}s (no CTA)')
     print(track[1])
