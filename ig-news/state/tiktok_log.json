@@ -878,10 +878,11 @@
   "format": "photo",
   "topic": "What's on this week Dec 7-13",
   "hook": "$BTC's big week: a Fed hike is expected, then US inflation",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b13c36fcb58781989d0524c",
   "doc_row": true,
-  "media_commit": "20d78c8ed1537b1f6054ce88143e8dc911ffb9ec"
+  "media_commit": "20d78c8ed1537b1f6054ce88143e8dc911ffb9ec",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7716144924604845332"
  },
  {
   "id": "2026-12-06-2009-bitcoin-wakes",
@@ -900,10 +901,11 @@
   "format": "video",
   "topic": "WHAT IF: Laszlo's 10,000 BTC pizzas",
   "hook": "Two pizzas cost him 10,000 $BTC. Today that's $438M",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1515649cd8e0a6cd881775",
   "doc_row": true,
-  "media_commit": "70fbf3079e4bdc30c70f6ede6893ff209e2d160c"
+  "media_commit": "70fbf3079e4bdc30c70f6ede6893ff209e2d160c",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7716183085141871892"
  },
  {
   "id": "2026-12-07-academy-stablecoins",
@@ -960,7 +962,7 @@
   "topic": "News: Nvidia down 46% since October, Huang back",
   "hook": "Jensen's back. $NVDA is still down 46% since October",
   "status": "scheduled",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "4a45d3a2112a6614f6d9509d95c98e9aea2d4c5d",
   "publer_id": "6b174586c6ff5f458c360337"
  },
@@ -972,7 +974,7 @@
   "hook": "$BTC broke a floor that held since June",
   "status": "scheduled",
   "publer_id": "6b174730c6ff5f458c3611fc",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "acb59333b92dd5bb0330ea7998ad57f5471b51c4"
  }
 ]
