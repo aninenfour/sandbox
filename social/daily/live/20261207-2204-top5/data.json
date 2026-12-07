@@ -1,0 +1,59 @@
+{
+ "window": "24H to Dec 7 22:04 (UTC+8)",
+ "date": "DEC 7",
+ "day": "2026-12-07",
+ "template": "orbit",
+ "gainers": [
+  {
+   "sym": "ZETA",
+   "name": "ZetaChain",
+   "ch": 73.78,
+   "vol": 372814.36,
+   "handle": "@ZetaChain",
+   "logo": "zeta",
+   "bg": "#005741",
+   "glow": "#005741"
+  },
+  {
+   "sym": "IMU",
+   "name": "Immunefi",
+   "ch": 21.29,
+   "vol": 138566.65,
+   "handle": "@immunefi",
+   "logo": "imu",
+   "bg": "#ffffff",
+   "glow": "#9AA3B5"
+  },
+  {
+   "sym": "M",
+   "name": "MemeCore",
+   "ch": 19.89,
+   "vol": 82464.32,
+   "handle": "@MemeCore_ORG",
+   "logo": "m",
+   "bg": "#ffffff",
+   "glow": "#9f7af8"
+  },
+  {
+   "sym": "STONKBROKER",
+   "name": "StonkBroker",
+   "ch": 17.33,
+   "vol": 324759.64,
+   "handle": "",
+   "logo": "stonkbroker",
+   "bg": "#ff7000",
+   "glow": "#ff7000"
+  },
+  {
+   "sym": "JYAI",
+   "name": "Jerry The Turtle By Matt Furie",
+   "ch": 12.76,
+   "vol": 101945.71,
+   "handle": "@JYAI_JERRY",
+   "logo": "jyai",
+   "bg": "#ff5193",
+   "glow": "#fa4b86"
+  }
+ ],
+ "link": "📊 $ZETA live price and chart: https://www.hotcoin.com/en_US/price/zetachain-zeta/"
+}

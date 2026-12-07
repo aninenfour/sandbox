@@ -174,7 +174,8 @@ for net in nets:
             break  # the same post already went out (or is queued): never retry into a double post
         print(f'{net}: attempt {attempt + 1} failed: {err}', file=sys.stderr)
         time.sleep(75)  # Publer wants a one-minute gap between posts on the same account
-    post = find_post(ACCOUNTS[net], texts[net][:30], 'draft' if a.draft else 'published') if not err else {}
+    post = find_post(ACCOUNTS[net], texts[net][:100],  # 30 chars matched yesterday's same-template post (Dec 7 bug)
+                      'draft' if a.draft else 'published') if not err else {}
     results[net] = {'state': post.get('state'), 'link': post.get('post_link'), 'id': post.get('id'),
                     'error': err or post.get('error')}
     if net == 'twitter' and not a.draft and not results[net]['error']:

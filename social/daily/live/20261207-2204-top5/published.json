@@ -1,0 +1,22 @@
+{
+ "twitter": {
+  "state": "failed",
+  "link": null,
+  "id": null,
+  "error": "Publer job returned no error twice (22:05, 22:09) but no post appeared on X or in Publer; publish.py had matched the Dec 5 post by its 30-char prefix (fixed)",
+  "verified_full_text": null
+ },
+ "facebook": {
+  "state": "published",
+  "link": "https://www.facebook.com/107965200554050_1691536826098418",
+  "id": "6b16bd5c9cd8e0a6cd8c5317",
+  "error": null
+ },
+ "telegram": {
+  "state": "published",
+  "link": "https://t.me/c/2399913285/6185",
+  "id": "6b16be449cd8e0a6cd8c56d6",
+  "error": null,
+  "via": "Publer MCP, media_id of the Facebook post"
+ }
+}

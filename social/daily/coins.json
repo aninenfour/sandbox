@@ -773,5 +773,33 @@
   "twitter": null,
   "image": "https://coin-images.coingecko.com/coins/images/780/large/bitcoin-cash-circle.png?1696501932",
   "logo": "bch"
+ },
+ "ZETA": {
+  "id": "zetachain",
+  "name": "ZetaChain",
+  "twitter": "ZetaChain",
+  "image": "https://coin-images.coingecko.com/coins/images/26718/large/Twitter_icon.png?1696525788",
+  "logo": "zeta"
+ },
+ "IMU": {
+  "id": "immunefi",
+  "name": "Immunefi",
+  "twitter": "immunefi",
+  "image": "https://coin-images.coingecko.com/coins/images/70557/large/Symbol.png?1762675411",
+  "logo": "imu"
+ },
+ "M": {
+  "id": "memecore",
+  "name": "MemeCore",
+  "twitter": "MemeCore_ORG",
+  "image": "https://coin-images.coingecko.com/coins/images/53247/large/square-bg-transparent.png?1752637478",
+  "logo": "m"
+ },
+ "JYAI": {
+  "id": "jerry-the-turtle-by-matt-furie",
+  "name": "Jerry The Turtle By Matt Furie",
+  "twitter": "JYAI_JERRY",
+  "image": "https://coin-images.coingecko.com/coins/images/54259/large/200x200_logo.jpg?1738950729",
+  "logo": "jyai"
  }
 }
