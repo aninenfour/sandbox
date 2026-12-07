@@ -1,0 +1,838 @@
+{
+  "id": "2026-12-07-holders-ep1",
+  "title": "How I see ___ holders",
+  "notes": [
+    "INTERNAL fact checks (not shown). Gold joke: since Bitcoin's record close (Oct 6, 2025) Hotcoin price XAUT 3,963.6 -> 3,749.52 (-5.4%), BTC 125,000.01 -> 44,894.51 (-64.1%) per posts/2026-12-05-reel-tier-btc-record; Dec 8 02:04 UTC+8 Hotcoin: BTC 47,421, XAUT 3,729. The slide only says he was finally right about his nephew's crypto (BTC -60%+ from its top): true.",
+    "S&P 500 joke: SPY close Dec 31, 2019 321.86 and highest 2019 monthly close 321.86; Dec 4, 2026 728.08, Dec 7, 2026 719.48 (Yahoo). Price-only gain from ANY 2019 close is at least +123%, so 'Up 120%' is a safe lower bound (with dividends it is more).",
+    "USDT joke: 'waiting since 2023', day counter 1,436 = Jan 1, 2023 to Dec 7, 2026. 'The dip came' = BTC -64% from its Oct 2025 top.",
+    "Logos: only real files in ig-news/assets/logos. DOGE.png = official Dogecoin icon from the dogecoin/dogecoin GitHub repo (share/pixmaps/dogecoin256.png). Memecoins and Gold have no logo file, so text only (owner rule Dec 4). SPY.png is the real SPDR logo.",
+    "Tesla joke makes no claim about Tesla; NVDA joke makes no claim about Nvidia; DOGE joke makes no claim about any account.",
+    "X via Publer: max 4 photos per X post, 5 MB each (publer.com/docs Photo Posts + Networks). 10 slides = a 3-post thread (01-04, 05-07, 08-10) or a 4-slide cut. NOT scheduled: owner reviews the format first (Dec 7).",
+    "Fonts: Manrope/Archivo (repo), Permanent Marker (Apache 2.0, google/fonts) for signs and sticky notes."
+  ],
+  "slides": [
+    {
+      "header": {
+        "cashtag": "$BTC",
+        "name": "Bitcoin",
+        "logo": "BTC.svg"
+      },
+      "caption": [
+        "Bought the top. Now he's “in it for the tech.”",
+        "Can't explain the tech."
+      ],
+      "outfit": {
+        "kind": "hoodie",
+        "color": "#24282D"
+      },
+      "hair": "curl",
+      "face": {
+        "eyes": "laser",
+        "brows": "angry",
+        "mouth": "smirk",
+        "extras": [
+          "lasers",
+          "sweat"
+        ]
+      },
+      "lid": {
+        "logo": "BTC.svg"
+      },
+      "stickers": [
+        {
+          "text": "BOUGHT THE TOP",
+          "x": 452,
+          "y": 958,
+          "rot": -6,
+          "style": "dark",
+          "size": 17
+        },
+        {
+          "text": "HAVE FUN STAYING POOR",
+          "x": 640,
+          "y": 800,
+          "rot": 5,
+          "style": "green",
+          "size": 13
+        }
+      ],
+      "props": [
+        {
+          "kind": "mug",
+          "text": [
+            "HODL",
+            "since the top"
+          ],
+          "side": "right",
+          "size": 26
+        },
+        {
+          "kind": "sign",
+          "text": [
+            "IN IT FOR",
+            "THE TECH"
+          ],
+          "small": "(what tech)",
+          "x": 244,
+          "y": 872,
+          "rot": -7
+        }
+      ]
+    },
+    {
+      "header": {
+        "cashtag": "$NVDA",
+        "name": "Nvidia",
+        "logo": "NVDA.png"
+      },
+      "caption": [
+        "Doesn't know what a GPU does.",
+        "Bought it because his barber did."
+      ],
+      "outfit": {
+        "kind": "cape",
+        "color": "#1F2226",
+        "text": "TO THE MOON",
+        "text_color": "#FFFFFF"
+      },
+      "hair": "fade",
+      "face": {
+        "eyes": "smug",
+        "brows": "raised",
+        "mouth": "smirk",
+        "extras": []
+      },
+      "lid": {
+        "logo": "NVDA.png",
+        "r": 44
+      },
+      "stickers": [
+        {
+          "text": "AI",
+          "x": 420,
+          "y": 812,
+          "rot": -10,
+          "style": "green",
+          "size": 24
+        },
+        {
+          "text": "MY BARBER SAID",
+          "x": 636,
+          "y": 958,
+          "rot": 5,
+          "style": "dark",
+          "size": 16
+        }
+      ],
+      "props": [
+        {
+          "kind": "receipt",
+          "x": 826,
+          "y": 918,
+          "rot": 7,
+          "w": 150,
+          "lines": [
+            "BARBERSHOP",
+            "FADE      $25",
+            "TIP: BUY NVDA",
+            "THANK YOU!"
+          ]
+        },
+        {
+          "kind": "note",
+          "text": [
+            "GPU =",
+            "good price",
+            "unit?"
+          ],
+          "x": 252,
+          "y": 918,
+          "rot": -7,
+          "w": 140,
+          "size": 18
+        }
+      ]
+    },
+    {
+      "header": {
+        "name": "Memecoins"
+      },
+      "caption": [
+        "Turned $500 into $40,000, then into $3.",
+        "Only talks about the $40,000."
+      ],
+      "outfit": {
+        "kind": "tee",
+        "color": "#fff",
+        "text": "I WAS UP 80X",
+        "size": 28
+      },
+      "hair": "curl",
+      "face": {
+        "eyes": "closed",
+        "brows": "raised",
+        "mouth": "big_smile",
+        "extras": []
+      },
+      "lid": {
+        "text": [
+          "BALANCE",
+          "$3.12"
+        ],
+        "style": "white",
+        "size": 26
+      },
+      "stickers": [
+        {
+          "text": "WAGMI",
+          "x": 430,
+          "y": 806,
+          "rot": -8,
+          "style": "green",
+          "size": 20
+        },
+        {
+          "text": "100X SOON",
+          "x": 650,
+          "y": 960,
+          "rot": 6,
+          "style": "dark",
+          "size": 16
+        }
+      ],
+      "props": [
+        {
+          "kind": "frame",
+          "x": 246,
+          "y": 836,
+          "rot": -6,
+          "value": "$40,000",
+          "change": "+7,900%",
+          "label": "MY PORTFOLIO",
+          "plaque": "FOR 14 MINUTES"
+        },
+        {
+          "kind": "receipt",
+          "x": 812,
+          "y": 900,
+          "rot": 7,
+          "w": 128,
+          "lines": [
+            "BOUGHT  $500",
+            "PEAK $40,000",
+            "NOW      $3",
+            "TAX?    ???"
+          ]
+        }
+      ]
+    },
+    {
+      "header": {
+        "cashtag": "$SPY",
+        "name": "S&P 500"
+      },
+      "caption": [
+        "Hasn't opened the app since 2019.",
+        "Up 120%. Unbearable at dinner."
+      ],
+      "outfit": {
+        "kind": "cardigan",
+        "color": "#C9D0D6"
+      },
+      "hair": "curl",
+      "face": {
+        "eyes": "calm",
+        "brows": "normal",
+        "mouth": "smile",
+        "extras": [
+          "sleep_mask",
+          "napkin"
+        ]
+      },
+      "lid": {
+        "logo": "SPY.png"
+      },
+      "stickers": [
+        {
+          "text": "SET IT & FORGET IT",
+          "x": 470,
+          "y": 960,
+          "rot": -4,
+          "style": "green",
+          "size": 15
+        },
+        {
+          "text": "LAST LOGIN: 2019",
+          "x": 640,
+          "y": 800,
+          "rot": 5,
+          "style": "white",
+          "size": 13
+        }
+      ],
+      "props": [
+        {
+          "kind": "wine",
+          "x": 818,
+          "y": 828
+        },
+        {
+          "kind": "phone",
+          "x": 256,
+          "y": 900,
+          "rot": -10,
+          "lines": [
+            [
+              "Brokerage app",
+              11,
+              "#8A939C"
+            ],
+            [
+              "You haven't",
+              12
+            ],
+            [
+              "opened this",
+              12
+            ],
+            [
+              "in 2,500+ days",
+              12
+            ],
+            [
+              "Everything OK?",
+              11,
+              "#4E9A2A"
+            ]
+          ],
+          "w": 112
+        }
+      ]
+    },
+    {
+      "header": {
+        "cashtag": "$ETH",
+        "name": "Ethereum",
+        "logo": "ETH.svg"
+      },
+      "caption": [
+        "Has 14 wallets on 9 layer 2s.",
+        "The money is on one of them. Probably."
+      ],
+      "outfit": {
+        "kind": "tee",
+        "color": "#fff",
+        "text": "gm",
+        "size": 34,
+        "text_color": "#4E9A2A"
+      },
+      "hair": "messy",
+      "face": {
+        "eyes": "wide",
+        "brows": "worried",
+        "mouth": "wobbly",
+        "extras": [
+          "sweat"
+        ]
+      },
+      "lid": {
+        "logo": "ETH.svg",
+        "r": 46
+      },
+      "stickers": [
+        {
+          "text": "WALLET 11 OF 14",
+          "x": 450,
+          "y": 960,
+          "rot": -5,
+          "style": "dark",
+          "size": 15
+        },
+        {
+          "text": "BRIDGE PENDING",
+          "x": 645,
+          "y": 800,
+          "rot": 6,
+          "style": "yellow",
+          "size": 13
+        }
+      ],
+      "props": [
+        {
+          "kind": "corkboard",
+          "x": 92,
+          "y": 262,
+          "nodes": [
+            "MAINNET",
+            "L2 #4",
+            "BRIDGE",
+            "L2 #7",
+            "???",
+            "MY $$$"
+          ]
+        },
+        {
+          "kind": "phone",
+          "x": 806,
+          "y": 872,
+          "rot": 9,
+          "lines": [
+            [
+              "Wallet 7",
+              12,
+              "#8A939C"
+            ],
+            [
+              "$0.00",
+              20
+            ],
+            [
+              "wrong",
+              11
+            ],
+            [
+              "network",
+              11
+            ]
+          ]
+        },
+        {
+          "kind": "phone",
+          "x": 268,
+          "y": 900,
+          "rot": -11,
+          "lines": [
+            [
+              "Wallet 12",
+              12,
+              "#8A939C"
+            ],
+            [
+              "$0.00",
+              20
+            ],
+            [
+              "gas: 0.003",
+              11
+            ],
+            [
+              "of what?",
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "header": {
+        "cashtag": "$TSLA",
+        "name": "Tesla",
+        "logo": "TSLA.png"
+      },
+      "caption": [
+        "Bought it in 2019 for the robotaxi.",
+        "Takes the bus. Calls it “self-driving.”"
+      ],
+      "outfit": {
+        "kind": "puffer",
+        "color": "#DDE2E7"
+      },
+      "hair": "curl",
+      "face": {
+        "eyes": "closed",
+        "brows": "normal",
+        "mouth": "smile",
+        "extras": []
+      },
+      "lid": {
+        "logo": "TSLA.png",
+        "r": 44
+      },
+      "stickers": [
+        {
+          "text": "ANY DAY NOW",
+          "x": 450,
+          "y": 962,
+          "rot": -5,
+          "style": "green",
+          "size": 17
+        }
+      ],
+      "props": [
+        {
+          "kind": "lanyard",
+          "lines": [
+            "BUS PASS",
+            "SINCE 2019"
+          ]
+        },
+        {
+          "kind": "toycar",
+          "x": 640,
+          "y": 748,
+          "roof": "ROBOTAXI",
+          "tag": "PRE-ORDER"
+        },
+        {
+          "kind": "ticket",
+          "x": 806,
+          "y": 900,
+          "rot": 9,
+          "lines": [
+            "ROUTE 12",
+            "DRIVER: NOT ME",
+            "SELF-DRIVING*"
+          ]
+        },
+        {
+          "kind": "note",
+          "text": [
+            "*for me"
+          ],
+          "x": 262,
+          "y": 928,
+          "rot": -6,
+          "w": 116,
+          "size": 18
+        }
+      ]
+    },
+    {
+      "header": {
+        "cashtag": "$SOL",
+        "name": "Solana",
+        "logo": "SOL.svg"
+      },
+      "caption": [
+        "Bought a dog coin at 3:00 am.",
+        "By 3:04 the dev had left with the dog."
+      ],
+      "outfit": {
+        "kind": "hoodie",
+        "color": "#3A4048"
+      },
+      "hair": "messy",
+      "face": {
+        "eyes": "tired",
+        "brows": "flat",
+        "mouth": "flat",
+        "extras": [
+          "glow",
+          "stubble"
+        ]
+      },
+      "lid": {
+        "logo": "SOL.svg",
+        "r": 44
+      },
+      "stickers": [
+        {
+          "text": "3 AM CLUB",
+          "x": 640,
+          "y": 958,
+          "rot": 6,
+          "style": "green",
+          "size": 18
+        },
+        {
+          "text": "NFA",
+          "x": 440,
+          "y": 806,
+          "rot": -9,
+          "style": "dark",
+          "size": 16
+        }
+      ],
+      "props": [
+        {
+          "kind": "clock",
+          "x": 246,
+          "y": 742,
+          "text": "3:04"
+        },
+        {
+          "kind": "leash",
+          "x": 366,
+          "y": 800,
+          "tag": "DOG",
+          "cx": 290,
+          "cy": 878
+        },
+        {
+          "kind": "phone",
+          "x": 800,
+          "y": 890,
+          "rot": 9,
+          "glow": true,
+          "w": 100,
+          "h": 160,
+          "lines": [
+            [
+              "$DOGDOG",
+              12,
+              "#8A939C"
+            ],
+            [
+              "-99.4%",
+              18,
+              "#E5484D"
+            ],
+            [
+              "dev: offline",
+              11
+            ]
+          ],
+          "chart": [
+            0.95,
+            1.0,
+            0.9,
+            0.4,
+            0.1,
+            0.04,
+            0.02
+          ]
+        },
+        {
+          "kind": "can",
+          "x": 900,
+          "y": 872,
+          "text": "VOLT",
+          "rot": 10,
+          "crushed": true
+        }
+      ]
+    },
+    {
+      "header": {
+        "name": "Gold"
+      },
+      "caption": [
+        "Has called the collapse every year since 1987.",
+        "Finally right about his nephew's crypto."
+      ],
+      "outfit": {
+        "kind": "shirt",
+        "color": "#7C8B6F",
+        "pattern": "plaid"
+      },
+      "hair": "curl",
+      "face": {
+        "eyes": "side",
+        "brows": "angry",
+        "mouth": "flat",
+        "extras": [
+          "tinfoil",
+          "mustache"
+        ]
+      },
+      "lid": {
+        "text": [
+          "IN GOLD",
+          "WE TRUST"
+        ],
+        "style": "yellow",
+        "size": 24,
+        "rot": -3
+      },
+      "stickers": [
+        {
+          "text": "TOLD YOU SO",
+          "x": 642,
+          "y": 960,
+          "rot": 5,
+          "style": "dark",
+          "size": 16
+        },
+        {
+          "text": "NO BANKS",
+          "x": 436,
+          "y": 804,
+          "rot": -8,
+          "style": "red",
+          "size": 14
+        }
+      ],
+      "props": [
+        {
+          "kind": "newspaper",
+          "x": 252,
+          "y": 864,
+          "rot": -8,
+          "headline": [
+            "COLLAPSE",
+            "NEXT YEAR"
+          ],
+          "date": "EVERY YEAR SINCE 1987"
+        },
+        {
+          "kind": "sock_gold",
+          "x": 810,
+          "y": 786,
+          "bar": "1 OZ",
+          "scale": 1.2
+        }
+      ]
+    },
+    {
+      "header": {
+        "cashtag": "$DOGE",
+        "name": "Dogecoin",
+        "logo": "DOGE.png"
+      },
+      "caption": [
+        "Bought it because of a tweet.",
+        "Has never read anything longer than one."
+      ],
+      "outfit": {
+        "kind": "tee",
+        "color": "#F6F7F8",
+        "text": "MUCH WOW",
+        "size": 26
+      },
+      "hair": "curl",
+      "face": {
+        "eyes": "wide",
+        "brows": "raised",
+        "mouth": "big_smile",
+        "extras": [
+          "shiba_shoulder"
+        ]
+      },
+      "lid": {
+        "logo": "DOGE.png",
+        "r": 46
+      },
+      "stickers": [
+        {
+          "text": "TL;DR",
+          "x": 640,
+          "y": 804,
+          "rot": 7,
+          "style": "green",
+          "size": 20
+        },
+        {
+          "text": "280 CHARS MAX",
+          "x": 446,
+          "y": 960,
+          "rot": -5,
+          "style": "dark",
+          "size": 15
+        }
+      ],
+      "props": [
+        {
+          "kind": "book",
+          "x": 812,
+          "y": 922,
+          "rot": 5,
+          "title": [
+            "WAR &",
+            "PEACE"
+          ],
+          "note": "p. 2"
+        },
+        {
+          "kind": "phone",
+          "x": 240,
+          "y": 900,
+          "rot": -10,
+          "lines": [
+            [
+              "1 new post",
+              12,
+              "#4E9A2A"
+            ],
+            [
+              "reading...",
+              12
+            ],
+            [
+              "",
+              8
+            ],
+            [
+              "too long",
+              12,
+              "#E5484D"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "header": {
+        "cashtag": "$USDT",
+        "name": "Tether",
+        "logo": "USDT.svg"
+      },
+      "caption": [
+        "Waiting for the dip since 2023. It came.",
+        "Now he's waiting for a dip in the dip."
+      ],
+      "outfit": {
+        "kind": "shirt",
+        "color": "#97E763",
+        "pattern": "leaves"
+      },
+      "hair": "curl",
+      "face": {
+        "eyes": "none",
+        "brows": "none",
+        "mouth": "flat",
+        "extras": [
+          "binoculars",
+          "bucket_hat"
+        ]
+      },
+      "lid": {
+        "logo": "USDT.svg",
+        "r": 44
+      },
+      "stickers": [
+        {
+          "text": "DIP WATCH: DAY 1,436",
+          "x": 470,
+          "y": 962,
+          "rot": -4,
+          "style": "dark",
+          "size": 14
+        },
+        {
+          "text": "NOT YET",
+          "x": 648,
+          "y": 802,
+          "rot": 7,
+          "style": "yellow",
+          "size": 16
+        }
+      ],
+      "props": [
+        {
+          "kind": "chair"
+        },
+        {
+          "kind": "cup",
+          "x": 812,
+          "y": 856
+        },
+        {
+          "kind": "note",
+          "text": [
+            "BUY AT:",
+            "lower",
+            "no, lower"
+          ],
+          "x": 262,
+          "y": 890,
+          "rot": -7,
+          "w": 128,
+          "size": 18
+        }
+      ]
+    }
+  ],
+  "captions": {
+    "x": "How I see holders of every asset 👀\n\n$BTC $NVDA $SPY $ETH $TSLA $SOL $DOGE $USDT, memecoins and gold.\n\nWhich one are you? Be honest."
+  }
+}
