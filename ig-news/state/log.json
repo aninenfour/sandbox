@@ -3974,11 +3974,11 @@
    "Hotcoin nvdab_usdt daily closes; Yahoo NVDA internal check"
   ],
   "publer": {
-   "ig": "scheduled 10:00",
-   "ig_story": "10:05",
-   "fb": "10:00",
-   "tiktok": "10:02",
-   "x_research": "11:00"
+   "ig": "6b17457403cac13bbc23c3dc",
+   "ig_story": "6b1745818d8e362b96039d92",
+   "fb": "6b17458103cac13bbc23c3e5",
+   "tiktok": "6b174586c6ff5f458c360337",
+   "x_research": "6b17458a03cac13bbc23c407"
   },
   "media_commit": "4a45d3a2112a6614f6d9509d95c98e9aea2d4c5d",
   "note": "07:40 run Dec 8. Score 11 (hook 3, relevance 2, fresh 3, visual 3). W50 nmath experiment: news post 2 of 3 this week (Dec 7, Dec 8). Skipped: Tesla-SpaceX merger talks end (Hotcoin Research X + main X posted it Dec 8 00:48/01:12, 48 h rule); Binance moves $15B BTC to new wallets + Bitcoin Security Consortium quantum pledge (5th quantum story in 6 days, 10/12); early miner $714M (2009 coins covered Dec 6); Strategy 500 BTC (Saylor covered Dec 5); Nestle $80M ransom (9/12). Allegations about Huang's private life not repeated: 'press reports about his conduct' only. Photos: Anders Eidesvik, Wikimedia Commons, CC BY-SA 4.0 (Stanford Apr 30 2026, files 011/036/008)."
@@ -3998,5 +3998,33 @@
   "title": "DOT MATRIX not due",
   "status": "skipped",
   "note": "Last one Dec 7 (16:00); next due Wed Dec 9 (every 2 days, §7e)."
+ },
+ {
+  "id": "2026-12-08-chartlesson-btc-support-resistance",
+  "type": "reel-chartlesson",
+  "slot": "2026-12-08T17:30:00+08:00",
+  "title": "CHART LESSON #3: How to read support and resistance ($BTC daily since Feb 2026): Jul-mid Aug range, resistance ~$65.5K / support ~$62K, breakout Aug 20 close $72.5K; ~$80K ceiling Apr-May, floor Sep-Oct; ~$58K floor (Jun, Nov lows) broke Dec 3, Dec 5 low $40.9K. Cover hook: $BTC broke a floor that held since June",
+  "status": "scheduled",
+  "platforms": [
+   "ig_reel",
+   "tiktok",
+   "x_research",
+   "telegram"
+  ],
+  "publer": {
+   "ig_reel": "6b17472403cac13bbc23c7de",
+   "tiktok": "6b174730c6ff5f458c3611fc",
+   "x_research": "6b17473303cac13bbc23c801",
+   "telegram": "6b17473a03cac13bbc23c81b"
+  },
+  "sources": [
+   "Hotcoin btc_usdt 1d candles fetched Dec 8 ~08:20 UTC+8 (last complete bar Dec 7, close $47,616.30)",
+   "Second source (internal): Yahoo BTC-USD Dec 7 close $47,574.04, CoinGecko $47,607.27, no flags",
+   "Touch counts (internal): daily highs within 1.2% of $65.5K closing under it: 21 days Jun 14-Aug 18; lows within 1.2% of $62K closing above: 15 days Jul 4-Aug 17; lows near $58K: Jun 26 $58,353, Nov 25 $57,314, Dec 1 $57,873"
+  ],
+  "music": "\"Sleepy Cat\" by Alejandro Magaña (A. M.), Mixkit #135, -21.9 LUFS",
+  "duration_s": 37.6,
+  "media_commit": "acb59333b92dd5bb0330ea7998ad57f5471b51c4",
+  "note": "Dec 7 layout checked (cover, contact, safezones, v45 first/last frames). Cover frame 0 shows the chart without the ~$58K line (it draws in from 0 s); line on screen from ~1 s. Fetched 08:20, goes out 17:30 (<12 h); only dated values (Dec 5 low) used."
  }
 ]

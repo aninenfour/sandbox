@@ -961,6 +961,18 @@
   "hook": "Jensen's back. $NVDA is still down 46% since October",
   "status": "scheduled",
   "doc_row": false,
-  "media_commit": "4a45d3a2112a6614f6d9509d95c98e9aea2d4c5d"
+  "media_commit": "4a45d3a2112a6614f6d9509d95c98e9aea2d4c5d",
+  "publer_id": "6b174586c6ff5f458c360337"
+ },
+ {
+  "id": "2026-12-08-chartlesson-btc-support-resistance",
+  "slot": "2026-12-08T17:32:00+08:00",
+  "format": "video",
+  "topic": "CHART LESSON #3: support and resistance",
+  "hook": "$BTC broke a floor that held since June",
+  "status": "scheduled",
+  "publer_id": "6b174730c6ff5f458c3611fc",
+  "doc_row": false,
+  "media_commit": "acb59333b92dd5bb0330ea7998ad57f5471b51c4"
  }
 ]

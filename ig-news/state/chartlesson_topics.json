@@ -34,16 +34,27 @@
     "telegram": "6b13531ecb58781989cf7190"
    },
    "music": "Mixkit #104 These Nights"
+  },
+  {
+   "date": "2026-12-08",
+   "slot": "17:30",
+   "id": "2026-12-08-chartlesson-btc-support-resistance",
+   "topic": "How to read support and resistance",
+   "asset": "BTC/USDT",
+   "interval": "1d",
+   "idea": "hline marks at levels price reacted to several times (count the touches from data); built as: Jul-Aug 2026 range ~$62K support / ~$65.5K resistance + Aug 20 breakout ($72.5K close); $80K ceiling Apr-May turned floor Sep-Oct; ~$58K floor (Jun, Nov) broke Dec 3, Dec 5 low $40.9K",
+   "spec": "ig-news/chartlesson/lessons/2026-12-08-btc-support-resistance.json",
+   "status": "scheduled",
+   "publer": {
+    "ig_reel": "6b17472403cac13bbc23c7de",
+    "tiktok": "6b174730c6ff5f458c3611fc",
+    "x_research": "6b17473303cac13bbc23c801",
+    "telegram": "6b17473a03cac13bbc23c81b"
+   },
+   "music": "Mixkit #135 Sleepy Cat"
   }
  ],
  "queue": [
-  {
-   "date": "2026-12-08",
-   "topic": "Support and resistance on the Bitcoin chart",
-   "asset": "BTC/USDT",
-   "interval": "1d",
-   "idea": "hline marks at levels price reacted to several times (count the touches from data)"
-  },
   {
    "date": "2026-12-11",
    "topic": "How deep Bitcoin falls from its top",
