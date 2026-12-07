@@ -682,5 +682,32 @@
   ],
   "owner_decision": "Still open from Dec 6: should the Dec 5 cashtag rule (and lint) go to the team's own posters too (today: Telegram top-12 post without $HYPE/$TRX)?",
   "skipped": false
+ },
+ {
+  "date": "2026-12-08",
+  "time_utc": "2026-12-07T22:50Z",
+  "looked_at": "Publer IG + FB post insights Nov 30-Dec 7 (by reach); every published post Dec 7 06:50 to Dec 8 06:50 UTC+8 on all channels (~46: IG, FB, Story, TikTok, X main, Research X, Hotcoin Portugues X, TG, LinkedIn) and everything scheduled to Dec 9 18:50 (6: Dec 8 19:00 Index-vs-stocks Academy IG/FB/TikTok/Story/Research X + 1 Portugues X GM); no failed posts. Renders of the last 24 h: Dec 7 EF/Tornado news 5 slides + Story, Dec 7 stablecoin Academy (date-fix re-render) 4 slides + Story, Dec 8 Academy 4 slides + Story, DOT MATRIX #6 safezones (published, built before the owner's Dec 7 layout note), and the Dec 7 layout tests (DOT MATRIX, CHART LESSON v916 + v45 first/last frame, MEME REACT, WHAT IF B2, tier list). Holders ep1 not touched. lint_public_text.py on the 4 desk specs: all PASS.",
+  "metrics_summary": "IG 7 days: team story Reels lead (salad oil 184, Buffett clip 143, bitcoin ATM 130, Brooklyn Bridge 127 with 4 comments in <24 h), desk Reels 100-130 (tier list v2 130, Laszlo 120 with 3 shares, Cuban 118, RSI lesson 117, 50-month lesson 100). Desk carousels 34-87 (Saylor 87, 2009 coins 67, MSTR/MSCI 57; EF news 35 at <24 h but 3 likes, 1 comment, 1 save = best engagement rate of the week, 14%). DOT MATRIX Reels are the weakest video format: IG 23 (Dec 1) and 29 (Dec 5) vs 100-184 for every other Reel; FB 73-77 vs 200+ for story Reels. FB: salad oil 229, OneCoin 207, tier list v2 207, Jobs/Churchill 202. Dec 7 DOT MATRIX #6 and stablecoin Academy <24 h: not judged.",
+  "public_text": {
+   "checked": 50,
+   "competitor_hits": 0,
+   "missing_cashtags": 3,
+   "fixed": 0,
+   "detail": "No competitor exchange as a source, price label, chart label or logo in any caption or slide (EF news, stablecoins, Dec 8 Academy, DOT MATRIX #6 checked visually; TechCrunch backdrop on the EF cover is a real event photo, not an exchange). Desk: all specs PASS, every asset cashtagged. Scheduled next 36 h: Dec 8 Academy passes ($SPY everywhere, first comment 'Dec 7: Hotcoin price', no exchange named). Team posts (published, not touched): Hotcoin X 'Three key tests for U.S. stocks this week' https://x.com/1065817584396713984/status/2129894126287995348 (Dec 7 19:01) names Broadcom with #AVGO only, no $AVGO; its Portugues copy https://x.com/1895401255163576320/status/2129880423031333322 (18:07) same; Portugues X 'BTC andando de lado ... $ZETA' https://x.com/1895401255163576320/status/2129960093185654986 (23:23) has BTC without $BTC. USDT as a reward unit (Spot #25, P2P) not counted, as before."
+  },
+  "dated_price_rule": "Dec 8 19:00 Academy uses the $SPY Hotcoin price fetched Dec 7 (~27 h before publish): dated everywhere ('~$32.6K on Dec 7' in IG/FB/TikTok/X, 'DEC 7 $728' on the nchart, 'On Dec 7' in the nmath). Complies.",
+  "video_layout_rule": "No 9:16 video is scheduled in the next 36 h (only the Dec 8 Academy carousel set). Today's 07:40 run builds MEME REACT (live pick) and CHART LESSON #3 (17:30), the first production videos on the Dec 7 layout; the test renders of every template follow it (hero big, copy baseline ~1620, 280 px caption reserve; CHART LESSON v45 cut keeps logo and low note, first and last frame checked). DOT MATRIX #6 (published Dec 7 16:00) still has the old high layout: it is the post the owner flagged, logged only.",
+  "findings": [
+   "Dec 8 Academy (scheduled 19:00): Bogle cover clear, stats slide readable, $SPY nchart pins (COVID $258, bear market $357, DEC 7 $728) clean, nmath sums true as written ($10,000 x 3.26 = $32.6K; $10,000 - 100% = $0), Bed Bath & Beyond tag clear of the sign, Story fine. Hook 'Only 4% of US stocks made all the market's gains' (47 chars, number, clear): keep. Caption body carries ~10 numbers (58%, ~26,000, 1926-2016, $10,000, $32.6K, 1976, 1929-2019): over the 2-3 guideline but not a rule-1/2 error, not touched. Simpler body: '58% of US stocks lost to T-bills. $10,000 in $SPY in 2016: ~$32.6K on Dec 7.'",
+   "EF/Tornado news (published): Vitalik cover, pool tags and ~299K x $1,431 = ~$427M sum strip correct, 'Your $ETH wallet is fine' rows card strong. nchart: the last x-axis label 'Dec 7' is clamped 20 px left of the final point, so with the Dec 5 pin's leader line right above it, it reads as if the Dec 5 low were Dec 7. Minor, one post; watch for it on the next nchart with a live last point. Hook fine; shorter: 'Ethereum's own team: $427M sits on unsafe math'.",
+   "Stablecoin Academy (published): date fix shipped ('On Dec 6: $561' slide 4, TikTok 'was $561 on Dec 6'). Slide 3 'NOW $278B' is the Dec 6 supply figure, ~1 day old; fine for a supply series.",
+   "PLAYBOOK 7g still said the CHART LESSON 4:5 cuts are 'crop y=170', but since Dec 7 build.py takes y 186..1626 scaled to 1350 with white side pads. Today's 07:40 run builds lesson #3 and checks those cuts against the doc: fixed (see changes).",
+   "DOT MATRIX is the weakest video format for 2 weeks on IG (23-29 reach) and FB (73-77) while every other Reel does 100-230. The Dec 7 layout may help; judge #7/#8 before changing anything (owner's format)."
+  ],
+  "changes": [
+   "PLAYBOOK 7g: CHART LESSON 4:5 cut note updated from the stale 'crop y=170' to the Dec 7 layout (y 186..1626 scaled to 1350, white side pads, logo + low note kept). Checked against research/2026-W50/layout_test/chartlesson-btc-rsi/v45.mp4 first and last frame: logo, title and the low note/takeaway card are all inside. Doc only; no code or post changed."
+  ],
+  "owner_decision": "DOT MATRIX Reels reach 23-29 on IG and 73-77 on FB vs 100-230 for every other Reel (2 weeks). Keep the every-2-days cadence, cut it to 1 a week, or swap those slots for more people/story Reels? Also still open from Dec 6: hand the cashtag rule + lint to the team's X/Portuguese posters ($AVGO and $BTC missed again on Dec 7).",
+  "skipped": false
  }
 ]
