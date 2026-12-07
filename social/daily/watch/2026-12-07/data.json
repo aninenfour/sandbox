@@ -1,0 +1,79 @@
+{
+ "date": "DEC 7",
+ "dow": "MON",
+ "template": "gallery",
+ "window": "Prices at Dec 7 11:57 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Near $47K, rebounding from Saturday's drop below $41K",
+   "last": 47191.46,
+   "ch": 6.73,
+   "vol": 1172615448.0,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "ETH",
+   "name": "Ethereum",
+   "kind": "crypto",
+   "handle": "@ethereum",
+   "why": "Bouncing after falling about 30% last week",
+   "last": 1468.75,
+   "ch": 5.35,
+   "vol": 300454235.25,
+   "logo": "eth",
+   "bg": "#ffffff",
+   "glow": "#62688f"
+  },
+  {
+   "sym": "BCH",
+   "name": "Bitcoin Cash",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Big 24h gainer on Hotcoin, about $4M traded",
+   "last": 183.1,
+   "ch": 12.6,
+   "vol": 3963096.84,
+   "logo": "bch",
+   "bg": "#0ac18e",
+   "glow": "#0ac18e"
+  },
+  {
+   "sym": "AVGOB",
+   "name": "Broadcom",
+   "kind": "tradfi",
+   "handle": "@Broadcom",
+   "why": "Q4 results Wed Dec 9 after the US close",
+   "last": 314.91,
+   "ch": -0.34,
+   "vol": 763287.43,
+   "logo": "avgob",
+   "bg": "#cc092f",
+   "glow": "#cc092f"
+  },
+  {
+   "sym": "SPYB",
+   "name": "S&P 500 ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "Fed decision Dec 10 03:00, CPI Dec 10 21:30 UTC+8",
+   "last": 727.45,
+   "ch": 0.06,
+   "vol": 777562.68,
+   "logo": "spyb",
+   "bg": "#fcfcfc",
+   "glow": "#f8ab25"
+  }
+ ],
+ "bg": {
+  "id": "06",
+  "side": "r",
+  "x": -300,
+  "layout": "hero"
+ }
+}

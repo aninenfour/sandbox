@@ -1,0 +1,30 @@
+{
+ "items": [
+  {
+   "sym": "BTC",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Near $47K, rebounding from Saturday's drop below $41K"
+  },
+  {
+   "sym": "ETH",
+   "kind": "crypto",
+   "why": "Bouncing after falling about 30% last week"
+  },
+  {
+   "sym": "BCH",
+   "kind": "crypto",
+   "why": "Big 24h gainer on Hotcoin, about $4M traded"
+  },
+  {
+   "sym": "AVGOB",
+   "kind": "tradfi",
+   "why": "Q4 results Wed Dec 9 after the US close"
+  },
+  {
+   "sym": "SPYB",
+   "kind": "tradfi",
+   "why": "Fed decision Dec 10 03:00, CPI Dec 10 21:30 UTC+8"
+  }
+ ]
+}

@@ -766,5 +766,12 @@
   "twitter": "Raydium",
   "image": "https://coin-images.coingecko.com/coins/images/13928/large/PSigc4ie_400x400.jpg?1696513668",
   "logo": "ray"
+ },
+ "BCH": {
+  "id": "bitcoin-cash",
+  "name": "Bitcoin Cash",
+  "twitter": null,
+  "image": "https://coin-images.coingecko.com/coins/images/780/large/bitcoin-cash-circle.png?1696501932",
+  "logo": "bch"
  }
 }
