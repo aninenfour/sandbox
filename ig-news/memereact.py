@@ -27,8 +27,10 @@ SPEC.json (graphic + render settings; photo paths are relative to the spec file)
 A raw .html graphic (1080x1920 page) also works; then meme/audio settings come from the CLI flags only.
 
 Writes OUT/memereact.mp4, OUT/cover.jpg (= frame 0), OUT/thumb_tiktok.jpg (same), OUT/graphic.png, OUT/contact.jpg.
-Safe zone (TikTok + IG Reels UI): keep key content out of the top 220 px, bottom 440 px and right 160 px from y=700 down.
-OUT/safezones.jpg shows the cover with those zones in red; check it.
+Layout (owner, Dec 7 "hero bigger, text low, no empty footer", numbers in tools/safezones.py): top reserve 180 px,
+title from y 300 (inside the IG grid 4:5 crop y 285..1635), the meme person is the hero: spec scale x hero_zoom (default
+1.15) and flush on the screen bottom (the person may fill the 280 px caption reserve; text never does), right 140 px
+clear of text below y=1000. OUT/safezones.jpg shows the cover with the UI zones in red and the grid crop in cyan.
 Background carries the Hotcoin symbol as a faint watermark (wm_opacity, default 0.06). Handle text: "Hotcoin".
 """
 import argparse, base64, html as H, json, pathlib, re, subprocess, sys, tempfile
@@ -108,12 +110,12 @@ def build_html(spec, base):
 @font-face{{font-family:'Manrope';src:url({font('Manrope.ttf')}) format('truetype');font-weight:200 800}}
 html,body{{margin:0;width:{W}px;height:{HGT}px;overflow:hidden}}
 body{{background:radial-gradient(ellipse 85% 60% at 50% 42%,#FFFFFF 0%,#EDEEF0 55%,#C9CBCF 100%);font-family:'Manrope',sans-serif;color:{INK};position:relative}}
-.brand{{position:absolute;top:{spec.get('brand_top', 250)}px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;font:700 30px 'Manrope';color:#5B6168}}
+.brand{{position:absolute;top:{spec.get('brand_top', 300)}px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;font:700 30px 'Manrope';color:#5B6168}}
 .brand img{{width:34px;height:34px}}
-.title{{position:absolute;top:{spec.get('title_top', 250)}px;left:50px;right:{spec.get('title_right', 50)}px;text-align:center;font-family:'Archivo';font-weight:900;font-stretch:80%;font-size:{spec.get('title_px', 96)}px;line-height:1.02;letter-spacing:-1px;text-transform:uppercase}}
+.title{{position:absolute;top:{spec.get('title_top', 300)}px;left:50px;right:{spec.get('title_right', 50)}px;text-align:center;font-family:'Archivo';font-weight:900;font-stretch:80%;font-size:{spec.get('title_px', 96)}px;line-height:1.02;letter-spacing:-1px;text-transform:uppercase}}
 .hlr{{color:#fff;background:{RED};padding:0 14px;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}}
 .hlg{{color:#fff;background:{GREEN};padding:0 14px;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}}
-.row{{position:absolute;top:{spec.get("row_top", 470 if len(spec.get("title", "")) < 34 else 540)}px;left:40px;right:160px;display:flex;justify-content:center;align-items:flex-end;gap:{spec.get("row_gap", 64)}px}}
+.row{{position:absolute;top:{spec.get("row_top", 520 if len(spec.get("title", "")) < 34 else 590)}px;left:40px;right:160px;display:flex;justify-content:center;align-items:flex-end;gap:{spec.get("row_gap", 64)}px}}
 .stat{{display:flex;flex-direction:column;align-items:center;flex:1 1 0;min-width:0}}
 .slabel{{font:800 40px 'Manrope';letter-spacing:2px;color:#3A4047}}
 .ssub{{font:600 34px 'Manrope';color:#6A7078;margin-top:6px}}
@@ -121,7 +123,7 @@ body{{background:radial-gradient(ellipse 85% 60% at 50% 42%,#FFFFFF 0%,#EDEEF0 5
 .sicon-fit{{border-radius:0;box-shadow:none;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}}
 .sval{{font-family:'Archivo';font-weight:900;font-stretch:88%;font-size:{val_px}px;line-height:1;margin-top:18px;letter-spacing:-2px;white-space:nowrap}}
 .arrow{{font:800 90px 'Manrope';color:#9AA0A6;padding-bottom:22px}}
-.side{{position:absolute;top:{spec.get("side_top", 720)}px;left:{spec.get("side_left", 600)}px;width:{spec.get("side_width", 360)}px;display:flex;flex-direction:column;align-items:center}}
+.side{{position:absolute;top:{spec.get("side_top", 770)}px;left:{spec.get("side_left", 600)}px;width:{spec.get("side_width", 360)}px;display:flex;flex-direction:column;align-items:center}}
 .sicon2{{width:{spec.get("side_photo", 260)}px;height:{spec.get("side_photo", 260)}px;margin-top:16px;background:center/contain no-repeat;filter:drop-shadow(0 10px 22px rgba(0,0,0,.18))}}
 .wm{{position:absolute;left:50%;top:{spec.get("wm_top", 46)}%;width:{spec.get("wm_size", 760)}px;height:{spec.get("wm_size", 760)}px;transform:translate(-50%,-50%);background:url({wm}) center/contain no-repeat;opacity:{spec.get("wm_opacity", 0.06)}}}
 .punch{{position:absolute;background:#fff;border-radius:34px;padding:26px 30px;font:800 46px/1.15 'Manrope';color:{INK};box-shadow:0 12px 30px rgba(0,0,0,.18);text-align:center}}
@@ -296,7 +298,13 @@ def main():
     edges, sbox, _ = subject_edges(clip, start, end, (x, y, w, h))
     touch = {k for k, v in edges.items() if v > 0.03}
     print('meme subject touches: ' + (', '.join(f'{k} {edges[k]:.0%}' for k in ('left', 'right', 'top', 'bottom') if k in touch) or 'no edge'))
-    sc = float(m.get('scale', 1.0))
+    sc0 = float(m.get('scale', 1.0))
+    sc = sc0 * float(spec.get('hero_zoom', 1.15))   # Dec 7: bigger hero (spec hero_zoom: 1 = off) ...
+    if gbottom and sc > sc0:                         # ... but never so big that the head/hands reach the stats
+        lim = (HGT + int(m.get('y_offset', 0)) - gbottom - 30) / max(1, h - sbox[1])
+        if lim < sc:
+            print(f'NOTE hero zoom capped: scale {sc:.3f} -> {max(sc0, lim):.3f} (keeps the subject under the stats)')
+            sc = max(sc0, lim)
     if {'left', 'right'} <= touch and abs(sc - W / w) > 0.005:
         print(f'NOTE subject touches left and right: scale {sc} -> {W / w:.3f} (full screen width)')
         sc = W / w
@@ -396,11 +404,8 @@ def main():
     run(['ffmpeg', '-y', '-v', 'error', '-i', str(mp4), '-frames:v', '1', '-q:v', '2', str(out / 'cover.jpg')])
     run(['ffmpeg', '-y', '-v', 'error', '-i', str(mp4), '-frames:v', '1', '-q:v', '2', str(out / 'thumb_tiktok.jpg')])
     run(['ffmpeg', '-y', '-v', 'error', '-i', str(mp4), '-vf', 'fps=1,scale=216:384,tile=8x2', '-frames:v', '1', '-q:v', '4', str(out / 'contact.jpg')])
-    from PIL import ImageDraw
-    sz = Image.open(out / 'cover.jpg').convert('RGB'); d = ImageDraw.Draw(sz, 'RGBA')
-    for box in [(0, 0, W, 220), (0, HGT - 440, W, HGT), (W - 160, 700, W, HGT)]:  # TikTok/IG UI: top bar, caption, buttons
-        d.rectangle(box, fill=(255, 0, 0, 70))
-    sz.save(out / 'safezones.jpg', quality=85)
+    sys.path.insert(0, str(ROOT / 'tools')); import safezones as szn   # Dec 7 rule: top 180, bottom 280, right 140
+    szn.draw(out / 'cover.jpg', out / 'safezones.jpg')
     meas = run(['ffmpeg', '-v', 'info', '-i', str(mp4), '-af', 'ebur128', '-f', 'null', '-']).stderr
     i_lufs = re.findall(r'I:\s+(-?[\d.]+) LUFS', meas)
     print(f'OK {mp4}  {dur:.1f}s  key={key}  loudness={i_lufs[-1] if i_lufs else "?"} LUFS')

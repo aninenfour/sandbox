@@ -14,8 +14,10 @@ tier2.json: {"title": ["10 assets ranked by return", "since ChatGPT launched"], 
   "items": [{"name", "tier", "logo": "<file in assets/logos/ or the spec dir>", "mult": "1.8x" or "+35%"/"-64%" (percent change, losses in red), "detail": "4,080 to 7,297"}]}
 Writes to DIR (default ig-news/media/<dir name>/): reel.mp4 (9:16, ends with the Hotcoin promo card, sliding up as in
 reel.py), tiktok.mp4 (9:16, no promo card, §7c), reel_square.mp4 (1080x1080 for X, no promo card), cover.jpg (= frame 0),
-cover_square.jpg, contact.jpg (one frame per 0.5 s of reel.mp4). Key content stays inside the TikTok/IG safe zone
-(top 220 px, bottom 440 px, right 160 px from y=700 clear) in the 9:16 cuts.
+cover_square.jpg, contact.jpg (one frame per 0.5 s of reel.mp4). 9:16 layout (owner, Dec 7 "hero bigger, text low, no
+empty footer", numbers in tools/safezones.py): brand + disclaimer in one row under the 180 px top reserve, the board is the
+hero (y 290 down, rows stretched to fill), the title + date line sit LOW under the board (last baseline ~y 1630), bottom
+reserve 280 px for the caption overlay. The 1:1 cut keeps the title on top.
 """
 import json, sys, math, pathlib, subprocess, shutil, base64
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -38,10 +40,10 @@ T_HOLD, T_HOLD_NOCTA, T_CTA, T_CTA_IN = 2.2, 3.2, 4.5, 0.9
 
 # layouts: 9:16 (reel + tiktok) and 1:1 (X)
 LAY = {
-    'tall': dict(W=1080, H=1920, title_fs=68, title_y=232, title_lh=80, sub_fs=38, sub_gap=18, board_top=484, x0=60, x1=1020,
-                 row_h=186, gap=14, lab_w=150, lab_fs=86, slot_x=242, cell=214, slot_logo=96, slot_name_fs=28, slot_mult_fs=36,
-                 big_logo=300, big_name_fs=84, big_mult_fs=190, big_det_fs=42, pill_fs=44, big_cy=978, hint_fs=50,
-                 wm=860, foot_y=1508, foot_fs=26),
+    'tall': dict(W=1080, H=1920, title_fs=66, title_y=None, title_lh=76, sub_fs=38, sub_gap=14, board_top=290, x0=60, x1=1020,
+                 row_h=None, row_max=250, gap=14, lab_w=150, lab_fs=90, slot_x=242, cell=214, slot_logo=104, slot_name_fs=28,
+                 slot_mult_fs=38, big_logo=300, big_name_fs=84, big_mult_fs=190, big_det_fs=42, pill_fs=44, big_cy=900, hint_fs=50,
+                 wm=900, foot_y=None, foot_top=200, foot_fs=26, text_bottom=1630, text_right=940),
     'square': dict(W=1080, H=1080, title_fs=52, title_y=30, title_lh=62, sub_fs=30, sub_gap=10, board_top=208, x0=100, x1=980,
                    row_h=158, gap=10, lab_w=124, lab_fs=72, slot_x=258, cell=204, slot_logo=84, slot_name_fs=25, slot_mult_fs=31,
                    big_logo=210, big_name_fs=62, big_mult_fs=136, big_det_fs=32, pill_fs=34, big_cy=612, hint_fs=42,
@@ -184,17 +186,26 @@ class Board:
         self.W, self.H = L['W'], L['H']
         self.spec = spec
         tiers = spec['tiers']
+        if L.get('text_bottom'):   # Dec 7 layout: title block anchored low, rows stretched to fill the board area above it
+            L = self.L = dict(L)
+            L['title_y'] = L['text_bottom'] - len(spec['title']) * L['title_lh'] - L['sub_gap'] - L['sub_fs']
+            n = len(tiers)
+            L['row_h'] = min(L['row_max'], (L['title_y'] - 36 - L['board_top'] - (n - 1) * L['gap']) // n)
         self.row_y = {t: L['board_top'] + i * (L['row_h'] + L['gap']) for i, t in enumerate(tiers)}
         self.board_bot = L['board_top'] + len(tiers) * L['row_h'] + (len(tiers) - 1) * L['gap']
         # static layer: background, watermark, title, empty rows
         base = Image.new('RGBA', (self.W, self.H), BG + (255,))
         d = ImageDraw.Draw(base)
         y = L['title_y']
-        tf = font('InterDisplay-ExtraBold.otf', L['title_fs'])
+        tcx, tmax = (L['x0'] + L['text_right']) / 2 if L.get('text_right') else self.W / 2, (L['text_right'] - L['x0'] - 20) if L.get('text_right') else 10 ** 4
+        fs = L['title_fs']                 # 9:16: the low title stays left of the like/comment strip (x <= 940)
+        while fs > 44 and max(font('InterDisplay-ExtraBold.otf', fs).getlength(t) for t in spec['title']) > tmax:
+            fs -= 2
+        tf = font('InterDisplay-ExtraBold.otf', fs)
         for line in spec['title']:
-            d.text((self.W / 2, y), line, font=tf, fill=INK, anchor='ma')
+            d.text((tcx, y), line, font=tf, fill=INK, anchor='ma')
             y += L['title_lh']
-        d.text((self.W / 2, y + L['sub_gap']), spec['sub'], font=font('Inter-SemiBold.otf', L['sub_fs']), fill=MUTED, anchor='ma')
+        d.text((tcx, y + L['sub_gap']), spec['sub'], font=font('Inter-SemiBold.otf', L['sub_fs']), fill=MUTED, anchor='ma')
         lf = font('InterDisplay-Black.otf', L['lab_fs'])
         for t in tiers:
             ry = self.row_y[t]
@@ -210,6 +221,13 @@ class Board:
             ry = self.row_y[t]
             base.alpha_composite(rrect((L['lab_w'], L['row_h']), 24, TIER_COL[t]), (L['x0'], ry))
             d.text((L['x0'] + L['lab_w'] / 2, ry + L['row_h'] / 2 + 2), t, font=lf, fill=INK, anchor='mm')
+        if L.get('foot_top'):  # 9:16: brand left + disclaimer right, one row under the top reserve (not key content)
+            sym = svgs[str(ROOT / 'assets' / 'symbol-dark.svg')]
+            sym = sym.crop(sym.getbbox()).resize((44, 44), Image.LANCZOS)
+            fy = L['foot_top']
+            base.alpha_composite(sym, (L['x0'], fy))
+            d.text((L['x0'] + 56, fy + 22), 'Hotcoin', font=font('InterDisplay-Bold.otf', 34), fill=INK, anchor='lm')
+            d.text((L['x1'], fy + 22), 'Price change only. Not financial advice.', font=font('Inter-Medium.otf', L['foot_fs']), fill=MUTED, anchor='rm')
         if L['foot_y']:  # below the safe zone: brand + disclaimer (not key content)
             sym = svgs[str(ROOT / 'assets' / 'symbol-dark.svg')]
             sym = sym.crop(sym.getbbox()).resize((44, 44), Image.LANCZOS)
