@@ -233,5 +233,20 @@
       "Facebook",
       "Telegram"
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "time": "13:52 UTC+8 (scheduled), Telegram 13:54",
+    "slugs": [
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "kv-dark-win",
+    "pose": "10",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ],
+    "note": "first day on the ambassador KV template"
   }
 ]
