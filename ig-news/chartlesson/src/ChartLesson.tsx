@@ -1,8 +1,9 @@
 // CHART LESSON: a spec-driven 9:16 (1080x1920) chart lesson. Chart first, one clear topic on top, short steps.
 // Props come from build.py (props.json): the resolved lesson spec (tokens already replaced with real numbers),
 // the data from fetch_data.py, the timeline in frames and `cta` (true = IG end pill, false = TikTok, no CTA).
-// Layout keeps key content inside the IG/TikTok safe zone: nothing below y=1480, nothing in x>920 below y=700,
-// nothing above y=220. Frame 0 shows the topic, the step title and the full chart (it is the cover).
+// Layout (owner, Dec 7: "hero bigger, text low, no empty footer"): top reserve 180 px, the chart fills y~700..1420,
+// the step note sits low (last baseline ~y 1600), bottom reserve 280 px (IG/TikTok caption), x>940 clear below y=1000,
+// topic and note inside the IG grid 4:5 crop (y 285..1635). Frame 0 shows the topic, the step title and the full chart (it is the cover).
 // Video only: build.py adds the music (a real Mixkit track, quiet background bed) with ffmpeg.
 // Look: based on hotcoin-tradfi/src/btccycle/BtcLesson.tsx (white chart, hand-drawn roughjs rings and arrows).
 import '@fontsource/anton/400.css';
@@ -74,8 +75,8 @@ const Fade: React.FC<{p: number; style: React.CSSProperties; children: React.Rea
 
 // ---------- layout (1080x1920) ----------
 const X0 = 128, X1 = 900;            // plot; y labels sit left of X0, right edge clear of the TikTok buttons
-const PY0 = 720;                     // plot top
-const NOTE_Y = 1358;                 // step note (2 lines) ends before y=1480
+const PY0 = 700;                     // plot top
+const NOTE_Y = 1512;                 // step note (2 lines), last baseline ~y 1600, above the 280 px caption reserve
 
 export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
   useFonts();
@@ -87,7 +88,7 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
     return i < 0 ? N - 1 : i;
   };
   const hasPanel = !!spec.panel;
-  const PY1 = hasPanel ? 1050 : 1290, QY0 = 1085, QY1 = 1290;
+  const PY1 = hasPanel ? 1160 : 1420, QY0 = 1195, QY1 = 1420;
   const ser = (id: string, i: number) => data.series[id]?.[i] ?? null;
   const field = (name: string, i: number): number | null => {
     const r = rows[i];
@@ -299,22 +300,22 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
   return (
     <AbsoluteFill style={{background: '#FFFFFF', fontFamily: SANS, color: INK}}>
       {/* header */}
-      <Img src={staticFile('hotcoin-logo-black.png')} style={{position: 'absolute', left: 60, top: 236, height: 42}} />
-      <div style={{position: 'absolute', right: 60, top: 228, display: 'flex', alignItems: 'center', gap: 12, padding: '8px 18px 8px 8px', borderRadius: 99, background: '#F2F3F5'}}>
+      <Img src={staticFile('hotcoin-logo-black.png')} style={{position: 'absolute', left: 60, top: 196, height: 42}} />
+      <div style={{position: 'absolute', right: 60, top: 188, display: 'flex', alignItems: 'center', gap: 12, padding: '8px 18px 8px 8px', borderRadius: 99, background: '#F2F3F5'}}>
         <Img src={staticFile(spec.asset.logo_file)} style={{width: 40, height: 40}} />
         <span style={{font: `700 24px ${MONO}`, letterSpacing: 1}}>{spec.asset.pair} · {spec.interval.toUpperCase()}</span>
       </div>
       {/* topic: the same big title the whole video */}
-      <div style={{position: 'absolute', left: 60, right: 60, top: 304, font: `400 84px/1.04 ${COND}`, textTransform: 'uppercase', letterSpacing: 0.5, color: INK}}>
+      <div style={{position: 'absolute', left: 60, right: 60, top: 296, font: `400 84px/1.04 ${COND}`, textTransform: 'uppercase', letterSpacing: 0.5, color: INK}}>
         <Accent s={spec.topic} color={accent} />
       </div>
       {/* step kicker + dots + title */}
-      <div style={{position: 'absolute', left: 60, top: 512, display: 'flex', alignItems: 'center', gap: 18}}>
+      <div style={{position: 'absolute', left: 60, top: 494, display: 'flex', alignItems: 'center', gap: 18}}>
         <span style={{font: `700 24px ${MONO}`, letterSpacing: 4, color: COL.green}}>{kicker}</span>
         {nSteps > 1 && <div style={{display: 'flex', gap: 8}}>{Array.from({length: nSteps}, (_, n) => n + 1).map((n) =>
           <div key={n} style={{width: n === stepIdx ? 40 : 12, height: 12, borderRadius: 6, background: stepIdx < 0 || n <= stepIdx ? INK : '#E1E4E7'}} />)}</div>}
       </div>
-      <div key={'t' + stepIdx} style={{position: 'absolute', left: 60, right: 60, top: 552, font: `800 52px/1.08 ${SANS}`, letterSpacing: -1.6,
+      <div key={'t' + stepIdx} style={{position: 'absolute', left: 60, right: 60, top: 534, font: `800 52px/1.08 ${SANS}`, letterSpacing: -1.6,
         opacity: stepIdx < 0 ? swP : stepP, transform: `translateY(${(1 - (stepIdx < 0 ? swP : stepP)) * 14}px)`}}>
         <Accent s={title} color={accent} />
       </div>
@@ -370,12 +371,12 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
         <div style={{width: 8, borderRadius: 4, background: LIME, opacity: stepP}} />
         <div style={{flex: 1}}>{st.note.map((ln, i) => {
           const p = stepIdx === 0 ? 1 : e(f, curStart + 8 + i * 14, curStart + 24 + i * 14);
-          return <div key={i} style={{font: `600 33px/1.3 ${SANS}`, letterSpacing: -0.3, opacity: p, transform: `translateY(${(1 - p) * 10}px)`}}><Hi s={ln} /></div>;
+          return <div key={i} style={{font: `600 35px/1.3 ${SANS}`, letterSpacing: -0.3, opacity: p, transform: `translateY(${(1 - p) * 10}px)`}}><Hi s={ln} /></div>;
         })}</div>
       </div>}
 
       {/* so what card */}
-      {stepIdx < 0 && <div style={{position: 'absolute', left: 60, width: 860, top: 700, padding: '36px 40px 30px', background: '#FFFDF4', borderRadius: 14,
+      {stepIdx < 0 && <div style={{position: 'absolute', left: 60, width: 860, bottom: 450, padding: '36px 40px 30px', background: '#FFFDF4', borderRadius: 14,
         boxShadow: '0 2px 3px rgba(0,0,0,.10), 0 24px 60px rgba(0,0,0,.14)', opacity: swP, transform: `translateY(${(1 - swP) * 26}px)`}}>
         {spec.sowhat.points.map((pt, i) => {
           const p = e(f, SW + sec(0.5 + i * 1.9), SW + sec(1.0 + i * 1.9));
@@ -386,7 +387,7 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
         })}
         {spec.sowhat.footer && <div style={{font: `600 27px ${SANS}`, color: GREY, opacity: e(f, SW + sec(0.6 + spec.sowhat.points.length * 1.9), SW + sec(1.1 + spec.sowhat.points.length * 1.9))}}>{spec.sowhat.footer}</div>}
       </div>}
-      {cta && spec.cta && f >= timeline.cta_at && <div style={{position: 'absolute', left: 60, width: 860, top: 1372, display: 'flex', justifyContent: 'center', opacity: e(f, timeline.cta_at, timeline.cta_at + 14)}}>
+      {cta && spec.cta && f >= timeline.cta_at && <div style={{position: 'absolute', left: 60, width: 860, top: 1500, display: 'flex', justifyContent: 'center', opacity: e(f, timeline.cta_at, timeline.cta_at + 14)}}>
         <div style={{font: `800 34px ${SANS}`, background: INK, color: '#fff', padding: '20px 40px', borderRadius: 99}}>{spec.cta}</div>
       </div>}
     </AbsoluteFill>

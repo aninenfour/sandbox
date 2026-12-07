@@ -5,6 +5,7 @@ usage:
   python3 ig-news/chartlesson/build.py ig-news/chartlesson/lessons/<lesson>.json            # full build (~6-8 min)
   python3 ig-news/chartlesson/build.py <lesson.json> --stills 0,5,12                        # PNG stills only (layout check)
   python3 ig-news/chartlesson/build.py <lesson.json> --skip-fetch                           # reuse out/<id>/data.json
+  python3 ig-news/chartlesson/build.py <lesson.json> --skip-fetch --out <dir>               # test render, not into media/
 
 First run: (cd ig-news/chartlesson && npm install). Chromium: /opt/pw-browsers/chromium (env CHROME to change).
 
@@ -164,12 +165,8 @@ def contact(mp4, out, total_s):
 
 
 def safezones(cover, out):
-    from PIL import Image, ImageDraw
-    im = Image.open(cover).convert('RGB'); ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    W, H = im.size
-    for box in [(0, 0, W, 220), (0, H - 440, W, H), (W - 160, 700, W, H - 440)]:
-        d.rectangle(box, fill=(255, 0, 0, 70), outline=(255, 0, 0, 200), width=3)
-    Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB').resize((W // 2, H // 2)).save(out, quality=88)
+    sys.path.insert(0, os.path.join(IG, 'tools')); import safezones as sz   # Dec 7 rule: top 180, bottom 280, right 140
+    sz.draw(cover, out, half=True)
 
 
 def main():
@@ -215,7 +212,8 @@ def main():
             sh(rend + ['still', 'src/index.ts', 'ChartLesson', os.path.join(work, f'still_{s}.png'), f'--frame={fr}', f"--props={os.path.join(work, 'props_ig.json')}"] + common, cwd=HERE)
         print('stills in', work); return
 
-    media = os.path.join(IG, 'media', sid); os.makedirs(media, exist_ok=True)
+    media = a[a.index('--out') + 1] if '--out' in a else os.path.join(IG, 'media', sid)   # --out DIR: test renders
+    os.makedirs(media, exist_ok=True)
     tid, mp3, credit, mstart = pick_music(spec)
     bed = os.path.join(work, 'music.m4a')
     make_bed(mp3, mstart, tl['total'] / FPS, bed)
@@ -224,9 +222,11 @@ def main():
         sh(rend + ['render', 'src/index.ts', 'ChartLesson', raw, f"--props={os.path.join(work, f'props_{name}.json')}", '--muted', '--codec=h264', '--crf=18', '--concurrency=4'] + common, cwd=HERE)
         sh(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-i', bed, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', os.path.join(media, outname)])
     # 4:5 cuts (owner, Dec 2): v45.mp4 (with CTA) for Telegram, v45_tiktok.mp4 (no CTA) for Hotcoin Research X.
-    # The 9:16 layout keeps all content between y~236 and ~1452, so a 1350 crop from y=170 holds it with even margins.
+    # Dec 7 layout: content runs from the logo (y 188) to the low note (~y 1610), taller than 1350, so take y 186..1626
+    # and scale it to 1350 high; the white background makes the 34 px side pads invisible.
     for src, dst in (('v916.mp4', 'v45.mp4'), ('v916_tiktok.mp4', 'v45_tiktok.mp4')):
-        sh(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(media, src), '-vf', 'crop=1080:1350:0:170', '-c:v', 'libx264', '-preset', 'medium',
+        sh(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(media, src), '-vf',
+            'crop=1080:1440:0:186,scale=1012:1350:flags=lanczos,pad=1080:1350:34:0:white', '-c:v', 'libx264', '-preset', 'medium',
             '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', os.path.join(media, dst)])
     v = os.path.join(media, 'v916.mp4')
     sh(['ffmpeg', '-v', 'error', '-y', '-i', v, '-frames:v', '1', '-q:v', '2', os.path.join(media, 'cover.jpg')])
