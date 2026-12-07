@@ -69,6 +69,10 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   13:00 hiring carousel 2 "3 new roles in BD" (5 slides, lime cover, QR to Moledao) scheduled; ep 4 caption updated
   to "14 other roles". 21:00 ep 4 scheduled. Tracker row 21 (rev 40). STRATEGY.md: week 3 changes added.
 
+- Dec 7 results: hiring carousel 2 live 13:01, reach 50 and 79 clicks by 18:15 (best since the week 1 roles carousel).
+  Ep 4 live at 21:00 (owner checked LinkedIn), but Publer listed no post from any channel after 13:54 that night.
+  When Publer shows nothing, ask the owner to check the page before reposting, so nothing goes out twice.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - "Hiring, then and now" episodes (every 3 days, always 21:00): ep 4 Mon Dec 7 (scheduled), ep 5 Thu Dec 10 (I Want
   to Be a Secretary 1941 or Selling as a Career 1953), ep 6 Sat Dec 12 (moved up from Sun). Transcripts in
