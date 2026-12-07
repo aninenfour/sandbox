@@ -3941,7 +3941,7 @@
    "Man at laptop: Zan Lazarevic / Unsplash (AmEeEB1g3XQ)"
   ],
   "note": "Built by the Dec 7 15:40 run. Calendar topic for Tue Dec 8 (Stocks 101: index funds vs single stocks; W50 hook: question + answer number, sum on nmath). No overlap with the Dec 8 CHART LESSON (support and resistance, BTC daily). Live price: SPYB Hotcoin $728.01 fetched Dec 7 15:42 UTC+8, post goes out ~27 h later, so slides and captions say 'Dec 7', never 'today'. Respect line for Jack Bogle (d. 2019) on every channel (owner Dec 2). First render: slide 2 title wrapped 'T-/bills' -> 'safe bonds'; slide 3 marks collided at the bottom -> both above + lead 110; slide 4 'Price only' wrapped -> shorter line; SPY.png logo dropped (origin unclear, owner Dec 4: no drawn logos). Final render: no WARNING lines. Publer media upload timed out once (no posts created), retried OK.",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "856a3f9829e294ce3b1d65b001fdafb8b2c2ca5f"
  }
 ]

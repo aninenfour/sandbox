@@ -948,7 +948,7 @@
   "hook": "Only 4% of US stocks made all the market's gains",
   "status": "scheduled",
   "publer_id": "6b1665c89cd8e0a6cd8b1f18",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "856a3f9829e294ce3b1d65b001fdafb8b2c2ca5f"
  }
 ]
