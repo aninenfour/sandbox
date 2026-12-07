@@ -1,0 +1,280 @@
+{
+ "type": "news",
+ "style": "v2",
+ "date": "DEC 8",
+ "score": {
+  "hook": 3,
+  "relevance": 2,
+  "freshness": 3,
+  "visual": 3,
+  "total": 11
+ },
+ "sources": [
+  "Decrypt Dec 7 ('Nvidia Shares Plunge as Secret China Deal Surfaces, Board Sued Over Jensen Huang's Return'): NVDA -6.46% to $129.84 Mon afternoon after -7.8% Fri; ~-46% from the October peak above $240; Huang resigned Nov (Nov 12), board reinstated him Nov 23 (11 days later); derivative complaint (Rob Jennis, Delaware Court of Chancery, Dec 4); Friday filing: will miss 10-Q deadline, material weaknesses, senior management 'failed to set an appropriate tone at the top'; extended deadline Wed Dec 9; Huang due before Congress Thursday; CBS: two confidential conditions in China's 2020 Mellanox approval",
+  "The National / Reuters Dec 4, Axios Dec 4, Motley Fool Dec 4, stockanalysis.com: Nvidia misses 10-Q deadline, material weaknesses tied to the board's investigation (opened Nov 8); shares -7.8% Friday; Bloomberg Law: shareholder suits allege the board ignored warning signs; Calcalist: Huang hearing Thursday",
+  "Hotcoin desk posts: Nov 13 news (Huang resigns, Decrypt + Cointelegraph), Hotcoin main X Nov 23-24 (Huang reinstated)",
+  "NVDA price: Hotcoin nvdab_usdt daily closes (tokenised, trades 24/7): Oct 6 2026 close $241.59 (highest close), Nov 22 $132.80, Nov 23 $168.65, Dec 7 $132.29, last $130.66 (Dec 8 ~07:45 UTC+8). Yahoo NVDA (internal check): Oct 6 close $239.24 record, Dec 7 close $130.87 (-45.3%). $1,000 x 130.66/241.59 = $540.8 -> '$1,000 - 46% = $540'",
+  "Mellanox: Rep. Moolenaar (House China Committee) says GC Tim Teter disclosed a secret arrangement tied to China's 2020 Mellanox approval (7 conditions, 2 confidential): Reuters via The Next Web / Al Jazeera Dec 3, CBS via Decrypt Dec 7"
+ ],
+ "photo_credits": [
+  "Jensen Huang at Stanford, Apr 30 2026: Anders Eidesvik / Wikimedia Commons, CC BY-SA 4.0 (files 011, 036, 008)",
+  "NVDA logo: assets/logos/NVDA.png"
+ ],
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "jh_cover.jpg",
+   "photo_pos": "50% 20%",
+   "tag": "BREAKING",
+   "badge": {
+    "src": "NVDA.png",
+    "pos": "tr",
+    "fit": "70%",
+    "bg": "#fff",
+    "size": 240
+   },
+   "headline": "[Jensen's] back. Nvidia is {down 46%} since October"
+  },
+  {
+   "kind": "nchart",
+   "tag": "THE CHART",
+   "title": "The comeback jump is {mostly gone}",
+   "series": [
+    220.26,
+    227.47,
+    227.25,
+    231.2,
+    231.2,
+    231.33,
+    231.85,
+    226.45,
+    224.55,
+    219.03,
+    219.91,
+    219.38,
+    215.5,
+    212.33,
+    212.37,
+    216.25,
+    219.12,
+    219.64,
+    222.14,
+    220.88,
+    224.97,
+    228.48,
+    224.82,
+    222.5,
+    225.13,
+    224.64,
+    224.81,
+    230.2,
+    230.53,
+    231.11,
+    229.49,
+    235.59,
+    234.58,
+    234.86,
+    236.81,
+    241.59,
+    237.32,
+    235.35,
+    229.49,
+    230.58,
+    231.17,
+    226.84,
+    226.11,
+    222.81,
+    218.0,
+    217.56,
+    214.3,
+    212.41,
+    219.54,
+    217.72,
+    220.67,
+    213.8,
+    213.1,
+    211.2,
+    212.77,
+    215.68,
+    219.26,
+    217.51,
+    214.52,
+    206.23,
+    203.75,
+    205.37,
+    207.45,
+    208.11,
+    202.35,
+    183.94,
+    189.7,
+    188.02,
+    187.19,
+    179.86,
+    168.91,
+    176.27,
+    166.09,
+    160.16,
+    160.33,
+    160.11,
+    159.17,
+    153.83,
+    153.43,
+    153.58,
+    137.39,
+    130.08,
+    132.8,
+    168.65,
+    152.38,
+    142.76,
+    150.45,
+    147.7,
+    147.83,
+    151.36,
+    149.61,
+    158.83,
+    151.45,
+    151.36,
+    137.47,
+    131.87,
+    139.61,
+    132.29,
+    130.66
+   ],
+   "dates": [
+    "Sep 1",
+    "Oct 6",
+    "Nov 12",
+    "Dec 8"
+   ],
+   "photo": "jh_talk.jpg",
+   "logo": "NVDA.png",
+   "neg": true,
+   "marks": [
+    {
+     "i": 35,
+     "label": "TOP, OCT 6",
+     "v": "$241.6",
+     "at": "below"
+    },
+    {
+     "i": 83,
+     "label": "HUANG BACK, NOV 23",
+     "v": "$168.7",
+     "at": "above",
+     "lead": 120
+    }
+   ],
+   "head": {
+    "label": "DEC 8",
+    "v": "$130.7"
+   },
+   "text": "$NVDA daily closes, Hotcoin price.",
+   "source": "$NVDA daily closes, Hotcoin price"
+  },
+  {
+   "kind": "nrows",
+   "tag": "WHAT WENT WRONG",
+   "title": "Four rough weeks",
+   "rows": [
+    {
+     "emoji": "🚪",
+     "l": "Nov 12: Huang resigns",
+     "sub": "after press reports about his conduct",
+     "v": "Out",
+     "neg": true
+    },
+    {
+     "emoji": "🔁",
+     "l": "Nov 23: back as CEO",
+     "sub": "the board reinstated him 11 days later",
+     "v": "Back",
+     "pos": true
+    },
+    {
+     "emoji": "📄",
+     "l": "Dec 4: SEC filing late",
+     "sub": "Nvidia flags weak internal controls",
+     "v": "Late",
+     "neg": true
+    },
+    {
+     "emoji": "⚖️",
+     "l": "Shareholders sue",
+     "sub": "over how the board handled it",
+     "v": "Sued",
+     "neg": true
+    },
+    {
+     "emoji": "🇨🇳",
+     "l": "Lawmakers ask about China",
+     "sub": "secret terms in its 2020 Mellanox deal",
+     "v": "Probe",
+     "neg": true
+    }
+   ],
+   "text": [
+    "Huang is due before [Congress] on Thursday."
+   ],
+   "source": "Nvidia SEC filing Dec 4; Decrypt, Reuters, Axios"
+  },
+  {
+   "kind": "nmath",
+   "photo": "jh_seat.jpg",
+   "photo_pos": "50% 35%",
+   "tag": "THE MATH",
+   "title": "$1,000 at the top, {today}",
+   "tags": [
+    {
+     "x": 200,
+     "y": 430,
+     "l": "Oct 6 top",
+     "v": "$241.6",
+     "rot": -6,
+     "drop": 60
+    },
+    {
+     "x": 870,
+     "y": 560,
+     "l": "Dec 8",
+     "v": "$130.7",
+     "neg": true,
+     "dark": true,
+     "rot": 5,
+     "drop": 50
+    }
+   ],
+   "eq": [
+    [
+     {
+      "v": "$1,000",
+      "l": "In at the top"
+     },
+     "-",
+     {
+      "v": "46%",
+      "l": "Since Oct 6"
+     },
+     "=",
+     {
+      "v": "$540",
+      "l": "Today",
+      "neg": true
+     }
+    ]
+   ],
+   "text": "Hotcoin price, Dec 8. Price only.",
+   "source": "$NVDA Hotcoin price"
+  },
+  {
+   "kind": "end"
+  }
+ ],
+ "captions": {
+  "ig": "Jensen's back. $NVDA is still down 46% since October 👇\n\n📉 $1,000 in Nvidia at the Oct 6 top is ~$540 today (Hotcoin price)\n⚠️ Its SEC filing is late, and shareholders are suing the board\n\nWould you buy $NVDA here? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Nvidia #NVDA #Stocks #StockMarket #Hotcoin",
+  "fb": "Jensen's back. $NVDA is still down 46% since October 👇\n\n📉 $1,000 in Nvidia at the Oct 6 top is ~$540 today (Hotcoin price)\n⚠️ Its SEC filing is late, and shareholders are suing the board\n\nWould you buy $NVDA here? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Nvidia #NVDA #Stocks #StockMarket #Hotcoin",
+  "story": "New post: Jensen's back. $NVDA still down 46%",
+  "tiktok": "Jensen's back. $NVDA is still down 46% since October 👇 $1,000 at the Oct 6 top is ~$540 now. Late SEC filing, shareholders suing. Would you buy here? Yes/No Not financial advice. #nvidia #stocks #investing #stockmarket #fintok",
+  "x_research": "Jensen's back. $NVDA is still down 46% since October.\n\n$1,000 at the Oct 6 top: ~$540 now.\nSEC filing late. Shareholders suing.\n\nWould you buy here? 👇\n\n#Nvidia #Stocks",
+  "first_comment": "Sources: Nvidia SEC filing (Dec 4), Decrypt, Reuters, Axios, Bloomberg Law. $NVDA: Hotcoin price, Dec 8.\nPhotos: Anders Eidesvik (CC BY-SA 4.0, Wikimedia Commons).\nNot financial advice."
+ }
+}
