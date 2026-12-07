@@ -31,7 +31,7 @@ Motion: scene 1 is fully lit at frame 0 (cover rule) with a light pulse; every l
 out of the previous one (each LED flashes white, then settles), the lit layer drifts/zooms slowly over the static
 "off" LED board (parallax), copy slides up line by line, a few LEDs twinkle. Grid = 12 px everywhere.
 Layout (9:16, owner Dec 7 "hero bigger, text low, no empty footer", numbers in tools/safezones.py): top reserve 180 px,
-subject box y 240..1380 full width, copy anchored low (last baseline y 1620), bottom reserve 280 px (caption overlay),
+subject box y 240..1380 full width (photo cut-outs: 1200 px wide, may bleed 60 px off each side), copy anchored low (last baseline y 1620), bottom reserve 280 px (caption overlay),
 right 140 px clear below y=1000 for copy. The 16:9 cut keeps its own layout.
 """
 import argparse, json, math, os, subprocess, sys, tempfile
@@ -53,7 +53,7 @@ WHITE = np.array((244, 255, 236), np.float32)
 
 # layout per format: subject box (x0, y0, x1, y1), text column, logo position
 LAYOUT = {
-    '916': dict(W=1080, H=1920, box=(30, 240, 1050, 1380), tx=72, tw=830, tsize=96, tbase=1620, talign='bottom',
+    '916': dict(W=1080, H=1920, box=(30, 240, 1050, 1380), box_photo=(-60, 230, 1140, 1390), tx=72, tw=830, tsize=96, tbase=1620, talign='bottom',
                 logo=(72, 196, 40), end_sym=(540, 860, 680), end_tx=540, end_tw=760, end_size=96, end_last=1620,
                 end_center=True),
     '169': dict(W=1920, H=1080, box=(60, 80, 1000, 1000), tx=1072, tw=780, tsize=96, tmid=560, talign='middle',
@@ -311,7 +311,7 @@ class Movie:
                 c = paint_subject(b, {'type': 'symbol', 'size': size, 'anchor': [.5, .5]},
                                   (cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2))
             else:
-                box = sc.get('box', {}).get(fmt, L['box'])
+                box = sc.get('box', {}).get(fmt, L.get('box_photo') if sc['subject'].get('type', 'photo') == 'photo' and L.get('box_photo') else L['box'])
                 c = paint_subject(b, dict(sc['subject'], **sc['subject'].get(fmt, {})), box)
             on, r, col = cell_state(b, hot_frac=sc.get('hot_frac', .03 if sc.get('subject', {}).get('type') == 'photo' else 0))
             origin = sc.get('origin')
