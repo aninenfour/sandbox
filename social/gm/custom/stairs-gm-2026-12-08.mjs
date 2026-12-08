@@ -1,0 +1,23 @@
+// GM Dec 8 (owner picked the glass staircase and asked for text "in perfect visual form"). Canva AI base (approved),
+// slogan text Canva added was removed in the Canva design before export. Copy sits in the empty lavender sky top-left,
+// ink on light sky for contrast, one serif-italic accent word, small official logo bottom-right. No "gm" on the image.
+// Usage (from social/gm): PW_PATH=... node custom/stairs-gm-2026-12-08.mjs
+import fs from 'fs'; import {createRequire} from 'module';
+const require = createRequire(import.meta.url); const {chromium} = require(process.env.PW_PATH || 'playwright');
+const DIR = new URL('..', import.meta.url).pathname, OUT = DIR + 'out/dec8';
+fs.mkdirSync(OUT, {recursive: true});
+const b64 = (f) => 'data:image/png;base64,' + fs.readFileSync(f).toString('base64');
+const INK = '#0B0E11', DEEP = '#245A1A';
+const html = `<!doctype html><html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=block');
+body{margin:0;width:1080px;height:1350px;position:relative;overflow:hidden}</style></head><body>
+<img src="${b64(DIR + 'inbox/dec8-bull/base4.png')}" style="position:absolute;inset:0;width:1080px;height:1350px">
+<div style="position:absolute;left:72px;top:96px;color:${INK}">
+ <div style="font:500 19px 'JetBrains Mono';letter-spacing:5px;opacity:.7">TUESDAY, DEC 8</div>
+ <div style="font:800 104px/0.96 'Inter Tight';letter-spacing:-4px;margin-top:24px">Higher,<br>one <span style="font:italic 400 124px 'Instrument Serif';letter-spacing:-2px;color:${DEEP}">step</span><br>at a time.</div>
+</div>
+<img src="${b64(DIR + '../../hotcoin-tradfi/public/brand/logo-official-white.png')}" style="position:absolute;right:56px;bottom:52px;height:30px;opacity:.92">
+</body></html>`;
+const br = await chromium.launch(); const p = await br.newPage({viewport: {width: 1080, height: 1350}, deviceScaleFactor: 2});
+await p.setContent(html, {waitUntil: 'networkidle'}); await p.waitForTimeout(400);
+await p.screenshot({path: `${OUT}/stairs-text.jpg`, type: 'jpeg', quality: 92}); await br.close(); console.log('ok');
