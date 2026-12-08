@@ -384,3 +384,4 @@ no third-party brands. The Hotcoin symbol is composited from the official brand 
 - 2026-12-05 data carousel background btc1.jpg: our own AI image (gm inbox dec1 A-stone-btc, fal Seedream), halftone + brand green via the bgset recolour.
 - 2026-12-06 Ronaldinho studio photos (10, Hotcoin 9th kit, official ambassador shoot), supplied by the owner; used for Spot #25 posters (social/events-daily/art/r10/, gitignored).
 - 2026-12-07 GM: North Pole morning, polar bear on ice floe. Canva AI image (generate-image, media MAHdAndAfOY; owner approved Canva), exported via design DAHdAkvES58; horizon candles + bear cutout via `social/gm/custom/np-horizon-2026-12-07.mjs` and `np-subject.py`.
+- 2026-12-08 GM: green glass staircase over a calm sea. Canva AI image (generate-image, media MAHdGtnIRwQ; owner approved Canva), exported via design DAHdGvIli1s with Canva's auto-added slogan text deleted; headline + logo via `social/gm/custom/stairs-gm-2026-12-08.mjs`.
