@@ -1,0 +1,9 @@
+{
+ "items": [
+  {"sym": "BTC", "kind": "crypto", "handle": "", "why": "Fed rate decision Thu Dec 10, 03:00 UTC+8"},
+  {"sym": "XPL", "kind": "crypto", "why": "Top 24h gainer on Hotcoin, over $3M traded"},
+  {"sym": "TSLAB", "kind": "tradfi", "why": "Fell 10% Monday after SpaceX merger talks ended"},
+  {"sym": "GMEB", "kind": "tradfi", "why": "Q3 results due today, Tue Dec 8 (US time)"},
+  {"sym": "XAUT", "kind": "tradfi", "why": "November US CPI Thu Dec 10, 21:30 UTC+8"}
+ ]
+}

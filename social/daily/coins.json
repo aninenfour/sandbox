@@ -801,5 +801,26 @@
   "twitter": "JYAI_JERRY",
   "image": "https://coin-images.coingecko.com/coins/images/54259/large/200x200_logo.jpg?1738950729",
   "logo": "jyai"
+ },
+ "XPL": {
+  "id": "plasma",
+  "name": "Plasma",
+  "twitter": "Plasma",
+  "image": "https://coin-images.coingecko.com/coins/images/66489/large/Plasma-symbol-green-1.png?1755142558",
+  "logo": "xpl"
+ },
+ "TSLAB": {
+  "id": "tesla-bstocks-tokenized-stock",
+  "name": "Tesla (bStocks Tokenized Stock)",
+  "twitter": "binance",
+  "image": "https://coin-images.coingecko.com/coins/images/102173745/large/tesla-tokenized-bStocks-tslab.png?1781197024",
+  "logo": "tslab"
+ },
+ "GMEB": {
+  "id": "gamestop-bstocks-tokenized-stock",
+  "name": "GameStop (bStocks Tokenized Stock)",
+  "twitter": "binance",
+  "image": "https://coin-images.coingecko.com/coins/images/102175530/large/gamestop_bstock.png?1786614133",
+  "logo": "gmeb"
  }
 }

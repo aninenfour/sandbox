@@ -1,0 +1,79 @@
+{
+ "date": "DEC 8",
+ "dow": "TUE",
+ "template": "gallery",
+ "window": "Prices at Dec 8 11:43 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Fed rate decision Thu Dec 10, 03:00 UTC+8",
+   "last": 47053.81,
+   "ch": 0.04,
+   "vol": 1286773603.57,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "XPL",
+   "name": "Plasma",
+   "kind": "crypto",
+   "handle": "@Plasma",
+   "why": "Top 24h gainer on Hotcoin, over $3M traded",
+   "last": 0.02627,
+   "ch": 9.45,
+   "vol": 3180227.54,
+   "logo": "xpl",
+   "bg": "#162f29",
+   "glow": "#1b332d"
+  },
+  {
+   "sym": "TSLAB",
+   "name": "Tesla",
+   "kind": "tradfi",
+   "handle": "@Tesla",
+   "why": "Fell 10% Monday after SpaceX merger talks ended",
+   "last": 369.89,
+   "ch": -10.21,
+   "vol": 752281.79,
+   "logo": "tslab",
+   "bg": "#df1632",
+   "glow": "#df1632"
+  },
+  {
+   "sym": "GMEB",
+   "name": "GameStop",
+   "kind": "tradfi",
+   "handle": "@GameStop",
+   "why": "Q3 results due today, Tue Dec 8 (US time)",
+   "last": 25.74,
+   "ch": 2.96,
+   "vol": 801989.35,
+   "logo": "gmeb",
+   "bg": "#13161a",
+   "glow": "#ffb22d"
+  },
+  {
+   "sym": "XAUT",
+   "name": "Tether Gold",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "November US CPI Thu Dec 10, 21:30 UTC+8",
+   "last": 3762.48,
+   "ch": 0.64,
+   "vol": 13642112.29,
+   "logo": "xaut",
+   "bg": "#ffffff",
+   "glow": "#d3b25b"
+  }
+ ],
+ "bg": {
+  "id": "07",
+  "side": "r",
+  "x": 0,
+  "layout": "tiles"
+ }
+}
