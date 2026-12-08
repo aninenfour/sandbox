@@ -7,14 +7,17 @@ const require = createRequire(import.meta.url); const {chromium} = require(proce
 const DIR = new URL('..', import.meta.url).pathname, OUT = DIR + 'out/dec8';
 fs.mkdirSync(OUT, {recursive: true});
 const b64 = (f) => 'data:image/png;base64,' + fs.readFileSync(f).toString('base64');
-const INK = '#0B0E11', DEEP = '#245A1A';
+const INK = '#0B0E11', STEP = 56;
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=block');
 body{margin:0;width:1080px;height:1350px;position:relative;overflow:hidden}</style></head><body>
 <img src="${b64(DIR + 'inbox/dec8-bull/base4.png')}" style="position:absolute;inset:0;width:1080px;height:1350px">
-<div style="position:absolute;left:72px;top:96px;color:${INK}">
- <div style="font:500 19px 'JetBrains Mono';letter-spacing:5px;opacity:.7">TUESDAY, DEC 8</div>
- <div style="font:800 104px/0.96 'Inter Tight';letter-spacing:-4px;margin-top:24px">Higher,<br>one <span style="font:italic 400 124px 'Instrument Serif';letter-spacing:-2px;color:${DEEP}">step</span><br>at a time.</div>
+<!-- v2 (owner: "remove date, can we do even better"): the lines climb like the stairs, each one up and to the right and a
+     size larger, so "Higher," is the biggest; "step" in serif italic with the glass-green gradient. -->
+<div style="position:absolute;left:72px;top:104px;color:${INK};font-family:'Inter Tight';font-weight:800;line-height:1">
+ <div style="margin-left:${STEP * 2}px;font-size:142px;letter-spacing:-6px">Higher,</div>
+ <div style="margin-left:${STEP}px;margin-top:6px;font-size:112px;letter-spacing:-4.5px">one <span style="font:italic 400 134px 'Instrument Serif';letter-spacing:-2px;background:linear-gradient(180deg,#5FA83F,#1E4F16);-webkit-background-clip:text;color:transparent;padding-right:8px">step</span></div>
+ <div style="margin-top:10px;font-size:88px;letter-spacing:-3.5px">at a time.</div>
 </div>
 <img src="${b64(DIR + '../../hotcoin-tradfi/public/brand/logo-official-white.png')}" style="position:absolute;right:56px;bottom:52px;height:30px;opacity:.92">
 </body></html>`;
