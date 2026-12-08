@@ -1,0 +1,5 @@
+{
+ "instagram": {"state": "published", "link": "https://www.instagram.com/reel/DgrGD4hSVf_/", "at": "2026-12-08T12:00:00+08:00", "error": null},
+ "tiktok": {"state": "scheduled", "at": "2026-12-08T12:15:00+08:00", "error": null},
+ "facebook": {"state": "scheduled", "at": "2026-12-08T12:15:00+08:00", "error": null}
+}

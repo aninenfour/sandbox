@@ -49,7 +49,7 @@ above the Reels caption zone, no em dashes.
 - Check Publer for anything posted or scheduled on the Hotcoin IG/TikTok/FB within ±2 h (and the story reel within ±6 h);
   move your post time if needed.
 - Post now: `PUBLER_API_KEY=<from the task prompt> python3 ../daily-reel/scripts/publish.py out/<slug>.mp4 clips/<slug>/caption.txt out/<slug>-thumb.jpg`
-  (`--at <ISO time>` schedules instead; it uses Publer's /posts/schedule; check the queue afterwards.)
+  (publish.py runs longer than the 2-minute shell limit: start it with nohup in the background and read its log, or it is killed after the first network, as on Dec 8. `--at <ISO time>` schedules instead; it uses Publer's /posts/schedule; check the queue afterwards.)
 
 ## 5. Log
 Add a row to LOG.md (date, slug, source, hook, links). Commit clips/<slug>/ (no media) and push.
