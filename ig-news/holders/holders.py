@@ -1,9 +1,11 @@
 """HOW I SEE ___ HOLDERS: X carousel of one recurring Hotcoin line-art mascot (owner, Dec 7 2026).
 
 Format (reference: a viral "How I see laptop owners" carousel, format only): 10 slides, 1080x1350, plain white,
-header = real logo (only a REAL file from ig-news/assets/logos, never drawn) + "$TICKER Name"; one clean line-art
+header = the asset's full name only ("Bitcoin", "S&P 500": owner Dec 8, no logo, no ticker); one clean line-art
 character in the middle, always the same base body and the same head-and-shoulders + laptop framing; outfit,
-expression, props and stickers tell the joke; a deadpan two-line caption under it (line 1 = setup, line 2 = twist).
+expression, props and stickers tell the joke; a short caption under it. Owner Dec 8: mix the shapes (one-liner,
+list, dialogue, setup/twist at most 3x) and mix in sincere "mad respect" slides ("badge": green stamp, a design
+element). Feed readability: every figure must read at ~400 px wide, so any text on the art is >= 24 px, max 2 props.
 Small "Hotcoin" wordmark bottom right. No CTA (X desk rule).
 
 Usage:
@@ -11,8 +13,9 @@ Usage:
 
 Spec (JSON, see episodes/ep1.json):
   {"id": "2026-12-07-holders-ep1", "title": "How I see ___ holders",
-   "slides": [{"header": {"cashtag": "$BTC", "name": "Bitcoin", "logo": "BTC.svg"},   logo optional (assets/logos)
-               "caption": ["Setup line.", "Twist line."],                            1-3 lines, about 40 chars each
+   "slides": [{"header": {"name": "Bitcoin"},                                         full name only
+               "caption": ["Line one.", "Line two."],                                1-3 lines, about 40 chars each
+               "badge": {"text": "MAD RESPECT"},                                     optional respect stamp
                "outfit": {"kind": "hoodie", "color": "#1F2226"},                       see OUTFITS
                "hair": "curl" | "fade" | "messy" | "none",
                "face": {"eyes": "dot", "brows": "normal", "mouth": "smile", "extras": ["sweat"]},
@@ -196,6 +199,10 @@ def eyes(kind):
         for x in (L, R):
             o += (f'<circle cx="{x}" cy="{y}" r="15" fill="{GREEN}" stroke="{INK}" stroke-width="{SW2}"/>'
                   f'<circle cx="{x}" cy="{y}" r="5" fill="#fff"/>')
+    elif kind == 'half':      # patient half-lids, pupils glancing right (at the phone)
+        for x in (L, R):
+            o += (f'<circle cx="{x + 6}" cy="{y + 4}" r="9" fill="{INK}"/>' +
+                  P(f'M{x - 19},{y - 4} Q{x},{y - 9} {x + 19},{y - 4}', sw=SW + 1))
     elif kind == 'none':
         pass
     else:
@@ -410,23 +417,29 @@ def o_cardigan(p):
 
 
 def o_cape(p):
-    """Barber cape with a print (the cape flares over the shoulders)."""
-    c = p.get('color', '#fff')
-    cape = ('M200,1000 C210,860 250,770 350,730 C410,708 470,690 498,668 L582,668 C610,690 670,708 730,730 '
-            'C830,770 870,860 880,1000 Z')
+    """Barber cape: straight flared sides (no sleeves), radiating folds, white paper neck strip + snap, clippings."""
+    c = p.get('color', '#1F2226')
+    cape = 'M150,1000 L292,748 C350,706 446,684 492,664 L588,664 C634,684 730,706 788,748 L930,1000 Z'
     o = P(cape, fill=c)
-    o += '<defs><clipPath id="capeclip"><path d="' + cape + '"/></clipPath></defs><g clip-path="url(#capeclip)">'
-    for i, (x, y) in enumerate(p.get('motifs', [(404, 722), (676, 722), (300, 800), (780, 806), (262, 900), (822, 900), (312, 960), (790, 960)])):
-        if i % 2:
-            o += (f'<circle cx="{x}" cy="{y}" r="14" fill="{GREEN}" stroke="{INK}" stroke-width="2.4"/>'
-                  f'<circle cx="{x + 8}" cy="{y - 6}" r="12" fill="{c}"/>')  # crescent moon
-        else:
-            o += (f'<g transform="rotate(35 {x} {y})">' + P(f'M{x},{y - 18} C{x + 9},{y - 8} {x + 9},{y + 8} {x + 6},{y + 14} L{x - 6},{y + 14} C{x - 9},{y + 8} {x - 9},{y - 8} {x},{y - 18} Z', fill='#fff', sw=2.4)
-                  + P(f'M{x - 4},{y + 16} L{x},{y + 26} L{x + 4},{y + 16}', fill=GREEN, sw=2) + '</g>')
-    o += '</g>'
-    o += P('M492,652 L588,652 L592,676 L488,676 Z', fill='#fff', sw=SW2)               # neck strip
-    if p.get('text'):
-        o += text(540, 742, p['text'], p.get('size', 26), p.get('text_color', INK), 800, ls=1.5)
+    for d in ('M470,690 L330,1000', 'M500,700 L450,1000', 'M580,700 L630,1000', 'M610,690 L750,1000',
+              'M420,700 L230,1000', 'M660,700 L850,1000'):
+        o += P(d, stroke=p.get('fold', '#4A525B'), sw=SW2)
+    o += P('M486,646 L594,646 L600,684 L480,684 Z', fill='#fff', sw=SW2)               # paper neck strip
+    o += f'<circle cx="582" cy="666" r="7" fill="{GREY2}" stroke="{INK}" stroke-width="2.4"/>'
+    for x, y, r in ((420, 760, 20), (660, 772, -30), (380, 840, 60), (700, 860, 10), (470, 730, -50), (620, 740, 40)):
+        o += f'<path d="M{x - 9},{y} L{x + 9},{y}" stroke="#fff" stroke-width="3" stroke-linecap="round" transform="rotate({r} {x} {y})" opacity=".8"/>'
+    return o
+
+
+def o_suit(p):
+    c = p.get('color', '#26324A')
+    o = P(TORSO, fill=c)
+    o += P('M496,652 L540,760 L584,652 Z', fill='#fff')                                 # shirt
+    o += P('M528,676 L552,676 L560,700 L548,800 L540,812 L532,800 L520,700 Z', fill=p.get('tie', GREEN), sw=SW2)  # tie
+    o += P('M528,660 L540,676 L552,660', sw=SW2)
+    lap = 'M496,652 L452,700 L486,720 L462,744 L536,860'
+    o += P(lap, sw=SW) + P(mirror(lap), sw=SW)
+    o += P('M300,850 C306,900 310,950 312,1000', stroke='#00000040', sw=SW2) + P(mirror('M300,850 C306,900 310,950 312,1000'), stroke='#00000040', sw=SW2)
     return o
 
 
@@ -468,7 +481,8 @@ def o_shirt(p):  # flannel / patterned shirt with collar
     return o
 
 
-OUTFITS = {'hoodie': o_hoodie, 'tee': o_tee, 'cardigan': o_cardigan, 'cape': o_cape, 'puffer': o_puffer, 'shirt': o_shirt}
+OUTFITS = {'hoodie': o_hoodie, 'tee': o_tee, 'cardigan': o_cardigan, 'cape': o_cape, 'puffer': o_puffer, 'shirt': o_shirt,
+           'suit': o_suit}
 
 
 # ----------------------------------------------------------------------------------------------------------- laptop
@@ -574,12 +588,23 @@ def pr_phone(p):
         ly += sz * 0.6
         o += text(x, ly, t, sz, col, 800, ls=0.2)
         ly += sz * 0.6 + 6
+    if p.get('big'):        # one big readable word/number (top when a chart follows, else centred)
+        t, sz, col = p['big']
+        o += text(x, y - h / 2 + 58 if p.get('chart') else y + 6, t, sz, col, 800, ls=0)
     if p.get('chart'):
         pts = p['chart']
-        cw, ch = w - 26, 46
+        cw, ch = w - 26, p.get('chart_h', 46)
         bx, by = x - cw / 2, y + h / 2 - 22
         d = 'M' + ' L'.join(f'{bx + i * cw / (len(pts) - 1):.1f},{by - v * ch:.1f}' for i, v in enumerate(pts))
-        o += P(d, stroke=p.get('chart_color', RED), sw=3.4)
+        o += P(d, stroke=p.get('chart_color', RED), sw=p.get('chart_sw', 3.4))
+    if p.get('cobweb'):     # untouched for years
+        cx0, cy0 = x + w / 2, y - h / 2
+        for a in range(0, 91, 18):
+            r = math.radians(90 + a)
+            o += P(f'M{cx0},{cy0} L{cx0 + 70 * math.cos(r):.1f},{cy0 + 70 * math.sin(r):.1f}', stroke=GREY3, sw=2.6)
+        for rr in (22, 42, 62):
+            pts = [(cx0 + rr * math.cos(math.radians(90 + a)), cy0 + rr * math.sin(math.radians(90 + a))) for a in range(0, 91, 18)]
+            o += P('M' + ' L'.join(f'{a:.1f},{b:.1f}' for a, b in pts), stroke=GREY3, sw=2.4)
     return o + '</g>'
 
 
@@ -670,13 +695,15 @@ def pr_corkboard(p):
     edges = [(0, 2), (2, 3), (1, 4), (0, 3), (4, 5), (5, 1), (3, 0), (2, 5), (1, 2)]
     for a, b in edges:
         (ax, ay), (bx, by) = pos[a], pos[b]
-        o += P(f'M{ax},{ay} Q{(ax + bx) / 2 + 10},{(ay + by) / 2 + 20} {bx},{by}', stroke=RED, sw=2.6)
+        o += P(f'M{ax},{ay} Q{(ax + bx) / 2 + 10},{(ay + by) / 2 + 20} {bx},{by}', stroke=RED, sw=p.get('string', 2.6))
     for i, n in enumerate(nodes[:len(pos)]):
         x, y = pos[i]
-        tw = text_w(n, 13) + 18
-        o += f'<g transform="rotate({(-1) ** i * 4} {x} {y})"><rect x="{x - tw / 2}" y="{y - 13}" width="{tw}" height="26" fill="#fff" stroke="{INK}" stroke-width="2.2"/>'
-        o += text(x, y, n, 13, INK, 800, ls=0.3) + '</g>'
-        o += f'<circle cx="{x}" cy="{y - 13}" r="5" fill="{GREEN}" stroke="{INK}" stroke-width="2"/>'
+        ns = p.get('size', 13)
+        tw = text_w(n, ns) + 18
+        nh = ns * 1.6 + 6
+        o += f'<g transform="rotate({(-1) ** i * 4} {x} {y})"><rect x="{x - tw / 2}" y="{y - nh / 2}" width="{tw}" height="{nh}" fill="#fff" stroke="{INK}" stroke-width="2.6"/>'
+        o += text(x, y, n, ns, INK, 900, ls=0.3) + '</g>'
+        o += f'<circle cx="{x}" cy="{y - nh / 2}" r="6" fill="{GREEN}" stroke="{INK}" stroke-width="2"/>'
     return o
 
 
@@ -712,11 +739,15 @@ def pr_ticket(p):
 def pr_lanyard(p):
     o = P('M486,656 L518,708', stroke=GREEN, sw=9) + P('M594,656 L562,708', stroke=GREEN, sw=9)
     o += P('M486,656 L518,708 M594,656 L562,708', sw=1.6, extra='opacity=".4"')
-    x, y = 540, 706
-    o += f'<rect x="{x - 46}" y="{y - 6}" width="92" height="60" rx="6" fill="#fff" stroke="{INK}" stroke-width="{SW2}"/>'
-    o += f'<rect x="{x - 10}" y="{y - 14}" width="20" height="14" rx="3" fill="{GREY2}" stroke="{INK}" stroke-width="2"/>'
-    for i, t in enumerate(p.get('lines', ['MONTHLY', 'BUS PASS'])):
-        o += text(x, y + 12 + i * 18, t, 13, INK, 800, ls=0.6)
+    x, y = 540, 704
+    lines = p.get('lines', ['BUS PASS'])
+    sz = p.get('size', 24)
+    w = max(text_w(t, sz) for t in lines) + 30
+    hh = 22 + len(lines) * sz * 1.2
+    o += f'<rect x="{x - w / 2}" y="{y - 6}" width="{w}" height="{hh}" rx="8" fill="#fff" stroke="{INK}" stroke-width="{SW2}"/>'
+    o += f'<rect x="{x - 12}" y="{y - 16}" width="24" height="14" rx="3" fill="{GREY2}" stroke="{INK}" stroke-width="2"/>'
+    for i, t in enumerate(lines):
+        o += text(x, y + 5 + sz * 0.6 + i * sz * 1.2, t, sz, INK, 900, ls=0.6)
     return o
 
 
@@ -819,8 +850,9 @@ def pr_barber(p):   # comb + scissors in a jar
     o += f'<circle cx="{x - 6}" cy="{y + 4}" r="0" fill="none"/>'
     o += P(f'M{x - 46},{y - 10} L{x - 40},{y + 130} L{x + 40},{y + 130} L{x + 46},{y - 10} Z', fill='#CFEFFF', extra='opacity=".95"')
     o += P(f'M{x - 46},{y - 10} L{x - 40},{y + 130} L{x + 40},{y + 130} L{x + 46},{y - 10}', sw=SW)
-    o += f'<rect x="{x - 36}" y="{y + 40}" width="72" height="34" rx="4" fill="#fff" stroke="{INK}" stroke-width="2.2"/>'
-    o += text(x, y + 57, p.get('label', 'CLEAN'), 12, INK, 800, ls=1)
+    if p.get('label'):
+        o += f'<rect x="{x - 36}" y="{y + 40}" width="72" height="34" rx="4" fill="#fff" stroke="{INK}" stroke-width="2.2"/>'
+        o += text(x, y + 57, p['label'], 12, INK, 800, ls=1)
     return o
 
 
@@ -837,26 +869,198 @@ def pr_receipt(p):
     return o + '</g>'
 
 
+def pr_poster(p):
+    """Taped MISSING poster on the wall (big type, simple dog face): reads at feed size."""
+    x, y, rot = p.get('x', 210), p.get('y', 400), p.get('rot', -5)
+    w, h = 250, 300
+    o = f'<g transform="rotate({rot} {x} {y})">'
+    o += f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" fill="#fff" stroke="{INK}" stroke-width="{SW}"/>'
+    for tx in (x - w / 2 + 10, x + w / 2 - 54):
+        o += f'<rect x="{tx}" y="{y - h / 2 - 12}" width="44" height="24" fill="#FFE066" opacity=".9" stroke="{INK}" stroke-width="2" transform="rotate(-8 {tx + 22} {y - h / 2})"/>'
+    o += text(x, y - h / 2 + 46, p.get('title', 'MISSING'), 40, INK, 900, ls=1, family='Archivo, Manrope')
+    hx, hy = x, y + 8                           # dog face
+    o += P(f'M{hx - 46},{hy - 24} L{hx - 40},{hy - 66} L{hx - 14},{hy - 42} Z', fill='#E9A55B', sw=SW2)
+    o += P(f'M{hx + 46},{hy - 24} L{hx + 40},{hy - 66} L{hx + 14},{hy - 42} Z', fill='#E9A55B', sw=SW2)
+    o += f'<ellipse cx="{hx}" cy="{hy}" rx="54" ry="46" fill="#E9A55B" stroke="{INK}" stroke-width="{SW2}"/>'
+    o += f'<ellipse cx="{hx}" cy="{hy + 18}" rx="34" ry="24" fill="#FFF6EA" stroke="{INK}" stroke-width="2.4"/>'
+    o += f'<circle cx="{hx - 20}" cy="{hy - 8}" r="5.5" fill="{INK}"/><circle cx="{hx + 20}" cy="{hy - 8}" r="5.5" fill="{INK}"/>'
+    o += f'<ellipse cx="{hx}" cy="{hy + 8}" rx="9" ry="6" fill="{INK}"/>'
+    o += text(x, y + h / 2 - 52, p.get('line', 'DEV + DOG'), 30, INK, 900, ls=0.5, family='Archivo, Manrope')
+    return o + '</g>'
+
+
+def pr_barber_pole(p):
+    x, y0, y1 = p.get('x', 196), p.get('y0', 560), p.get('y1', 1000)
+    w = 74
+    o = f'<defs><clipPath id="pole"><rect x="{x - w / 2}" y="{y0 + 40}" width="{w}" height="{y1 - y0 - 40}"/></clipPath></defs>'
+    o += f'<rect x="{x - w / 2}" y="{y0 + 40}" width="{w}" height="{y1 - y0 - 40}" fill="#fff"/>'
+    o += '<g clip-path="url(#pole)">'
+    for i in range(-2, 14):
+        yy = y0 + 40 + i * 56
+        col = RED if i % 2 else '#3C64C8'
+        o += f'<path d="M{x - w / 2 - 4},{yy + 40} L{x + w / 2 + 4},{yy} L{x + w / 2 + 4},{yy + 22} L{x - w / 2 - 4},{yy + 62} Z" fill="{col}"/>'
+    o += '</g>'
+    o += f'<rect x="{x - w / 2}" y="{y0 + 40}" width="{w}" height="{y1 - y0 - 40}" fill="none" stroke="{INK}" stroke-width="{SW}"/>'
+    o += P(f'M{x - w / 2 - 8},{y0 + 40} C{x - w / 2 - 8},{y0} {x + w / 2 + 8},{y0} {x + w / 2 + 8},{y0 + 40} Z', fill=GREY2)
+    o += f'<rect x="{x - w / 2 - 10}" y="{y0 + 34}" width="{w + 20}" height="14" rx="5" fill="{GREY2}" stroke="{INK}" stroke-width="{SW2}"/>'
+    o += P(f'M{x - w / 2 + 12},{y0 + 60} L{x - w / 2 + 12},{y1}', stroke='#fff', sw=6, extra='opacity=".6"')
+    return o
+
+
+def pr_plant(p):
+    x, y = p.get('x', 250), p.get('y', 880)
+    o = ''
+    leaves = [(-70, -120, -20), (-20, -150, 0), (40, -130, 20), (70, -80, 40), (-80, -60, -40)]
+    for dx, dy, r in leaves:
+        lx, ly = x + dx * 0.55, y + dy * 0.55
+        o += P(f'M{x},{y} Q{x + dx * 0.3},{y + dy * 0.6} {x + dx},{y + dy}', stroke=GREEN_D, sw=4)
+        o += (f'<ellipse cx="{x + dx}" cy="{y + dy}" rx="30" ry="15" fill="{GREEN}" stroke="{INK}" stroke-width="{SW2}" '
+              f'transform="rotate({math.degrees(math.atan2(dy, dx)):.0f} {x + dx} {y + dy})"/>')
+    o += P(f'M{x - 56},{y} L{x - 44},{y + 110} L{x + 44},{y + 110} L{x + 56},{y} Z', fill='#E4A47C')
+    o += f'<rect x="{x - 64}" y="{y - 6}" width="128" height="26" rx="6" fill="#D58F66" stroke="{INK}" stroke-width="{SW2}"/>'
+    return o
+
+
+def pr_bus_stop(p):
+    x, y = p.get('x', 196), p.get('y', 470)
+    o = f'<rect x="{x - 8}" y="{y}" width="16" height="{1000 - y}" fill="{GREY2}" stroke="{INK}" stroke-width="{SW2}"/>'
+    w, h = 170, 170
+    o += f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="18" fill="#fff" stroke="{INK}" stroke-width="{SW}"/>'
+    o += f'<path d="M{x - w / 2},{y - h / 2 + 18} Q{x - w / 2},{y - h / 2} {x - w / 2 + 18},{y - h / 2} L{x + w / 2 - 18},{y - h / 2} Q{x + w / 2},{y - h / 2} {x + w / 2},{y - h / 2 + 18} L{x + w / 2},{y - h / 2 + 52} L{x - w / 2},{y - h / 2 + 52} Z" fill="{GREEN}" stroke="{INK}" stroke-width="{SW}"/>'
+    o += text(x, y - h / 2 + 28, p.get('text', 'BUS STOP'), 26, INK, 900, ls=1, family='Archivo, Manrope')
+    bx, by = x, y + 34                          # bus front icon
+    o += f'<rect x="{bx - 40}" y="{by - 44}" width="80" height="84" rx="14" fill="{INK}"/>'
+    o += f'<rect x="{bx - 30}" y="{by - 34}" width="60" height="34" rx="5" fill="#fff"/>'
+    o += f'<circle cx="{bx - 22}" cy="{by + 20}" r="7" fill="#FFE066"/><circle cx="{bx + 22}" cy="{by + 20}" r="7" fill="#FFE066"/>'
+    o += f'<rect x="{bx - 34}" y="{by + 38}" width="16" height="14" rx="3" fill="{INK}"/><rect x="{bx + 18}" y="{by + 38}" width="16" height="14" rx="3" fill="{INK}"/>'
+    return o
+
+
+def pr_coin_stack(p):
+    """Stacks of plain $1 stablecoins (a drawn coin, not a logo) + one upright coin in front."""
+    x, base = p.get('x', 236), p.get('y', 990)
+    col, edge = p.get('color', '#5CC9A0'), p.get('edge', '#2E9C74')
+    o = ''
+    for sx, n in ((-62, 7), (62, 10), (0, 13)):
+        cx = x + sx
+        for i in range(n):
+            cy = base - 20 - i * 17
+            o += f'<path d="M{cx - 50},{cy - 8} L{cx - 50},{cy + 6} A50,14 0 0 0 {cx + 50},{cy + 6} L{cx + 50},{cy - 8}" fill="{edge}" stroke="{INK}" stroke-width="2.6"/>'
+            o += f'<ellipse cx="{cx}" cy="{cy - 8}" rx="50" ry="14" fill="{col}" stroke="{INK}" stroke-width="2.6"/>'
+    fx, fy = x + p.get('front_dx', 40), base - 54
+    o += f'<circle cx="{fx}" cy="{fy}" r="54" fill="{edge}" stroke="{INK}" stroke-width="{SW}"/>'
+    o += f'<circle cx="{fx - 6}" cy="{fy - 4}" r="50" fill="{col}" stroke="{INK}" stroke-width="{SW2}"/>'
+    o += f'<circle cx="{fx - 6}" cy="{fy - 4}" r="38" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>'
+    o += text(fx - 6, fy - 2, p.get('text', '$1'), 38, INK, 900, ls=0, family='Archivo, Manrope')
+    return o
+
+
+def pr_gold_bars(p):
+    x, base = p.get('x', 826), p.get('y', 990)
+    o = ''
+    def bar(cx, cy, lab=''):
+        b = P(f'M{cx - 66},{cy} L{cx - 50},{cy - 46} L{cx + 50},{cy - 46} L{cx + 66},{cy} Z', fill='#F2C94C')
+        b += P(f'M{cx - 50},{cy - 46} L{cx - 40},{cy - 34} L{cx + 40},{cy - 34} L{cx + 50},{cy - 46}', stroke='#B8902A', sw=2.4)
+        b += P(f'M{cx - 36},{cy - 40} L{cx - 6},{cy - 40}', stroke='#fff', sw=4, extra='opacity=".8"')
+        if lab:
+            b += text(cx, cy - 16, lab, 24, '#7A5A00', 900, ls=1, family='Archivo, Manrope')
+        return b
+    o += bar(x - 66, base - 4) + bar(x + 66, base - 4) + bar(x, base - 50, p.get('text', 'GOLD'))
+    return o
+
+
+def pr_shiba(p):
+    """Seated Shiba Inu (Doge breed): broad round face, white cheek mask, small ears, eyebrow dots, curled tail."""
+    x, y = p.get('x', 236), p.get('y', 760)      # head centre
+    tan, cream = '#E9A55B', '#FFF6EA'
+    o = ''
+    o += f'<circle cx="{x + 74}" cy="{y + 128}" r="30" fill="{tan}" stroke="{INK}" stroke-width="{SW}"/>'      # curled tail
+    o += f'<circle cx="{x + 74}" cy="{y + 128}" r="13" fill="{cream}" stroke="{INK}" stroke-width="{SW2}"/>'
+    o += P(f'M{x - 84},{y + 240} C{x - 96},{y + 150} {x - 70},{y + 82} {x},{y + 80} C{x + 70},{y + 82} {x + 96},{y + 150} {x + 84},{y + 240} Z', fill=tan)  # body
+    o += P(f'M{x - 40},{y + 240} C{x - 46},{y + 160} {x - 24},{y + 100} {x},{y + 98} C{x + 24},{y + 100} {x + 46},{y + 160} {x + 40},{y + 240} Z', fill=cream, sw=SW2)  # bib
+    for dx in (-34, 34):                         # front paws
+        o += f'<ellipse cx="{x + dx}" cy="{y + 232}" rx="24" ry="14" fill="{cream}" stroke="{INK}" stroke-width="{SW2}"/>'
+    o += f'<rect x="{x - 62}" y="{y + 72}" width="124" height="18" rx="9" fill="{RED}" stroke="{INK}" stroke-width="{SW2}"/>'    # collar
+    o += f'<circle cx="{x}" cy="{y + 100}" r="12" fill="#F2C94C" stroke="{INK}" stroke-width="{SW2}"/>'
+    for sg in (-1, 1):                           # ears: small, wide-set, rounded tips
+        ex = x + sg * 58
+        o += P(f'M{ex - sg * 30},{y - 50} L{ex + sg * 10},{y - 104} Q{ex + sg * 18},{y - 108} {ex + sg * 22},{y - 96} L{ex + sg * 28},{y - 34} Z', fill=tan)
+        o += P(f'M{ex - sg * 12},{y - 52} L{ex + sg * 10},{y - 88} L{ex + sg * 14},{y - 46} Z', fill='#FFD9B0', sw=2.4)
+    o += P(f'M{x - 98},{y + 4} C{x - 104},{y - 60} {x - 60},{y - 82} {x},{y - 82} C{x + 60},{y - 82} {x + 104},{y - 60} {x + 98},{y + 4} '
+           f'C{x + 92},{y + 64} {x + 50},{y + 84} {x},{y + 84} C{x - 50},{y + 84} {x - 92},{y + 64} {x - 98},{y + 4} Z', fill=tan)        # broad head
+    o += P(f'M{x - 94},{y + 16} C{x - 76},{y - 6} {x - 40},{y - 2} {x - 22},{y - 18} C{x - 8},{y - 6} {x + 8},{y - 6} {x + 22},{y - 18} '
+           f'C{x + 40},{y - 2} {x + 76},{y - 6} {x + 94},{y + 16} C{x + 84},{y + 64} {x + 48},{y + 82} {x},{y + 82} C{x - 48},{y + 82} {x - 84},{y + 64} {x - 94},{y + 16} Z',
+           fill=cream, sw=SW2)                   # white cheek mask (the Shiba tell)
+    for sg in (-1, 1):
+        o += f'<ellipse cx="{x + sg * 38}" cy="{y - 46}" rx="13" ry="8" fill="{cream}" stroke="{INK}" stroke-width="2"/>'   # eyebrow dots
+        o += f'<ellipse cx="{x + sg * 38}" cy="{y - 22}" rx="9" ry="10" fill="{INK}"/><circle cx="{x + sg * 38 + 4}" cy="{y - 26}" r="3" fill="#fff"/>'
+    o += f'<ellipse cx="{x}" cy="{y + 14}" rx="15" ry="10" fill="{INK}"/>'
+    o += P(f'M{x},{y + 24} L{x},{y + 36} M{x - 20},{y + 38} Q{x - 10},{y + 48} {x},{y + 36} Q{x + 10},{y + 48} {x + 20},{y + 38}', sw=3.2)
+    o += f'<ellipse cx="{x - 58}" cy="{y + 22}" rx="14" ry="8" fill="{BLUSH}" opacity=".8"/><ellipse cx="{x + 58}" cy="{y + 22}" rx="14" ry="8" fill="{BLUSH}" opacity=".8"/>'
+    return o
+
+
+def pr_scissors(p):
+    """Big open barber scissors (two blades, two ring handles): the clearest 'barber' icon at feed size."""
+    x, y, rot = p.get('x', 846), p.get('y', 880), p.get('rot', -20)
+    o = f'<g transform="rotate({rot} {x} {y})">'
+    for sg in (-1, 1):
+        o += P(f'M{x + sg * 30},{y + 40} L{x - sg * 26},{y - 120} L{x - sg * 12},{y - 122} L{x + sg * 6},{y + 10} Z', fill='#D9DEE3')   # blade
+        o += P(f'M{x + sg * 6},{y + 10} L{x + sg * 30},{y + 40}', sw=10)
+        o += f'<circle cx="{x + sg * 40}" cy="{y + 70}" r="28" fill="#fff" stroke="{INK}" stroke-width="10"/>'                      # ring
+    o += f'<circle cx="{x}" cy="{y}" r="7" fill="{GREY3}" stroke="{INK}" stroke-width="2.6"/>'
+    return o + '</g>'
+
+
+def badge(b):
+    """Respect stamp: a design element (not a logo). Green, double border, slightly rotated."""
+    x, y, rot = b.get('x', 850), b.get('y', 380), b.get('rot', -10)
+    lines = b.get('text', ['MAD', 'RESPECT'])
+    lines = lines if isinstance(lines, list) else [lines]
+    sz = b.get('size', 40)
+    tw = max(text_w(l, sz, 900) for l in lines) * 1.08
+    w, h = tw + 56, sz * 1.18 * len(lines) + 40
+    o = f'<g transform="rotate({rot} {x} {y})">'
+    o += f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="14" fill="{GREEN}" stroke="{INK}" stroke-width="{SW}"/>'
+    o += f'<rect x="{x - w / 2 + 9}" y="{y - h / 2 + 9}" width="{w - 18}" height="{h - 18}" rx="9" fill="none" stroke="{INK}" stroke-width="2.4"/>'
+    for i, l in enumerate(lines):
+        o += text(x, y - (len(lines) - 1) * sz * 0.59 + i * sz * 1.18, l, sz, INK, 900, ls=1.5, family='Archivo, Manrope')
+    return o + '</g>'
+
+
 PROPS = {'mug': pr_mug, 'can': pr_can, 'phone': pr_phone, 'frame': pr_frame, 'sign': pr_sign, 'note': pr_note,
          'clock': pr_clock, 'leash': pr_leash, 'corkboard': pr_corkboard, 'toycar': pr_toycar, 'ticket': pr_ticket,
          'lanyard': pr_lanyard, 'sock_gold': pr_sock_gold, 'newspaper': pr_newspaper, 'wine': pr_wine, 'book': pr_book,
-         'chair': pr_chair, 'cup': pr_cup, 'barber': pr_barber, 'receipt': pr_receipt}
-BACK_PROPS = {'corkboard', 'chair'}
+         'chair': pr_chair, 'cup': pr_cup, 'barber': pr_barber, 'receipt': pr_receipt, 'poster': pr_poster,
+         'barber_pole': pr_barber_pole, 'plant': pr_plant, 'bus_stop': pr_bus_stop, 'coin_stack': pr_coin_stack,
+         'gold_bars': pr_gold_bars, 'shiba': pr_shiba, 'scissors': pr_scissors}
+BACK_PROPS = {'corkboard', 'chair', 'poster', 'barber_pole', 'bus_stop'}
 CHEST_PROPS = {'lanyard'}
 
 
 # ----------------------------------------------------------------------------------------------------------- slide
+def prop(p):
+    """Render a prop; optional "scale" grows it around its anchor (ax/ay, else x/side and y)."""
+    o = PROPS[p['kind']](p)
+    sc = p.get('scale')
+    if not sc:
+        return o
+    ax = p.get('ax', p.get('x', SIDE_X.get(p.get('side', ''), CX)))
+    ay = p.get('ay', p.get('y', 990))
+    return f'<g transform="translate({ax} {ay}) scale({sc}) translate({-ax} {-ay})">{o}</g>'
+
+
 def character_svg(s):
     f = s.get('face', {})
     ex = f.get('extras', [])
     props = s.get('props', [])
     out = [f'<defs><clipPath id="art"><rect x="0" y="0" width="{W}" height="{CLIP_Y}"/></clipPath></defs><g clip-path="url(#art)">']
-    out += [PROPS[p['kind']](p) for p in props if p['kind'] in BACK_PROPS]
+    out += [prop(p) for p in props if p['kind'] in BACK_PROPS]
     out.append(neck())
     o = s.get('outfit', {'kind': 'tee'})
     out.append(OUTFITS[o['kind']](o))
     out += [EXTRAS[e](f) for e in ex if e == 'napkin']
-    out += [PROPS[p['kind']](p) for p in props if p['kind'] in CHEST_PROPS]
+    out += [prop(p) for p in props if p['kind'] in CHEST_PROPS]
     out.append(body_back())
     out.append(head())
     if 'bucket_hat' not in ex:
@@ -869,22 +1073,15 @@ def character_svg(s):
     out += [EXTRAS[e](f) for e in ex if e == 'lasers']
     out += [EXTRAS[e](f) for e in ex if e == 'shiba_shoulder']
     out.append(laptop(s.get('lid', {}), s.get('stickers', [])))
-    out += [PROPS[p['kind']](p) for p in props if p['kind'] not in BACK_PROPS | CHEST_PROPS]
+    out += [prop(p) for p in props if p['kind'] not in BACK_PROPS | CHEST_PROPS]
+    if s.get('badge'):
+        out.append(badge(s['badge']))
     out.append('</g>')
     return '\n'.join(out)
 
 
 def slide_html(s, idx, total, wordmark_uri):
-    hd = s['header']
-    logo = ''
-    if hd.get('logo'):
-        lp = LOGOS / hd['logo']
-        if not lp.exists():
-            sys.exit(f'logo file missing: {lp} (owner rule: never draw a logo; drop "logo" to show text only)')
-        a = logo_aspect(lp)
-        h = 66 if a < 1.6 else 50
-        logo = f'<img src="{data_uri(lp, True)}" style="height:{h}px;width:{h * a:.0f}px;object-fit:contain">'
-    cash = f'<span class="cash">{esc(hd["cashtag"])}</span>' if hd.get('cashtag') else ''
+    hd = s['header']   # owner Dec 8: full name only, no logo, no ticker (cashtags live in the X caption)
     cap = ''.join(f'<div>{esc(l)}</div>' for l in s['caption'])
     font = lambda n, f: f"@font-face{{font-family:'{n}';src:url('{data_uri(FONTS / f)}');font-weight:100 900}}"
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -892,13 +1089,12 @@ def slide_html(s, idx, total, wordmark_uri):
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:{W}px;height:{HGT}px;background:#fff;overflow:hidden;font-family:Manrope,sans-serif;color:{INK};position:relative}}
 .hd{{position:absolute;top:92px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:22px;height:80px}}
-.hd .nm{{font-size:62px;font-weight:800;letter-spacing:-1.2px;white-space:nowrap}}
-.hd .cash{{color:{INK};margin-right:16px}}
+.hd .nm{{font-size:70px;font-weight:800;letter-spacing:-1.4px;white-space:nowrap}}
 svg{{position:absolute;left:0;top:0}}
 .cap{{position:absolute;top:{s.get('cap_top', 1062)}px;left:70px;right:70px;text-align:center;font-size:{s.get('cap_size', 42)}px;font-weight:500;line-height:1.36;letter-spacing:-0.3px;color:#1B1D1F}}
 .wm{{position:absolute;right:56px;bottom:50px;height:30px;opacity:.92}}
 </style></head><body>
-<div class="hd">{logo}<div class="nm">{cash}{esc(hd["name"])}</div></div>
+<div class="hd"><div class="nm">{esc(hd["name"])}</div></div>
 <svg width="{W}" height="{HGT}" viewBox="0 0 {W} {HGT}" xmlns="http://www.w3.org/2000/svg">{character_svg(s)}</svg>
 <div class="cap">{cap}</div>
 <img class="wm" src="{wordmark_uri}">
