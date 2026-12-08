@@ -1,0 +1,170 @@
+Buy Crypto
+Markets
+Trade
+Futures
+TradFi
+Finance
+Rewards
+More
+Web3 Wallet
+Log In
+Sign Up
+Hotcoin 9th Anniversary × Ronaldinho
+
+9 Years of Passion. Make It Magic.
+
+Early Bird
+Register
+Championship
+Lucky Draw
+Career Recap
+Trading Arena
+Championship Prize Pool
+
+During the campaign, the eligible futures trading volume of all users who have registered for the 9th Anniversary Championship will be aggregated into the total trading volume to unlock the Championship Prize Pool.
+As the total trading volume of all registered users grows, higher tiers of the Championship Prize Pool will be unlocked, offering rewards up to 0 USDT.
+
+Prize Pool Unlocked (USDT)
+0
+Total Trading Volume (USDT)
+0
+
+Ronaldinho
+
+Embaixador da Hotcoin (Brasil)
+
+Individual brilliance can change the game.
+True teamwork is what makes champions.
+Hotcoin's 9th Anniversary: Pick Your Challenge
+Solo
+Step Up. Claim Your Glory.
+View Leaderboard
+Team
+Rally Up. Win as Champions.
+View Leaderboard
+Solo Prize Pool
+
+--% of Championship Prize Pool
+
+Futures Volume Rank	Prize Pool Share	Est. Rewards
+Futures Trading Challenge
+
+During the event period, users who reach a cumulative Futures trading volume (opening and closing positions) of ≥ 0 USDT are eligible for the ranking. The top -- traders will share the total prize pool.
+
+Last updated: --
+Trading Volume Leaderboard
+Rank	Username	Volume (USDT)	Est. Rewards
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+Campaign Rules
+1. Registration and Participation: Once users register for the 9th Anniversary Championship, they can participate in both the Solo Challenge and Team Challenge. Each challenge has its own calculations, rankings, and reward distribution. Eligible users can earn rewards from both.
+2. Data Updates: Campaign statistics and leaderboards are updated every 10 minutes. Trading data generated during each 10-minute interval will be reflected in the next update. The data displayed on the campaign page shall prevail.
+3. Tiered Prize Pool Unlocking: During the campaign, the eligible futures trading volume of all registered Championship participants will be aggregated into the total trading volume. Each milestone reached unlocks a new Championship Prize Pool tier. At the end of the campaign, the final Championship prize pool will be determined by the highest tier reached. Rewards across tiers do not stack, with a maximum unlockable prize pool of 4,000,000 USDT.
+4. Prize Pool Unlock: The Championship Prize Pool will unlock progressively based on the cumulative eligible futures trading volume of all registered participants. Once the cumulative eligible volume reaches the first unlock threshold, the corresponding prize pool amount will be displayed on the page. If the first threshold has not yet been met, the prize pool amount will not be displayed.
+5. Prize Pool Distribution: The final Championship Prize Pool will be distributed according to the respective rules of the Solo Challenge and Team Challenge. Solo rankings are based on individual cumulative eligible trading volume, while team rankings are based on each team's cumulative eligible futures trading volume and futures PnL.
+6. Solo Challenge: Only futures trading activity completed after registration and during the campaign will count toward individual rankings and reward distribution, which are determined by each user's final eligible futures trading volume.
+7. Team Formation: Registered users may create or join a team, but can only belong to one team throughout the campaign. Both public and private teams are available. To join a private team, users must enter an invitation code provided by the team captain. Users cannot create new teams or join other teams during the final three days of the campaign.
+8. Team Locking and Member Reassignment: Teams will be locked three days before the campaign ends. Teams with fewer than nine members at that point will be automatically disbanded, and their members randomly reassigned to other teams. Each reassigned member's eligible trading data will be retained and included in their new team's statistics. Each team can have up to 1,000 members.
+9. Data Tracking and Team Rules: Solo Challenge data tracking begins upon successful campaign registration, while Team Challenge data tracking begins only after a user joins a team. Trades completed before joining a team will not count toward team rankings. Once users join a team, they cannot voluntarily leave or switch teams.
+10. Leaderboard Display: The team leaderboard displays only the top 20 teams, with the Futures PnL leaderboard displaying only teams whose cumulative eligible futures PnL is greater than 0 USDT. Meanwhile, the solo leaderboard displays only the top 100 users, and users must reach at least 50,000 USDT in eligible futures trading volume to appear on the solo leaderboard.
+11. Data Tracking: For the Solo Challenge, only eligible trades made after registration during the challenge period will be counted. For the Team Challenge, only eligible trades made after joining a team until the end of the challenge will be counted. Trades made prior to joining a team will not be included.
+12. Team Challenge Leaderboards: The Team Challenge follows a single-round format, with data accumulated throughout the campaign. Final rankings and rewards will be determined after the campaign ends. Two separate leaderboards rank teams by cumulative eligible futures trading volume and cumulative eligible futures PnL, respectively.
+13. Eligible Trading Volume: Only eligible USDT-margined futures trades count toward trading volume in the Solo Challenge and Team Challenge. Final figures are subject to Hotcoin's system records.
+14. Team Futures PnL: Team Futures PnL is the sum of all eligible members' futures PnL during the campaign, calculated as follows: Futures PnL = [End-of-Campaign USDT-Margined Futures (Realized PnL + Unrealized PnL)] − [Start-of-Campaign USDT-Margined Futures (Realized PnL + Unrealized PnL)]. Negative PnL for individual members is treated as zero and excluded from the team total. Final results are subject to Hotcoin's system records.
+15. Team Rewards: The Futures Trading Volume Leaderboard accounts for 70% of the Team Challenge Prize Pool, while the Futures PnL Leaderboard accounts for 30%. Teams ranking on both leaderboards can earn rewards from both, with each reward distributed within the team according to its respective leaderboard rules.
+16. Team Reward Distribution: Once a team earns leaderboard rewards, they will be distributed among its members as follows: Captain: 30%; No. 1: 10%; No. 2: 8%; No. 3: 5%; No. 4–10: share 17%; Other Eligible Members: share 30%. The captain and members ranked No. 1–10 are excluded from the final 30% reward pool, which is reserved for other members with at least 5,000 USDT in cumulative eligible futures trading volume. Rewards from this pool will be distributed according to the campaign rules.
+17. Intra-Team Rankings and Reward Eligibility: Team members with negative futures PnL or cumulative eligible futures trading volume below 10,000 USDT during the campaign will be excluded from intra-team rankings and will not be eligible for team rewards.
+18. Eligible Trading Data: All eligible trading data for users and teams is subject to Hotcoin's system records. Data from users who fail to meet the minimum eligible trading requirements will be excluded from the applicable rankings and internal team reward distributions.
+19. Reward Distribution: Rewards for the Solo Challenge and Team Challenge will be distributed in USDT, with review and distribution completed within 20 business days after the campaign ends. Early Bird rewards will be issued as Trial Funds on a first-come, first-served basis based on registration time, and will be reviewed and distributed within 7 business days after the Early Bird period ends.
+20. Abnormal Trading and Violations: Hotcoin will exclude trading data associated with wash trading, self-trading, abnormal trading, volume manipulation, or other violations. Serious violations will result in disqualification from the competition and loss of reward eligibility.
+21. Data Verification and Final Decisions: Overall cumulative eligible trading volume, final solo and team rankings, eligible trading data, and reward eligibility are subject to Hotcoin's system records and risk control review results.
+22. Rule Adjustments: Hotcoin may reasonably adjust campaign rules, prize pool unlocking conditions, reward distribution, and eligibility requirements based on campaign operations. Hotcoin will make final determinations regarding abnormal trading and other violations.
+About Us
+About
+Announcements
+Hotcoin Academy
+Research Institute
+Hotcoin Elite Picks
+Live Streaming
+Hotcoin Blog
+Proof of Reserves
+System Status
+Media Kit
+Products
+Crypto Converter
+Futures
+Spot
+Delivery Futures
+Pre-Market Trading
+Copy Trading
+TradFi Trading
+Earn
+P2P Trading
+Web3 Wallet
+Alpha Trading
+Convert
+Prediction Markets
+Startup
+Markets
+Markets
+Industry Data
+BTC/USDT
+ETH/USDT
+SOL/USDT
+Help Center
+Help Center
+Live Chat
+API Docs
+Fee Rate
+User Feedback
+Download App
+Rewards Center
+Friend Referral
+VIP Program
+Stardrop
+KOL Affiliate Program
+P2P Merchant Application
+Listing Application
+Hotcoin Labs
+Legal Notice
+Hotcoin Protection Fund
+Official Channel Verification
+User Agreement
+Privacy Policy
+Legal Notice
+Risk Disclosure
+Service Regions
+© 2017-2026 Australian Hotcoin Global Exchange Pty Ltd
+Language/Currency
+English/USD
+Language
+Language
+Currency
+English
+简体中文 (马来西亚)
+繁體中文
+อักษรไทย
+Filipino
+Español
+日本語
+Português (Brasil)
+Tiếng Việt
+Français
+Русский
+Italiano
+
+Access Verification
+
+Please slide to verify that you're not a robot
+
+TraceID: 0a0ccc1317967322466377109e2e92
+
+Please slide to verify
