@@ -196,7 +196,52 @@ const HIRING2_DECK = {cover: `${ROOT}/linkedin/covers/out/mon-hiring2.png`, whit
     `<div class="k">How to apply</div><div class="h">15 roles.<br>One link.</div><div class="s">Full descriptions and the apply button:<br><b style="color:#0B0E11">moledao.io/companies/hotcoin/jobs</b></div>
      <div style="margin-top:auto;display:flex;gap:40px;align-items:flex-end"><img src="${b64(`${DIR}/out/hiring-qr.png`)}" style="width:300px;height:300px;border-radius:16px;background:#fff;padding:18px;border:2px solid #0B0E11"><div class="s" style="margin:0 0 10px">Scan to see every role.<br>Or DM us the role name<br>and your CV.</div></div>`,
   ]};
+// fear (Dec 8): Crypto Fear and Greed index, alternative.me /fng/?limit=0 (daily value at 00:00 UTC, data from Feb 1, 2018),
+// pulled Dec 8, 2026 00:40 UTC. BTC/USDT daily closes (UTC), public exchange data (data-api.binance.vision).
+// Index today 7 (Dec 8), 6 on Dec 4 and Dec 7; record low 5 (Aug 22, 2019; Feb 12 and Feb 23, 2026). First reading of 10
+// this run: Nov 15, 2026 (BTC close 65,351.05); BTC Dec 8 00:40 UTC 47,137.87 = -27.9%.
+// "Extreme lows": days at 10 or below; readings within 14 days of each other count as one episode (14 episodes before the
+// current one). Returns from the close of the episode's first day, 30/90/365 days later:
+// Feb 6 2018 +21.2/+22.4/-55.5; Nov 25 2018 -8.3/+0.8/+74.0; Dec 14 2018 +7.8/+20.3/+119.1; Aug 22 2019 -1.1/-19.8/+14.2;
+// Mar 13 2020 +23.8/+66.4/+996.8; May 24 2021 -13.2/+26.9/-23.6; Jun 22 2021 -0.7/+32.3/-38.5; Jul 21 2021 +53.4/+100.0/-28.0;
+// Jan 8 2022 +5.2/+1.4/-58.9; May 10 2022 -2.9/-23.2/-11.0; Feb 27 2025 -2.4/+27.2/-22.2; Nov 15 2025 -9.6/-28.0/-31.6;
+// Feb 6 2026 -6.5/+13.4/n.a.; Jun 8 2026 -1.3/+27.4/n.a. Higher after 30 days 5 of 14, 90 days 11 of 14, 1 year 4 of 12.
+const FNG_SER = [27, 27, 28, 25, 27, 25, 29, 30, 31, 30, 29, 27, 29, 29, 34, 34, 31, 41, 46, 62, 72, 71, 66, 73, 74, 65, 71, 73, 68, 69, 62, 69, 63, 65, 74, 73, 73, 71, 69, 66, 69, 56, 63, 61, 57, 69, 51, 50, 56, 71, 71, 70, 78, 71, 71, 71, 74, 70, 74, 73, 71, 74, 72, 67, 65, 70, 73, 71, 64, 59, 64, 61, 69, 57, 62, 53, 63, 55, 53, 59, 55, 63, 68, 50, 51, 54, 50, 48, 51, 51, 30, 30, 34, 37, 26, 34, 50, 28, 25, 28, 29, 32, 29, 28, 20, 13, 10, 10, 12, 11, 10, 12, 12, 11, 11, 11, 13, 11, 12, 10, 11, 19, 12, 12, 13, 6, 9, 8, 6, 7];
+const FEAR_EP = [['Feb 2018', 22.4], ['Nov 2018', 0.8], ['Dec 2018', 20.3], ['Aug 2019', -19.8], ['Mar 2020', 66.4], ['May 2021', 26.9], ['Jun 2021', 32.3],
+  ['Jul 2021', 100.0], ['Jan 2022', 1.4], ['May 2022', -23.2], ['Feb 2025', 27.2], ['Nov 2025', -28.0], ['Feb 2026', 13.4], ['Jun 2026', 27.4]];
+const fngChart = () => { const W = 936, H = 640, n = FNG_SER.length, x = i => i / (n - 1) * W, y = v => H - v / 100 * H;
+  const d = FNG_SER.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+  const months = [['AUG', 0], ['SEP', 31], ['OCT', 61], ['NOV', 92], ['DEC', 122]];
+  return `<svg viewBox="-10 -30 956 760" style="width:100%;margin-top:auto">
+    <rect x="0" y="${y(10)}" width="${W}" height="${y(0) - y(10)}" fill="rgba(246,70,93,.22)"/>
+    <text x="8" y="${y(10) - 12}" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#F6465D">10 OR BELOW</text>
+    ${[25, 50, 75].map(g => `<line x1="0" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="rgba(242,244,239,.14)" stroke-width="2"/><text x="${W}" y="${y(g) - 10}" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="rgba(242,244,239,.5)">${g}</text>`).join('')}
+    <path d="${d}" fill="none" stroke="#B8F26A" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="${x(n - 1)}" cy="${y(FNG_SER[n - 1])}" r="12" fill="#B8F26A" stroke="#07090A" stroke-width="4"/>
+    ${months.map(([m, i]) => `<text x="${x(i)}" y="${H + 46}" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="rgba(242,244,239,.55)">${m}</text>`).join('')}</svg>`; };
+const horizon = (when, n, of, up) => `<div style="display:grid;grid-template-columns:1fr auto;align-items:center;padding:50px 0;border-top:1px solid rgba(255,255,255,.18)">
+  <div><div style="font-weight:800;font-size:52px;letter-spacing:-1.6px">${when}</div><div style="font-family:'JetBrains Mono';font-weight:700;font-size:22px;letter-spacing:2px;color:rgba(242,244,239,.6);margin-top:8px">HIGHER ${n} OF ${of} TIMES</div></div>
+  <div style="font-weight:900;font-size:120px;letter-spacing:-6px;color:${up ? '#2DBD85' : '#F6465D'}">${n}/${of}</div></div>`;
+const FEAR_DECK = {cover: `${ROOT}/linkedin/covers/out/tue-fear.png`, noBlob: true, slides: [
+    `<div class="k">Where we are · Aug 1 to Dec 8, 2026</div><div class="h">Single digits<br>for days.</div><div class="s">The index first hit 10 on Nov 15. Since then Bitcoin went from <b style="color:#F2F4EF">$65,351</b> to <b style="color:#F2F4EF">$47,138</b>, another <b style="color:#F6465D">−27.9%</b>.</div>${fngChart()}`,
+    `<div class="k">14 extreme lows since 2018</div><div class="h" style="margin-bottom:36px">Fear is not<br>a timing signal.</div>
+     ${horizon('30 days later', 5, 14, 0)}${horizon('90 days later', 11, 14, 1)}${horizon('1 year later', 4, 12, 0)}
+     <div class="s" style="margin-top:auto">Measured from Bitcoin's close on the first day of each low.</div>`,
+    `<div class="k">90 days after each low</div><div class="h" style="font-size:72px;margin-bottom:30px">Mostly up.<br>Never guaranteed.</div>
+     <div>${FEAR_EP.map(([l, v]) => `<div style="display:grid;grid-template-columns:170px 1fr;align-items:center;height:58px">
+       <div style="font-family:'JetBrains Mono';font-weight:700;font-size:24px;color:rgba(242,244,239,.7)">${l.toUpperCase()}</div>
+       <div style="position:relative;height:34px"><div style="position:absolute;left:24%;top:-10px;bottom:-10px;border-left:2px solid rgba(242,244,239,.35)"></div>
+       <div style="position:absolute;top:0;bottom:0;border-radius:4px;background:${v >= 0 ? '#2DBD85' : '#F6465D'};${v >= 0 ? `left:24%;width:${v * .52}%` : `right:76%;width:${-v * .52}%`}"></div>
+       <div style="position:absolute;top:-2px;font-family:'JetBrains Mono';font-weight:700;font-size:24px;${v >= 0 ? `left:calc(24% + ${v * .52}% + 12px)` : `right:calc(76% + ${-v * .52}% + 12px)`}">${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%</div></div></div>`).join('')}</div>`,
+    `<style>.row{padding:48px 0}.row .t{font-size:46px}.row .t small{font-size:32px}</style><div class="k">What to take from it</div><div class="h" style="margin-bottom:40px">Three things<br>the data says.</div>
+     <div class="row"><div class="n">01</div><div class="t">A month later, it's a coin flip<small>Bitcoin was lower 9 of 14 times</small></div></div>
+     <div class="row"><div class="n">02</div><div class="t">Lows can go lower<small>this time, −27.9% after the first 10</small></div></div>
+     <div class="row"><div class="n">03</div><div class="t">Size for the drop you can survive<small>not for the bounce you hope for</small></div></div>
+     <div style="margin-top:auto;border-top:2px solid #B8F26A;padding-top:32px"><div class="h" style="font-size:60px;margin-top:0">Follow Hotcoin for<br><span style="color:#B8F26A">data</span> every week.</div></div>`,
+  ]};
+
 const DECKS = {
+  fear: FEAR_DECK,
   hiring2: HIRING2_DECK,
   liq: LIQ_DECK,
   teams: {cover: `${ROOT}/linkedin/covers/out/thu-careers.png`, slides: [
@@ -325,7 +370,7 @@ const total = D.slides.length + 1;
 fs.copyFileSync(D.cover, `${OUT}/01.png`);
 const br = await chromium.launch(); const p = await br.newPage({viewport: {width: 1080, height: 1350}, deviceScaleFactor: 2});
 for (const [i, inner] of D.slides.entries()) {
-  await p.setContent(typeof inner === 'object' ? photoShell(inner, i + 2, total) : D.white ? whiteShell(inner, i + 2, total) : shell(inner, i + 2, total, i % 2 ? {cx: -120, cy: 1250, cx2: 1100, cy2: 1320} : {}), {waitUntil: 'networkidle'});
+  await p.setContent(typeof inner === 'object' ? photoShell(inner, i + 2, total) : D.white ? whiteShell(inner, i + 2, total) : shell(inner, i + 2, total, D.noBlob ? {cx: -3000, cx2: -3000} : i % 2 ? {cx: -120, cy: 1250, cx2: 1100, cy2: 1320} : {}), {waitUntil: 'networkidle'});
   await p.waitForSelector('body[data-done]'); await p.waitForTimeout(120);
   if (typeof inner !== 'object') { const ov = await p.evaluate(() => { const c = document.querySelector('body>div:nth-of-type(2)'); return c.scrollHeight - c.clientHeight; });
   if (ov > 2) console.warn(`slide ${i + 2}: content overflows by ${ov}px`); }

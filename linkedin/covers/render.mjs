@@ -8,6 +8,7 @@
 // Photos: Unsplash, credited in hotcoin-tradfi/FOOTAGE_CREDITS.md. TOKEN2049 fact: held at Marina Bay Sands, Oct 7 to 8, 2026 (TOKEN2049 press release, Aug 2026).
 // fri-liq (Dec 4): BTC/USDT Dec 3, 2026 open 58,934.83 to close 52,853.16 (-10.32%); 10x long from the open liquidated in the
 // 09:00 UTC hour (17:00 UTC+8); see linkedin/carousels/slides.mjs liq sources.
+// tue-fear (Dec 8): Crypto Fear and Greed index (alternative.me /fng, daily at 00:00 UTC) = 7 on Dec 8, 2026.
 // Run: node linkedin/covers/render.mjs [id,id]   -> linkedin/covers/out/<id>.png (2160x2700)
 import fs from 'fs'; import path from 'path'; import {createRequire} from 'module';
 const require = createRequire(import.meta.url);
@@ -54,6 +55,9 @@ const COVERS = [
   {id: 'mon-hiring2', theme: 'lime', v: 0, title: 'Hotcoin is hiring · 15 open roles', head: '<b class="ch">3</b> new roles<br>in BD',
    sub: 'Futures BD, Listing BD and a C2C lead.', obj: {n: 'hand', x: 440, y: 660, w: 640, rot: -6},
    candles: [[90, 820, 110, .85], [170, 900, 70, .7]], swipe: true},
+  {id: 'tue-fear', theme: 'dark', v: 1, title: 'Crypto Fear and Greed index · Dec 8', head: 'Fear at <b class="ch">7</b><br>out of 100',
+   sub: 'What Bitcoin did after the last 14 lows like this.', obj: null, candles: [], noBlobs: true, noStip: true,
+   svg: `<defs><radialGradient id="glow"><stop offset="0" stop-color="#163F26"/><stop offset="1" stop-color="#07090A" stop-opacity="0"/></radialGradient></defs><circle cx="540" cy="1135" r="620" fill="url(#glow)"/><path d="M160.0 1135.0 A380 380 0 0 1 267.9 869.7" fill="none" stroke="#F6465D" stroke-width="56"/><path d="M274.7 862.9 A380 380 0 0 1 805.3 862.9" fill="none" stroke="rgba(242,244,239,.22)" stroke-width="56"/><path d="M812.1 869.7 A380 380 0 0 1 920.0 1135.0" fill="none" stroke="#2DBD85" stroke-width="56"/><line x1="200.0" y1="1135.0" x2="218.0" y2="1135.0" stroke="rgba(242,244,239,.5)" stroke-width="4"/><line x1="216.6" y1="1029.9" x2="233.8" y2="1035.5" stroke="rgba(242,244,239,.5)" stroke-width="4"/><line x1="264.9" y1="935.2" x2="279.5" y2="945.7" stroke="rgba(242,244,239,.5)" stroke-width="4"/><line x1="340.2" y1="859.9" x2="350.7" y2="874.5" stroke="rgba(242,244,239,.5)" stroke-width="4"/><line x1="434.9" y1="811.6" x2="440.5" y2="828.8" stroke="rgba(242,244,239,.5)" stroke-width="4"/><line x1="540.0" y1="795.0" x2="540.0" y2="813.0" stroke="rgba(242,244,239,.5)" stroke-width="4"/><line x1="645.1" y1="811.6" x2="639.5" y2="828.8" stroke="rgba(242,244,239,.5)" stroke-width="4"/><line x1="739.8" y1="859.9" x2="729.3" y2="874.5" stroke="rgba(242,244,239,.5)" stroke-width="4"/><line x1="815.1" y1="935.2" x2="800.5" y2="945.7" stroke="rgba(242,244,239,.5)" stroke-width="4"/><line x1="863.4" y1="1029.9" x2="846.2" y2="1035.5" stroke="rgba(242,244,239,.5)" stroke-width="4"/><line x1="880.0" y1="1135.0" x2="862.0" y2="1135.0" stroke="rgba(242,244,239,.5)" stroke-width="4"/><line x1="540" y1="1135" x2="237.5" y2="1067.4" stroke="#B8F26A" stroke-width="14" stroke-linecap="round"/><circle cx="540" cy="1135" r="30" fill="#B8F26A"/><circle cx="540" cy="1135" r="12" fill="#07090A"/><text x="540" y="1215" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="30" letter-spacing="4" fill="#B8F26A">TODAY: 7</text><text x="160" y="1205" font-family="JetBrains Mono" font-weight="700" font-size="24" letter-spacing="3" fill="#F6465D">EXTREME FEAR</text><text x="920" y="1205" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="24" letter-spacing="3" fill="#2DBD85">EXTREME GREED</text>`, swipe: true},
 ];
 
 
@@ -89,7 +93,7 @@ for(let i=0;i<d.data.length;i+=4){const n=r()*255;d.data[i]=d.data[i+1]=d.data[i
 
 const page = (c) => {
   const T = THEMES[c.theme], v = c.v;
-  const blobs = v === 0
+  const blobs = c.noBlobs ? '' : v === 0
     ? `<circle cx="-40" cy="1180" r="520" fill="${T.blobs[0]}" opacity="${T.blobOp[0]}"/><circle cx="1010" cy="760" r="300" fill="${T.blobs[1]}" opacity="${T.blobOp[1]}"/><circle cx="960" cy="1280" r="110" fill="${T.blobs[2]}" opacity="${T.blobOp[2]}"/>`
     : `<circle cx="1120" cy="1150" r="560" fill="${T.blobs[0]}" opacity="${T.blobOp[0]}"/><circle cx="40" cy="780" r="290" fill="${T.blobs[1]}" opacity="${T.blobOp[1]}"/><circle cx="140" cy="1250" r="90" fill="${T.blobs[2]}" opacity="${T.blobOp[2]}"/>`;
   const o = c.obj;
@@ -118,7 +122,7 @@ canvas,svg{position:absolute;left:0;top:0}
  ${blobs}
 </svg>
 <canvas id="stip" width="1080" height="1350"></canvas>
-<svg width="1080" height="1350">${(c.candles || []).map(candle).join('')}</svg>
+<svg width="1080" height="1350">${(c.candles || []).map(candle).join('')}${c.svg || ''}</svg>
 ${objHtml}
 <img src="${LOGO[T.logo]}" style="position:absolute;left:72px;top:68px;height:40px">
 <div style="position:absolute;left:72px;right:72px;top:160px">
@@ -138,7 +142,7 @@ ${c.swipe ? '<div class="swipe">SWIPE →</div>' : ''}
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let y = 0; y < 1350; y++) for (let x = 0; x < 1080; x++) {
     const sx = x - ox, sy = y - oy; if (sx < 0 || sy < 0 || sx >= S || sy >= S) continue;
-    if (src[(sy * S + sx) * 4 + 3] < 128) continue;
+    if (${c.noStip ? 1 : 0} || src[(sy * S + sx) * 4 + 3] < 128) continue;
     const d = Math.min(1, Math.max(0, ${v === 0 ? '1.15 - (sx + sy) / S' : '(sx + sy) / S - .15'}));
     if (rnd() < d * d * .9) { const i = (y * 1080 + x) * 4; o[i] = ${T.stip.split(',')[0]}; o[i+1] = ${T.stip.split(',')[1]}; o[i+2] = ${T.stip.split(',')[2]}; o[i+3] = 255 * ${T.stipOp}; }
   }
