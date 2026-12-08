@@ -995,11 +995,15 @@
  },
  {
   "id": "2026-12-07-holders-ep1",
-  "slot": "2026-12-08 20:02",
+  "slot": "2026-12-08T20:02:00+08:00",
   "title": "How I see holders of every asset",
   "publer_id": "6b17e1d1c6ff5f458c37c2b7",
   "status": "published",
-  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7716903205120052500"
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7716903205120052500",
+  "topic": "How I see holders of every asset (10 slides)",
+  "hook": "How I see holders of every asset",
+  "format": "photo",
+  "doc_row": true
  },
  {
   "id": "2026-12-09-washington-two-doors",
@@ -1009,7 +1013,7 @@
   "hook": "Washington opened two doors for $BTC in one day",
   "status": "scheduled",
   "publer_id": "6b189782e3dd752aafa8ceb7",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "85da51a55e917c56201ba6c3c79492c30d23b82a"
  },
  {
@@ -1020,7 +1024,7 @@
   "hook": "$SOL at 3 a.m.? The market is still open",
   "status": "scheduled",
   "publer_id": "6b189944e3dd752aafa8d245",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "32124ea84d4ab3ab211e8186e072559b01a8aa2d"
  }
 ]
