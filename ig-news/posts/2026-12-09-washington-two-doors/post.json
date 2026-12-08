@@ -1,0 +1,44 @@
+{
+ "type": "news",
+ "style": "v2",
+ "date": "DEC 9",
+ "score": {"hook": 2, "relevance": 3, "freshness": 3, "visual": 3, "total": 11},
+ "sources": [
+  "US Labor Department final rule, Tue Dec 8 2026: process-based safe harbor for 401(k) fiduciaries adding alternative assets incl. digital assets; employers not required to offer them; effective 65 days after Federal Register publication; DOL: more than 90 million Americans could gain access; 47,000+ comments on the March 2026 proposal; follows Trump's Aug 2025 executive order (Cointelegraph Dec 8; The Block Dec 8)",
+  "SEC press release 2026-126 (Dec 8): proposed amendments to broker-dealer financial responsibility rules for crypto assets; objective criteria for which non-security crypto assets qualify for the 'existing 20% net capital haircut'; 2% haircut for GENIUS Act payment stablecoins; 60-day comment period after Federal Register publication; Atkins: 'regulatory capital treatment should reflect economic risk, not technological novelty' (The Block Dec 8; Cointelegraph Dec 8 for the 2% and 60 days; Bitcoin.com: 20% for proprietary BTC/ETH, 2% for payment stablecoins; Cravath note: existing 20% commodity haircut)",
+  "NIRS survey (Greenwald Research, Oct 24-Nov 14 2025, 1,203 adults 25+): 77% say crypto in workplace retirement plans is risky (Cointelegraph, Crypto Briefing)",
+  "Math: $10,000 - 20% = $8,000; $10,000 - 2% = $9,800"
+ ],
+ "photo_credits": [
+  "Paul Atkins official portrait: US Securities and Exchange Commission, public domain (Wikimedia Commons, File:SEC Paul Atkins.jpg)",
+  "Couple walking: Hector Reyes / Unsplash (GrSfB6-OPoY)",
+  "Wall St sign: Cyril (@cyrilczl) / Unsplash (Ykq8v2b8lyw)"
+ ],
+ "slides": [
+  {"kind": "nhero", "photo": "atkins1.jpg", "photo_pos": "50% 22%", "tag": "TRENDING",
+   "headline": "Washington opened [two doors] for crypto in one day"},
+  {"kind": "nphoto", "tag": "DOOR 1", "title": "401(k) plans get a [safe path] to crypto", "photo": "couple.jpg", "photo_pos": "35% 40%",
+   "overlay": "Over 90 million Americans could get access",
+   "text": ["The Labor Department's final rule gives plan managers legal cover when they add crypto.", "Employers {don't have to} offer it."],
+   "source": "US Labor Department final rule, Dec 8; The Block, Cointelegraph"},
+  {"kind": "nmath", "photo": "wallst.jpg", "photo_pos": "50% 45%", "tag": "DOOR 2", "title": "Wall Street brokers could hold [crypto]",
+   "tags": [{"x": 300, "y": 430, "l": "SEC proposal", "v": "Dec 8", "rot": -5, "drop": 60}],
+   "eq": [[{"v": "$10,000", "l": "Broker holds $BTC"}, "-", {"v": "20%", "l": "Safety cut"}, "=", {"v": "$8,000", "l": "Counts as capital"}],
+          [{"v": "$10,000", "l": "Holds stablecoins"}, "-", {"v": "2%", "l": "Safety cut"}, "=", {"v": "$9,800", "l": "Counts as capital"}]],
+   "text": "Riskier coins take a bigger cut.",
+   "source": "SEC proposal, Dec 8; The Block, Cointelegraph"},
+  {"kind": "nbig", "tag": "THE CATCH", "title": "Most savers [aren't sold] yet", "kicker": "CALL IT RISKY", "big": "77%", "neg": true,
+   "label": "of US adults, on crypto in work retirement plans",
+   "text": ["The 401(k) rule starts [65 days] after it's published.", "The SEC plan is open for comments for 60 days."],
+   "source": "National Institute on Retirement Security survey"},
+  {"kind": "end"}
+ ],
+ "captions": {
+  "ig": "Washington opened two doors for $BTC in one day 👇\n\n🏦 401(k) plans got a final rule that lets managers add crypto with legal cover. Over 90 million Americans could get access.\n🧮 The SEC also wants Wall Street brokers to hold crypto. Their $BTC would count at 80% of its value as capital.\n\nWould you put $BTC in your 401(k)? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #401k #SEC #CryptoNews #Hotcoin",
+  "fb": "Washington opened two doors for $BTC in one day 👇\n\n🏦 401(k) plans got a final rule that lets managers add crypto with legal cover. Over 90 million Americans could get access.\n🧮 The SEC also wants Wall Street brokers to hold crypto. Their $BTC would count at 80% of its value as capital.\n\nWould you put $BTC in your 401(k)? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Bitcoin #401k #SEC #CryptoNews #Hotcoin",
+  "story": "New post: Washington opened two doors for $BTC in one day",
+  "tiktok": "Washington opened two doors for $BTC in one day 👇 401(k) plans can now add crypto with legal cover, and the SEC wants Wall Street brokers to hold it too. Would you put $BTC in your 401(k)? Yes/No Not financial advice. #bitcoin #crypto #401k #investing #fintok",
+  "x_research": "Washington opened two doors for $BTC in one day.\n\n401(k) plans got a final rule to add crypto.\nThe SEC wants brokers to hold it too, at 80% of its value as capital.\n\nWould you put $BTC in your 401(k)? 👇\n\n#Bitcoin #401k",
+  "first_comment": "Sources: US Department of Labor final rule (Dec 8), SEC proposal on broker-dealer rules for crypto (Dec 8), The Block, Cointelegraph, National Institute on Retirement Security survey.\nPhotos: US SEC (public domain, Wikimedia Commons), Hector Reyes and Cyril (Unsplash).\nNot financial advice."
+ }
+}
