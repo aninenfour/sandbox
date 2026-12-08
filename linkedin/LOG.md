@@ -77,6 +77,9 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   2018: BTC higher 5 of 14 after 30 days, 11 of 14 after 90 days, 4 of 12 after a year; -27.9% since the first 10 on
   Nov 15). Dark style with a new gauge cover (covers/render.mjs: noBlobs, noStip, svg). Tracker row 22 (rev 45).
   Publer still showed no LinkedIn sync since Dec 7 13:54 this morning (ep 4 numbers pending).
+  21:00 archive clip "The 1945 Secret Service rule for fake money still works" (Doubtful Dollars, 1945, Prelinger PD;
+  54 s, li45 news-clip; Wilson's "all counterfeiters are strangers" line plus the genuine vs fake portrait) scheduled.
+  Hook to today: fake links, apps and support DMs. Tracker row 23 (rev 46).
 
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - "Hiring, then and now" episodes (every 3 days, always 21:00): ep 4 Mon Dec 7 (scheduled), ep 5 Thu Dec 10 (I Want
