@@ -1,0 +1,76 @@
+{
+  "id": "2026-12-09-dotmatrix-anywhere",
+  "out_dir": "ig-news/media/2026-12-09-dotmatrix-anywhere",
+  "music": {
+    "path": "ig-news/assets/music/113.mp3",
+    "start": 0.0,
+    "credit": "Music: \"House Fest\" by Alejandro Magaña (A. M.) (Mixkit, Mixkit Stock Music Free License)"
+  },
+  "scenes": [
+    {
+      "subject": {
+        "type": "photo",
+        "cutout": "ig-news/posts/2026-12-09-dotmatrix-anywhere/man.png",
+        "fade": 0.12,
+        "equalize": 0.55,
+        "floor": 0.18,
+        "detail": 1.1
+      },
+      "text": "Trade from\nanywhere",
+      "accent": "anywhere",
+      "dur": 2.6
+    },
+    {
+      "subject": {
+        "type": "photo",
+        "cutout": "ig-news/posts/2026-12-09-dotmatrix-anywhere/sol.png",
+        "equalize": 0.8,
+        "floor": 0.2
+      },
+      "text": "3 a.m., and\nSolana's open",
+      "accent": "open",
+      "dur": 2.4,
+      "reveal": "scan_lr"
+    },
+    {
+      "subject": {
+        "type": "photo",
+        "cutout": "ig-news/posts/2026-12-09-dotmatrix-anywhere/nvda.png",
+        "equalize": 0.8,
+        "floor": 0.2
+      },
+      "text": "Nvidia stock,\nnext to crypto",
+      "accent": "Nvidia",
+      "dur": 2.4,
+      "reveal": "sparkle"
+    },
+    {
+      "subject": {
+        "type": "photo",
+        "cutout": "ig-news/posts/2026-12-09-dotmatrix-anywhere/usdt.png",
+        "equalize": 0.7,
+        "floor": 0.2
+      },
+      "text": "Sit in dollars\nbetween trades",
+      "accent": "dollars",
+      "dur": 2.4,
+      "reveal": "scan_tb"
+    },
+    {
+      "end": true,
+      "text": "Trade crypto\non Hotcoin",
+      "accent": "Hotcoin",
+      "pill": "Download Hotcoin",
+      "dur": 3.2,
+      "reveal": "ripple"
+    }
+  ],
+  "captions": {
+    "ig": "$SOL at 3 a.m.? The market is still open 🟩\n\n$BTC, $SOL, $USDT and stocks like $NVDA, all in one app, from wherever you are.\n\nDo you check the market at night? Yes/No\n\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Crypto #Solana #Bitcoin #Trading #Hotcoin",
+    "fb": "$SOL at 3 a.m.? The market is still open 🟩\n\n$BTC, $SOL, $USDT and stocks like $NVDA, all in one app, from wherever you are.\n\nDo you check the market at night? Yes/No\n\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Crypto #Solana #Bitcoin #Trading #Hotcoin",
+    "tiktok": "$SOL at 3 a.m.? The market is still open 🟩 Crypto and stocks like $NVDA, side by side, from wherever you are. Do you check the market at night? Yes/No Not financial advice. #crypto #solana #bitcoin #trading #fintok",
+    "x_main": "$SOL at 3 a.m.? Still open.\n\nDo you check the market at night? 👀\n\n#Crypto #Solana",
+    "tg": "$SOL at 3 a.m.? The market is still open 🟩\nDo you check it at night? 👇",
+    "first_comment": "Music: \"House Fest\" by Alejandro Magaña (A. M.), Mixkit Stock Music Free License\nPhoto: Bansah Photography (Unsplash)\nNot financial advice."
+  }
+}
