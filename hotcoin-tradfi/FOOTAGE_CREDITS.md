@@ -393,3 +393,17 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - News-clip "first-btc-atm-2013" (Dec 5, 2026): "World's First Bitcoin ATM - The Age Of A Digital Currency", Press For Truth (Dan Dicks), Waves Coffee House, Vancouver, YouTube OaVve6H1tdo uploaded Nov 27, 2013, mirrored at archive.org/details/youtube-OaVve6H1tdo, 0:46.25 to 0:50.8 (Dan Dicks) and 3:41.6 to 4:11.85 (Paul Szczesny, Bitcoiniacs), cropped to the speaker (channel watermark cropped out). News clip, no endorsement implied.
 - "Will Bitcoin survive quantum?" carousel (Dec 5, 2026): NSA seal from Wikimedia Commons (Seal_of_the_U.S._National_Security_Agency.svg, US government work, public domain), used in a news context only. BTC and Arkham logos from CoinGecko. No developer photos used (none freely licensed): named silhouette avatars instead.
 - News-clip "quantum-nsa-2018" (Dec 8, 2026): "The year in post-quantum crypto", Daniel J. Bernstein and Tanja Lange, 35C3, Leipzig, Dec 28, 2018, recorded by the CCC video team (media.ccc.de/v/35c3-9926-the_year_in_post-quantum_crypto, CC BY 4.0), via the archive.org mirror of YouTube ZCmnQR3_qWg (archive.org/details/youtube-ZCmnQR3_qWg). Used 2:56.80 to 3:16.62 (Lange on camera, then her slide) and 1:04:41.50 to 1:04:56.25 (Bernstein, Q&A), cropped to the speakers (event lower third and stage logo cropped out). News clip, no endorsement implied.
+
+## Lucky Draw "Shoot to Win" video (Dec 8, 2026), sound, all CC0 from Freesound
+- Stadium ambience: freesound.org/s/829454 (itmightgetloud, Millerntor Stadium General Ambience 01)
+- Goal roar: freesound.org/s/829455 (itmightgetloud, Millerntor Stadium Crowd Reaction Goal 01)
+- Referee whistle: freesound.org/s/218318 (SpliceSound)
+- Ball kick: freesound.org/s/261267 (musita182)
+- Net hit: freesound.org/s/816989 (Luisa_Sanchez)
+- Whoosh: freesound.org/s/830856 (MeanRaccoon)
+- Card flip: freesound.org/s/84322 (Splashdust)
+- Coin chime: freesound.org/s/646673 (SoundDesignForYou)
+- Task pop: freesound.org/s/878606 (Qvantor)
+- Button press: freesound.org/s/546078 (StavSounds)
+- Music: freesound.org/s/625518 Taiko Body Vocal Beat 120BPM (szegvari)
+- Spare music candidates downloaded: 659748 Groovy Beat (Seth_Makes_Sounds), 608667 House loops 103 (josefpres), 268766 Hip-Hop Loop Moving On (PaynesBeats)
