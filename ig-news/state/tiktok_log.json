@@ -961,10 +961,11 @@
   "format": "photo",
   "topic": "News: Nvidia down 46% since October, Huang back",
   "hook": "Jensen's back. $NVDA is still down 46% since October",
-  "status": "scheduled",
+  "status": "published",
   "doc_row": true,
   "media_commit": "4a45d3a2112a6614f6d9509d95c98e9aea2d4c5d",
-  "publer_id": "6b174586c6ff5f458c360337"
+  "publer_id": "6b174586c6ff5f458c360337",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7716747693909085460"
  },
  {
   "id": "2026-12-08-chartlesson-btc-support-resistance",
@@ -978,5 +979,16 @@
   "media_commit": "ee601f33fd718c0791af4a9bc0c0769e528373a7",
   "publer_id_superseded_draft": "6b174730c6ff5f458c3611fc",
   "fix_note": "Dec 8 template fix: chart kept in the takeaway, frame 0 shows the ~$58K floor line. Old post moved to draft, replacement at 17:32 with the same caption; Publer image checked = new frame 0."
+ },
+ {
+  "id": "2026-12-09-academy-one-percent-rule",
+  "slot": "2026-12-09T19:02:00+08:00",
+  "format": "photo",
+  "topic": "Trading 101: the 1% rule",
+  "hook": "How much should one trade risk? On $10,000, about $100",
+  "status": "scheduled",
+  "publer_id": "6b17b64003cac13bbc24c367",
+  "doc_row": false,
+  "media_commit": "43dd6e837cc8d0e53a23d884c1cc00cf2d636254"
  }
 ]

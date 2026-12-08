@@ -3952,7 +3952,7 @@
   "slot": "2026-12-08T10:00:00+08:00",
   "title": "Jensen is back. Nvidia is down 46% since October: $NVDA Hotcoin price Oct 6 close $241.59 (highest) to $130.66 (Dec 8 07:45 UTC+8), Yahoo Oct 6 record close $239.24 / Dec 7 $130.87 (internal). Huang resigned Nov 12, reinstated Nov 23; Dec 4 Nvidia will miss 10-Q deadline, material weaknesses; shareholder suits; lawmakers on secret China conditions in 2020 Mellanox deal; Huang before Congress Thu. nmath $1,000 - 46% = $540",
   "score": 11,
-  "status": "scheduled",
+  "status": "published",
   "layouts": [
    "nhero",
    "nchart",
@@ -3981,7 +3981,8 @@
    "x_research": "6b17458a03cac13bbc23c407"
   },
   "media_commit": "4a45d3a2112a6614f6d9509d95c98e9aea2d4c5d",
-  "note": "07:40 run Dec 8. Score 11 (hook 3, relevance 2, fresh 3, visual 3). W50 nmath experiment: news post 2 of 3 this week (Dec 7, Dec 8). Skipped: Tesla-SpaceX merger talks end (Hotcoin Research X + main X posted it Dec 8 00:48/01:12, 48 h rule); Binance moves $15B BTC to new wallets + Bitcoin Security Consortium quantum pledge (5th quantum story in 6 days, 10/12); early miner $714M (2009 coins covered Dec 6); Strategy 500 BTC (Saylor covered Dec 5); Nestle $80M ransom (9/12). Allegations about Huang's private life not repeated: 'press reports about his conduct' only. Photos: Anders Eidesvik, Wikimedia Commons, CC BY-SA 4.0 (Stanford Apr 30 2026, files 011/036/008)."
+  "note": "07:40 run Dec 8. Score 11 (hook 3, relevance 2, fresh 3, visual 3). W50 nmath experiment: news post 2 of 3 this week (Dec 7, Dec 8). Skipped: Tesla-SpaceX merger talks end (Hotcoin Research X + main X posted it Dec 8 00:48/01:12, 48 h rule); Binance moves $15B BTC to new wallets + Bitcoin Security Consortium quantum pledge (5th quantum story in 6 days, 10/12); early miner $714M (2009 coins covered Dec 6); Strategy 500 BTC (Saylor covered Dec 5); Nestle $80M ransom (9/12). Allegations about Huang's private life not repeated: 'press reports about his conduct' only. Photos: Anders Eidesvik, Wikimedia Commons, CC BY-SA 4.0 (Stanford Apr 30 2026, files 011/036/008).",
+  "ig_url": "https://www.instagram.com/p/Dgq4bBgm0nU/"
  },
  {
   "id": "2026-12-08-memereact-skip",
@@ -4034,5 +4035,55 @@
   },
   "media_commit_superseded": "acb59333b92dd5bb0330ea7998ad57f5471b51c4",
   "fix_note": "Dec 8 ~08:30 UTC+8 template fix (owner feedback Dec 7, 'no empty space'): the takeaway used to fade the chart out and leave y~250..1250 blank. ChartLesson.tsx now keeps the chart as the hero in the takeaway (last step view, candles dimmed, ~$58K line + Dec 5 low ring kept) and shrinks it just enough for the card anchored low (card bottom y 1622, IG CTA inside the card); frame 0 now shows the ~$58K floor line fully drawn (cover = finished hook). Re-rendered with the same data (--skip-fetch, fetched Dec 7 23:49 UTC) and the same music (Mixkit #135 pinned in the spec, -21.9 LUFS), 37.6 s. Checked contact, cover, safezones, v45 first/last frames; RSI lesson re-rendered to a scratch folder only (published media untouched). Publer: old 4 posts moved to draft (ids in publer_superseded_drafts), replacements scheduled at the same times from commit-pinned raw URLs (IG v916 + same first comment, TikTok v916_tiktok 17:32, Research X v45_tiktok, TG v45). X refused the identical caption as a duplicate, so 'Old floors often become ceilings' became 'Old floors often turn into ceilings'. Publer images of all 4 checked = new frame 0."
+ },
+ {
+  "id": "2026-12-08-reel-skip",
+  "type": "reel",
+  "slot": "2026-12-08T21:30:00+08:00",
+  "title": "No 21:30 Reel on Tuesday",
+  "status": "skipped",
+  "note": "Dec 8 15:40 run: PLAYBOOK 7b: WHAT IF Wed + Sun, tier list Sat, IN COMMON stopped; Tuesday has no 21:30 Reel. Chart lesson #3 ran at 17:30 (07:40 run)."
+ },
+ {
+  "id": "2026-12-09-academy-one-percent-rule",
+  "type": "academy",
+  "slot": "2026-12-09T19:00:00+08:00",
+  "title": "Trading 101: How much should one trade risk? On $10K: $100 (1% rule). nmath: $10,000 x 1% = $100; $100 / 5% stop = $2,000 position ($BTC $47,579 Hotcoin price Dec 8 15:42 UTC+8, stop 5% lower $45,200). Bars: $10,000 after 10 losses in a row at 1/2/5/10% = $9,044 / $8,171 / $5,987 / $3,487. Table: risk 10% with a 5% stop = $20,000 position (2x the account)",
+  "status": "scheduled",
+  "variant": "a",
+  "layouts": [
+   "nhero",
+   "nmath",
+   "tslide-bars",
+   "tslide-table"
+  ],
+  "experiment": "W50 nmath on 3 of 6 Academy posts: 2 of 3 (Dec 8 was 1). Sums: 10,000 x 1% = 100; 100 / 5% = 2,000; render.py nmath check silent; text 10,000 - 100 = 9,900; bars 10,000 x 0.99^10 = 9,043.82, 0.98^10 = 8,170.73, 0.95^10 = 5,987.37, 0.90^10 = 3,486.78; table 200/5% = 4,000, 1,000/5% = 20,000.",
+  "platforms": [
+   "ig_feed 19:00",
+   "ig_story 19:05",
+   "fb 19:00",
+   "tiktok_photo 19:02 (tt/ 1080x1350)",
+   "x_research 20:30 (slides 01-04)"
+  ],
+  "publer_ids": {
+   "ig": "6b17b62503cac13bbc24c310",
+   "ig_story": "6b17b63cc6ff5f458c3717ca",
+   "fb": "6b17b63a03cac13bbc24c361",
+   "tiktok": "6b17b64003cac13bbc24c367",
+   "x_research": "6b17b645c6ff5f458c371802"
+  },
+  "media_commit": "43dd6e837cc8d0e53a23d884c1cc00cf2d636254",
+  "sources": [
+   "1% rule definition and sizing formula (position = account x risk / stop distance; 1-2% the usual range): Pepperstone trading guide 'The Significance of the 1% Rule in Day Trading'; IG Academy 'Controlling risk'; TradeStation Insights 'Stop Losses and Trade Sizing Can Help Manage Risk' (worked example: $5,000 account, 1% risk, 5% stop = $1,000 position); daytrading.com 'One percent rule'. Internal only: no broker or exchange named in public text",
+   "$BTC: Hotcoin price btc_usdt $47,579.06 (Dec 8 2026 15:42 UTC+8); internal cross-check CoinGecko $47,552 (Dec 8 15:43 UTC+8). Post goes out Dec 9 19:00, so the price carries its date (Dec 8). Stop 5% lower: 47,579 x 0.95 = 45,200.05",
+   "Sums: 10,000 x 1% = 100; 100 / 5% = 2,000; 10,000 - 100 = 9,900; 10,000 x 0.99^10 = 9,043.82; x 0.98^10 = 8,170.73; x 0.95^10 = 5,987.37; x 0.90^10 = 3,486.78; 1,000 / 5% = 20,000; 200 / 5% = 4,000"
+  ],
+  "photo_credits": [
+   "Trader at laptops: Adam Nowakowski / Unsplash (MFms-wkv3Ow)",
+   "Calculator and charts: Jakub Zerdzicki / Unsplash (U4-I4oH4xlg)",
+   "Man rubbing his face at a laptop: Vitaly Gariev / Unsplash (bl7h_R-PKpU)",
+   "Tablet chart: Jakub Zerdzicki / Unsplash (tFecc1boKYc)"
+  ],
+  "note": "Built by the Dec 8 15:40 run. Calendar topic for Wed Dec 9 was 'Money History: every Fed hike cycle since 2004'; changed (FOMC Dec 9-10 is in the weekly post and the Dec 10 Data Day) to the Dec 12 1% rule topic; Dec 12 now 'what a funding rate costs' (calendar updated). Recovery math skipped (done Nov 27). Cover headline uses $10K (render.py hook lint flags the comma in $10,000). nmath tags moved below the title after the first contact sheet (pin string crossed the title). Bulk media upload timed out once then returned a single id; all 5 posts scheduled via commit-pinned media_urls instead (no stray posts). Lint PASS, render no warnings."
  }
 ]
