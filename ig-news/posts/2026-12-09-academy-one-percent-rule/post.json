@@ -1,0 +1,82 @@
+{
+ "type": "tutorial",
+ "style": "v2",
+ "variant": "a",
+ "date": "DEC 9",
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "cover.jpg",
+   "photo_pos": "70% 15%",
+   "tag": "TRADING 101",
+   "headline": "How much should one trade risk? On $10K: [$100]"
+  },
+  {
+   "kind": "nmath",
+   "photo": "m_calc.jpg",
+   "photo_pos": "50% 40%",
+   "tag": "THE MATH",
+   "title": "Your risk is what you lose if the stop hits",
+   "tags": [
+    {"x": 290, "y": 370, "l": "$BTC on Dec 8", "v": "$47,579", "rot": -5, "drop": 60},
+    {"x": 790, "y": 500, "l": "Your stop, 5% lower", "v": "$45,200", "neg": true, "rot": 5, "drop": 50}
+   ],
+   "eq": [
+    [{"v": "$10,000", "l": "Your account"}, "x", {"v": "1%", "l": "Risk per trade"}, "=", {"v": "$100", "l": "Most you can lose"}],
+    [{"v": "$100", "l": "Most you can lose"}, "÷", {"v": "5%", "l": "Stop below entry"}, "=", {"v": "$2,000", "l": "How much $BTC to buy"}]
+   ],
+   "text": "If the stop hits, you lose $100 and still have [$9,900] to trade with."
+  },
+  {
+   "kind": "tslide",
+   "photo": "p_stress.jpg",
+   "photo_pos": "50% 30%",
+   "title": "Why so small? Losing streaks <span class='g'>happen</span>",
+   "paras": ["Even good traders lose ten in a row sometimes. This is what ten straight losses do to a $10,000 account."],
+   "visual": {
+    "type": "bars",
+    "title": "$10,000 after 10 losses in a row",
+    "items": [
+     {"l": "Risk 1%", "v": 9044, "txt": "$9,044"},
+     {"l": "Risk 2%", "v": 8171, "txt": "$8,171", "color": "#9AA0A5"},
+     {"l": "Risk 5%", "v": 5987, "txt": "$5,987", "color": "#9AA0A5"},
+     {"l": "Risk 10%", "v": 3487, "txt": "$3,487", "color": "#E5322D"}
+    ]
+   },
+   "source": "Our math: $10,000 x 0.99^10, 0.98^10, 0.95^10, 0.90^10"
+  },
+  {
+   "kind": "tslide",
+   "photo": "p_tablet.jpg",
+   "photo_pos": "50% 45%",
+   "title": "Risk 10% and you need <span class='g'>borrowed money</span>",
+   "paras": ["Same $10,000 and the same 5% stop. To risk $1,000 on one trade, you would have to buy <r>$20,000</r> of coins, twice what you own."],
+   "visual": {
+    "type": "table",
+    "title": "$10,000 account, stop 5% below entry",
+    "cols": ["Risk per trade", "Most you lose", "Position"],
+    "rows": [["1%", "$100", "$2,000"], ["2%", "$200", "$4,000"], ["10%", "$1,000", "$20,000"]]
+   },
+   "source": "Our math: position = risk / stop distance"
+  }
+ ],
+ "sources": [
+  "1% rule definition and sizing formula (position = account x risk / stop distance; 1-2% the usual range): Pepperstone trading guide 'The Significance of the 1% Rule in Day Trading'; IG Academy 'Controlling risk'; TradeStation Insights 'Stop Losses and Trade Sizing Can Help Manage Risk' (worked example: $5,000 account, 1% risk, 5% stop = $1,000 position); daytrading.com 'One percent rule'. Internal only: no broker or exchange named in public text",
+  "$BTC: Hotcoin price btc_usdt $47,579.06 (Dec 8 2026 15:42 UTC+8); internal cross-check CoinGecko $47,552 (Dec 8 15:43 UTC+8). Post goes out Dec 9 19:00, so the price carries its date (Dec 8). Stop 5% lower: 47,579 x 0.95 = 45,200.05",
+  "Sums: 10,000 x 1% = 100; 100 / 5% = 2,000; 10,000 - 100 = 9,900; 10,000 x 0.99^10 = 9,043.82; x 0.98^10 = 8,170.73; x 0.95^10 = 5,987.37; x 0.90^10 = 3,486.78; 1,000 / 5% = 20,000; 200 / 5% = 4,000"
+ ],
+ "photo_credits": [
+  "Trader at laptops: Adam Nowakowski / Unsplash (MFms-wkv3Ow)",
+  "Calculator and charts: Jakub Zerdzicki / Unsplash (U4-I4oH4xlg)",
+  "Man rubbing his face at a laptop: Vitaly Gariev / Unsplash (bl7h_R-PKpU)",
+  "Tablet chart: Jakub Zerdzicki / Unsplash (tFecc1boKYc)"
+ ],
+ "captions": {
+  "ig": "How much should one trade risk? On $10,000, about $100 👇\n\n🧮 Divide that $100 by how far away your stop is. With a 5% stop you buy $2,000 of $BTC, not $10,000\n📉 Ten losses in a row at 1% still leave you $9,044. At 10% a trade you'd be down to $3,487\n\nDo you risk more than 1% a trade? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Trading101 #RiskManagement #Bitcoin #HotcoinAcademy #Hotcoin",
+  "fb": "How much should one trade risk? On $10,000, about $100 👇\n\n🧮 Divide that $100 by how far away your stop is. With a 5% stop you buy $2,000 of $BTC, not $10,000\n📉 Ten losses in a row at 1% still leave you $9,044. At 10% a trade you'd be down to $3,487\n\nDo you risk more than 1% a trade? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Trading101 #RiskManagement #Bitcoin #HotcoinAcademy #Hotcoin",
+  "tiktok": "How much should one trade risk? On $10,000, about $100 👇 With a 5% stop that means buying $2,000 of $BTC, not $10,000. Ten losses in a row at 1% still leave you $9,044. Do you risk more than 1% a trade? Yes/No Not financial advice. #trading #bitcoin #riskmanagement #crypto #fintok",
+  "story": "New post: How much should one $BTC trade risk? On $10,000, $100",
+  "x_research": "How much should one trade risk?\n\nOn a $10,000 account, about $100.\nWith a 5% stop on $BTC, that buys a $2,000 position.\nTen losses in a row still leave you $9,044.\n\nDo you risk more than 1%? 👇\n\n#Trading #Bitcoin",
+  "first_comment": "Sources: the 1% rule as taught in common risk-management guides (1-2% per trade is the usual range). $BTC: Hotcoin price, Dec 8. The sums are ours, so check them.\nPhotos: Adam Nowakowski, Jakub Zerdzicki, Vitaly Gariev / Unsplash\nNot financial advice."
+ }
+}
