@@ -14,7 +14,8 @@ const lime = variant === 'lime';
 const INK = '#07090A', LIME = '#B8F26A', G = '#7EC25A';
 const bg = lime ? LIME : INK, fg = lime ? INK : '#F2F0E8', acc = lime ? INK : LIME;
 const WM = b64(`${ROOT}/hotcoin-tradfi/public/brand/logo-official-${lime ? 'black' : 'white'}.png`);
-const PERSON = b64(`${DIR}/art/r10/cut-${photo}.png`)
+// defringed cut (proto/defringe.py) when present: no white studio halo on the lime variant (Dec 8)
+const PERSON = b64(fs.existsSync(`${DIR}/art/r10/cut-${photo}-df.png`) ? `${DIR}/art/r10/cut-${photo}-df.png` : `${DIR}/art/r10/cut-${photo}.png`)
 // per-photo framing: waist-up shots use their full height, full-body shots are scaled so the upper body fills the frame
 const FR = {'10': [250, 1500, 42], '09': [300, 2350, 46], '08': [330, 2300, 50], '02': [300, 2350, 46], '06': [300, 2300, 48], '04': [300, 2300, 50], '07': [290, 2350, 48], '05': [300, 2300, 50], '01': [300, 2300, 50], '03': [300, 2300, 44]}[photo] || [300, 2300, 48], SIG = b64(`${DIR}/../brand-assets/r10/signature.png`);
 const amount = (c.headline.match(/[\d,]+/) || ['8,888'])[0];

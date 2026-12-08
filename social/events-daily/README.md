@@ -38,3 +38,6 @@ Any campaign with a `kv` block in events.json (Ronaldinho campaigns) is posted O
 `PW_PATH=... node proto/kv.mjs <slug> <win|amount|lime> <NN>`.
 Rotate the pose day by day through `kv.photos` (never the same two days running), alternate dark (`win` or `amount`)
 and `lime` like the other posters. Hero cropped at the waist, dissolving into the base; never full body, never floating.
+Before a lime render run `python3 proto/defringe.py <NN>` (writes `art/r10/cut-NN-df.png`, which kv.mjs uses when present):
+it removes the white studio halo that shows on lime. If a pose shows a white gap inside the figure (e.g. under an arm),
+add a seed for it to `HOLES` in defringe.py and re-run.
