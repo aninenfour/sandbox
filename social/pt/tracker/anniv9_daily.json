@@ -37,7 +37,9 @@
   },
   {
    "date": "2026-12-08",
-   "angle": "C_sorteio poll"
+   "angle": "MIRROR main series: Championship 4,000,000 USDT (official art, pt-BR text)",
+   "time": "11:47",
+   "status": "scheduled"
   },
   {
    "date": "2026-12-09",
@@ -63,5 +65,6 @@
    "date": "2026-12-14",
    "angle": "A_campeonato pool update (read landing page)"
   }
- ]
+ ],
+ "_note2": "Owner 08/12: from 08/12 the daily PT post MIRRORS the main-account #Hotcoin9Years series (plan: branch claude/ig-news-automation, ig-news/anniv9/SERIES.md). Each day: take the team's official image from that day's main X post (orig size via cdn.syndication.twimg.com tweet-result -> pbs.twimg.com ?name=orig), replace only the English text with pt-BR (anniv9_pt_overlay.mjs), pt-BR caption <=280 with #Hotcoin9Years #Hotcoin9thAnniversary, pt_PT landing page + UTM and risk line in the first reply, ~11:47 Brasilia. Numbers only if on the landing page rules. Tracker Google Doc (English): https://docs.google.com/document/d/1MUFPSYT2KcpYFCo-3oz7jGA_LXZnc9u6lOgjs70ywKM/edit , update it after each post (status + link)."
 }
