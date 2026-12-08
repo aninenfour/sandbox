@@ -822,5 +822,12 @@
   "twitter": "binance",
   "image": "https://coin-images.coingecko.com/coins/images/102175530/large/gamestop_bstock.png?1786614133",
   "logo": "gmeb"
+ },
+ "APE": {
+  "id": "apecoin",
+  "name": "ApeCoin",
+  "twitter": "apecoin",
+  "image": "https://coin-images.coingecko.com/coins/images/24383/large/APECOIN.png?1756551529",
+  "logo": "ape"
  }
 }

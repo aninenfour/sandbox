@@ -1,0 +1,59 @@
+{
+ "window": "24H to Dec 8 22:04 (UTC+8)",
+ "date": "DEC 8",
+ "day": "2026-12-08",
+ "template": "race",
+ "gainers": [
+  {
+   "sym": "ZETA",
+   "name": "ZetaChain",
+   "ch": 52.04,
+   "vol": 327467.47,
+   "handle": "@ZetaChain",
+   "logo": "zeta",
+   "bg": "#005741",
+   "glow": "#005741"
+  },
+  {
+   "sym": "RIVER",
+   "name": "River",
+   "ch": 35.59,
+   "vol": 264583.12,
+   "handle": "@RiverdotInc",
+   "logo": "river",
+   "bg": "#000000",
+   "glow": "#248afe"
+  },
+  {
+   "sym": "MARSCOIN",
+   "name": "MarsCoin",
+   "ch": 19.93,
+   "vol": 504911.17,
+   "handle": "@MarsCoin7777",
+   "logo": "marscoin",
+   "bg": "#fffcb1",
+   "glow": "#770d00"
+  },
+  {
+   "sym": "ACT",
+   "name": "Act I The AI Prophecy",
+   "ch": 18.66,
+   "vol": 362542.85,
+   "handle": "@ACTICOMMUNITY",
+   "logo": "act",
+   "bg": "#221828",
+   "glow": "#fdd0e2"
+  },
+  {
+   "sym": "APE",
+   "name": "ApeCoin",
+   "ch": 16.71,
+   "vol": 202366.66,
+   "handle": "@apecoin",
+   "logo": "ape",
+   "bg": "#0f59ee",
+   "glow": "#0048d4"
+  }
+ ],
+ "link": "📊 $ZETA live price and chart: https://www.hotcoin.com/en_US/price/zetachain-zeta/"
+}
