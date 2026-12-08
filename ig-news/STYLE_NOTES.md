@@ -11,6 +11,13 @@ Newest rules win over older ones and over PLAYBOOK.md wording where they conflic
 - Don't touch posts that are already scheduled or published.
 - Done Oct 29: news v2 (news2.py) + Academy v2. See PLAYBOOK §4/§6. Before/after: research/2026-W44/style-revision-before-after.jpg.
 
+## OWNER FEEDBACK, Dec 8: "write normal sentences" (mandatory, every format and channel)
+- Copy reads like a person talking: full, natural sentences. No list/stat fragments ("Wallets: 14. Networks: 9."),
+  no "Me: / Him:" dialogue, no clipped telegram style.
+- Don't make every item the same joke shape. Mix jokes with sincere lines (respect, admiration) when a set has many items.
+- No repeated stamps/badges across slides ("MAD RESPECT" on 3 slides read as repetitive): show it through copy and expression.
+- Slide headers in character/holder carousels: full name only ("Bitcoin"), no logo, no ticker (cashtags go in the caption).
+
 ## OWNER FEEDBACK, Dec 7: "hero bigger, text low, no empty footer" (mandatory, every 9:16 Reel/Story video)
 Owner, on the Dec 7 16:00 DOT MATRIX in the feed: "why all our videos are that high? Like the unused footer space is crazy. Fix all of your setups to ensure our content of people or those arts are having nice more spot and text is closer to bottom." In the feed the IG UI sits UNDER the video, so our old 440 px bottom reserve read as a dead band.
 - **New 9:16 layout (1080x1920), numbers in `ig-news/tools/safezones.py`:** top reserve **180 px**; the hero (person cut-out, photo, art, chart, dot scene, tier board, VS circles) fills roughly **y 180..1350** and is visibly bigger than before; the headline is anchored **LOW: last text baseline y 1600-1640** (target 1620), never mid-frame; bottom reserve **280 px (y 1640..1920)** only for the Reels-tab caption overlay (a person may run into it, text never does); right **140 px clear below y 1000** (like/comment buttons); headline inside the IG grid **4:5 centre crop y 285..1635**.
