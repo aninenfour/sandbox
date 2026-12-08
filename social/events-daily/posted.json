@@ -1,267 +1,267 @@
 [
- {
-  "date": "2026-11-18",
-  "time": "15:05 UTC+8",
-  "slugs": [
-   "wall-street-earnings-season",
-   "futures-loss-protection"
-  ],
-  "layout": "stack",
-  "channels": [
-   "X main",
-   "Facebook"
-  ]
- },
- {
-  "date": "2026-11-19",
-  "time": "14:06 UTC+8 (scheduled)",
-  "slugs": [
-   "wall-street-earnings-season",
-   "spot-all-round-challenge-24"
-  ],
-  "layout": "flip",
-  "channels": [
-   "X main",
-   "Facebook"
-  ]
- },
- {
-  "date": "2026-11-20",
-  "time": "13:53 UTC+8 (scheduled)",
-  "slugs": [
-   "futures-loss-protection",
-   "HotcoinP2PTradingSprint"
-  ],
-  "layout": "stack",
-  "channels": [
-   "X main",
-   "Facebook"
-  ]
- },
- {
-  "date": "2026-11-21",
-  "time": "missed (trigger delivered ~22h late)",
-  "slugs": [],
-  "layout": "",
-  "channels": []
- },
- {
-  "date": "2026-11-22",
-  "time": "13:50 UTC+8 (scheduled)",
-  "slugs": [
-   "tradfi-0-fee-carnival",
-   "HotcoinFixed-TermEarnExclusive"
-  ],
-  "layout": "stack",
-  "channels": [
-   "X main",
-   "Facebook"
-  ]
- },
- {
-  "date": "2026-11-23",
-  "time": "13:55 UTC+8 (scheduled)",
-  "slugs": [
-   "HotcoinP2PTradingSprint",
-   "spot-all-round-challenge-24"
-  ],
-  "layout": "flip",
-  "channels": [
-   "X main",
-   "Facebook"
-  ]
- },
- {
-  "date": "2026-11-24",
-  "time": "14:07 UTC+8 (scheduled)",
-  "slugs": [
-   "HotcoinFixed-TermEarnExclusive",
-   "tradfi-0-fee-carnival"
-  ],
-  "layout": "stack",
-  "channels": [
-   "X main",
-   "Facebook"
-  ]
- },
- {
-  "date": "2026-11-25",
-  "time": "13:52 UTC+8 (scheduled)",
-  "slugs": [
-   "HotcoinP2PTradingSprint",
-   "spot-all-round-challenge-24"
-  ],
-  "layout": "grain-lime",
-  "channels": [
-   "X main",
-   "Facebook",
-   "Telegram (Hotcoin Announcements, posted 17:53 UTC+8)"
-  ]
- },
- {
-  "date": "2026-11-26",
-  "time": "14:11 UTC+8 (scheduled), Telegram 14:13",
-  "slugs": [
-   "HotcoinFixed-TermEarnExclusive",
-   "tradfi-0-fee-carnival"
-  ],
-  "layout": "grain-dark",
-  "channels": [
-   "X main",
-   "Facebook",
-   "Telegram"
-  ]
- },
- {
-  "date": "2026-11-27",
-  "time": "13:47 UTC+8 (scheduled), Telegram 13:49",
-  "slugs": [
-   "HotcoinP2PTradingSprint",
-   "HotcoinFixed-TermEarnExclusive"
-  ],
-  "layout": "grain-lime",
-  "channels": [
-   "X main",
-   "Facebook",
-   "Telegram"
-  ]
- },
- {
-  "date": "2026-11-28",
-  "time": "15:50 UTC+8 (late: worker restart missed 13:58), Telegram 15:52",
-  "slugs": [
-   "HotcoinFixed-TermEarnExclusive",
-   "spot-all-round-challenge-24"
-  ],
-  "layout": "grain-dark",
-  "channels": [
-   "X main",
-   "Facebook",
-   "Telegram"
-  ]
- },
- {
-  "date": "2026-11-30",
-  "time": "15:20 UTC+8 (late: worker restart missed ~13:56), Telegram 15:22",
-  "slugs": [
-   "spot-all-round-challenge-24",
-   "tradfi-0-fee-carnival"
-  ],
-  "layout": "grain-lime",
-  "channels": [
-   "X main",
-   "Facebook",
-   "Telegram"
-  ]
- },
- {
-  "date": "2026-12-01",
-  "time": "not posted (skipped by user: team posted a dedicated Spot #25 announcement at 13:52; worker restart had delayed the carousel)",
-  "slugs": [
-   "tradfi-0-fee-carnival",
-   "spot-all-round-challenge-25"
-  ],
-  "layout": "grain-dark",
-  "channels": []
- },
- {
-  "date": "2026-12-02",
-  "time": "13:48 UTC+8 (scheduled), Telegram 13:50",
-  "slugs": [
-   "tradfi-0-fee-carnival",
-   "spot-all-round-challenge-25"
-  ],
-  "layout": "grain-lime",
-  "channels": [
-   "X main",
-   "Facebook",
-   "Telegram"
-  ]
- },
- {
-  "date": "2026-12-03",
-  "time": "13:55 UTC+8 (scheduled), Telegram 13:57",
-  "slugs": [
-   "tradfi-0-fee-carnival",
-   "spot-all-round-challenge-25"
-  ],
-  "layout": "grain-dark",
-  "channels": [
-   "X main",
-   "Facebook",
-   "Telegram"
-  ]
- },
- {
-  "date": "2026-12-04",
-  "time": "13:50 UTC+8 (scheduled), Telegram 13:52",
-  "slugs": [
-   "tradfi-0-fee-carnival",
-   "spot-all-round-challenge-25"
-  ],
-  "layout": "grain-lime",
-  "channels": [
-   "X main",
-   "Facebook",
-   "Telegram"
-  ],
-  "note": "TradFi last day"
- },
- {
-  "date": "2026-12-05",
-  "time": "13:58 UTC+8 (scheduled), Telegram 14:00",
-  "slugs": [
-   "spot-all-round-challenge-25"
-  ],
-  "layout": "grain-dark",
-  "channels": [
-   "X main",
-   "Facebook",
-   "Telegram"
-  ],
-  "note": "single campaign (TradFi ended Dec 4)"
- },
- {
-  "date": "2026-12-06",
-  "time": "13:47 UTC+8 (scheduled), Telegram 13:49",
-  "slugs": [
-   "spot-all-round-challenge-25"
-  ],
-  "layout": "grain-lime",
-  "channels": [
-   "X main",
-   "Facebook",
-   "Telegram"
-  ]
- },
- {
-  "date": "2026-12-07",
-  "time": "13:52 UTC+8 (scheduled), Telegram 13:54",
-  "slugs": [
-   "spot-all-round-challenge-25"
-  ],
-  "layout": "kv-dark-win",
-  "pose": "10",
-  "channels": [
-   "X main",
-   "Facebook",
-   "Telegram"
-  ],
-  "note": "first day on the ambassador KV template"
- },
- {
-  "date": "2026-12-08",
-  "time": "13:57 UTC+8 (scheduled), Telegram 13:59",
-  "slugs": [
-   "spot-all-round-challenge-25"
-  ],
-  "layout": "kv-lime-win",
-  "pose": "09",
-  "channels": [
-   "X main",
-   "Facebook",
-   "Telegram"
-  ],
-  "note": "lime KV, defringed cut"
- }
+  {
+    "date": "2026-11-18",
+    "time": "15:05 UTC+8",
+    "slugs": [
+      "wall-street-earnings-season",
+      "futures-loss-protection"
+    ],
+    "layout": "stack",
+    "channels": [
+      "X main",
+      "Facebook"
+    ]
+  },
+  {
+    "date": "2026-11-19",
+    "time": "14:06 UTC+8 (scheduled)",
+    "slugs": [
+      "wall-street-earnings-season",
+      "spot-all-round-challenge-24"
+    ],
+    "layout": "flip",
+    "channels": [
+      "X main",
+      "Facebook"
+    ]
+  },
+  {
+    "date": "2026-11-20",
+    "time": "13:53 UTC+8 (scheduled)",
+    "slugs": [
+      "futures-loss-protection",
+      "HotcoinP2PTradingSprint"
+    ],
+    "layout": "stack",
+    "channels": [
+      "X main",
+      "Facebook"
+    ]
+  },
+  {
+    "date": "2026-11-21",
+    "time": "missed (trigger delivered ~22h late)",
+    "slugs": [],
+    "layout": "",
+    "channels": []
+  },
+  {
+    "date": "2026-11-22",
+    "time": "13:50 UTC+8 (scheduled)",
+    "slugs": [
+      "tradfi-0-fee-carnival",
+      "HotcoinFixed-TermEarnExclusive"
+    ],
+    "layout": "stack",
+    "channels": [
+      "X main",
+      "Facebook"
+    ]
+  },
+  {
+    "date": "2026-11-23",
+    "time": "13:55 UTC+8 (scheduled)",
+    "slugs": [
+      "HotcoinP2PTradingSprint",
+      "spot-all-round-challenge-24"
+    ],
+    "layout": "flip",
+    "channels": [
+      "X main",
+      "Facebook"
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "time": "14:07 UTC+8 (scheduled)",
+    "slugs": [
+      "HotcoinFixed-TermEarnExclusive",
+      "tradfi-0-fee-carnival"
+    ],
+    "layout": "stack",
+    "channels": [
+      "X main",
+      "Facebook"
+    ]
+  },
+  {
+    "date": "2026-11-25",
+    "time": "13:52 UTC+8 (scheduled)",
+    "slugs": [
+      "HotcoinP2PTradingSprint",
+      "spot-all-round-challenge-24"
+    ],
+    "layout": "grain-lime",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram (Hotcoin Announcements, posted 17:53 UTC+8)"
+    ]
+  },
+  {
+    "date": "2026-11-26",
+    "time": "14:11 UTC+8 (scheduled), Telegram 14:13",
+    "slugs": [
+      "HotcoinFixed-TermEarnExclusive",
+      "tradfi-0-fee-carnival"
+    ],
+    "layout": "grain-dark",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ]
+  },
+  {
+    "date": "2026-11-27",
+    "time": "13:47 UTC+8 (scheduled), Telegram 13:49",
+    "slugs": [
+      "HotcoinP2PTradingSprint",
+      "HotcoinFixed-TermEarnExclusive"
+    ],
+    "layout": "grain-lime",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ]
+  },
+  {
+    "date": "2026-11-28",
+    "time": "15:50 UTC+8 (late: worker restart missed 13:58), Telegram 15:52",
+    "slugs": [
+      "HotcoinFixed-TermEarnExclusive",
+      "spot-all-round-challenge-24"
+    ],
+    "layout": "grain-dark",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "time": "15:20 UTC+8 (late: worker restart missed ~13:56), Telegram 15:22",
+    "slugs": [
+      "spot-all-round-challenge-24",
+      "tradfi-0-fee-carnival"
+    ],
+    "layout": "grain-lime",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "time": "not posted (skipped by user: team posted a dedicated Spot #25 announcement at 13:52; worker restart had delayed the carousel)",
+    "slugs": [
+      "tradfi-0-fee-carnival",
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "grain-dark",
+    "channels": []
+  },
+  {
+    "date": "2026-12-02",
+    "time": "13:48 UTC+8 (scheduled), Telegram 13:50",
+    "slugs": [
+      "tradfi-0-fee-carnival",
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "grain-lime",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "time": "13:55 UTC+8 (scheduled), Telegram 13:57",
+    "slugs": [
+      "tradfi-0-fee-carnival",
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "grain-dark",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ]
+  },
+  {
+    "date": "2026-12-04",
+    "time": "13:50 UTC+8 (scheduled), Telegram 13:52",
+    "slugs": [
+      "tradfi-0-fee-carnival",
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "grain-lime",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ],
+    "note": "TradFi last day"
+  },
+  {
+    "date": "2026-12-05",
+    "time": "13:58 UTC+8 (scheduled), Telegram 14:00",
+    "slugs": [
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "grain-dark",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ],
+    "note": "single campaign (TradFi ended Dec 4)"
+  },
+  {
+    "date": "2026-12-06",
+    "time": "13:47 UTC+8 (scheduled), Telegram 13:49",
+    "slugs": [
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "grain-lime",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "time": "13:52 UTC+8 (scheduled), Telegram 13:54",
+    "slugs": [
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "kv-dark-win",
+    "pose": "10",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ],
+    "note": "first day on the ambassador KV template"
+  },
+  {
+    "date": "2026-12-08",
+    "time": "13:57 UTC+8 (scheduled), Telegram 13:59",
+    "slugs": [
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "kv-lime-win",
+    "pose": "09",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ],
+    "note": "lime KV, defringed cut"
+  }
 ]
