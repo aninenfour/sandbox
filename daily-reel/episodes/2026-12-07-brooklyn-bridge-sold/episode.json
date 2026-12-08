@@ -1,0 +1,198 @@
+{
+ "slug": "brooklyn-bridge-sold",
+ "thumb": {
+  "text": "He sold a bridge he didn't own",
+  "hi": [
+   "bridge",
+   "own"
+  ],
+  "kicker": "True story",
+  "img": "s02",
+  "zoom": 1.15,
+  "fx": 50,
+  "fy": 22
+ },
+ "highlight": [
+  "never owned",
+  "Brooklyn Bridge",
+  "George",
+  "Parker",
+  "again",
+  "bribed",
+  "toll",
+  "Forged",
+  "thousand dollars",
+  "police",
+  "life",
+  "prove"
+ ],
+ "scenes": [
+  {
+   "at": "The best salesman",
+   "img": "s02",
+   "mode": "wide"
+  },
+  {
+   "at": "never owned",
+   "img": "s01",
+   "mode": "wide"
+  },
+  {
+   "at": "His top product",
+   "img": "s03",
+   "mode": "wide"
+  },
+  {
+   "at": "The Brooklyn Bridge",
+   "img": "s03",
+   "mode": "close",
+   "fx": 50,
+   "fy": 35
+  },
+  {
+   "at": "His name was",
+   "img": "s01",
+   "mode": "close",
+   "fx": 45,
+   "fy": 30
+  },
+  {
+   "at": "and legend says",
+   "img": "s04",
+   "mode": "wide"
+  },
+  {
+   "at": "and again",
+   "img": "s04",
+   "mode": "close",
+   "fx": 30,
+   "fy": 55
+  },
+  {
+   "at": "So how do",
+   "img": "s05",
+   "mode": "wide"
+  },
+  {
+   "at": "Four steps",
+   "img": "s05",
+   "mode": "close",
+   "fx": 45,
+   "fy": 40
+  },
+  {
+   "at": "Step one",
+   "step": 1
+  },
+  {
+   "at": "Pick the buyer",
+   "img": "s06",
+   "mode": "wide"
+  },
+  {
+   "at": "Newcomers fresh",
+   "img": "s07",
+   "mode": "wide"
+  },
+  {
+   "at": "sent by ferrymen",
+   "img": "s08",
+   "mode": "wide"
+  },
+  {
+   "at": "he'd bribed",
+   "img": "s08",
+   "mode": "close",
+   "fx": 50,
+   "fy": 50
+  },
+  {
+   "at": "Step two",
+   "step": 2
+  },
+  {
+   "at": "Sell the dream",
+   "img": "s09",
+   "mode": "wide"
+  },
+  {
+   "at": "Every crossing",
+   "img": "s10",
+   "mode": "wide"
+  },
+  {
+   "at": "Step three",
+   "step": 3
+  },
+  {
+   "at": "Look official",
+   "img": "s11",
+   "mode": "wide"
+  },
+  {
+   "at": "Forged papers",
+   "img": "s11",
+   "mode": "close",
+   "fx": 50,
+   "fy": 55
+  },
+  {
+   "at": "and a firm",
+   "img": "s12",
+   "mode": "wide"
+  },
+  {
+   "at": "One Indiana visitor",
+   "img": "s13",
+   "mode": "wide"
+  },
+  {
+   "at": "paid a thousand",
+   "img": "s13",
+   "mode": "close",
+   "fx": 50,
+   "fy": 55
+  },
+  {
+   "at": "Step four",
+   "step": 4
+  },
+  {
+   "at": "Reality bites",
+   "img": "s14",
+   "mode": "wide"
+  },
+  {
+   "at": "and police",
+   "img": "s15",
+   "mode": "wide"
+  },
+  {
+   "at": "In1928",
+   "img": "s17",
+   "mode": "wide"
+  },
+  {
+   "at": "in Sing Sing",
+   "img": "s16",
+   "mode": "wide"
+  },
+  {
+   "at": "But he left",
+   "img": "s18",
+   "mode": "wide"
+  },
+  {
+   "at": "I've got a bridge",
+   "img": "s02",
+   "mode": "close",
+   "fx": 50,
+   "fy": 30
+  },
+  {
+   "at": "If they can't",
+   "img": "s19",
+   "mode": "wide"
+  }
+ ]
+}
