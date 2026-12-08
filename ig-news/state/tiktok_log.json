@@ -950,10 +950,11 @@
   "format": "photo",
   "topic": "Academy: Only 4% of US stocks made all the gains",
   "hook": "Only 4% of US stocks made all the market's gains",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1665c89cd8e0a6cd8b1f18",
   "doc_row": true,
-  "media_commit": "856a3f9829e294ce3b1d65b001fdafb8b2c2ca5f"
+  "media_commit": "856a3f9829e294ce3b1d65b001fdafb8b2c2ca5f",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7716887150599441685"
  },
  {
   "id": "2026-12-08-nvidia-down-46",
@@ -973,12 +974,13 @@
   "format": "video",
   "topic": "CHART LESSON #3: support and resistance",
   "hook": "$BTC broke a floor that held since June",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b174d2ec6ff5f458c361f1c",
   "doc_row": true,
   "media_commit": "ee601f33fd718c0791af4a9bc0c0769e528373a7",
   "publer_id_superseded_draft": "6b174730c6ff5f458c3611fc",
-  "fix_note": "Dec 8 template fix: chart kept in the takeaway, frame 0 shows the ~$58K floor line. Old post moved to draft, replacement at 17:32 with the same caption; Publer image checked = new frame 0."
+  "fix_note": "Dec 8 template fix: chart kept in the takeaway, frame 0 shows the ~$58K floor line. Old post moved to draft, replacement at 17:32 with the same caption; Publer image checked = new frame 0.",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7716863624744144134"
  },
  {
   "id": "2026-12-09-academy-one-percent-rule",
@@ -996,6 +998,29 @@
   "slot": "2026-12-08 20:02",
   "title": "How I see holders of every asset",
   "publer_id": "6b17e1d1c6ff5f458c37c2b7",
-  "status": "scheduled"
+  "status": "published",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7716903205120052500"
+ },
+ {
+  "id": "2026-12-09-washington-two-doors",
+  "slot": "2026-12-09T10:02:00+08:00",
+  "format": "photo",
+  "topic": "News: Washington opened two doors for crypto (401(k) rule + SEC broker proposal)",
+  "hook": "Washington opened two doors for $BTC in one day",
+  "status": "scheduled",
+  "publer_id": "6b189782e3dd752aafa8ceb7",
+  "doc_row": false,
+  "media_commit": "85da51a55e917c56201ba6c3c79492c30d23b82a"
+ },
+ {
+  "id": "2026-12-09-dotmatrix-anywhere",
+  "slot": "2026-12-09T16:00:00+08:00",
+  "format": "video",
+  "topic": "DOT MATRIX #7: trade from anywhere",
+  "hook": "$SOL at 3 a.m.? The market is still open",
+  "status": "scheduled",
+  "publer_id": "6b189944e3dd752aafa8d245",
+  "doc_row": false,
+  "media_commit": "32124ea84d4ab3ab211e8186e072559b01a8aa2d"
  }
 ]

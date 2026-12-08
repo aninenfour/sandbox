@@ -3905,7 +3905,7 @@
   "type": "academy",
   "slot": "2026-12-08T19:00:00+08:00",
   "title": "Stocks 101: Only 4% of US stocks made all the market's gains (Bessembinder JFE 2018: 1,092 of ~26,000 stocks, 1926-2016; 58% lost to T-bills). $SPY in one fund: Dec 2016 $223.53 -> Dec 7 $728.01 Hotcoin price (spyb_usdt), $10,000 x 3.26 = $32.6K; one stock (Bed Bath & Beyond, shares cancelled 2023): $10,000 - 100% = $0. Jack Bogle cover (index fund turned 50 Aug 31 2026)",
-  "status": "scheduled",
+  "status": "published",
   "variant": "b",
   "layouts": [
    "nhero",
@@ -3944,7 +3944,8 @@
   ],
   "note": "Built by the Dec 7 15:40 run. Calendar topic for Tue Dec 8 (Stocks 101: index funds vs single stocks; W50 hook: question + answer number, sum on nmath). No overlap with the Dec 8 CHART LESSON (support and resistance, BTC daily). Live price: SPYB Hotcoin $728.01 fetched Dec 7 15:42 UTC+8, post goes out ~27 h later, so slides and captions say 'Dec 7', never 'today'. Respect line for Jack Bogle (d. 2019) on every channel (owner Dec 2). First render: slide 2 title wrapped 'T-/bills' -> 'safe bonds'; slide 3 marks collided at the bottom -> both above + lead 110; slide 4 'Price only' wrapped -> shorter line; SPY.png logo dropped (origin unclear, owner Dec 4: no drawn logos). Final render: no WARNING lines. Publer media upload timed out once (no posts created), retried OK.",
   "doc_row": true,
-  "media_commit": "856a3f9829e294ce3b1d65b001fdafb8b2c2ca5f"
+  "media_commit": "856a3f9829e294ce3b1d65b001fdafb8b2c2ca5f",
+  "ig_url": "https://www.instagram.com/p/Dgr2QvjG2Pt/"
  },
  {
   "id": "2026-12-08-nvidia-down-46",
@@ -4005,7 +4006,7 @@
   "type": "reel-chartlesson",
   "slot": "2026-12-08T17:30:00+08:00",
   "title": "CHART LESSON #3: How to read support and resistance ($BTC daily since Feb 2026): Jul-mid Aug range, resistance ~$65.5K / support ~$62K, breakout Aug 20 close $72.5K; ~$80K ceiling Apr-May, floor Sep-Oct; ~$58K floor (Jun, Nov lows) broke Dec 3, Dec 5 low $40.9K. Cover hook: $BTC broke a floor that held since June",
-  "status": "scheduled",
+  "status": "published",
   "platforms": [
    "ig_reel",
    "tiktok",
@@ -4034,7 +4035,8 @@
    "telegram": "6b17473a03cac13bbc23c81b"
   },
   "media_commit_superseded": "acb59333b92dd5bb0330ea7998ad57f5471b51c4",
-  "fix_note": "Dec 8 ~08:30 UTC+8 template fix (owner feedback Dec 7, 'no empty space'): the takeaway used to fade the chart out and leave y~250..1250 blank. ChartLesson.tsx now keeps the chart as the hero in the takeaway (last step view, candles dimmed, ~$58K line + Dec 5 low ring kept) and shrinks it just enough for the card anchored low (card bottom y 1622, IG CTA inside the card); frame 0 now shows the ~$58K floor line fully drawn (cover = finished hook). Re-rendered with the same data (--skip-fetch, fetched Dec 7 23:49 UTC) and the same music (Mixkit #135 pinned in the spec, -21.9 LUFS), 37.6 s. Checked contact, cover, safezones, v45 first/last frames; RSI lesson re-rendered to a scratch folder only (published media untouched). Publer: old 4 posts moved to draft (ids in publer_superseded_drafts), replacements scheduled at the same times from commit-pinned raw URLs (IG v916 + same first comment, TikTok v916_tiktok 17:32, Research X v45_tiktok, TG v45). X refused the identical caption as a duplicate, so 'Old floors often become ceilings' became 'Old floors often turn into ceilings'. Publer images of all 4 checked = new frame 0."
+  "fix_note": "Dec 8 ~08:30 UTC+8 template fix (owner feedback Dec 7, 'no empty space'): the takeaway used to fade the chart out and leave y~250..1250 blank. ChartLesson.tsx now keeps the chart as the hero in the takeaway (last step view, candles dimmed, ~$58K line + Dec 5 low ring kept) and shrinks it just enough for the card anchored low (card bottom y 1622, IG CTA inside the card); frame 0 now shows the ~$58K floor line fully drawn (cover = finished hook). Re-rendered with the same data (--skip-fetch, fetched Dec 7 23:49 UTC) and the same music (Mixkit #135 pinned in the spec, -21.9 LUFS), 37.6 s. Checked contact, cover, safezones, v45 first/last frames; RSI lesson re-rendered to a scratch folder only (published media untouched). Publer: old 4 posts moved to draft (ids in publer_superseded_drafts), replacements scheduled at the same times from commit-pinned raw URLs (IG v916 + same first comment, TikTok v916_tiktok 17:32, Research X v45_tiktok, TG v45). X refused the identical caption as a duplicate, so 'Old floors often become ceilings' became 'Old floors often turn into ceilings'. Publer images of all 4 checked = new frame 0.",
+  "ig_url": "https://www.instagram.com/reel/Dgrr6jxS7lH/"
  },
  {
   "id": "2026-12-08-reel-skip",
@@ -4091,7 +4093,82 @@
   "type": "holders_carousel",
   "slot": "2026-12-08 20:00",
   "title": "How I see holders of every asset (10 slides)",
+  "status": "published",
+  "note": "Owner asked to release on IG, TikTok, FB (Dec 8). Publer: IG 6b17e13fc6ff5f458c37c0ce 20:00, FB 6b17e18b8d8e362b96056987 20:00, TikTok 6b17e1d1c6ff5f458c37c2b7 20:02. Media pinned 158fde4. X: owner has the slides to post by hand.",
+  "ig_url": "https://www.instagram.com/p/Dgr9LLtiCSf/"
+ },
+ {
+  "id": "2026-12-09-washington-two-doors",
+  "type": "news",
+  "slot": "2026-12-09T10:00:00+08:00",
+  "title": "Washington opened two doors for crypto in one day (Dec 8): DOL final rule gives 401(k) fiduciaries a safe harbor to add crypto/alternatives (90M+ Americans could get access, employers not required, effective 65 days after publication); SEC proposal 2026-126 lets broker-dealers hold non-security crypto with a 20% net capital haircut ($BTC) and 2% for GENIUS-Act payment stablecoins, 60-day comment. nmath: $10,000 - 20% = $8,000; $10,000 - 2% = $9,800. Catch: 77% of US adults call crypto in work retirement plans risky (NIRS)",
+  "score": 11,
   "status": "scheduled",
-  "note": "Owner asked to release on IG, TikTok, FB (Dec 8). Publer: IG 6b17e13fc6ff5f458c37c0ce 20:00, FB 6b17e18b8d8e362b96056987 20:00, TikTok 6b17e1d1c6ff5f458c37c2b7 20:02. Media pinned 158fde4. X: owner has the slides to post by hand."
+  "layouts": [
+   "nhero",
+   "nphoto",
+   "nmath",
+   "nbig"
+  ],
+  "platforms": [
+   "ig",
+   "ig_story",
+   "fb",
+   "tiktok",
+   "x_research"
+  ],
+  "sources": [
+   "DOL final rule Dec 8: Cointelegraph + The Block (safe harbor, 90M Americans, 65 days, not required, 47,000+ comments)",
+   "SEC press release 2026-126 Dec 8: The Block (quotes 'existing 20% net capital haircut', 2% payment stablecoins, Atkins quote), Cointelegraph (2%, 60 days, Atkins 'clear pathway' quote), Bitcoin.com (20% BTC/ETH, 2% stablecoins), Cravath (existing 20% commodity haircut). sec.gov page blocked (bot check) from the sandbox",
+   "NIRS survey 77% risky: Cointelegraph, Crypto Briefing"
+  ],
+  "publer": {
+   "ig": "6b18972cdbaad098fc1dd0c5",
+   "ig_story": "6b189769dbaad098fc1dd137",
+   "fb": "6b189778e3dd752aafa8cea8",
+   "tiktok": "6b189782e3dd752aafa8ceb7",
+   "x_research": "6b18978ddbaad098fc1dd164"
+  },
+  "media_commit": "85da51a55e917c56201ba6c3c79492c30d23b82a",
+  "note": "07:40 run Dec 9. Score 11 (hook 2, relevance 3, fresh 3, visual 3). W50 nmath experiment: news post 3 of 3 this week (Dec 7, 8, 9); both sum rows checked. No live price on any slide or caption. FOMC (Thu 03:00) skipped: no new angle beyond the Sunday weekly (25 bp hike still expected). Other candidates: $177B record BTC paper loss (Glassnode via Decrypt + The Block, 10/12, no face, close to the Dec 5 Saylor paper-loss story); EU KuCoin ban (9/12); Tether stake in Ethena (8/12); Circle wins $1M USDC typo case (9/12); 5 more quantum stories skipped (fatigue). Media attached by SHA-pinned media_urls (upload_publer_media_from_url timed out; IG submit also timed out but created exactly one post, checked by listing). Photos: SEC official portrait of Paul Atkins (public domain, Commons), Hector Reyes + Cyril (@cyrilczl) on Unsplash."
+ },
+ {
+  "id": "2026-12-09-dotmatrix-anywhere",
+  "type": "dotmatrix",
+  "slot": "2026-12-09T16:00:00+08:00",
+  "title": "DOT MATRIX #7: Trade from anywhere / 3 a.m., and Solana's open / Nvidia stock, next to crypto / Sit in dollars between trades / end card Trade crypto on Hotcoin + Download Hotcoin (13.0 s)",
+  "status": "scheduled",
+  "scenes": [
+   "man with phone cutout (Unsplash vNsHRR6tZ6I, Bansah Photography, rembg)",
+   "SOL logo (assets/logos/SOL.svg -> png, padded)",
+   "NVDA logo (assets/logos/NVDA.png)",
+   "USDT logo (assets/logos/USDT.svg -> png)",
+   "Hotcoin symbol end card"
+  ],
+  "platforms": [
+   "ig_reel 16:00 (v916)",
+   "tiktok 16:00 (v916_tiktok)",
+   "fb video 16:00 (v169)",
+   "x Hotcoin 16:00 (v169)",
+   "telegram 16:00 (v169)"
+  ],
+  "publer_ids": {
+   "ig": "6b189939dbaad098fc1dd35a",
+   "tiktok": "6b189944e3dd752aafa8d245",
+   "fb": "6b18994cdd55126c35405df4",
+   "x": "6b189953e3dd752aafa8d253",
+   "telegram": "6b18995ce3dd752aafa8d260"
+  },
+  "music": "Mixkit 113 'House Fest' by Alejandro Magaña (A. M.), from 0.0 s, -14 LUFS (Mixkit free licence; first use, mp3 gitignored)",
+  "media_commit": "32124ea84d4ab3ab211e8186e072559b01a8aa2d",
+  "note": "07:40 run Dec 9 (due: last was Dec 7, every 2 days; owner has not changed the cadence). Dec 7 layout (hero y 240..1380, copy baseline 1620); no subject repeated from Dec 7 (coffee/chart/ETH/gold/phone). Copy shortened after stills (3-line wraps in 9:16 / 16:9); logos padded so nothing bleeds off the edge. Cover, both contact sheets, safezones and TikTok last frame (symbol + Hotcoin, no CTA) checked; Publer IG + TikTok post images = the lit man cover. Videos attached by SHA-pinned media_url. Lint PASS. Piggy bank and globe cut-outs failed (rembg) and were dropped."
+ },
+ {
+  "id": "2026-12-09-memereact-skip",
+  "type": "reel-memereact",
+  "slot": "2026-12-09T12:30:00+08:00",
+  "title": "MEME REACT not made",
+  "status": "skipped",
+  "note": "No big news with a clear mood in the last 24 h: the Dec 8 news is regulatory (DOL 401(k) rule + SEC broker proposal, mixed mood); the $177B record BTC paper loss is a Glassnode metric and repeats the Dec 5 Saylor paper-loss mood; FOMC lands Thu 03:00 (tomorrow's run can react)."
  }
 ]
