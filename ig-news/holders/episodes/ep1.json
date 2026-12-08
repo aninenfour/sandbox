@@ -2,12 +2,12 @@
   "id": "2026-12-07-holders-ep1",
   "title": "How I see ___ holders",
   "notes": [
-    "INTERNAL fact checks (not shown). Rebuilt Dec 8 on owner feedback: headers = full name only (no logo, no ticker); Memecoins dropped (overlapped Dogecoin + Solana), replaced by Treasury bills (tradfi balance); 3 'mad respect' slides (Bitcoin, S&P 500, Gold) spread at 2/5/8; setup/twist used 3x (Solana, Nvidia, Tether), plus a list (Ethereum), a dialogue (Dogecoin), one-liners (Tesla, Gold, T-bills).",
-    "Treasury bills 'Gets 4%': 3-month T-bill secondary market rate 4.23% on Dec 4, 2026 (FRED DTB3); Treasury.gov daily bill rates Dec 7, 2026: 13-week coupon equivalent 4.37%, 4-week 4.17%, 52-week 4.68%. '4%' is a safe round-down.",
-    "S&P 500 'Up 120%' since 2019: ^GSPC Dec 7, 2026 close 7,222.54 vs Dec 2019 monthly close 3,230.78 = +123.5% (Yahoo); SPY Dec 31, 2019 321.86 vs Dec 7, 2026 719.48 = +123.5% (Yahoo, earlier check). Any 2019 close gives >= +123% price only, so 'Up 120%' is a safe lower bound.",
+    "INTERNAL fact checks (not shown). Rebuilt Dec 8 on owner feedback: headers = full name only (no logo, no ticker); Memecoins dropped, replaced by Treasury bills; 3rd pass: every caption is 1-2 normal sentences at one font size (no list, no dialogue, no fragments); no MAD RESPECT stamp, respect slides (Bitcoin, S&P 500, Gold at 2/5/8) carry it in the copy and a varied proud face (quiet confident smile / asleep with Zzz / proud grin).",
+    "Treasury bills 'Gets 4% a year': 3-month T-bill secondary market rate 4.23% on Dec 4, 2026 (FRED DTB3); Treasury.gov daily bill rates Dec 7, 2026: 13-week coupon equivalent 4.37%, 4-week 4.17%, 52-week 4.68%. '4%' is a safe round-down.",
+    "S&P 500 \"He's up 120%\" since 2019: ^GSPC Dec 7, 2026 close 7,222.54 vs Dec 2019 monthly close 3,230.78 = +123.5% (Yahoo); SPY Dec 31, 2019 321.86 vs Dec 7, 2026 719.48 = +123.5% (Yahoo, earlier check). Any 2019 close gives >= +123% price only, so 'up 120%' is a safe lower bound.",
     "Bitcoin respect slide 'Bought in 2013': a character, no claim. Gold respect slide makes no number claim (gold -5% vs BTC -64% since Oct 2025 at Hotcoin price per posts/2026-12-05-reel-tier-btc-record; not shown).",
+    "Solana: 'six new coins' = character; phone shows 5 generic notification cards (coloured dots, no names) and a red '6' unread badge; breakfast plate + coffee. No real token named.",
     "Tether: 'waiting since 2023' = character; 'The dip came' = BTC 125,000.01 (Oct 6, 2025) -> 47,421 (Dec 8, 2026 Hotcoin) = -62%. Phone shows only 'DIP' + a red line, no number. Coins are drawn plain '$1' coins, not a logo.",
-    "Solana: MISSING poster 'DEV + DOG' and phone '-99%' are the joke's fictional dog coin, no real token named.",
     "Logos: only real files from ig-news/assets/logos, and only on laptop lids (owner Dec 8). Header is text only. Gold, S&P 500, Treasury bills lids use text stickers.",
     "Feed readability (owner Dec 8: 'every image'): all text on the art >= 22 px at 1080 (>= 8 px at a 400 px feed tile), max 2 props + lid per figure.",
     "X via Publer: max 4 photos per X post, 5 MB each. 10 slides = a 3-post thread (01-04, 05-07, 08-10). NOT scheduled: owner reviews first.",
@@ -19,8 +19,8 @@
         "name": "Solana"
       },
       "caption": [
-        "Bought a dog coin at 3:00 am.",
-        "By 3:04 the dev had left with the dog."
+        "Bought six new coins before breakfast.",
+        "He can't name a single one."
       ],
       "outfit": {
         "kind": "hoodie",
@@ -43,43 +43,22 @@
       "stickers": [],
       "props": [
         {
-          "kind": "poster",
-          "x": 196,
-          "y": 410,
-          "rot": -5,
-          "title": "MISSING",
-          "line": "DEV + DOG"
-        },
-        {
-          "kind": "clock",
-          "x": 236,
-          "y": 760,
-          "text": "3:04"
+          "kind": "breakfast",
+          "x": 226,
+          "y": 918,
+          "scale": 1.3,
+          "ax": 226,
+          "ay": 990
         },
         {
           "kind": "phone",
-          "x": 826,
-          "y": 884,
+          "x": 828,
+          "y": 862,
           "rot": 8,
-          "glow": true,
-          "w": 132,
-          "h": 204,
-          "big": [
-            "-99%",
-            36,
-            "#E5484D"
-          ],
-          "chart": [
-            0.95,
-            1.0,
-            0.85,
-            0.4,
-            0.12,
-            0.05,
-            0.02
-          ],
-          "chart_h": 62,
-          "chart_sw": 5
+          "w": 150,
+          "h": 236,
+          "notifs": 5,
+          "badge": "6"
         }
       ]
     },
@@ -88,26 +67,16 @@
         "name": "Bitcoin"
       },
       "caption": [
-        "Bought in 2013. Never sold.",
-        "Never posted about it."
+        "Bought in 2013 and never sold.",
+        "Never posted about it either."
       ],
-      "badge": {
-        "text": [
-          "MAD",
-          "RESPECT"
-        ],
-        "x": 856,
-        "y": 372,
-        "rot": -10,
-        "size": 40
-      },
       "outfit": {
         "kind": "hoodie",
         "color": "#24282D"
       },
       "hair": "curl",
       "face": {
-        "eyes": "calm",
+        "eyes": "content",
         "brows": "normal",
         "mouth": "smile",
         "extras": []
@@ -185,9 +154,8 @@
         "name": "Ethereum"
       },
       "caption": [
-        "Wallets: 14.",
-        "Networks: 9.",
-        "Money: somewhere."
+        "His money is spread across 14 wallets.",
+        "He couldn't tell you which one."
       ],
       "outfit": {
         "kind": "tee",
@@ -212,15 +180,14 @@
           "kind": "corkboard",
           "x": 70,
           "y": 250,
-          "size": 24,
           "string": 4,
           "nodes": [
-            "L2",
-            "L2",
-            "???",
-            "L2",
-            "L2",
-            "$$$"
+            "wallet",
+            "wallet",
+            "?",
+            "wallet",
+            "wallet",
+            "wallet"
           ],
           "scale": 1.2,
           "ax": 70,
@@ -231,21 +198,16 @@
           "x": 824,
           "y": 884,
           "rot": 8,
-          "w": 144,
-          "h": 204,
+          "w": 150,
+          "h": 214,
           "lines": [
             [
+              "Wallet 9",
+              26
+            ],
+            [
               "$0.00",
-              34
-            ],
-            [
-              "wrong",
-              26,
-              "#E5484D"
-            ],
-            [
-              "network",
-              26,
+              36,
               "#E5484D"
             ]
           ]
@@ -258,18 +220,8 @@
       },
       "caption": [
         "Hasn't opened the app since 2019.",
-        "Up 120%."
+        "He's up 120% and sleeps like a baby."
       ],
-      "badge": {
-        "text": [
-          "MAD",
-          "RESPECT"
-        ],
-        "x": 856,
-        "y": 372,
-        "rot": -10,
-        "size": 40
-      },
       "outfit": {
         "kind": "cardigan",
         "color": "#C9D0D6"
@@ -279,7 +231,9 @@
         "eyes": "calm",
         "brows": "normal",
         "mouth": "smile",
-        "extras": []
+        "extras": [
+          "zzz"
+        ]
       },
       "lid": {
         "text": [
@@ -313,7 +267,8 @@
         "name": "Tesla"
       },
       "caption": [
-        "Takes the bus. Calls it “self-driving.”"
+        "Bought it for the robotaxi.",
+        "Still takes the bus every morning."
       ],
       "outfit": {
         "kind": "puffer",
@@ -321,8 +276,8 @@
       },
       "hair": "curl",
       "face": {
-        "eyes": "closed",
-        "brows": "normal",
+        "eyes": "dot",
+        "brows": "raised",
         "mouth": "smile",
         "extras": []
       },
@@ -352,8 +307,8 @@
         "name": "Dogecoin"
       },
       "caption": [
-        "Me: why Dogecoin?",
-        "Him: the dog."
+        "Bought it because the dog looked friendly.",
+        "Honestly, still his best reason."
       ],
       "outfit": {
         "kind": "tee",
@@ -386,19 +341,9 @@
         "name": "Gold"
       },
       "caption": [
-        "His grandfather's gold still works."
+        "Kept the gold his grandfather bought.",
+        "It's still doing its job."
       ],
-      "cap_size": 50,
-      "badge": {
-        "text": [
-          "MAD",
-          "RESPECT"
-        ],
-        "x": 856,
-        "y": 372,
-        "rot": -10,
-        "size": 40
-      },
       "outfit": {
         "kind": "shirt",
         "color": "#7C8B6F",
@@ -406,9 +351,9 @@
       },
       "hair": "curl",
       "face": {
-        "eyes": "calm",
-        "brows": "normal",
-        "mouth": "smile",
+        "eyes": "closed",
+        "brows": "raised",
+        "mouth": "grin",
         "extras": [
           "mustache"
         ]
@@ -438,9 +383,8 @@
         "name": "Treasury bills"
       },
       "caption": [
-        "Gets 4%. Feels nothing."
+        "Gets 4% a year and feels absolutely nothing."
       ],
-      "cap_size": 54,
       "outfit": {
         "kind": "suit",
         "color": "#26324A",
@@ -541,6 +485,6 @@
     }
   ],
   "captions": {
-    "x": "How I see holders of every asset 👀\n\n$SOL $BTC $NVDA $ETH $SPY $TSLA $DOGE $USDT, gold and T-bills.\n\nSome get roasted. Some get respect. Which one are you?"
+    "x": "How I see holders of every asset 👀\n\nFeaturing $SOL, $BTC, $NVDA, $ETH, $SPY, $TSLA, $DOGE, $USDT, gold and T-bills.\n\nSome get roasted, some get respect. Which one are you?"
   }
 }

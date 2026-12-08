@@ -3,9 +3,11 @@
 Format (reference: a viral "How I see laptop owners" carousel, format only): 10 slides, 1080x1350, plain white,
 header = the asset's full name only ("Bitcoin", "S&P 500": owner Dec 8, no logo, no ticker); one clean line-art
 character in the middle, always the same base body and the same head-and-shoulders + laptop framing; outfit,
-expression, props and stickers tell the joke; a short caption under it. Owner Dec 8: mix the shapes (one-liner,
-list, dialogue, setup/twist at most 3x) and mix in sincere "mad respect" slides ("badge": green stamp, a design
-element). Feed readability: every figure must read at ~400 px wide, so any text on the art is >= 24 px, max 2 props.
+expression, props and stickers tell the joke; a short caption under it. Owner Dec 8 (3rd pass): every caption is
+one or two normal, natural sentences (no list/stat format, no "Me:/Him:" dialogue, no fragments), always the same
+font size (CAP_SIZE). Mix in sincere respect slides: the respect lives in the copy and in a proud, content face that
+varies per slide (no repeated stamp; badge() stays available but is not for recurring use). Feed readability: every
+figure must read at ~400 px wide, so any text on the art is >= 24 px, max 2 props.
 Small "Hotcoin" wordmark bottom right. No CTA (X desk rule).
 
 Usage:
@@ -14,8 +16,7 @@ Usage:
 Spec (JSON, see episodes/ep1.json):
   {"id": "2026-12-07-holders-ep1", "title": "How I see ___ holders",
    "slides": [{"header": {"name": "Bitcoin"},                                         full name only
-               "caption": ["Line one.", "Line two."],                                1-3 lines, about 40 chars each
-               "badge": {"text": "MAD RESPECT"},                                     optional respect stamp
+               "caption": ["First sentence.", "Second sentence."],                   1-2 lines, <= ~42 chars each
                "outfit": {"kind": "hoodie", "color": "#1F2226"},                       see OUTFITS
                "hair": "curl" | "fade" | "messy" | "none",
                "face": {"eyes": "dot", "brows": "normal", "mouth": "smile", "extras": ["sweat"]},
@@ -49,6 +50,7 @@ SW = 5          # main stroke
 SW2 = 3.2       # detail stroke
 CX = 540        # character centre line
 CLIP_Y = 990    # art is cut flat here (like the reference)
+CAP_SIZE = 42   # every caption, every slide: same size (owner Dec 8; no per-slide override)
 
 
 def esc(s):
@@ -203,6 +205,11 @@ def eyes(kind):
         for x in (L, R):
             o += (f'<circle cx="{x + 6}" cy="{y + 4}" r="9" fill="{INK}"/>' +
                   P(f'M{x - 19},{y - 4} Q{x},{y - 9} {x + 19},{y - 4}', sw=SW + 1))
+    elif kind == 'content':   # open, relaxed, smiling lower lids: quiet confidence
+        for x in (L, R):
+            o += (f'<ellipse cx="{x}" cy="{y + 2}" rx="9" ry="10" fill="{INK}"/><circle cx="{x - 3}" cy="{y - 2}" r="3" fill="#fff"/>' +
+                  P(f'M{x - 18},{y - 6} Q{x},{y - 14} {x + 18},{y - 6}', sw=SW) +
+                  P(f'M{x - 16},{y + 14} Q{x},{y + 6} {x + 16},{y + 14}', sw=SW2))
     elif kind == 'none':
         pass
     else:
@@ -295,6 +302,13 @@ def x_stubble(p):
     return o
 
 
+def x_zzz(p):   # fast asleep, happily
+    o = ''
+    for i, (x, y, sz) in enumerate([(704, 372, 40), (750, 318, 52), (808, 252, 66)]):
+        o += text(x, y, 'Z', sz, INK, 400, rot=-10, ls=0, family='Marker')
+    return o
+
+
 def x_sleep_mask(p):   # pushed up on the forehead
     band = P('M412,404 C470,384 610,384 668,404', stroke=INK, sw=6)
     mask = ('M470,372 C486,358 520,360 540,374 C560,360 594,358 610,372 C622,384 620,408 604,414 '
@@ -370,7 +384,7 @@ def raised_hands(o):
 
 EXTRAS = {'sweat': x_sweat, 'lasers': x_lasers, 'glow': x_glow, 'mustache': x_mustache, 'stubble': x_stubble,
           'sleep_mask': x_sleep_mask, 'tinfoil': x_tinfoil, 'bucket_hat': x_bucket_hat, 'binoculars': x_binoculars,
-          'napkin': x_napkin, 'shiba_shoulder': x_shiba_shoulder}
+          'napkin': x_napkin, 'shiba_shoulder': x_shiba_shoulder, 'zzz': x_zzz}
 # extras drawn over the hair (hats), over the face (glasses), or under the head (lasers behind? no: on top)
 HAT_EXTRAS = {'tinfoil', 'bucket_hat', 'sleep_mask'}
 
@@ -597,6 +611,23 @@ def pr_phone(p):
         bx, by = x - cw / 2, y + h / 2 - 22
         d = 'M' + ' L'.join(f'{bx + i * cw / (len(pts) - 1):.1f},{by - v * ch:.1f}' for i, v in enumerate(pts))
         o += P(d, stroke=p.get('chart_color', RED), sw=p.get('chart_sw', 3.4))
+    if p.get('notifs'):     # a stack of new-coin notification cards + a red unread badge
+        cols = ['#F2A93B', '#7C5CFF', '#E5484D', '#3BB2F2', GREEN, '#F2D23B', '#FF8FC7']
+        n = p['notifs']
+        top, cw = y - h / 2 + 30, w - 26
+        rh = (h - 46) / n
+        for i in range(n):
+            ry = top + i * rh
+            o += f'<rect x="{x - cw / 2}" y="{ry}" width="{cw}" height="{rh - 7}" rx="7" fill="#EEF1F4" stroke="{INK}" stroke-width="2"/>'
+            r = (rh - 7) / 2 - 5
+            o += f'<circle cx="{x - cw / 2 + 8 + r}" cy="{ry + (rh - 7) / 2}" r="{r}" fill="{cols[i % len(cols)]}" stroke="{INK}" stroke-width="2"/>'
+            lx = x - cw / 2 + 16 + 2 * r
+            o += P(f'M{lx},{ry + (rh - 7) / 2 - 5} L{x + cw / 2 - 10},{ry + (rh - 7) / 2 - 5}', stroke=INK, sw=4)
+            o += P(f'M{lx},{ry + (rh - 7) / 2 + 6} L{x + cw / 2 - 26},{ry + (rh - 7) / 2 + 6}', stroke=GREY2, sw=4)
+    if p.get('badge'):      # red unread count on the corner
+        bx, by = x + w / 2 - 4, y - h / 2 + 4
+        o += f'<circle cx="{bx}" cy="{by}" r="30" fill="{RED}" stroke="{INK}" stroke-width="{SW2}"/>'
+        o += text(bx, by + 1, p['badge'], 34, '#fff', 900, ls=0, family='Archivo, Manrope')
     if p.get('cobweb'):     # untouched for years
         cx0, cy0 = x + w / 2, y - h / 2
         for a in range(0, 91, 18):
@@ -698,6 +729,19 @@ def pr_corkboard(p):
         o += P(f'M{ax},{ay} Q{(ax + bx) / 2 + 10},{(ay + by) / 2 + 20} {bx},{by}', stroke=RED, sw=p.get('string', 2.6))
     for i, n in enumerate(nodes[:len(pos)]):
         x, y = pos[i]
+        if n == 'wallet':       # a drawn wallet card, no text
+            o += f'<g transform="rotate({(-1) ** i * 6} {x} {y})">'
+            o += f'<rect x="{x - 34}" y="{y - 24}" width="68" height="48" rx="8" fill="{p.get("wallet", "#6B7BD6")}" stroke="{INK}" stroke-width="3"/>'
+            o += P(f'M{x - 34},{y - 10} L{x + 34},{y - 10}', sw=2.6)
+            o += f'<rect x="{x + 10}" y="{y - 2}" width="24" height="16" rx="5" fill="#fff" stroke="{INK}" stroke-width="2.6"/>'
+            o += f'<circle cx="{x + 20}" cy="{y + 6}" r="3.4" fill="{INK}"/></g>'
+            o += f'<circle cx="{x}" cy="{y - 24}" r="6" fill="{GREEN}" stroke="{INK}" stroke-width="2"/>'
+            continue
+        if n == '?':            # big hand-written question mark on a note
+            o += f'<g transform="rotate(-6 {x} {y})"><rect x="{x - 36}" y="{y - 40}" width="72" height="80" fill="#FFE066" stroke="{INK}" stroke-width="3"/>'
+            o += text(x, y + 2, '?', 64, RED, 400, ls=0, family='Marker') + '</g>'
+            o += f'<circle cx="{x}" cy="{y - 40}" r="6" fill="{GREEN}" stroke="{INK}" stroke-width="2"/>'
+            continue
         ns = p.get('size', 13)
         tw = text_w(n, ns) + 18
         nh = ns * 1.6 + 6
@@ -1000,6 +1044,27 @@ def pr_shiba(p):
     return o
 
 
+def pr_breakfast(p):
+    """Breakfast on the desk: plate with a fried egg and toast, a coffee mug behind it."""
+    x, y = p.get('x', 236), p.get('y', 930)
+    mx, my = x - 70, y - 128           # mug
+    o = P(f'M{mx + 40},{my + 22} C{mx + 74},{my + 20} {mx + 74},{my + 70} {mx + 40},{my + 66}', sw=SW + 2)
+    o += P(f'M{mx - 42},{my} L{mx - 38},{my + 100} L{mx + 38},{my + 100} L{mx + 42},{my} Z', fill=p.get('mug', '#fff'))
+    o += f'<ellipse cx="{mx}" cy="{my}" rx="42" ry="9" fill="#6B4A32" stroke="{INK}" stroke-width="{SW2}"/>'
+    for dx in (-12, 8):
+        o += P(f'M{mx + dx},{my - 16} C{mx + dx - 10},{my - 32} {mx + dx + 10},{my - 44} {mx + dx},{my - 60}', stroke=GREY2, sw=SW2)
+    o += f'<ellipse cx="{x}" cy="{y}" rx="118" ry="40" fill="#fff" stroke="{INK}" stroke-width="{SW}"/>'   # plate
+    o += f'<ellipse cx="{x}" cy="{y + 2}" rx="84" ry="26" fill="none" stroke="{GREY2}" stroke-width="3"/>'
+    tx, ty = x + 40, y - 6             # toast
+    o += P(f'M{tx - 34},{ty + 14} L{tx - 36},{ty - 24} C{tx - 40},{ty - 44} {tx - 14},{ty - 52} {tx},{ty - 40} C{tx + 14},{ty - 52} {tx + 40},{ty - 44} {tx + 36},{ty - 24} L{tx + 34},{ty + 14} Z', fill='#E3A75E')
+    o += P(f'M{tx - 26},{ty + 6} L{tx - 27},{ty - 22} C{tx - 28},{ty - 36} {tx - 12},{ty - 40} {tx},{ty - 30} C{tx + 12},{ty - 40} {tx + 28},{ty - 36} {tx + 27},{ty - 22} L{tx + 26},{ty + 6} Z', fill='#F6D79B', sw=2)
+    ex, ey = x - 38, y + 2             # egg
+    o += P(f'M{ex - 46},{ey} C{ex - 52},{ey - 22} {ex - 22},{ey - 30} {ex - 4},{ey - 22} C{ex + 18},{ey - 32} {ex + 50},{ey - 18} {ex + 42},{ey + 2} C{ex + 40},{ey + 18} {ex - 40},{ey + 20} {ex - 46},{ey} Z', fill='#fff', sw=SW2)
+    o += f'<ellipse cx="{ex}" cy="{ey - 4}" rx="18" ry="13" fill="#FFC531" stroke="{INK}" stroke-width="{SW2}"/>'
+    o += f'<ellipse cx="{ex - 6}" cy="{ey - 9}" rx="5" ry="3" fill="#fff" opacity=".8"/>'
+    return o
+
+
 def pr_scissors(p):
     """Big open barber scissors (two blades, two ring handles): the clearest 'barber' icon at feed size."""
     x, y, rot = p.get('x', 846), p.get('y', 880), p.get('rot', -20)
@@ -1033,7 +1098,7 @@ PROPS = {'mug': pr_mug, 'can': pr_can, 'phone': pr_phone, 'frame': pr_frame, 'si
          'lanyard': pr_lanyard, 'sock_gold': pr_sock_gold, 'newspaper': pr_newspaper, 'wine': pr_wine, 'book': pr_book,
          'chair': pr_chair, 'cup': pr_cup, 'barber': pr_barber, 'receipt': pr_receipt, 'poster': pr_poster,
          'barber_pole': pr_barber_pole, 'plant': pr_plant, 'bus_stop': pr_bus_stop, 'coin_stack': pr_coin_stack,
-         'gold_bars': pr_gold_bars, 'shiba': pr_shiba, 'scissors': pr_scissors}
+         'gold_bars': pr_gold_bars, 'shiba': pr_shiba, 'scissors': pr_scissors, 'breakfast': pr_breakfast}
 BACK_PROPS = {'corkboard', 'chair', 'poster', 'barber_pole', 'bus_stop'}
 CHEST_PROPS = {'lanyard'}
 
@@ -1066,7 +1131,7 @@ def character_svg(s):
     if 'bucket_hat' not in ex:
         out.append(hair(s.get('hair', 'curl')))
     out.append(face_base(f))
-    out += [EXTRAS[e](f) for e in ex if e in ('glow', 'mustache', 'stubble', 'sweat')]
+    out += [EXTRAS[e](f) for e in ex if e in ('glow', 'mustache', 'stubble', 'sweat', 'zzz')]
     if 'binoculars' in ex:
         out.append(raised_hands(o) + x_binoculars(f))
     out += [EXTRAS[e](f) for e in ex if e in HAT_EXTRAS]
@@ -1091,7 +1156,7 @@ body{{width:{W}px;height:{HGT}px;background:#fff;overflow:hidden;font-family:Man
 .hd{{position:absolute;top:92px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:22px;height:80px}}
 .hd .nm{{font-size:70px;font-weight:800;letter-spacing:-1.4px;white-space:nowrap}}
 svg{{position:absolute;left:0;top:0}}
-.cap{{position:absolute;top:{s.get('cap_top', 1062)}px;left:70px;right:70px;text-align:center;font-size:{s.get('cap_size', 42)}px;font-weight:500;line-height:1.36;letter-spacing:-0.3px;color:#1B1D1F}}
+.cap{{position:absolute;top:{s.get('cap_top', 1062)}px;left:70px;right:70px;text-align:center;font-size:{CAP_SIZE}px;white-space:nowrap;font-weight:500;line-height:1.36;letter-spacing:-0.3px;color:#1B1D1F}}
 .wm{{position:absolute;right:56px;bottom:50px;height:30px;opacity:.92}}
 </style></head><body>
 <div class="hd"><div class="nm">{esc(hd["name"])}</div></div>
@@ -1152,6 +1217,9 @@ def main():
             html = slide_html(s, i, len(spec['slides']), wm)
             pg.set_content(html, wait_until='load')
             pg.wait_for_timeout(150)
+            wide = pg.evaluate("[...document.querySelectorAll('.cap div')].map(d => d.scrollWidth).filter(w => w > %d)" % (W - 140))
+            if wide:
+                sys.exit(f'slide {i}: caption line too wide for one line at {CAP_SIZE}px ({wide}); shorten it')
             png = out / f'_{i:02d}.png'
             pg.screenshot(path=str(png), full_page=False)
             Image.open(png).convert('RGB').resize((W, HGT), Image.LANCZOS).save(jp, quality=93, subsampling=0)
