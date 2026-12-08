@@ -4012,10 +4012,10 @@
    "telegram"
   ],
   "publer": {
-   "ig_reel": "6b17472403cac13bbc23c7de",
-   "tiktok": "6b174730c6ff5f458c3611fc",
-   "x_research": "6b17473303cac13bbc23c801",
-   "telegram": "6b17473a03cac13bbc23c81b"
+   "ig_reel": "6b174d0c03cac13bbc23d7a0",
+   "tiktok": "6b174d2ec6ff5f458c361f1c",
+   "x_research": "6b174d36c6ff5f458c361f24",
+   "telegram": "6b174d2ac6ff5f458c361f17"
   },
   "sources": [
    "Hotcoin btc_usdt 1d candles fetched Dec 8 ~08:20 UTC+8 (last complete bar Dec 7, close $47,616.30)",
@@ -4024,7 +4024,15 @@
   ],
   "music": "\"Sleepy Cat\" by Alejandro Magaña (A. M.), Mixkit #135, -21.9 LUFS",
   "duration_s": 37.6,
-  "media_commit": "acb59333b92dd5bb0330ea7998ad57f5471b51c4",
-  "note": "Dec 7 layout checked (cover, contact, safezones, v45 first/last frames). Cover frame 0 shows the chart without the ~$58K line (it draws in from 0 s); line on screen from ~1 s. Fetched 08:20, goes out 17:30 (<12 h); only dated values (Dec 5 low) used."
+  "media_commit": "ee601f33fd718c0791af4a9bc0c0769e528373a7",
+  "note": "Dec 7 layout checked (cover, contact, safezones, v45 first/last frames). Cover frame 0 now shows the ~$58K line (Dec 8 fix). Fetched 08:20, goes out 17:30 (<12 h); only dated values (Dec 5 low) used.",
+  "publer_superseded_drafts": {
+   "ig_reel": "6b17472403cac13bbc23c7de",
+   "tiktok": "6b174730c6ff5f458c3611fc",
+   "x_research": "6b17473303cac13bbc23c801",
+   "telegram": "6b17473a03cac13bbc23c81b"
+  },
+  "media_commit_superseded": "acb59333b92dd5bb0330ea7998ad57f5471b51c4",
+  "fix_note": "Dec 8 ~08:30 UTC+8 template fix (owner feedback Dec 7, 'no empty space'): the takeaway used to fade the chart out and leave y~250..1250 blank. ChartLesson.tsx now keeps the chart as the hero in the takeaway (last step view, candles dimmed, ~$58K line + Dec 5 low ring kept) and shrinks it just enough for the card anchored low (card bottom y 1622, IG CTA inside the card); frame 0 now shows the ~$58K floor line fully drawn (cover = finished hook). Re-rendered with the same data (--skip-fetch, fetched Dec 7 23:49 UTC) and the same music (Mixkit #135 pinned in the spec, -21.9 LUFS), 37.6 s. Checked contact, cover, safezones, v45 first/last frames; RSI lesson re-rendered to a scratch folder only (published media untouched). Publer: old 4 posts moved to draft (ids in publer_superseded_drafts), replacements scheduled at the same times from commit-pinned raw URLs (IG v916 + same first comment, TikTok v916_tiktok 17:32, Research X v45_tiktok, TG v45). X refused the identical caption as a duplicate, so 'Old floors often become ceilings' became 'Old floors often turn into ceilings'. Publer images of all 4 checked = new frame 0."
  }
 ]

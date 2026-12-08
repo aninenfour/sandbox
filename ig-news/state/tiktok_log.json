@@ -973,8 +973,10 @@
   "topic": "CHART LESSON #3: support and resistance",
   "hook": "$BTC broke a floor that held since June",
   "status": "scheduled",
-  "publer_id": "6b174730c6ff5f458c3611fc",
+  "publer_id": "6b174d2ec6ff5f458c361f1c",
   "doc_row": true,
-  "media_commit": "acb59333b92dd5bb0330ea7998ad57f5471b51c4"
+  "media_commit": "ee601f33fd718c0791af4a9bc0c0769e528373a7",
+  "publer_id_superseded_draft": "6b174730c6ff5f458c3611fc",
+  "fix_note": "Dec 8 template fix: chart kept in the takeaway, frame 0 shows the ~$58K floor line. Old post moved to draft, replacement at 17:32 with the same caption; Publer image checked = new frame 0."
  }
 ]
