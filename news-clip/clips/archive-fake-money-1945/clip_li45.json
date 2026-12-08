@@ -1,0 +1,31 @@
+{
+ "src": "/home/user/sandbox/linkedin/videos/src/pd/doubtful_dollars.mp4",
+ "segments": [
+  [
+   442.6,
+   459.4
+  ],
+  [
+   468.9,
+   482.3
+  ],
+  [
+   748.1,
+   772.4
+  ]
+ ],
+ "transcript": "/home/user/sandbox/linkedin/videos/src/pd/doubtful_dollars.txt.json",
+ "crop": "ih*1.2:ih:(iw-ow)/2:0",
+ "kicker": "1945 · US SECRET SERVICE FILM",
+ "headline": "The 1945 Secret Service rule for fake money still works",
+ "hi": [
+  "Secret Service",
+  "still works"
+ ],
+ "sub_fix": {
+  "-cut": "cut"
+ },
+ "hl_size": 58,
+ "name": "archive-fake-money-1945-li45",
+ "format": "li45"
+}

@@ -401,3 +401,6 @@ Public-domain educational films from the Prelinger Archives on archive.org (Crea
 - Office Courtesy: Meeting the Public (Encyclopaedia Britannica Films, 1952): archive.org/details/OfficeCo1952 (EP 4, Dec 7: 4:19 to 4:37, 5:49 to 5:59, 6:13 to 6:28, end card frame 10:18)
 - Candidates for later episodes, same licence: I Want to Be a Secretary (Coronet, 1941)
   archive.org/details/IWanttoB1941; Selling as a Career (1953) archive.org/details/selling_as_a_career
+- LinkedIn archive clip "archive-fake-money-1945" (Dec 8, 2026): "Doubtful Dollars" (1945, produced with the US Secret Service,
+  Prelinger Archives), archive.org/details/doubtful_dollars, Public Domain mark. Clips 7:22 to 7:39, 7:49 to 8:02,
+  12:28 to 12:52 (Secret Service chief Frank J. Wilson on camera, genuine vs counterfeit portrait). News clip, no endorsement implied.

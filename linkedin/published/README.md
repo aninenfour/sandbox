@@ -5,3 +5,4 @@ Public copies of images already posted on the Hotcoin LinkedIn page, used as a p
 - 2026-12-07: thennow-ep4.mp4 (Hiring, then and now, ep 4, from Office Courtesy: Meeting the Public 1952, Prelinger Archives, public domain)
 - 2026-12-07: hiring2-01..05.jpg (hiring carousel, Moledao rescan Dec 7: 15 roles, 3 new BD roles)
 - 2026-12-08/fear-01..05.jpg: Data Desk "Fear at 7 out of 100" (Fear and Greed index lows since 2018), LinkedIn Dec 8 13:00.
+- 2026-12-08/archive-fake-money-1945.mp4: archive clip, Doubtful Dollars (1945, Prelinger, PD mark), LinkedIn Dec 8 21:00.
