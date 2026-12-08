@@ -25,8 +25,9 @@ Spec (JSON, see episodes/ep1.json):
                "lid": {"logo": "BTC.svg"} | {"text": "GOLD"},                         laptop lid centre sticker
                "stickers": [{"text": "BOUGHT THE TOP", "x": 420, "y": 940, "rot": -8, "style": "dark"}],
                "props": [{"kind": "mug", "text": "HODL", "side": "right"}]}],       see PROPS
-   "captions": {"x": "..."}}
-Every visible string sits in the spec, so tools/lint_public_text.py can check it.
+   "captions": {"ig": "...", "fb": "...", "tiktok": "...", "x": "..."}}
+Every visible string sits in the spec, and every caption that gets scheduled (IG, FB, TikTok, X) goes in "captions"
+before rendering: main() runs tools/lint_public_text.py on it and stops on an ERROR (owner rule Dec 5).
 
 Writes OUT/01.jpg .. NN.jpg (1080x1350) + OUT/contact.jpg. Rendered with Playwright at 2x, downscaled (clean strokes).
 """
@@ -1334,6 +1335,8 @@ def main():
     ap.add_argument('--only', help='comma list of 1-based slide numbers')
     a = ap.parse_args()
     spec = json.loads(pathlib.Path(a.spec).read_text())
+    sys.path.insert(0, str(ROOT / 'tools')); import lint_public_text  # owner rule Dec 5: no competitors, cashtags
+    lint_public_text.guard(spec, 'holders.py: ')  # slides + every caption in spec['captions'] (ig, fb, tiktok, x)
     out = pathlib.Path(a.out or ROOT / 'media' / spec['id'])
     out.mkdir(parents=True, exist_ok=True)
     only = {int(x) for x in a.only.split(',')} if a.only else None

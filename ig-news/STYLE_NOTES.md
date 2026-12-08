@@ -27,8 +27,8 @@ Owner, on the Dec 7 16:00 DOT MATRIX in the feed: "why all our videos are that h
 
 ## OWNER FEEDBACK, Dec 5 (mandatory, every channel, every format)
 Guard: `python3 ig-news/tools/lint_public_text.py <post.json|spec.json> [--captions c.json]` must say PASS before
-anything is scheduled. render.py, reel.py, story.py, whatif_b2.py, memereact.py, dotmotion.py and chartlesson/build.py
-stop on its ERRORs. Save every caption you schedule in the spec's `"captions"` block
+anything is scheduled. render.py, reel.py, story.py, whatif_b2.py, memereact.py, dotmotion.py, chartlesson/build.py and
+holders/holders.py stop on its ERRORs. Save every caption you schedule in the spec's `"captions"` block
 (`ig, fb, tiktok, story, x, x_research, tg, linkedin, first_comment`) so the lint sees them.
 1. **Never use a competitor exchange as a price/data source where a reader can see it**: captions, first comments,
    replies, slides, chart labels, video text, Story, X, TikTok, TG. (Owner, Dec 5 follow-up: naming a competitor
@@ -248,6 +248,7 @@ Examples (before → better):
   Before: "Microsoft: +50% since June". After: "+50% since June. Can Microsoft keep it?", with the slides answering from history (past earnings-week moves, distance to the record).
 
 ## Changelog
+- 2026-12-09 (daily review): holders/holders.py now runs the public-text lint before rendering (it was the only renderer without it) and episodes keep every scheduled caption in `"captions"` (ig, fb, tiktok, x). ep1 had only the X line, so its IG/FB/TikTok captions were never linted at build (they pass; added to ep1.json). Re-render of ep1 is pixel-identical.
 - 2026-12-07 (daily review): render.py `WARNING slide N nmath: sum row R does not check` (each sum strip must be true as written, sign included; PLAYBOOK §4 nmath). The W50 example showed "$1,000 × −5% = $950" and "$64.3B − $35.5B = −$28.8B"; fixed in posts/_test-nmath (now "$1,000 − 5% = $950", "$35.5B − $64.3B = −$28.8B") and re-rendered, no warnings. Rule: a live price on a post published 12 h+ after it was fetched carries its date, not "today" (Hooks section). Rule only; the queued Dec 7 Academy was not touched (correct as of its stated fetch time).
 - 2026-12-07 (weekly learning W50): `nmath` slide (news2.py, render.py counts it as an Academy chapter): full-bleed photo + pinned hang-tags + sum strip, replaces the 2-cell ngrid number stack (8 of 14 carousels Nov 30-Dec 6). W50 hooks (price tag on the thing for WHAT IF; the live move first on big-move days; the real question + the answer sum for Academy). WHAT IF cover hook too small (noted). Before/after: research/2026-W50/before_after.jpg.
 - 2026-12-05 (owner, mandatory): no competitor exchange names/prices in any public text, cashtags on every asset, viral hook-first copy (Research X too). Hotcoin market data API found (api.hotcoinfin.com) → tools/hotcoin_price.py is the first price source; tools/lint_public_text.py guards every renderer and the captions.

@@ -709,5 +709,41 @@
   ],
   "owner_decision": "DOT MATRIX Reels reach 23-29 on IG and 73-77 on FB vs 100-230 for every other Reel (2 weeks). Keep the every-2-days cadence, cut it to 1 a week, or swap those slots for more people/story Reels? Also still open from Dec 6: hand the cashtag rule + lint to the team's X/Portuguese posters ($AVGO and $BTC missed again on Dec 7).",
   "skipped": false
+ },
+ {
+  "date": "2026-12-09",
+  "time_utc": "2026-12-08T22:50Z",
+  "looked_at": "Publer IG + FB post insights Dec 1-8 (IG analytics synced only to Dec 8 13:03 UTC+8, FB only to Dec 6); every published post Dec 8 06:50 to Dec 9 06:50 UTC+8 on all channels (~51: IG, FB, Story, TikTok, X main, Research X, Hotcoin Portugues X, TG, LinkedIn) and everything scheduled to Dec 10 18:50 (6: Dec 9 19:00 1% rule Academy IG/FB/TikTok/Story/Research X + 1 Portugues X Fed post); no failed posts. Renders of the last 24 h: Nvidia news 5 slides + Story + TikTok cut, CHART LESSON #3 contact sheet + safezones, Dec 9 Academy 4 slides + Story + TikTok cut, holders ep1 contact sheet (10 slides). lint_public_text.py: Nvidia, Dec 8 + Dec 9 Academy, chart lesson #3, holders ep1 (with its published IG/FB/TikTok captions) all PASS.",
+  "metrics_summary": "IG 7 days (posts >= 24 h old): team story Reels 130-139 (quantum/NSA 139 at <24 h, Brooklyn Bridge 134, bitcoin ATM 130), desk Reels 119-131 (tier list v2 131, Laszlo 123, RSI lesson 119), DOT MATRIX 19-30 (Dec 7 #6: 19, 0 likes). Desk carousels Dec 4-7: average reach 50.5 (Saylor 90, 2009 coins 71, EF 57, stop-loss 50, stablecoins 42 with 3 comments, Coinbase 40, December 36, weekly 18), ~1.6 likes and ~0.6 comments each. FB desk carousels ~9-13 reach (Dec 5-6), FB Reels 70-207. Nvidia news 25 reach at ~3 h (too early).",
+  "holders_ep1_early": {
+   "published": "IG https://www.instagram.com/p/Dgr9LLtiCSf/ (Dec 8 20:01), FB https://www.facebook.com/107965200554050_1692580619327372 (20:03), TikTok https://www.tiktok.com/@hotcoin.com/video/7716903205120052500 (20:10); owner's own X post https://x.com/1065817584396713984/status/2130250235553464435 (18:36, by hand)",
+   "ig": "no numbers yet: Publer IG analytics stop at Dec 8 13:03 UTC+8, so the 20:01 post is not synced",
+   "fb": "no numbers yet: FB analytics stop at Dec 6",
+   "baseline": "desk carousel IG average 50.5 reach, ~1.6 likes, ~0.6 comments (8 posts Dec 4-7); best engagement rate EF news 8.8%, stablecoins 11.9%. Compare at the Dec 10 review (~34 h old)."
+  },
+  "public_text": {
+   "checked": 57,
+   "competitor_hits": 0,
+   "missing_cashtags": 4,
+   "fixed": 0,
+   "detail": "No competitor exchange as a source, price label, chart label or logo in any caption or slide (Nvidia, chart lesson #3 'BTC/USDT 1D' pill names no exchange, Dec 8/9 Academy, holders ep1 checked visually; LinkedIn F&G says 'BTC/USDT daily closes from public exchange data', no name). Desk: all specs PASS, every asset cashtagged (holders: $SOL $BTC $NVDA $ETH $SPY $TSLA $DOGE $USDT; gold and T-bills have no ticker). Scheduled next 36 h: Dec 9 Academy passes. Team posts (published, not touched), no $BTC: quantum/NSA story Reel IG https://www.instagram.com/reel/DgrGD4hSVf_/ + FB https://www.facebook.com/reel/1672919887819063 + TikTok https://www.tiktok.com/@hotcoin.com/video/7716781195907943732 (Dec 8 12:00-12:21, 'bitcoin is near $47,000', #BTC only); LinkedIn Fear & Greed https://www.linkedin.com/feed/update/urn:li:ugcPost:7535931269189242880 (13:00, Bitcoin/BTC). Futures-listing X names AMD inside '2x AMD/Anthropic ETFs' with the ETF cashtags; not counted."
+  },
+  "dated_price_rule": "Dec 9 19:00 Academy uses $BTC $47,579 fetched Dec 8 15:42 (~27 h before publish): dated on slide 2 ('$BTC ON DEC 8') and in the first comment ('Hotcoin price, Dec 8'); captions carry no live price. Nvidia (fetched 07:45, posted 10:00) 'today' is fine (< 12 h). Complies.",
+  "video_layout_rule": "CHART LESSON #3 (published Dec 8 17:30): chart hero fills the middle, headline/note on the yellow line (~1620), no dead footer, last candles clear of the right UI band. No 9:16 video is scheduled in the next 36 h; DOT MATRIX #7 is due today (Wed) from the 07:40 run.",
+  "normal_sentences_rule": "Dec 9 Academy (scheduled) and holders ep1 follow it: natural sentences on slides and captions, no Me:/Him:, no repeated badge, name-only headers. Published before the rule (logged only): Nvidia slide 3 'Four rough weeks' row card (Out/Back/Late/Sued/Probe) and its Research X 'SEC filing late. Shareholders suing.'. Team posts with arrow stat lists: '16% of all crypto is now stablecoins' (FB/TG/LinkedIn 16:56) and LinkedIn F&G.",
+  "findings": [
+   "Holders ep1: clean, readable at feed size, headers name-only, varied faces, no repeated stamp; respect lines (Bitcoin, Dogecoin, Gold) mix with roasts as the owner asked. Caption hook 'How I see holders of every asset 👀' has no number, but the identity question ('Which one are you? Be honest') fits the meme format; keep.",
+   "Holders ep1 spec kept only the X line in 'captions' and holders.py was the only renderer without the public-text guard, so the IG/FB/TikTok captions were never linted at build (they pass). Fixed for ep2 (see changes).",
+   "Dec 9 Academy (scheduled 19:00): cover, nmath (both sums true: $10,000 x 1% = $100, $100 / 5% = $2,000), bars, table and Story all clean, TikTok cut fine. Hook 'How much should one trade risk? On $10,000, about $100' reads a little stiff ('one trade' can read as the pronoun); simpler: 'How much should you risk per trade? On $10K, about $100'. Style only, not an error: not touched.",
+   "Nvidia news (published): cover and nmath strong ($1,000 - 46% = $540); slide 3 is a row list, the kind of fragment copy the Dec 8 note now rules out; the desk's next row card should be a sentence-led slide instead.",
+   "CHART LESSON #3 (published): layout follows the Dec 7 note; hook '$BTC broke a floor that held since June' clear; keep.",
+   "DOT MATRIX #6 (Dec 7, first on the new low layout) reached 19 on IG, the lowest Reel of the week: the layout change did not lift it. Still the owner's call (open since Dec 8)."
+  ],
+  "changes": [
+   "holders/holders.py: runs tools/lint_public_text.py guard on the spec (slides + every caption) before rendering, like render.py/memereact.py/dotmotion.py; docstring now asks for ig/fb/tiktok/x captions in the spec. Tested: a copy of ep1 with 'data from Binance' + uncashtagged Bitcoin stops with both ERRORs; ep1 re-render is pixel-identical to the published contact sheet (max diff 0).",
+   "holders/episodes/ep1.json: added the published IG/FB/TikTok captions to 'captions' (lint PASS). STYLE_NOTES Dec 5 guard list + Changelog updated. No post touched."
+  ],
+  "owner_decision": "DOT MATRIX: #6 on the new layout did 19 IG reach (other Reels 120-139); keep every 2 days, cut to weekly, or swap the slot for story/holders-style posts? Team posts missed $BTC again (quantum Reel on IG/FB/TikTok, LinkedIn F&G): hand the cashtag rule + lint to the team posters.",
+  "skipped": false
  }
 ]
