@@ -73,6 +73,11 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   Ep 4 live at 21:00 (owner checked LinkedIn), but Publer listed no post from any channel after 13:54 that night.
   When Publer shows nothing, ask the owner to check the page before reposting, so nothing goes out twice.
 
+- Dec 8: 13:00 Data Desk "Fear at 7 out of 100" scheduled (Fear and Greed index 7; 14 extreme lows of 10 or below since
+  2018: BTC higher 5 of 14 after 30 days, 11 of 14 after 90 days, 4 of 12 after a year; -27.9% since the first 10 on
+  Nov 15). Dark style with a new gauge cover (covers/render.mjs: noBlobs, noStip, svg). Tracker row 22 (rev 45).
+  Publer still showed no LinkedIn sync since Dec 7 13:54 this morning (ep 4 numbers pending).
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - "Hiring, then and now" episodes (every 3 days, always 21:00): ep 4 Mon Dec 7 (scheduled), ep 5 Thu Dec 10 (I Want
   to Be a Secretary 1941 or Selling as a Career 1953), ep 6 Sat Dec 12 (moved up from Sun). Transcripts in
