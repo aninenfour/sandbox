@@ -2,12 +2,13 @@
   "id": "2026-12-07-holders-ep1",
   "title": "How I see ___ holders",
   "notes": [
-    "INTERNAL fact checks (not shown). Rebuilt Dec 8 on owner feedback: headers = full name only (no logo, no ticker); Memecoins dropped, replaced by Treasury bills; 3rd pass: every caption is 1-2 normal sentences at one font size (no list, no dialogue, no fragments); no MAD RESPECT stamp, respect slides (Bitcoin, S&P 500, Gold at 2/5/8) carry it in the copy and a varied proud face (quiet confident smile / asleep with Zzz / proud grin).",
+    "INTERNAL fact checks (not shown). Rebuilt Dec 8 on owner feedback: headers = full name only (no logo, no ticker); Memecoins dropped, replaced by Treasury bills; 3rd pass: every caption is 1-2 normal sentences at one font size (no list, no dialogue, no fragments); no MAD RESPECT stamp, respect slides (Bitcoin, S&P 500, Gold at 2/5/8) carry it in the copy and a varied proud face (quiet confident smile / asleep with Zzz / proud grin). 4th pass (Dec 8, owner's own lines): Solana NSFW names, Nvidia leather jacket, Tesla quote-reposts + drives a Toyota, Dogecoin culture respect (Dogecoin joins the respect slides via copy + happy ^^ big smile + hearts, still no stamp), Tether goal unclear.",
     "Treasury bills 'Gets 4% a year': 3-month T-bill secondary market rate 4.23% on Dec 4, 2026 (FRED DTB3); Treasury.gov daily bill rates Dec 7, 2026: 13-week coupon equivalent 4.37%, 4-week 4.17%, 52-week 4.68%. '4%' is a safe round-down.",
     "S&P 500 \"He's up 120%\" since 2019: ^GSPC Dec 7, 2026 close 7,222.54 vs Dec 2019 monthly close 3,230.78 = +123.5% (Yahoo); SPY Dec 31, 2019 321.86 vs Dec 7, 2026 719.48 = +123.5% (Yahoo, earlier check). Any 2019 close gives >= +123% price only, so 'up 120%' is a safe lower bound.",
     "Bitcoin respect slide 'Bought in 2013': a character, no claim. Gold respect slide makes no number claim (gold -5% vs BTC -64% since Oct 2025 at Hotcoin price per posts/2026-12-05-reel-tier-btc-record; not shown).",
-    "Solana: 'six new coins' = character; phone shows 5 generic notification cards (coloured dots, no names) and a red '6' unread badge; breakfast plate + coffee. No real token named.",
-    "Tether: 'waiting since 2023' = character; 'The dip came' = BTC 125,000.01 (Oct 6, 2025) -> 47,421 (Dec 8, 2026 Hotcoin) = -62%. Phone shows only 'DIP' + a red line, no number. Coins are drawn plain '$1' coins, not a logo.",
+    "Solana: 'six new coins' = character; phone shows 5 notification cards with black censor bars over every coin name (the NSFW joke), a red CENSORED sticker and a red '6' unread badge; breakfast plate + coffee. No real token named.",
+    "Tether: 'waiting for the dip' = character, no number or date claim. Phone shows 'DIP' circled in red + a big '?' (goal unclear), no chart, no number. Coins are drawn plain '$1' coins, not a logo.",
+    "Nvidia: 'Invested early' = character, no number. Black biker leather jacket = a generic garment, no real person drawn or named; green up-line card has no numbers. Tesla: 'Elon' named in the caption only as the post author (public figure, no claim about him); phone shows a generic quote-repost ('This.' over a boxed post with grey lines: no logo, no name, no handle); key fob is generic with no brand. 'Toyota' appears in the caption only, no logo drawn.",
     "Logos: only real files from ig-news/assets/logos, and only on laptop lids (owner Dec 8). Header is text only. Gold, S&P 500, Treasury bills lids use text stickers.",
     "Feed readability (owner Dec 8: 'every image'): all text on the art >= 22 px at 1080 (>= 8 px at a 400 px feed tile), max 2 props + lid per figure.",
     "X via Publer: max 4 photos per X post, 5 MB each. 10 slides = a 3-post thread (01-04, 05-07, 08-10). NOT scheduled: owner reviews first.",
@@ -20,7 +21,7 @@
       },
       "caption": [
         "Bought six new coins before breakfast.",
-        "He can't name a single one."
+        "Their names are too NSFW to say in public."
       ],
       "outfit": {
         "kind": "hoodie",
@@ -52,13 +53,21 @@
         },
         {
           "kind": "phone",
-          "x": 828,
+          "x": 834,
           "y": 862,
           "rot": 8,
-          "w": 150,
-          "h": 236,
+          "w": 164,
+          "h": 252,
           "notifs": 5,
-          "badge": "6"
+          "badge": "6",
+          "censor": true,
+          "stamp": {
+            "text": "CENSORED",
+            "style": "red",
+            "size": 30,
+            "rot": -20,
+            "dy": 4
+          }
         }
       ]
     },
@@ -106,17 +115,17 @@
         "name": "Nvidia"
       },
       "caption": [
-        "Doesn't know what a GPU does.",
-        "Bought it because his barber did."
+        "Invested early. Spent some of the gains",
+        "on a really cool leather jacket."
       ],
       "outfit": {
-        "kind": "cape",
-        "color": "#1F2226"
+        "kind": "leather",
+        "color": "#1B1D20"
       },
       "hair": "fade",
       "face": {
-        "eyes": "smug",
-        "brows": "raised",
+        "eyes": "content",
+        "brows": "one_up",
         "mouth": "smirk",
         "extras": []
       },
@@ -136,16 +145,17 @@
       ],
       "props": [
         {
-          "kind": "barber_pole",
-          "x": 176,
-          "y0": 560
+          "kind": "shopping_bag",
+          "x": 226,
+          "y": 990,
+          "rot": -5,
+          "color": "#fff"
         },
         {
-          "kind": "scissors",
-          "x": 900,
-          "y": 630,
-          "rot": -28,
-          "scale": 1.25
+          "kind": "upchart",
+          "x": 862,
+          "y": 862,
+          "rot": 7
         }
       ]
     },
@@ -267,8 +277,8 @@
         "name": "Tesla"
       },
       "caption": [
-        "Bought it for the robotaxi.",
-        "Still takes the bus every morning."
+        "Quotes every Elon post like it's mandatory.",
+        "Drives a Toyota."
       ],
       "outfit": {
         "kind": "puffer",
@@ -278,7 +288,7 @@
       "face": {
         "eyes": "dot",
         "brows": "raised",
-        "mouth": "smile",
+        "mouth": "big_smile",
         "extras": []
       },
       "lid": {
@@ -288,17 +298,25 @@
       "stickers": [],
       "props": [
         {
-          "kind": "bus_stop",
-          "x": 186,
-          "y": 500,
-          "text": "BUS STOP"
+          "kind": "keyfob",
+          "x": 236,
+          "y": 884,
+          "rot": -14,
+          "scale": 1.15,
+          "ax": 236,
+          "ay": 900
         },
         {
-          "kind": "lanyard",
-          "lines": [
-            "BUS PASS"
-          ],
-          "size": 24
+          "kind": "phone",
+          "x": 852,
+          "y": 856,
+          "rot": 8,
+          "w": 190,
+          "h": 310,
+          "quote": {
+            "text": "This.",
+            "size": 36
+          }
         }
       ]
     },
@@ -307,8 +325,8 @@
         "name": "Dogecoin"
       },
       "caption": [
-        "Bought it because the dog looked friendly.",
-        "Honestly, still his best reason."
+        "Bought it for the culture.",
+        "Honestly, we respect that."
       ],
       "outfit": {
         "kind": "tee",
@@ -333,6 +351,29 @@
           "kind": "shiba",
           "x": 226,
           "y": 752
+        },
+        {
+          "kind": "hearts",
+          "hearts": [
+            [
+              352,
+              588,
+              64,
+              -14
+            ],
+            [
+              246,
+              560,
+              42,
+              10
+            ],
+            [
+              742,
+              400,
+              52,
+              12
+            ]
+          ]
         }
       ]
     },
@@ -422,8 +463,8 @@
         "name": "Tether"
       },
       "caption": [
-        "Waiting for the dip since 2023. It came.",
-        "Now he's waiting for a dip in the dip."
+        "Sitting in stablecoins, waiting for the dip.",
+        "What he'll do when it comes is still unclear."
       ],
       "outfit": {
         "kind": "tee",
@@ -431,25 +472,16 @@
       },
       "hair": "curl",
       "face": {
-        "eyes": "half",
-        "brows": "flat",
-        "mouth": "flat",
+        "eyes": "up",
+        "brows": "one_up",
+        "mouth": "hmm",
         "extras": []
       },
       "lid": {
         "logo": "USDT.svg",
         "r": 44
       },
-      "stickers": [
-        {
-          "text": "NOT YET",
-          "x": 636,
-          "y": 812,
-          "rot": 6,
-          "style": "yellow",
-          "size": 30
-        }
-      ],
+      "stickers": [],
       "props": [
         {
           "kind": "coin_stack",
@@ -459,27 +491,12 @@
         },
         {
           "kind": "phone",
-          "x": 834,
-          "y": 884,
+          "x": 840,
+          "y": 870,
           "rot": 8,
-          "w": 132,
-          "h": 204,
-          "big": [
-            "DIP",
-            36,
-            "#E5484D"
-          ],
-          "chart": [
-            0.95,
-            1.0,
-            0.8,
-            0.5,
-            0.3,
-            0.12,
-            0.05
-          ],
-          "chart_h": 62,
-          "chart_sw": 5
+          "w": 160,
+          "h": 250,
+          "dip_q": true
         }
       ]
     }

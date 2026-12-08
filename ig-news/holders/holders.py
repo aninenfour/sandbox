@@ -8,7 +8,9 @@ one or two normal, natural sentences (no list/stat format, no "Me:/Him:" dialogu
 font size (CAP_SIZE). Mix in sincere respect slides: the respect lives in the copy and in a proud, content face that
 varies per slide (no repeated stamp; badge() stays available but is not for recurring use). Feed readability: every
 figure must read at ~400 px wide, so any text on the art is >= 24 px, max 2 props.
-Small "Hotcoin" wordmark bottom right. No CTA (X desk rule).
+Small "Hotcoin" wordmark bottom right. No CTA (X desk rule). 4th pass (Dec 8, owner's own lines) added: outfit
+'leather' (biker jacket), eyes 'up' + mouth 'hmm' (puzzled), phone 'censor'/'stamp'/'quote'/'dip_q' screens, props
+keyfob, upchart, shopping_bag, hearts. Never draw a brand logo on a prop (keys, phones, bags stay generic).
 
 Usage:
   python3 ig-news/holders/holders.py ig-news/holders/episodes/ep1.json [--out ig-news/media/<id>] [--only 1,3]
@@ -210,6 +212,10 @@ def eyes(kind):
             o += (f'<ellipse cx="{x}" cy="{y + 2}" rx="9" ry="10" fill="{INK}"/><circle cx="{x - 3}" cy="{y - 2}" r="3" fill="#fff"/>' +
                   P(f'M{x - 18},{y - 6} Q{x},{y - 14} {x + 18},{y - 6}', sw=SW) +
                   P(f'M{x - 16},{y + 14} Q{x},{y + 6} {x + 16},{y + 14}', sw=SW2))
+    elif kind == 'up':        # puzzled, thinking: pupils up and to the right
+        for x in (L, R):
+            o += (f'<circle cx="{x}" cy="{y}" r="16" fill="#fff" stroke="{INK}" stroke-width="{SW2}"/>'
+                  f'<circle cx="{x + 6}" cy="{y - 6}" r="7.5" fill="{INK}"/>')
     elif kind == 'none':
         pass
     else:
@@ -246,6 +252,7 @@ def mouth(kind):
         'wobbly': P(f'M512,{y + 6} Q520,{y - 2} 528,{y + 6} Q536,{y + 14} 544,{y + 6} Q552,{y - 2} 560,{y + 6} Q566,{y + 12} 570,{y + 6}', sw=SW2 + 0.6),
         'frown': P(f'M516,{y + 12} Q540,{y - 4} 564,{y + 12}'),
         'grin': P(f'M508,{y - 2} Q540,{y + 24} 572,{y - 2} Q540,{y + 6} 508,{y - 2} Z', fill='#fff') + P(f'M540,{y + 3} L540,{y + 11}', sw=2.4),
+        'hmm': P(f'M522,{y + 10} Q540,{y + 2} 564,{y - 2}'),
         'none': '',
     }
     return m[kind]
@@ -495,7 +502,29 @@ def o_shirt(p):  # flannel / patterned shirt with collar
     return o
 
 
-OUTFITS = {'hoodie': o_hoodie, 'tee': o_tee, 'cardigan': o_cardigan, 'cape': o_cape, 'puffer': o_puffer, 'shirt': o_shirt,
+def o_leather(p):
+    """Black biker leather jacket: wide notched lapels with silver snaps, white tee in the V, zip + pull, shine."""
+    c, lap_c = p.get('color', '#1B1D20'), p.get('lapel', '#2B2F34')
+    o = P(TORSO, fill=c)
+    o += P('M498,652 L540,790 L582,652 Z', fill='#fff')                                    # white tee
+    o += P('M506,654 Q540,684 574,654', stroke=GREY2, sw=SW2)                              # tee neckline
+    lap = 'M498,650 L404,700 L446,724 L404,760 L480,790 L540,800 Z'
+    o += P(lap, fill=lap_c) + P(mirror(lap), fill=lap_c)
+    for d in ('M488,664 L420,700', 'M452,736 L420,758'):                                   # lapel shine
+        o += P(d, stroke='#fff', sw=4, extra='opacity=".45"') + P(mirror(d), stroke='#fff', sw=4, extra='opacity=".45"')
+    for x, y in ((424, 706), (424, 756)):                                                  # silver snaps
+        for xx in (x, 2 * CX - x):
+            o += f'<circle cx="{xx}" cy="{y}" r="7" fill="#D9DEE3" stroke="{INK}" stroke-width="2.4"/>'
+    o += P('M598,676 L560,800', stroke='#9AA3AC', sw=4, extra='stroke-dasharray="3 5"')    # zip teeth
+    o += (f'<g transform="rotate(-18 606 700)"><rect x="598" y="690" width="16" height="42" rx="5" fill="#D9DEE3" '
+          f'stroke="{INK}" stroke-width="2.6"/><rect x="603" y="712" width="6" height="12" rx="2" fill="{INK}"/></g>')  # zip pull
+    for d in ('M268,836 C286,790 318,758 360,740', 'M254,920 C258,890 262,872 268,856', 'M300,980 C300,950 302,930 306,912'):
+        o += P(d, stroke='#fff', sw=7, extra='opacity=".38"') + P(mirror(d), stroke='#fff', sw=7, extra='opacity=".38"')
+    o += P('M300,850 C306,900 310,950 312,1000', stroke='#4A5058', sw=SW2) + P(mirror('M300,850 C306,900 310,950 312,1000'), stroke='#4A5058', sw=SW2)
+    return o
+
+
+OUTFITS = {'leather': o_leather, 'hoodie': o_hoodie, 'tee': o_tee, 'cardigan': o_cardigan, 'cape': o_cape, 'puffer': o_puffer, 'shirt': o_shirt,
            'suit': o_suit}
 
 
@@ -622,8 +651,34 @@ def pr_phone(p):
             r = (rh - 7) / 2 - 5
             o += f'<circle cx="{x - cw / 2 + 8 + r}" cy="{ry + (rh - 7) / 2}" r="{r}" fill="{cols[i % len(cols)]}" stroke="{INK}" stroke-width="2"/>'
             lx = x - cw / 2 + 16 + 2 * r
-            o += P(f'M{lx},{ry + (rh - 7) / 2 - 5} L{x + cw / 2 - 10},{ry + (rh - 7) / 2 - 5}', stroke=INK, sw=4)
-            o += P(f'M{lx},{ry + (rh - 7) / 2 + 6} L{x + cw / 2 - 26},{ry + (rh - 7) / 2 + 6}', stroke=GREY2, sw=4)
+            if p.get('censor'):  # coin name blacked out (the NSFW joke)
+                o += f'<rect x="{lx - 2}" y="{ry + 4}" width="{x + cw / 2 - 8 - lx}" height="{rh - 15}" rx="2" fill="{INK}"/>'
+            else:
+                o += P(f'M{lx},{ry + (rh - 7) / 2 - 5} L{x + cw / 2 - 10},{ry + (rh - 7) / 2 - 5}', stroke=INK, sw=4)
+                o += P(f'M{lx},{ry + (rh - 7) / 2 + 6} L{x + cw / 2 - 26},{ry + (rh - 7) / 2 + 6}', stroke=GREY2, sw=4)
+    if p.get('quote'):      # a quote-repost: his one-word take on top, the quoted post boxed under it (no logo, no names)
+        q = p['quote']
+        top = y - h / 2 + 22
+        o += f'<circle cx="{x - w / 2 + 34}" cy="{top + 22}" r="15" fill="{INK}"/>'
+        o += text(x - w / 2 + 58, top + 23, q.get('text', 'This.'), q.get('size', 34), INK, 800, anchor='start', ls=0)
+        bx0, by0, bw, bh = x - w / 2 + 16, top + 54, w - 32, h - 100
+        o += f'<rect x="{bx0}" y="{by0}" width="{bw}" height="{bh}" rx="12" fill="#fff" stroke="{GREY3}" stroke-width="3"/>'
+        o += f'<circle cx="{bx0 + 24}" cy="{by0 + 26}" r="13" fill="{GREY2}" stroke="{INK}" stroke-width="2"/>'
+        o += P(f'M{bx0 + 46},{by0 + 26} L{bx0 + bw - 18},{by0 + 26}', stroke=INK, sw=6)
+        for i, f in enumerate((1.0, 0.9, 0.72)):
+            yy = by0 + 60 + i * 20
+            o += P(f'M{bx0 + 16},{yy} L{bx0 + 16 + (bw - 32) * f:.1f},{yy}', stroke=GREY2, sw=7)
+        if bh > 190:
+            o += f'<rect x="{bx0 + 16}" y="{by0 + 124}" width="{bw - 32}" height="{bh - 140}" rx="8" fill="#E8EBEE" stroke="{GREY3}" stroke-width="2"/>'
+            iy0, iy1 = by0 + 124, by0 + bh - 16
+            o += P(f'M{bx0 + 22},{iy1 - 4} L{bx0 + bw / 2 - 10},{iy0 + 10} L{bx0 + bw / 2 + 14},{iy1 - 16} L{bx0 + bw - 40},{iy0 + 18} L{bx0 + bw - 22},{iy1 - 4}', stroke=GREY3, sw=3)
+            o += f'<circle cx="{bx0 + 38}" cy="{iy0 + 14}" r="6" fill="{GREY3}"/>'
+    if p.get('dip_q'):      # 'DIP' circled in red marker + a big question mark: the goal is unclear
+        dy = y - h / 2 + 64
+        o += text(x, dy, 'DIP', p.get('dip_size', 40), INK, 900, ls=0.5, family='Archivo, Manrope')
+        o += f'<ellipse cx="{x}" cy="{dy}" rx="{w / 2 - 14}" ry="34" fill="none" stroke="{RED}" stroke-width="5" transform="rotate(-6 {x} {dy})"/>'
+        o += P(f'M{x + w / 2 - 34},{dy - 26} Q{x + w / 2 - 18},{dy - 38} {x + w / 2 - 22},{dy - 20}', stroke=RED, sw=4)
+        o += text(x, y + h / 2 - 72, '?', p.get('q_size', 110), INK, 400, ls=0, family='Marker')
     if p.get('badge'):      # red unread count on the corner
         bx, by = x + w / 2 - 4, y - h / 2 + 4
         o += f'<circle cx="{bx}" cy="{by}" r="30" fill="{RED}" stroke="{INK}" stroke-width="{SW2}"/>'
@@ -636,6 +691,11 @@ def pr_phone(p):
         for rr in (22, 42, 62):
             pts = [(cx0 + rr * math.cos(math.radians(90 + a)), cy0 + rr * math.sin(math.radians(90 + a))) for a in range(0, 91, 18)]
             o += P('M' + ' L'.join(f'{a:.1f},{b:.1f}' for a, b in pts), stroke=GREY3, sw=2.4)
+    if p.get('stamp'):      # a sticker slapped across the screen, e.g. CENSORED
+        st = dict(p['stamp'])
+        st.setdefault('x', x)
+        st['y'] = y + st.get('dy', 0)
+        o += sticker(st)
     return o + '</g>'
 
 
@@ -1077,6 +1137,79 @@ def pr_scissors(p):
     return o + '</g>'
 
 
+def pr_keyfob(p):
+    """Generic car key fob on a ring (no brand, no logo): lock / unlock / boot buttons."""
+    x, y, rot = p.get('x', 240), p.get('y', 880), p.get('rot', -14)
+    w, h = 104, 168
+    o = f'<g transform="rotate({rot} {x} {y})">'
+    o += f'<circle cx="{x}" cy="{y - h / 2 - 44}" r="38" fill="none" stroke="{GREY3}" stroke-width="9"/>'
+    o += f'<circle cx="{x}" cy="{y - h / 2 - 44}" r="38" fill="none" stroke="{INK}" stroke-width="2.4"/>'
+    o += f'<rect x="{x - 14}" y="{y - h / 2 - 18}" width="28" height="30" rx="8" fill="{GREY2}" stroke="{INK}" stroke-width="{SW2}"/>'
+    o += f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="{w / 2}" fill="{INK}" stroke="{INK}" stroke-width="{SW2}"/>'
+    o += P(f'M{x - w / 2 + 16},{y - h / 2 + 40} C{x - w / 2 + 18},{y - h / 2 + 20} {x - 10},{y - h / 2 + 10} {x + 4},{y - h / 2 + 10}', stroke='#fff', sw=4, extra='opacity=".35"')
+    for i, dy in enumerate((-34, 8, 50)):
+        by = y + dy
+        o += f'<circle cx="{x}" cy="{by}" r="17" fill="#3A4048" stroke="#5F6871" stroke-width="2.4"/>'
+        if i == 0:      # closed padlock
+            o += f'<rect x="{x - 8}" y="{by - 2}" width="16" height="12" rx="2" fill="#fff"/>' + P(f'M{x - 5},{by - 2} L{x - 5},{by - 7} A5,5 0 0 1 {x + 5},{by - 7} L{x + 5},{by - 2}', stroke='#fff', sw=2.6)
+        elif i == 1:    # open padlock
+            o += f'<rect x="{x - 8}" y="{by - 2}" width="16" height="12" rx="2" fill="#fff"/>' + P(f'M{x - 5},{by - 2} L{x - 5},{by - 9} A5,5 0 0 1 {x + 5},{by - 9}', stroke='#fff', sw=2.6)
+        else:
+            o += f'<circle cx="{x}" cy="{by}" r="5" fill="{RED}"/>'
+    return o + '</g>'
+
+
+def pr_upchart(p):
+    """A white card with a big green up-and-to-the-right line and arrowhead (no numbers)."""
+    x, y, rot = p.get('x', 850), p.get('y', 860), p.get('rot', 7)
+    w, h = p.get('w', 180), p.get('h', 150)
+    o = f'<g transform="rotate({rot} {x} {y})">'
+    o += f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="16" fill="#fff" stroke="{INK}" stroke-width="{SW}"/>'
+    pts = [(0.0, 0.08), (0.18, 0.12), (0.32, 0.1), (0.48, 0.3), (0.6, 0.26), (0.78, 0.6), (0.94, 0.92)]
+    bx, by, cw, ch = x - w / 2 + 22, y + h / 2 - 22, w - 44, h - 44
+    xy = [(bx + a * cw, by - b * ch) for a, b in pts]
+    d = 'M' + ' L'.join(f'{a:.1f},{b:.1f}' for a, b in xy)
+    o += P(d + f' L{xy[-1][0]:.1f},{by} L{bx},{by} Z', fill=GREEN, stroke='none', sw=0, extra='opacity=".45"')
+    o += P(d, stroke=GREEN_D, sw=8)
+    ex, ey = xy[-1]
+    o += P(f'M{ex - 30},{ey + 4} L{ex + 4},{ey - 6} L{ex - 2},{ey + 30}', stroke=GREEN_D, sw=8)
+    return o + '</g>'
+
+
+def pr_shopping_bag(p):
+    """Fresh shopping bag: rope handle, tissue paper, a green band: he spent some of the gains."""
+    x, base, rot = p.get('x', 236), p.get('y', 990), p.get('rot', -4)
+    w, h = p.get('w', 156), p.get('h', 170)
+    c = p.get('color', '#fff')
+    o = f'<g transform="rotate({rot} {x} {base})">'
+    top = base - h
+    for dx, col, r in ((-22, GREEN, -12), (18, '#fff', 10)):
+        o += P(f'M{x + dx - 30},{top + 8} L{x + dx - 16},{top - 38} L{x + dx + 4},{top - 18} L{x + dx + 18},{top - 42} L{x + dx + 30},{top + 8} Z',
+               fill=col, sw=SW2, extra=f'transform="rotate({r} {x + dx} {top})"')
+    o += P(f'M{x - w / 2},{top} L{x + w / 2},{top} L{x + w / 2 + 6},{base} L{x - w / 2 - 6},{base} Z', fill=c)
+    o += f'<rect x="{x - w / 2 - 3}" y="{top + h * 0.42}" width="{w + 6}" height="{h * 0.2}" fill="{p.get("band", GREEN)}" stroke="{INK}" stroke-width="{SW2}"/>'
+    o += P(f'M{x - 44},{top + 4} C{x - 50},{top - 86} {x + 50},{top - 86} {x + 44},{top + 4}', stroke=INK, sw=7)     # rope handle
+    for hx in (x - 44, x + 44):
+        o += f'<circle cx="{hx}" cy="{top + 14}" r="6" fill="#fff" stroke="{INK}" stroke-width="2.6"/>'
+    if p.get('text'):
+        o += text(x, top + h * 0.52, p['text'], p.get('size', 26), p.get('text_color', INK), 900, ls=2, family='Archivo, Manrope')
+    return o + '</g>'
+
+
+def pr_hearts(p):
+    """Floating hearts: [x, y, size, rot] each (size = width in px)."""
+    o = ''
+    for x, y, sz, rot in p.get('hearts', [[330, 600, 60, -12]]):
+        k = sz / 60
+        d = (f'M{x},{y + 22 * k} C{x - 8 * k},{y + 14 * k} {x - 30 * k},{y} {x - 30 * k},{y - 12 * k} '
+             f'C{x - 30 * k},{y - 26 * k} {x - 14 * k},{y - 32 * k} {x},{y - 18 * k} '
+             f'C{x + 14 * k},{y - 32 * k} {x + 30 * k},{y - 26 * k} {x + 30 * k},{y - 12 * k} '
+             f'C{x + 30 * k},{y} {x + 8 * k},{y + 14 * k} {x},{y + 22 * k} Z')
+        o += f'<g transform="rotate({rot} {x} {y})">' + P(d, fill=p.get('color', '#FF6B81'), sw=SW2 + 0.6)
+        o += P(f'M{x - 20 * k},{y - 14 * k} C{x - 20 * k},{y - 20 * k} {x - 14 * k},{y - 24 * k} {x - 8 * k},{y - 22 * k}', stroke='#fff', sw=3.2, extra='opacity=".8"') + '</g>'
+    return o
+
+
 def badge(b):
     """Respect stamp: a design element (not a logo). Green, double border, slightly rotated."""
     x, y, rot = b.get('x', 850), b.get('y', 380), b.get('rot', -10)
@@ -1098,7 +1231,8 @@ PROPS = {'mug': pr_mug, 'can': pr_can, 'phone': pr_phone, 'frame': pr_frame, 'si
          'lanyard': pr_lanyard, 'sock_gold': pr_sock_gold, 'newspaper': pr_newspaper, 'wine': pr_wine, 'book': pr_book,
          'chair': pr_chair, 'cup': pr_cup, 'barber': pr_barber, 'receipt': pr_receipt, 'poster': pr_poster,
          'barber_pole': pr_barber_pole, 'plant': pr_plant, 'bus_stop': pr_bus_stop, 'coin_stack': pr_coin_stack,
-         'gold_bars': pr_gold_bars, 'shiba': pr_shiba, 'scissors': pr_scissors, 'breakfast': pr_breakfast}
+         'gold_bars': pr_gold_bars, 'shiba': pr_shiba, 'scissors': pr_scissors, 'breakfast': pr_breakfast,
+         'keyfob': pr_keyfob, 'upchart': pr_upchart, 'shopping_bag': pr_shopping_bag, 'hearts': pr_hearts}
 BACK_PROPS = {'corkboard', 'chair', 'poster', 'barber_pole', 'bus_stop'}
 CHEST_PROPS = {'lanyard'}
 
