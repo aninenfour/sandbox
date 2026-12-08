@@ -3,7 +3,11 @@
 // the data from fetch_data.py, the timeline in frames and `cta` (true = IG end pill, false = TikTok, no CTA).
 // Layout (owner, Dec 7: "hero bigger, text low, no empty footer"): top reserve 180 px, the chart fills y~700..1420,
 // the step note sits low (last baseline ~y 1600), bottom reserve 280 px (IG/TikTok caption), x>940 clear below y=1000,
-// topic and note inside the IG grid 4:5 crop (y 285..1635). Frame 0 shows the topic, the step title and the full chart (it is the cover).
+// topic and note inside the IG grid 4:5 crop (y 285..1635). Frame 0 shows the topic, the step title and the full chart (it is the cover),
+// with the step 0 (hook) marks already fully drawn (no draw-in on the cover).
+// Takeaway (Dec 8 fix: the chart used to fade out and leave y~250..1250 blank): the chart stays as the hero (last step view,
+// candles slightly dimmed, its key levels/rings still marked) and shrinks upward just enough for the takeaway card, which is
+// anchored low (card bottom y 1622, inside the 4:5 cut 186..1626 and the 280 px caption reserve). IG CTA pill sits inside the card.
 // Video only: build.py adds the music (a real Mixkit track, quiet background bed) with ffmpeg.
 // Look: based on hotcoin-tradfi/src/btccycle/BtcLesson.tsx (white chart, hand-drawn roughjs rings and arrows).
 import '@fontsource/anton/400.css';
@@ -49,10 +53,27 @@ const Hi: React.FC<{s: string}> = ({s}) => <>{parts(s).map((p, i) => p.hi
 
 const useFonts = () => {
   const [h] = useState(() => delayRender('fonts'));
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     Promise.all(['400 80px Anton', '800 50px "Inter Tight"', '700 30px "Inter Tight"', '600 30px "Inter Tight"', '700 20px "JetBrains Mono"', '500 20px "JetBrains Mono"']
-      .map((s) => document.fonts.load(s))).then(() => setTimeout(() => continueRender(h), 100));
+      .map((s) => document.fonts.load(s))).then(() => { setReady(true); setTimeout(() => continueRender(h), 100); });
   }, [h]);
+  return ready;
+};
+
+// number of wrapped lines of a takeaway point: lay it out in a hidden div with the card's exact CSS and count lines
+const lineCache: Record<string, number> = {};
+const wrapLines = (text: string, font: string, width: number, letterSpacing: number, lh: number, ready: boolean) => {
+  if (typeof document === 'undefined' || !document.body) return Math.ceil(text.length / 40);
+  const key = [text, font, width, letterSpacing, lh, ready].join('|');
+  if (lineCache[key]) return lineCache[key];
+  const el = document.createElement('div');
+  Object.assign(el.style, {position: 'absolute', left: '-5000px', top: '0', visibility: 'hidden', width: `${width}px`, font, lineHeight: `${lh}px`, letterSpacing: `${letterSpacing}px`});
+  for (const pt of parts(text)) { const sp = document.createElement('span'); sp.textContent = pt.s; if (pt.hi) sp.style.padding = '0 3px'; el.appendChild(sp); }
+  document.body.appendChild(el);
+  const n = Math.max(1, Math.round(el.getBoundingClientRect().height / lh));
+  el.remove();
+  return (lineCache[key] = n);
 };
 
 // ---------- hand-drawn primitives (roughjs, seeded: identical every render) ----------
@@ -77,9 +98,12 @@ const Fade: React.FC<{p: number; style: React.CSSProperties; children: React.Rea
 const X0 = 128, X1 = 900;            // plot; y labels sit left of X0, right edge clear of the TikTok buttons
 const PY0 = 700;                     // plot top
 const NOTE_Y = 1512;                 // step note (2 lines), last baseline ~y 1600, above the 280 px caption reserve
+const CARD_BOTTOM = 1622;            // takeaway card bottom edge (inside the 4:5 cut y 186..1626, above the 280 px reserve)
+const CARD_PAD = [32, 28], PT_LH = 46, PT_GAP = 22, FOOT_H = 34, CTA_H = 104;   // card metrics (px), used to size the chart above it
+const CARD_TEXT_W = 860 - 80 - 48;   // card 860 wide, 40 px side padding, 48 px number column
 
 export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
-  useFonts();
+  const fontsReady = useFonts();
   const f = useCurrentFrame();
   const rows = data.rows, N = rows.length, LF = data.last_final;
   const idx = (t: string | null | undefined, dflt = N - 1) => {
@@ -88,7 +112,18 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
     return i < 0 ? N - 1 : i;
   };
   const hasPanel = !!spec.panel;
-  const PY1 = hasPanel ? 1160 : 1420, QY0 = 1195, QY1 = 1420;
+  // ---------- takeaway layout: card anchored low, chart shrinks upward to sit right above it ----------
+  const SWf = timeline.sowhat;
+  const ptLines = spec.sowhat.points.map((pt) => wrapLines(pt, `700 36px ${SANS}`, CARD_TEXT_W, -0.4, PT_LH, fontsReady));
+  const cardBase = CARD_PAD[0] + CARD_PAD[1] + ptLines.reduce((a, n) => a + n * PT_LH + PT_GAP, 0) + (spec.sowhat.footer ? FOOT_H : 0);
+  const ctaIn = cta && !!spec.cta;
+  const ctaP = ctaIn ? interpolate(f, [timeline.cta_at, timeline.cta_at + 16], [0, 1], {...cl, easing: INOUT}) : 0;
+  const cardH = cardBase + CTA_H * ctaP;
+  const swShrink = interpolate(f, [SWf, SWf + 24], [0, 1], {...cl, easing: INOUT});
+  const chartBot = Math.max(PY0 + 300, Math.min(1420, CARD_BOTTOM - cardH - 62));   // 62: x labels + air
+  const yS = 1 - (1 - (chartBot - PY0) / (1420 - PY0)) * swShrink;                   // vertical scale of the chart block
+  const sy = (y: number) => PY0 + (y - PY0) * yS;
+  const PY1 = sy(hasPanel ? 1160 : 1420), QY0 = sy(1195), QY1 = sy(1420);
   const ser = (id: string, i: number) => data.series[id]?.[i] ?? null;
   const field = (name: string, i: number): number | null => {
     const r = rows[i];
@@ -129,7 +164,8 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
   const yLo = yPrev[0] + (yCur[0] - yPrev[0]) * zp, yHi = yPrev[1] + (yCur[1] - yPrev[1]) * zp;
   const span = d1 - d0 + 1, STEP = (X1 - X0 - 12) / span;
   const xAt = (i: number) => X0 + 6 + STEP * (i - d0 + 0.5);
-  const yAt = (v: number) => PY1 - ((log ? Math.log(Math.max(v, 1e-9)) : v) - yLo) / (yHi - yLo) * (PY1 - PY0);
+  const PYD = PY1 - 36 * swShrink;                 // takeaway: room under the lowest bar so rings on the low stay inside the plot
+  const yAt = (v: number) => PYD - ((log ? Math.log(Math.max(v, 1e-9)) : v) - yLo) / (yHi - yLo) * (PYD - PY0);
   const inView = (i: number) => i >= d0 - 1 && i <= d1 + 1;
 
   // ---------- ticks ----------
@@ -143,6 +179,11 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
   } else {
     const rng = yHi - yLo, raw = rng / 5, mag = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((m) => m >= raw) || mag * 10;
     for (let v = Math.ceil(yLo / st) * st; v < yHi; v += st) tickVals.push(v);
+  }
+  {                                                  // keep labels >= 30 px apart (the takeaway shrinks the chart)
+    const keep: number[] = [];
+    for (const v of tickVals.slice().sort((p, q) => p - q)) if (!keep.length || Math.abs(yAt(v) - yAt(keep[keep.length - 1])) >= 30) keep.push(v);
+    tickVals.length = 0; tickVals.push(...keep);
   }
   const fmtTick = (v: number) => v >= 1e6 ? `${+(v / 1e6).toFixed(1)}M` : v >= 1000 ? `${+(v / 1000).toFixed(1)}K` : v >= 1 ? `${+v.toFixed(2)}` : `${+v.toPrecision(2)}`;
   const daily = spec.interval !== '1M';
@@ -195,11 +236,11 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
 
   // ---------- marks ----------
   const markVis = (k: number, m: Mark) => {          // current step = 1, previous step = dimmed, older = gone (unless keep)
-    if (stepIdx < 0) return interpolate(f, [SW, SW + 14], [k === kNow ? 0.18 : m.keep ? 0.18 : 0, 0], cl);
-    if (k === stepIdx) return 1;
+    const sI = stepIdx < 0 ? kNow : stepIdx, cS = starts[sI];       // takeaway: the last step's key levels stay marked
+    if (k === sI) return 1;
     const zoomed = dPrev[0] !== dCur[0] || dPrev[1] !== dCur[1];   // a zoom step starts clean
-    if (k === stepIdx - 1) return interpolate(f, [curStart, curStart + 16], [1, zoomed ? 0 : 0.16], cl);
-    if (k < stepIdx && m.keep && !zoomed) return 0.16;
+    if (k === sI - 1) return interpolate(f, [cS, cS + 16], [1, zoomed ? 0 : 0.16], cl);
+    if (k < sI && m.keep && !zoomed) return 0.16;
     return 0;
   };
   const markAt = (k: number, j: number, m: Mark) => starts[k] + sec(m.at ?? 1.0 + j * 1.7);
@@ -208,8 +249,9 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
   spec.steps.forEach((st, k) => (st.marks || []).forEach((m, j) => {
     const vis = markVis(k, m);
     if (vis <= 0 || k > kNow) return;
-    const at = markAt(k, j, m), p = e(f, at, at + 20, DRAW), tp = e(f, at + 12, at + 28);
-    if (f < at) return;
+    const hook = k === 0;                              // step 0 = the cover: its marks are fully drawn from frame 0
+    const at = markAt(k, j, m), p = hook ? 1 : e(f, at, at + 20, DRAW), tp = hook ? 1 : e(f, at + 12, at + 28);
+    if (!hook && f < at) return;
     const col = COL[m.color || 'red'] || m.color || COL.red, seed = 11 + k * 13 + j * 7;
     const key = `${k}-${j}`;
     const i = m.t ? idx(m.t) : 0, x = xAt(i);
@@ -255,7 +297,7 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
         const below = m.when === 'close_above' ? rows[q][4] > sv : rows[q][4] < sv;
         if (below) { const last = runs[runs.length - 1]; if (last && last[last.length - 1] === q - 1) last.push(q); else runs.push([q]); }
       }
-      const sp = e(f, at, at + 24);
+      const sp = hook ? 1 : e(f, at, at + 24);
       runs.forEach((r, ri) => {
         const a = r[0], b = r[r.length - 1], pad = STEP / 2;
         const top = r.map((q) => `${xAt(q)},${yAt(ser(sid, q) as number)}`);
@@ -294,8 +336,8 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
   const st = stepIdx >= 0 ? spec.steps[stepIdx] : null;
   const kicker = stepIdx < 0 ? 'THE TAKEAWAY' : stepIdx === 0 ? (spec.series_name || 'CHART LESSON') + (spec.episode ? ` #${spec.episode}` : '') : `STEP ${stepIdx} OF ${nSteps}`;
   const title = st ? st.title : spec.sowhat.title;
-  const swP = e(f, SW, SW + 22);
-  const dimChart = interpolate(f, [SW, SW + 20], [0, 0.88], cl);
+  const swP = e(f, SW + 8, SW + 30);
+  const dimCandles = interpolate(f, [SW, SW + 20], [1, 0.65], cl);   // takeaway: candles a little dimmed, marks stay clear
 
   return (
     <AbsoluteFill style={{background: '#FFFFFF', fontFamily: SANS, color: INK}}>
@@ -331,7 +373,7 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
         {xticks.map(([s, i]) => <text key={s + i} x={xAt(i)} y={(hasPanel ? QY1 : PY1) + 36} textAnchor="middle" style={{font: `500 23px ${MONO}`, fill: GREY}}>{s}</text>)}
         <line x1={X0} x2={X0} y1={PY0 - 20} y2={PY1} stroke="#DADDE0" strokeWidth={1.5} />
         <g clipPath="url(#plot)">
-          {rows.map((r, i) => {
+          <g opacity={dimCandles}>{rows.map((r, i) => {
             if (!inView(i)) return null;
             const [, o, h, l, c] = r; const col = c >= o ? UPC : DNC, x = xAt(i);
             const yt = yAt(Math.max(o, c)), yb = yAt(Math.min(o, c));
@@ -339,7 +381,7 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
               <line x1={x} x2={x} y1={yAt(h)} y2={yAt(l)} stroke={col} strokeWidth={Math.max(1.4, Math.min(3, STEP * 0.18))} />
               <rect x={x - STEP * 0.32} y={yt} width={STEP * 0.64} height={Math.max(1.5, yb - yt)} fill={col} />
             </g>;
-          })}
+          })}</g>
           {spec.indicators.map((ind) => {
             const L = lineFor(ind.id, ind.draw_step); if (!L || L.pts.length < 2) return null;
             const c = SERIES_COL[ind.color || 'blue'] || ind.color || SERIES_COL.blue;
@@ -362,9 +404,8 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
           {panelMarks}
           <text x={X0 + 10} y={QY0 + 28} style={{font: `700 22px ${MONO}`, fill: GREY}}>{pan.label || pan.type.toUpperCase()}</text>
         </g>}
-        {dimChart > 0 && <rect x={0} y={PY0 - 30} width={1080} height={1920 - PY0} fill="#FFFFFF" opacity={dimChart} />}
       </svg>
-      {stepIdx >= 0 && <div style={{position: 'absolute', inset: 0, clipPath: `inset(${PY0 - 110}px ${1080 - X1 - 70}px ${1920 - (hasPanel ? QY1 : PY1) - 8}px ${X0 - 70}px)`}}>{htmlMarks}</div>}
+      {<div style={{position: 'absolute', inset: 0, clipPath: `inset(${PY0 - 110}px ${1080 - X1 - 70}px ${1920 - (hasPanel ? QY1 : PY1) - 8}px ${X0 - 70}px)`}}>{htmlMarks}</div>}
 
       {/* step note */}
       {st && st.note && st.note.length > 0 && <div key={'n' + stepIdx} style={{position: 'absolute', left: 60, width: 860, top: NOTE_Y, display: 'flex', gap: 20}}>
@@ -376,19 +417,20 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
       </div>}
 
       {/* so what card */}
-      {stepIdx < 0 && <div style={{position: 'absolute', left: 60, width: 860, bottom: 450, padding: '36px 40px 30px', background: '#FFFDF4', borderRadius: 14,
+      {stepIdx < 0 && <div style={{position: 'absolute', left: 60, width: 860, boxSizing: 'border-box', bottom: 1920 - CARD_BOTTOM, height: cardH, overflow: 'hidden',
+        padding: `${CARD_PAD[0]}px 40px ${CARD_PAD[1]}px`, background: '#FFFDF4', borderRadius: 14,
         boxShadow: '0 2px 3px rgba(0,0,0,.10), 0 24px 60px rgba(0,0,0,.14)', opacity: swP, transform: `translateY(${(1 - swP) * 26}px)`}}>
         {spec.sowhat.points.map((pt, i) => {
           const p = e(f, SW + sec(0.5 + i * 1.9), SW + sec(1.0 + i * 1.9));
-          return <div key={i} style={{display: 'flex', gap: 18, marginBottom: 26, opacity: p, transform: `translateY(${(1 - p) * 10}px)`}}>
-            <div style={{font: `900 38px/1.2 ${SANS}`, color: COL.green, width: 30}}>{i + 1}</div>
-            <div style={{flex: 1, font: `700 36px/1.28 ${SANS}`, letterSpacing: -0.4}}><Hi s={pt} /></div>
+          return <div key={i} style={{display: 'flex', gap: 18, height: ptLines[i] * PT_LH, marginBottom: PT_GAP, opacity: p, transform: `translateY(${(1 - p) * 10}px)`}}>
+            <div style={{font: `900 38px/${PT_LH}px ${SANS}`, color: COL.green, width: 30}}>{i + 1}</div>
+            <div style={{flex: 1, font: `700 36px/${PT_LH}px ${SANS}`, letterSpacing: -0.4}}><Hi s={pt} /></div>
           </div>;
         })}
-        {spec.sowhat.footer && <div style={{font: `600 27px ${SANS}`, color: GREY, opacity: e(f, SW + sec(0.6 + spec.sowhat.points.length * 1.9), SW + sec(1.1 + spec.sowhat.points.length * 1.9))}}>{spec.sowhat.footer}</div>}
-      </div>}
-      {cta && spec.cta && f >= timeline.cta_at && <div style={{position: 'absolute', left: 60, width: 860, top: 1500, display: 'flex', justifyContent: 'center', opacity: e(f, timeline.cta_at, timeline.cta_at + 14)}}>
-        <div style={{font: `800 34px ${SANS}`, background: INK, color: '#fff', padding: '20px 40px', borderRadius: 99}}>{spec.cta}</div>
+        {spec.sowhat.footer && <div style={{font: `600 27px/${FOOT_H}px ${SANS}`, color: GREY, opacity: e(f, SW + sec(0.6 + spec.sowhat.points.length * 1.9), SW + sec(1.1 + spec.sowhat.points.length * 1.9))}}>{spec.sowhat.footer}</div>}
+        {ctaIn && ctaP > 0 && <div style={{height: CTA_H - 4, display: 'flex', justifyContent: 'center', alignItems: 'flex-end', opacity: ctaP}}>
+          <div style={{font: `800 34px/40px ${SANS}`, background: INK, color: '#fff', padding: '20px 40px', borderRadius: 99}}>{spec.cta}</div>
+        </div>}
       </div>}
     </AbsoluteFill>
   );
