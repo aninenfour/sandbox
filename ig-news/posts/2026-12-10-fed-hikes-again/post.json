@@ -1,0 +1,175 @@
+{
+ "type": "news",
+ "style": "v2",
+ "date": "DEC 10",
+ "score": {
+  "hook": 3,
+  "relevance": 3,
+  "freshness": 3,
+  "visual": 3,
+  "total": 12
+ },
+ "sources": [
+  "Federal Reserve FOMC statement Dec 9 2026 (14:00 ET = Dec 10 03:00 UTC+8): +25 bp to 4.00-4.25%, 12-0, 'Inflation remains elevated' (The Block Dec 9; Cointelegraph Dec 9; Decrypt Dec 9; federalreserve.gov monetary20261209a per daily review)",
+  "Second hike this year after Sep 16 (Decrypt Dec 9 'the second increase this year'; Semafor Sep 16 'Warsh breaks with Trump to raise rates', +0.25, unanimous, 'a president who chose him'); range 3.75-4.00% held in October (portfolio-adviser.com), so 3.50-3.75% before Sep 16",
+  "Projections: median 4.6% by end-2027 (up from 4.1% in Sep), 17 of 18 see higher rates by end-2027 (Cointelegraph); 'all but one participant projected two to three more hikes in 2027' (The Block, 21Shares' Matt Mena); PCE 3.8% y/y in October (Decrypt, Cointelegraph); next FOMC Jan 26-27 2027 (Decrypt); 4.6% median = two more 25 bp hikes = 4.50-4.75% range (Cointelegraph, Decrypt: 'two more quarter-point hikes in 2027'); bars show the top of each range",
+  "Trump Truth Social Dec 6: 'We don't need a little rate cut, we need a giant one' (The Block Dec 9; Fox Business; IBTimes UK)",
+  "Trump chose Warsh: Semafor Sep 16; Cato/MarketWatch 'Trump picked Kevin Warsh to cut rates'; Warsh chair since May 22 2026 (Federal Reserve History)",
+  "$BTC Hotcoin price btc_usdt 15m closes Dec 9 22:00 to Dec 10 07:30 UTC+8: 02:45 bar close (03:00) $50,915, 03:15 bar close (03:30) $49,538 (-2.7%), intraday low 49,134 (03:30 bar), 07:45 ticker $50,567. Internal checks: Cointelegraph $50,569 -> $49,840 by 20:00 UTC; The Block ~-3% to $49,400 in the hour after"
+ ],
+ "photo_credits": [
+  "Kevin Warsh: Official portrait of Kevin M. Warsh (Wikimedia Commons, public domain)",
+  "Kevin Warsh at the White House: Kevin Warsh webtake (Wikimedia Commons)",
+  "Donald Trump: Daniel Torok, The White House (Wikimedia Commons, public domain)"
+ ],
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "warsh_portrait.jpg",
+   "photo_pos": "50% 18%",
+   "tag": "BREAKING",
+   "headline": "Trump asked for a [giant cut]. Warsh {hiked again}."
+  },
+  {
+   "kind": "nquote",
+   "photo": "trump_quote.jpg",
+   "photo_pos": "50% 0%",
+   "quote": "We don't need a little rate cut, we need a [giant one].",
+   "name": "Donald Trump",
+   "role": "US President, on Truth Social, Dec 6",
+   "bubble_top": 660,
+   "tail_x": 440,
+   "check_title": "WHAT THE FED DID ON DEC 9",
+   "check": [
+    {
+     "v": "+0.25 pt",
+     "l": "A hike, not a cut. The second one this year.",
+     "neg": true
+    },
+    {
+     "v": "12-0",
+     "l": "The vote. Not one official dissented."
+    }
+   ],
+   "source": "Truth Social via The Block and Fox Business; Federal Reserve statement"
+  },
+  {
+   "kind": "nbars",
+   "tag": "WHAT'S NEXT",
+   "title": "More hikes are [penciled in] for 2027",
+   "bars": [
+    {
+     "l": "Before Sep 16",
+     "v": 3.75,
+     "txt": "3.75%"
+    },
+    {
+     "l": "Sep 16 hike",
+     "v": 4.0,
+     "txt": "4.00%"
+    },
+    {
+     "l": "Dec 9 hike",
+     "v": 4.25,
+     "txt": "4.25%",
+     "hi": true
+    },
+    {
+     "l": "2027 plan",
+     "v": 4.75,
+     "txt": "4.75%",
+     "neg": true
+    }
+   ],
+   "text": [
+    "Top of the Fed's range. Its median plan adds [two more hikes] in 2027.",
+    "17 of 18 officials see rates higher by the end of 2027."
+   ],
+   "source": "Federal Reserve projections, Dec 9; Cointelegraph, Decrypt"
+  },
+  {
+   "kind": "nchart",
+   "tag": "THE MARKET",
+   "title": "$BTC flinched, then [shrugged]",
+   "photo": "warsh_wh.jpg",
+   "logo": "logos/BTC.svg",
+   "series": [
+    50575,
+    50556,
+    50678,
+    50665,
+    50569,
+    50663,
+    50665,
+    50739,
+    50676,
+    50952,
+    50689,
+    50787,
+    50830,
+    50857,
+    50797,
+    50707,
+    50915,
+    49713,
+    49538,
+    49792,
+    49924,
+    49858,
+    49703,
+    50022,
+    50154,
+    50157,
+    50135,
+    50080,
+    50010,
+    50128,
+    50123,
+    50272,
+    50360,
+    50241,
+    50303,
+    50567
+   ],
+   "dates": [
+    "DEC 9, 11 PM",
+    "3 AM",
+    "7:30 AM"
+   ],
+   "marks": [
+    {
+     "i": 16,
+     "label": "FED HIKES, 3 AM",
+     "v": "$50.9K",
+     "at": "above",
+     "lead": 50
+    }
+   ],
+   "head": {
+    "label": "7:45 AM",
+    "v": "$50.6K"
+   },
+   "text": "It fell almost [3%] in 30 minutes, then climbed back above $50.5K.",
+   "source": "Hotcoin price, $BTC 15-minute closes",
+   "chart_top": 440,
+   "chart_h": 700
+  },
+  {
+   "kind": "end"
+  }
+ ],
+ "captions": {
+  "ig": "Trump wanted a giant rate cut. The Fed hiked. $BTC shrugged 👇\n\n🏦 The Fed raised rates by 0.25 points to 4.00-4.25% on Dec 9, its second hike this year. 17 of 18 officials see rates even higher by the end of 2027.\n📉 $BTC fell almost 3% in 30 minutes, then climbed back above $50.5K by morning.\n\nWill the Fed hike again in January? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Fed #InterestRates #Bitcoin #CryptoNews #Hotcoin",
+  "fb": "Trump wanted a giant rate cut. The Fed hiked. $BTC shrugged 👇\n\n🏦 The Fed raised rates by 0.25 points to 4.00-4.25% on Dec 9, its second hike this year. 17 of 18 officials see rates even higher by the end of 2027.\n📉 $BTC fell almost 3% in 30 minutes, then climbed back above $50.5K by morning.\n\nWill the Fed hike again in January? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Fed #InterestRates #Bitcoin #CryptoNews #Hotcoin",
+  "story": "New post: Trump wanted a giant rate cut. The Fed hiked. $BTC shrugged",
+  "tiktok": "Trump wanted a giant rate cut. The Fed hiked instead 👇 Rates went up 0.25 points to 4.00-4.25%, and $BTC fell almost 3% in 30 minutes before climbing back above $50.5K. Will the Fed hike again in January? Yes/No Not financial advice. #fed #bitcoin #crypto #interestrates #fintok",
+  "x_research": "Trump wanted a giant rate cut. The Fed hiked instead.\n\nRates are now 4.00-4.25%, with more hikes penciled in for 2027.\n$BTC fell almost 3% in 30 minutes, then bounced back above $50.5K.\n\nAnother hike in January? 👇\n\n#Fed #Bitcoin",
+  "first_comment": "Sources: Federal Reserve statement and projections (Dec 9), The Block, Cointelegraph, Decrypt, Semafor, Fox Business (Trump's Truth Social post, Dec 6). $BTC 15-minute closes: Hotcoin price.\nPhotos: Federal Reserve and The White House (public domain, Wikimedia Commons), Daniel Torok / The White House (public domain).\nNot financial advice."
+ },
+ "layouts": [
+  "nhero",
+  "nquote",
+  "nbars",
+  "nchart"
+ ]
+}
