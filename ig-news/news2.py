@@ -550,7 +550,7 @@ ACADEMY_CSS = """
 .thl,.tnum,.ttl,.tch,.wtitle,.wday{font-family:'Archivo' !important;font-stretch:112%;letter-spacing:-.03em !important}
 .thl{line-height:1.0 !important}
 .tnum{font-size:76px !important;top:132px !important;line-height:1 !important}
-.ttl{top:138px !important;left:190px !important;font-size:56px !important}
+.ttl{top:138px !important;left:190px !important;font-size:56px !important;text-wrap:balance}
 .vis{bottom:auto !important}
 .tsrc{display:none !important}
 /* Owner, Nov 12: no empty space on Academy slides; visual-first. Layout A = photo fills the free space under the text. */

@@ -745,5 +745,40 @@
   ],
   "owner_decision": "DOT MATRIX: #6 on the new layout did 19 IG reach (other Reels 120-139); keep every 2 days, cut to weekly, or swap the slot for story/holders-style posts? Team posts missed $BTC again (quantum Reel on IG/FB/TikTok, LinkedIn F&G): hand the cashtag rule + lint to the team posters.",
   "skipped": false
+ },
+ {
+  "date": "2026-12-10",
+  "time_utc": "2026-12-09T22:50Z",
+  "looked_at": "Publer IG + FB post insights Dec 3-10 (IG synced to Dec 9 10:00 UTC+8, FB to Dec 9 13:53), TikTok holders insights; every published post Dec 9 06:50 to Dec 10 06:50 UTC+8 on all channels (~56: IG, FB, Story, TikTok, X main, Research X, Hotcoin Portugues X, TG, LinkedIn), no failed posts; everything scheduled to Dec 11 18:50 (6: Portugues X Fed joke Dec 10 08:23, CPI Academy IG/FB 19:00, TikTok 19:02, Story 19:05, Research X 20:30). Renders of the last 24 h: Washington news 5 slides + Story, DOT MATRIX #7 9:16 contact sheet, Buffett WHAT IF contact sheet, CPI Academy 4 slides + Story. lint_public_text.py: CPI Academy, Washington news, Buffett whatif.json/series.json, DOT MATRIX #7 spec.json all PASS.",
+  "metrics_summary": "IG 7 days: team story Reels 135-152 (quantum/NSA 152, Brooklyn Bridge 135), desk Reels 90-133 (tier list 133, Laszlo 123, RSI lesson 119, chart lesson #3 90), DOT MATRIX 30-32. Desk carousels: EF 61, 2009 coins 75, stop-loss 51, stablecoins 44 (3 comments), Nvidia 40, Washington news 27 (~13 h), Bogle Academy 21, weekly 19 (2 comments). FB carousels 5-22 reach. TikTok: Nvidia 765, holders 528.",
+  "holders_ep1": {
+   "ig": "reach 20, 1 like, 1 comment, 1 save, ER 15% (~26 h of data)",
+   "fb": "reach 13, 0 engagement",
+   "tiktok": "reach 528, 4 likes, 1 comment",
+   "vs_desk_avg": "IG reach ~40% of the desk carousel average (50.5) but likes/comments at or above it (1.6 / 0.6) and the only save; TikTok carries it. Same evening Bogle Academy had 21, so the Dec 8 evening slot was weak overall."
+  },
+  "fomc_check": "Fed raised the target range 25 bp to 4.00-4.25%, 12-0, Dec 9 14:00 ET = Dec 10 03:00 UTC+8 (federalreserve.gov monetary20261209a; The Block / Yahoo Finance). BTC ~$51K before, ~-3% to ~$49.4K after. Scheduled next 36 h: no 'expected hike' or pre-decision framing left. CPI Academy says the Fed 'kept raising rates' in 2022 (still true); Portugues X 08:23 'o Fed subiu os juros. o bitcoin subiu junto' is post-decision and matches the team's own 03:37 post ($BTC +4.5% in 24 h). Nothing to fix.",
+  "cpi_check": "Nov 2026 CPI: Thu Dec 10 2026 08:30 ET = 21:30 UTC+8 (BLS CPI schedule page + BLS 2026 release calendar via search; spec also cites CME/econoday). Captions say 21:30 (UTC+8); Research X at 20:30 says 'in one hour': correct. Sep 2026 3.7% is the latest 12-month figure (Oct 2026 y/y not published, Oct 2025 not collected). $BTC cashtagged, no em dash, no CTA on X, no competitor, chart price dated 'DEC 9' (Hotcoin price), natural sentences. Lint PASS.",
+  "public_text": {
+   "checked": 62,
+   "competitor_hits": 0,
+   "missing_cashtags": 11,
+   "fixed": 0,
+   "detail": "No competitor exchange as source, price label, chart label or logo in any caption or desk slide (LinkedIn FOMC study says 'BTC/USDT hourly prices', no exchange named). Desk posts: all cashtagged. Team posts (published, logged, known open item): USDT without $USDT in Spot Challenge #25 TG https://t.me/c/2399913285/6196, FB https://www.facebook.com/107965200554050_1693446065907494, X https://x.com/1065817584396713984/status/2130541064687685734; Lucky Draw TikTok https://www.tiktok.com/@hotcoin.com/video/7717171181257788678, Research X https://x.com/1505774883288068098/status/2130534407668736185, LinkedIn https://www.linkedin.com/feed/update/urn:li:ugcPost:7536299841107279872, TG (no message id), X main https://x.com/1065817584396713984/status/2130533127684751698 (BTC/USDT words, no cashtags); LinkedIn FOMC study https://www.linkedin.com/feed/update/urn:li:ugcPost:7536414652902285313 (USDT); LULU X https://x.com/1065817584396713984/status/2130618773111513299 (USDT); Portugues X anniversary https://x.com/1895401255163576320/status/2130675701091119357 (bitcoin). Scheduled Portugues X Dec 10 08:23 ('bitcoin', no $BTC): team post, not touched."
+  },
+  "anniversary_hashtags": "Ronaldinho / 9th-anniversary posts not ending with #Hotcoin9Years #Hotcoin9thAnniversary (published, team, logged): Spot Challenge #25 with Ronaldinho TG/FB/X (13:52-13:54, end '#Hotcoin #Ronaldinho #SpotTrading' or the disclaimer); Lucky Draw TikTok/LinkedIn/TG (13:24-13:31, end with the risk line); Lucky Draw X main + Research X end '#HotcoinMagic #Hotcoin9thAnniversary' (no #Hotcoin9Years). Portugues X 22:47 complies.",
+  "dated_price_rule": "CPI Academy: $BTC $48.2K fetched Dec 9 ~16:05, shown as 'DEC 9' on the chart, no live price in captions. Complies.",
+  "video_layout_rule": "DOT MATRIX #7 and Buffett WHAT IF (published Dec 9): hero big, text low, no empty footer. No 9:16 video scheduled in the next 36 h.",
+  "findings": [
+   "CPI Academy slide 2 title wrapped 'CPI is the price of everyday / life' (one orphan word); Academy tslide titles had no text-wrap:balance while news titles do. Cosmetic, queued post left as is.",
+   "Hooks: CPI cover 'CPI lands tonight. Here's why Bitcoin cares' is clear; catchier: 'Prices are up 30% since 2020. Tonight's CPI moves $BTC'. Washington 'two doors' and Buffett '$31,500 house = $5M' are strong, no rewrite.",
+   "IG reach is uneven: Reels 90-152, carousels 19-75; the holders carousel did best on TikTok (528) and on IG engagement, not IG reach.",
+   "Fed hike: no queued post outdated; the 21:30 CPI posts are now the main macro beat of the day."
+  ],
+  "changes": [
+   "news2.py: Academy v2 tslide title (.ttl) gets text-wrap:balance. Tested by re-rendering a scratch copy of the Dec 10 CPI Academy: slide 2 title now 'CPI is the price / of everyday life', other slides and Story pixel-identical; scratch copy removed. STYLE_NOTES changelog line."
+  ],
+  "owner_decision": "Team-authored posts keep missing cashtags (11 today) and the anniversary hashtag pair (Ronaldinho Spot Challenge, Lucky Draw): should the desk lint team captions before they are scheduled?",
+  "skipped": false
  }
 ]
