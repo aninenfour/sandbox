@@ -1026,5 +1026,16 @@
   "publer_id": "6b189944e3dd752aafa8d245",
   "doc_row": true,
   "media_commit": "32124ea84d4ab3ab211e8186e072559b01a8aa2d"
+ },
+ {
+  "id": "2026-12-09-whatif-buffett-house-spx",
+  "slot": "2026-12-09T21:30:00+08:00",
+  "format": "video",
+  "topic": "WHAT IF B2: Buffett's $31,500 house vs the S&P 500",
+  "hook": "Buffett's $31,500 house would be $5M in the S&P 500 ($SPY)",
+  "status": "scheduled",
+  "publer_id": "6b1909acdd55126c354135e2",
+  "doc_row": false,
+  "media_commit": "aa046435d7cb81dc133c3a157f5d6699735c640f"
  }
 ]

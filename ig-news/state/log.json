@@ -4170,5 +4170,34 @@
   "title": "MEME REACT not made",
   "status": "skipped",
   "note": "No big news with a clear mood in the last 24 h: the Dec 8 news is regulatory (DOL 401(k) rule + SEC broker proposal, mixed mood); the $177B record BTC paper loss is a Glassnode metric and repeats the Dec 5 Saylor paper-loss mood; FOMC lands Thu 03:00 (tomorrow's run can react)."
+ },
+ {
+  "id": "2026-12-09-whatif-buffett-house-spx",
+  "type": "reel-whatif-b2",
+  "slot": "2026-12-09T21:30:00+08:00",
+  "title": "WHAT IF B2: Warren Buffett paid $31,500 for his Omaha house in 1958 (Berkshire 2010 letter; AP). Same $31,500 in the S&P 500 from Jul 1 1958 (45.28) to the Dec 8 2026 close (7,257.08): ~$5.05M, 160x, price only",
+  "status": "scheduled",
+  "music": "Serene View (Arulo, Mixkit) #443",
+  "platforms": [
+   "ig_reel",
+   "fb_reel",
+   "ig_story(21:35, story.mp4 17.2 s)",
+   "tiktok(tiktok.mp4, no CTA)",
+   "x_main(story_x45.mp4, no CTA)"
+  ],
+  "publer_ids": {
+   "ig_reel": "6b1908e3e3dd752aafa9b5e6",
+   "fb_reel": "6b190926e3dd752aafa9b63d",
+   "ig_story": "6b19096ae3dd752aafa9b68e",
+   "tiktok": "6b1909acdd55126c354135e2",
+   "x_main": "6b1909ecdd55126c35413661"
+  },
+  "sources": [
+   "Purchase 1958, $31,500, 5505 Farnam St: Berkshire 2010 shareholder letter (third-best investment after two wedding rings); AP Dec 2 2026 (lived there nearly 70 years); Fortune Dec 5 2026",
+   "S&P 500 (^GSPC) Yahoo daily closes Jul 1 1958 45.28 -> Dec 8 2026 7,257.08 = 160.3x, $31,500 -> $5.05M. Cross-check: Shiller Jul 1958 monthly 45.98; FRED SP500 Dec 7 7,222.54 = Yahoo. Exact purchase month unknown: Jan 1958 start -> $5.67M, 1958 average -> $4.95M, so ~$5M holds",
+   "Hotcoin spyb_usdt $721.48 Dec 9 15:43 UTC+8 (not used: SPY began 1993)"
+  ],
+  "note": "Calendar topic (Buffett house, verify). New subject (earlier Buffett WHAT IF was Justin Sun's lunch). Dec 2 respect line on every channel (he told savers to buy the index for decades). Dec 8 natural sentences: 3-line hook 'Buffett paid $31,500 / for his house in 1958. / In stocks, it'd be $5M.' (W50 both numbers on the cover, no badge: new hook_badge=false option in whatif_b2.py so the text runs ~96 px). Dec 7 date rule: 'at the Dec 8 close', no 'today'. Face cut-out Commons SelectUSA 2015 (public domain, rembg birefnet-portrait), house = AP/Nati Harnik lead photo (bg + VS circle), S&P side = NYSE photo circle (David Vives/Unsplash) instead of the SPDR logo (SPY did not exist in 1958). Checked cover, contact, safezones, VS, TikTok end, X 4:5 frame 0; Publer thumbnails IG/TikTok/X = cover. 4 of 5 submits timed out but each created exactly one post (checked by listing).",
+  "media_commit": "aa046435d7cb81dc133c3a157f5d6699735c640f"
  }
 ]
