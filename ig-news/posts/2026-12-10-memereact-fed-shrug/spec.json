@@ -1,0 +1,56 @@
+{
+  "title": "THE FED *HIKED* AGAIN.\n_BITCOIN_ SHRUGGED IT OFF.",
+  "handle": "",
+  "stats": [
+    {
+      "label": "FED RATE",
+      "sub": "Dec 9, up 0.25 pt",
+      "value": "4.25%",
+      "tone": "neg"
+    },
+    {
+      "label": "BTC, DEC 10",
+      "sub": "7:45 AM, Hotcoin price",
+      "value": "$50.6K",
+      "tone": "pos"
+    }
+  ],
+  "row_gap": 64,
+  "meme": {
+    "start": 0.0,
+    "end": 7.9,
+    "speed": 0.9,
+    "extend": "hold",
+    "duration": 9.6,
+    "peak": 5.8,
+    "key": "auto",
+    "similarity": 0.25,
+    "blend": 0.06,
+    "volume": 0,
+    "scale": 1.0,
+    "crop": [
+      0,
+      470,
+      1080,
+      1010
+    ]
+  },
+  "audio": {
+    "start": 0.0,
+    "fade_in": 0.0,
+    "fade_out": 1.2,
+    "lufs": -14
+  },
+  "wm_opacity": 0.07,
+  "captions": {
+    "ig": "The Fed raised rates again. $BTC barely blinked 😌\n\n🏦 Rates went up 0.25 points to 4.00-4.25% on Dec 9.\n📈 $BTC dipped almost 3%, then was back above $50K before breakfast.\n\nDid you sell the dip or sip through it? Sold/Held\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #Fed #CryptoMemes #InterestRates #Hotcoin",
+    "tiktok": "The Fed raised rates again. $BTC barely blinked 😌 It dipped almost 3% and was back above $50K before breakfast. Did you sell the dip? Yes/No Not financial advice. #bitcoin #fed #cryptomemes #crypto #fintok",
+    "first_comment": "Sources: Federal Reserve statement (Dec 9), The Block, Cointelegraph, Decrypt. $BTC: Hotcoin price, 15-minute closes.\nMeme: Cristiano Ronaldo sipping (greenscreenmemes.com). Music: \"Smooth Grooves\" by Ahjay Stelino (Mixkit).\nNot financial advice."
+  },
+  "sources": {
+    "fed": "FOMC Dec 9 2026 14:00 ET (Dec 10 03:00 UTC+8): +25 bp to 4.00-4.25%, 12-0 (The Block, Cointelegraph, Decrypt; Fed release)",
+    "btc": "Hotcoin btc_usdt 15m closes: 02:45 bar $50,915 -> 03:15 bar $49,538 (-2.7%), low 49,134; back above $50K at the 04:30 bar close $50,021; 07:45 ticker $50,567. Internal: Cointelegraph $50,569 -> $49,840; The Block ~-3% to $49,400",
+    "meme": "https://greenscreenmemes.com/ronaldo-sipping-meme/ (Cristiano Ronaldo drinking and smiling, 0-7.9 s, plays once at 0.9x, holds last frame)",
+    "music": "Mixkit 101 Smooth Grooves by Ahjay Stelino"
+  }
+}

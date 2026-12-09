@@ -988,10 +988,11 @@
   "format": "photo",
   "topic": "Trading 101: the 1% rule",
   "hook": "How much should one trade risk? On $10,000, about $100",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b17b64003cac13bbc24c367",
   "doc_row": true,
-  "media_commit": "43dd6e837cc8d0e53a23d884c1cc00cf2d636254"
+  "media_commit": "43dd6e837cc8d0e53a23d884c1cc00cf2d636254",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7717258424605609236"
  },
  {
   "id": "2026-12-07-holders-ep1",
@@ -1023,10 +1024,11 @@
   "format": "video",
   "topic": "DOT MATRIX #7: trade from anywhere",
   "hook": "$SOL at 3 a.m.? The market is still open",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b189944e3dd752aafa8d245",
   "doc_row": true,
-  "media_commit": "32124ea84d4ab3ab211e8186e072559b01a8aa2d"
+  "media_commit": "32124ea84d4ab3ab211e8186e072559b01a8aa2d",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7717211497151204629"
  },
  {
   "id": "2026-12-09-whatif-buffett-house-spx",
@@ -1034,10 +1036,11 @@
   "format": "video",
   "topic": "WHAT IF B2: Buffett's $31,500 house vs the S&P 500",
   "hook": "Buffett's $31,500 house would be $5M in the S&P 500 ($SPY)",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1909acdd55126c354135e2",
   "doc_row": true,
-  "media_commit": "aa046435d7cb81dc133c3a157f5d6699735c640f"
+  "media_commit": "aa046435d7cb81dc133c3a157f5d6699735c640f",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7717297006376537364"
  },
  {
   "id": "2026-12-10-academy-cpi-bitcoin",
@@ -1049,5 +1052,16 @@
   "publer_id": "6b190bf9e3dd752aafa9bcbf",
   "doc_row": true,
   "media_commit": "6f884d6c5a9a807376199385e94d9cb69ee05054"
+ },
+ {
+  "id": "2026-12-10-fed-hikes-again",
+  "slot": "2026-12-10T10:02:00+08:00",
+  "format": "photo",
+  "topic": "News: Trump wanted a giant cut, the Fed hiked, $BTC shrugged",
+  "hook": "Trump wanted a giant rate cut. The Fed hiked instead",
+  "status": "scheduled",
+  "publer_id": "6b19e98adbaad098fc2177d2",
+  "doc_row": false,
+  "media_commit": "827a4198cb753815fe278e44d9eb0bad4a24c3f5"
  }
 ]
