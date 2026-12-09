@@ -7,21 +7,31 @@ Facts: prize list from the campaign page Lucky Draw tab (screen recording, Dec 8
 Lucky Draw prize pool. Limited quantities; first come, first served." and "Only 1" from the campaign page text;
 shot tasks from the campaign page screenshot. Lucky Draw end date not confirmed, so it is left out.
 
-## X
+## X (main post, attach the video)
 
 Take your shot at a Porsche 911 ⚽
 
-Hotcoin 9th Anniversary Lucky Draw is live:
+Hotcoin 9th Anniversary Lucky Draw:
 🏎️ Porsche 911 Carrera GTS
 ⌚ Rolex Datejust 41
 🟠 1 $BTC
-Only 1 of each. Plus USDT futures vouchers, futures trial funds, $SHIB $PEPE $BONK spot tokens and Hotcoin merch.
 
-Unlock shots: register, KYC, first deposit, first futures trade.
+Only 1 of each. Plus USDT vouchers, $SHIB $PEPE $BONK and more.
 
-👉 hotcoin.com/en_US/campaign/anniversary9
+Shoot now 👇
+https://www.hotcoin.com/en_US/campaign/anniversary9/?utm_source=twitter&utm_medium=social&utm_campaign=hotcoin-9th-anniversary&utm_content=football
 
 #HotcoinMagic #Hotcoin9thAnniversary
+
+## X (reply)
+
+How to get shots ⚽
+1. Register
+2. Complete KYC
+3. First deposit ≥ 50 USDT
+4. First futures trade ≥ 10,000 USDT volume
+
+Grand prizes are limited, first come, first served.
 Futures trading is high risk. Not financial advice.
 
 ## Instagram / Facebook / LinkedIn
