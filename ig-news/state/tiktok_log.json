@@ -1061,7 +1061,7 @@
   "hook": "Trump wanted a giant rate cut. The Fed hiked instead",
   "status": "scheduled",
   "publer_id": "6b19e98adbaad098fc2177d2",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "827a4198cb753815fe278e44d9eb0bad4a24c3f5"
  }
 ]
