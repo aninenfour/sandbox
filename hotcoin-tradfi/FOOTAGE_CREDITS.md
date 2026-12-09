@@ -406,4 +406,5 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - PT GM 06/12 (Rio waterfront wave-pattern sidewalk): Ben Tripp, Unsplash dqB0kX4O8_w, Unsplash License. Mono + grain, lime line along the curb.
 - PT GM 07/12 (Paraty historic centre, cobblestone street): Mauro Lima, Unsplash s7CDAKdbgIw, Unsplash License. Mono + grain, lime line up the street to the bend.
 - PT GM 08/12 (Arraial do Cabo, bay from the cactus headland): Jean Carlos, Unsplash 8kSrrTWP3_0, Unsplash License. Mono + grain, lime line from the rocks across the bay to the white-sand beach.
+- PT GM 09/12 (Salvador, Pelourinho from above with Igreja do Rosário dos Pretos): Joel Oliveira, Unsplash bXGQ_za_tu4, Unsplash License. Full colour postcard layout (gm_postcard.mjs), distant passers-by only, unidentifiable.
 - PT meme 07/12 (coffee pour-over at night): Beau Carpenter, Unsplash KGR2u2rG6c4, Unsplash License. Mono + grain, no people.
