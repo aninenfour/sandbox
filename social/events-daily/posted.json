@@ -263,5 +263,20 @@
       "Telegram"
     ],
     "note": "lime KV, defringed cut"
+  },
+  {
+    "date": "2026-12-09",
+    "time": "13:52 UTC+8 (scheduled), Telegram 13:54",
+    "slugs": [
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "kv-dark-amount",
+    "pose": "08",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ],
+    "note": "pose 08 framed smaller (400, 1900) so the signature clears the raised arm; defringed cut"
   }
 ]
