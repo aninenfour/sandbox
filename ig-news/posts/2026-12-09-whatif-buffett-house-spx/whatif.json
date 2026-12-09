@@ -1,0 +1,79 @@
+{
+ "look": "b2",
+ "person": "Buffett",
+ "pronoun": "he",
+ "verb": "paid",
+ "amount": 31500,
+ "amount_label": "$31,500",
+ "hook": [
+  "Buffett paid $31,500",
+  "for his house in 1958.",
+  "In stocks, it'd be $5M."
+ ],
+ "hook_badge": false,
+ "object": "for his house",
+ "question": [
+  "What if he just bought",
+  "the {S&P 500} instead?"
+ ],
+ "object_logo": "house_round.jpg",
+ "object_label": "His Omaha house",
+ "object_amount_label": "$31,500 in 1958",
+ "asset": {
+  "name": "S&P 500",
+  "ticker": "^GSPC",
+  "logo": "nyse_round.jpg",
+  "logo_round": true
+ },
+ "asset_label": "The S&P 500",
+ "asset_amount_label": "$31,500",
+ "date": "1958-07-01",
+ "series_file": "series.json",
+ "log": true,
+ "since_label": "since mid-1958",
+ "worth_label": "The same $31,500 in the S&P 500 is worth",
+ "result": {
+  "value": "$5M",
+  "mult": "160x",
+  "chip_text": "more than he paid"
+ },
+ "source": "House: Berkshire letter. S&P 500 closes, Jul 1958 to Dec 8, 2026 (Yahoo Finance). Price only. Not financial advice.",
+ "cta": [
+  "Trade the S&P 500",
+  "on Hotcoin"
+ ],
+ "bg": [
+  {
+   "src": "house_ap.jpg",
+   "fx": 0.55
+  },
+  "bg_screens.jpg",
+  "bg_bokeh.jpg"
+ ],
+ "cutout": "buffett_cut.png",
+ "cutout_box": {
+  "x": 20,
+  "y": 290,
+  "w": 1040
+ },
+ "captions": {
+  "ig": "Buffett's $31,500 house would be $5M in the S&P 500 ($SPY) 👇\n\n🏠 Warren Buffett bought his Omaha house in 1958 for $31,500 and lived there for nearly 70 years. He called it his third-best investment, after his two wedding rings.\n📈 The same $31,500 in the S&P 500 in mid-1958 was worth about $5M at the Dec 8 close, 160 times more.\n\nHe spent decades telling regular savers to buy a cheap S&P 500 index fund. Few investors ever gave better advice away for free.\n\nWould you have picked the house? Yes/No\n\nPrice only, before dividends. Not financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#WarrenBuffett #SP500 #WhatIf #Investing #Hotcoin",
+  "fb": "Buffett's $31,500 house would be $5M in the S&P 500 ($SPY) 👇\n\n🏠 Warren Buffett bought his Omaha house in 1958 for $31,500 and lived there for nearly 70 years. He called it his third-best investment, after his two wedding rings.\n📈 The same $31,500 in the S&P 500 in mid-1958 was worth about $5M at the Dec 8 close, 160 times more.\n\nHe spent decades telling regular savers to buy a cheap S&P 500 index fund. Few investors ever gave better advice away for free.\n\nWould you have picked the house? Yes/No\n\nPrice only, before dividends. Not financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#WarrenBuffett #SP500 #WhatIf #Investing #Hotcoin",
+  "tiktok": "Buffett's $31,500 house would be $5M in the S&P 500 ($SPY) 👇 He bought it in 1958 and lived there for nearly 70 years. He spent decades telling regular savers to buy the index, and few gave better advice. Would you have picked the house? Yes/No Not financial advice. #warrenbuffett #investing #stocks #sp500 #fintok",
+  "story": "New Reel: Buffett's $31,500 house vs the S&P 500 ($SPY)",
+  "x": "Buffett paid $31,500 for his house in 1958.\n\nThe same money in the S&P 500 ($SPY) was worth about $5M at the Dec 8 close.\nHe spent decades telling savers to buy the index. Thank you, Warren.\n\nHouse or stocks? 👇\n\n#WarrenBuffett #SP500",
+  "first_comment": "Sources: Berkshire Hathaway 2010 shareholder letter ($31,500 for the house in 1958); AP and Fortune (Dec 2026). S&P 500 daily closes from Yahoo Finance, Jul 1, 1958 to Dec 8, 2026, cross-checked with Robert Shiller's data. Price only, before dividends.\nPhotos: Warren Buffett (US International Trade Administration, public domain); Buffett's Omaha house (AP Photo/Nati Harnik); NYSE (David Vives / Unsplash); trading desk (Jakub Zerdzicki / Unsplash); green bokeh (Niconor Brown / Unsplash).\nMusic: {music}\nNot financial advice."
+ },
+ "sources": [
+  "Purchase: 1958, $31,500, 5505 Farnam St, Omaha. Berkshire 2010 shareholder letter (published Feb 2011): 'For the $31,500 I paid for our house, my family and I gained 52 years of terrific memories', third-best investment after two wedding rings. AP (Susan Montoya Bryan, Dec 2 2026): bought 1958 for $31,500, lived there nearly 70 years. Fortune Dec 5 2026.",
+  "S&P 500 (^GSPC) Yahoo daily closes: Jul 1 1958 45.28 (exact purchase month unknown; mid-year chosen; Jan 2 1958 40.33 -> $5.67M, 1958 average 46.20 -> $4.95M, so ~$5M holds), Dec 8 2026 7,257.08. Cross-check: Shiller monthly Jul 1958 45.98; FRED SP500 Dec 7 7,222.54 = Yahoo. $31,500 x 7257.08 / 45.28 = $5.05M (160.3x). Price only, no dividends.",
+  "Hotcoin spyb_usdt (SPY token) $721.48 Dec 9 15:43 UTC+8 (not used for the number: SPY started 1993)"
+ ],
+ "photo_credits": [
+  "Warren Buffett: Commons Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg (US International Trade Administration, public domain)",
+  "Buffett house 5505 Farnam St: AP Photo/Nati Harnik (2004), lead photo of the AP Dec 2 2026 article",
+  "NYSE with flags: David Vives / Unsplash (xnzSgqyP8Hs)",
+  "Trading desk: Jakub Zerdzicki / Unsplash (tFecc1boKYc)",
+  "Green bokeh: Niconor Brown / Unsplash (qsSy-nro2rc)"
+ ]
+}

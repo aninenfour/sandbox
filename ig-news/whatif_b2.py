@@ -20,6 +20,7 @@ Spec (whatif.json, "look": "b2"); paths are relative to the spec file, logo name
   person "Bezos", pronoun "he", verb "spent", amount 250000000, amount_label "$250M", object "on a newspaper"
     -> hook ["Bezos spent $250M", "on a newspaper"]  (or give "hook": [lines]; full sentences, never cut phrases)
   question (optional) ["What if he just bought", "{Bitcoin} instead?"]   {word} = brand green; headline of scene 2 (the choice)
+  hook_badge (optional, default true): false keeps the object logo off the hook (bigger hook text), VS circle unchanged
   object_logo "wapo_wp.png"   real logo only (round badge after the hook + big left circle of the VS); omit if there is no
     real logo (the VS circle then shows object_initials, e.g. "WP")
   object_label "The Washington Post"   name under the left VS circle (required); object_amount_label (optional, default
@@ -165,7 +166,11 @@ def resolve(spec_path):
         'cutout': sp.get('cutout_box', {}),
         'cutout_scale': sp.get('cutout_scale', 1.25),
     }
-    out['hook_px'] = fit(hook, 112, 70, 860, 'Bold', -.035, extra_last=118 if logo else 0)
+    # hook_badge (optional, default true): false = no logo badge on the hook lines (bigger hook text; the logo still
+    # shows in the VS circle). The badge sits on the last hook line.
+    badge = logo and sp.get('hook_badge', True)
+    out['hook_badge'] = bool(badge)
+    out['hook_px'] = fit(hook, 112, 70, 860, 'Bold', -.035, extra_last=118 if badge else 0)
     out['question_px'] = fit(question, 92, 60, 840, 'Bold', -.03)
     counts = [money(amount * (raw / amount) ** (k / 80)) for k in range(81)] if raw > 0 else []
     out['num_px'] = fit([max(counts + [res['value']], key=lambda x: text_w(x, 100, 'ExtraBold', -.05))], 250, 120, 760, 'ExtraBold', -.05)  # widest count-up string fits

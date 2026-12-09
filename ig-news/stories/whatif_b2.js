@@ -62,7 +62,7 @@ const shade = {
 const bgOp = {1: .55, c: .6, 2: .55, 3: .85};
 const cut0 = S.cutout || {}, CK = S.cutout_scale ?? 1.25;   // cutout_box is in the pre-Dec 7 frame: zoom x1.25 around its top centre
 const cw0 = cut0.w ?? 1040, cut = {w: cw0 * CK, x: (cut0.x ?? 20) - cw0 * (CK - 1) / 2, y: (cut0.y ?? 290) - 60};
-const badge = I.object_logo ? `<img src="${I.object_logo}" style="display:inline-block;width:92px;height:92px;border-radius:50%;vertical-align:-6px;margin-left:22px;object-fit:cover;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 10px 30px rgba(0,0,0,.55)">` : '';
+const badge = I.object_logo && S.hook_badge !== false ? `<img src="${I.object_logo}" style="display:inline-block;width:92px;height:92px;border-radius:50%;vertical-align:-6px;margin-left:22px;object-fit:cover;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 10px 30px rgba(0,0,0,.55)">` : '';
 const hook = S.hook.map((l, i) => `<span class="line hk" style="font:700 ${S.hook_px}px/1.04 'Inter Display';letter-spacing:-.035em"><span class="grad">${esc(l)}</span>${i === S.hook.length - 1 ? badge : ''}</span>`).join('');
 const ques = S.question.map(l => `<span class="line qq" style="font:700 ${S.question_px}px/1.06 'Inter Display';letter-spacing:-.03em;color:#f3f6f1">${accent(l)}</span>`).join('');
 const VD = 400;   // VS circle diameter (Dec 7: bigger hero)
