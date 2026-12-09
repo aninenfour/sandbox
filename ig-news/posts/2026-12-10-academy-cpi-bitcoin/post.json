@@ -1,0 +1,245 @@
+{
+ "type": "tutorial",
+ "style": "v2",
+ "variant": "b",
+ "date": "DEC 10",
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "cover.jpg",
+   "photo_pos": "35% 20%",
+   "tag": "CRYPTO 101",
+   "headline": "CPI lands tonight. Here's why [Bitcoin] cares"
+  },
+  {
+   "kind": "tslide",
+   "photo": "p_gas.jpg",
+   "photo_pos": "50% 75%",
+   "title": "CPI is the price of <span class='g'>everyday life</span>",
+   "paras": [
+    "Every month the US government prices the same basket of rent, food, gas and more. The headline number is how much more it costs than a year earlier."
+   ],
+   "visual": {
+    "type": "bars",
+    "title": "US CPI, change from a year earlier",
+    "items": [
+     {
+      "l": "Dec 2020",
+      "v": 1.4,
+      "txt": "1.4%",
+      "color": "#9AA0A5"
+     },
+     {
+      "l": "Jun 2022",
+      "v": 9.1,
+      "txt": "9.1%",
+      "color": "#E5322D"
+     },
+     {
+      "l": "Sep 2024",
+      "v": 2.4,
+      "txt": "2.4%",
+      "color": "#9AA0A5"
+     },
+     {
+      "l": "Sep 2026",
+      "v": 3.7,
+      "txt": "3.7%"
+     }
+    ]
+   },
+   "source": "US Bureau of Labor Statistics (CPI-U, via FRED)"
+  },
+  {
+   "kind": "nchart",
+   "tag": "HOTCOIN ACADEMY",
+   "title": "Bitcoin when inflation ran hot",
+   "photo": "c_bg.jpg",
+   "logo": "logos/BTC.svg",
+   "series": [
+    32893.16,
+    43415.15,
+    59270.45,
+    57144.98,
+    36975.34,
+    34196.68,
+    41543.54,
+    47401.0,
+    43147.5,
+    60480.13,
+    57617.69,
+    47945.5,
+    37702.92,
+    40815.74,
+    46448.0,
+    38466.56,
+    32060.6,
+    19140.61,
+    23771.67,
+    20141.87,
+    19756.03,
+    20400.99,
+    16866.73,
+    16590.56,
+    23120.46,
+    23519.36,
+    28495.07,
+    29667.09,
+    26911.54,
+    30047.27,
+    29246.71,
+    26921.5,
+    26996.31,
+    34273.13,
+    37614.2,
+    42457.71,
+    43365.32,
+    62773.19,
+    70384.58,
+    60787.95,
+    67219.99,
+    61707.37,
+    66379.05,
+    59006.55,
+    63561.42,
+    70626.83,
+    96645.42,
+    95392.54,
+    105411.27,
+    84042.79,
+    83418.78,
+    94009.53,
+    104556.08,
+    107590.1,
+    118306.19,
+    108818.69,
+    113106.16,
+    110213.04,
+    91434.13,
+    87934.04,
+    81302.15,
+    64841.18,
+    66707.39,
+    76473.6,
+    73655.21,
+    58375.03,
+    62716.56,
+    78578.0,
+    84134.42,
+    77622.0,
+    58912.02,
+    48216.84
+   ],
+   "dates": [
+    "Jan 2021",
+    "Dec 2023",
+    "Dec 2026"
+   ],
+   "marks": [
+    {
+     "i": 17,
+     "label": "CPI PEAK 9.1%, JUN 2022",
+     "v": "$19.1K",
+     "at": "above",
+     "lead": 120
+    },
+    {
+     "i": 44,
+     "label": "CPI DOWN TO 2.4%, SEP 2024",
+     "v": "$63.6K",
+     "at": "above"
+    }
+   ],
+   "head": {
+    "label": "DEC 9",
+    "v": "$48.2K"
+   },
+   "text": "Hot CPI keeps rates high. In 2022, [Bitcoin lost 65%].",
+   "source": "$BTC monthly closes, Hotcoin price; CPI: US Bureau of Labor Statistics"
+  },
+  {
+   "kind": "nmath",
+   "photo": "m_cart.jpg",
+   "photo_pos": "50% 50%",
+   "tag": "THE MATH",
+   "title": "What $100 of shopping costs now",
+   "tags": [
+    {
+     "x": 520,
+     "y": 600,
+     "l": "Dec 2020",
+     "v": "$100",
+     "rot": -6
+    },
+    {
+     "x": 860,
+     "y": 420,
+     "l": "Oct 2026",
+     "v": "~$130",
+     "neg": true,
+     "rot": 5,
+     "drop": 50
+    }
+   ],
+   "eq": [
+    [
+     {
+      "v": "$100",
+      "l": "Shopping, Dec 2020"
+     },
+     "+",
+     {
+      "v": "30%",
+      "l": "CPI since then"
+     },
+     "=",
+     {
+      "v": "~$130",
+      "l": "Same cart, Oct 2026",
+      "neg": true
+     }
+    ],
+    [
+     {
+      "v": "$100",
+      "l": "Cash kept since 2020"
+     },
+     "÷",
+     {
+      "v": "1.30",
+      "l": "Prices x 1.30"
+     },
+     "=",
+     {
+      "v": "~$77",
+      "l": "Its 2020 buying power",
+      "neg": true
+     }
+    ]
+   ],
+   "text": "Prices rose 30% in under six years. Cash in a drawer [didn't].",
+   "source": "US Bureau of Labor Statistics CPI-U: Dec 2020 260.474, Oct 2026 337.511"
+  }
+ ],
+ "sources": [
+  "CPI-U NSA (BLS via FRED CPIAUCNS): Dec 2020 260.474, Oct 2026 337.511 (BLS Oct 2026 release, Nov 10: 337.511; 12-month change not published for Oct 2026 because Oct 2025 was not collected). Ratio 1.2958: $100 -> $129.58 (~$130), $100 / 1.2958 = $77.17 (~$77)",
+  "12-month CPI: Dec 2020 1.36%, Jun 2022 9.06%, Sep 2024 2.44%, Sep 2026 3.74% (FRED calc); BLS/AP Oct 14 2026: Sep 2026 3.7% (gasoline +34.2% y/y); Jun 2022 9.1% and Sep 2024 2.4% as reported by BLS",
+  "Release: BLS Oct 2026 CPI release says Nov 2026 CPI due Thu Dec 10 2026 8:30 a.m. ET = 21:30 UTC+8; CME/econoday calendars agree",
+  "$BTC monthly closes Jan 2021-Dec 2026: Hotcoin klines 1M (month bars open 00:00 UTC+8); last = Hotcoin price $48,217 Dec 9 ~16:05 UTC+8 (shown as DEC 9 because the post goes out Dec 10). Dec 2021 close $47,945 -> Dec 2022 $16,591 = -65.4%; Yahoo BTC-USD Dec 31 2021 $46,306 -> Dec 31 2022 $16,547 = -64.3%. Jun 2022 close $19,141 (Yahoo Jun 30 $19,785), Sep 2024 $63,561 (Yahoo Sep 30 $63,330)",
+  "Fed hiked 7 times in 2022 (0-0.25% to 4.25-4.50%); Fed's 2% inflation goal"
+ ],
+ "photo_credits": [
+  "Shopper: Sahil Shettigar / Unsplash (jYKYY1tovlE)",
+  "Gas pump prices: Yassine Khalfalli / Unsplash (V6RwjHVrSRU)",
+  "Phone chart: Mehedi Hasan / Unsplash (5580SIvPoh4)",
+  "Shopping cart: Eduardo Soares / Unsplash (QsYXYSwV3NU)"
+ ],
+ "captions": {
+  "ig": "CPI lands tonight at 21:30 (UTC+8). Here's why $BTC cares 👇\n\n🛒 CPI tracks what the same basket of everyday things costs compared with a year earlier. In September it was 3.7%, almost double the Fed's 2% goal.\n📉 When it ran hot in 2022, the Fed kept raising rates and $BTC lost about 65% that year.\n\nDo you think tonight's number comes in hot? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#CPI #Inflation #Bitcoin #HotcoinAcademy #Hotcoin",
+  "fb": "CPI lands tonight at 21:30 (UTC+8). Here's why $BTC cares 👇\n\n🛒 CPI tracks what the same basket of everyday things costs compared with a year earlier. In September it was 3.7%, almost double the Fed's 2% goal.\n📉 When it ran hot in 2022, the Fed kept raising rates and $BTC lost about 65% that year.\n\nDo you think tonight's number comes in hot? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#CPI #Inflation #Bitcoin #HotcoinAcademy #Hotcoin",
+  "tiktok": "CPI lands tonight at 21:30 (UTC+8). Here's why $BTC cares 👇 Prices are up about 30% since Dec 2020. When inflation ran hot in 2022, rates kept rising and $BTC lost about 65% that year. Will tonight's number come in hot? Yes/No Not financial advice. #cpi #inflation #bitcoin #crypto #fintok",
+  "story": "New post: CPI lands tonight. Here's why $BTC cares",
+  "x_research": "CPI drops in one hour. Why does $BTC care?\n\nHot inflation keeps rates high for longer.\nIn 2022 CPI hit 9.1% and $BTC lost about 65%.\nIn September it was 3.7%.\n\nHot or cool tonight? 👇\n\n#CPI #Bitcoin",
+  "first_comment": "Sources: US Bureau of Labor Statistics CPI (via FRED): Dec 2020 260.474, Oct 2026 337.511; yearly change Jun 2022 9.1%, Sep 2024 2.4%, Sep 2026 3.7%. November CPI is due Thu Dec 10, 8:30 a.m. ET (21:30 UTC+8). $BTC monthly closes, Hotcoin price (Dec 9). The sums are ours, so check them.\nPhotos: Sahil Shettigar, Yassine Khalfalli, Mehedi Hasan, Eduardo Soares / Unsplash\nNot financial advice."
+ }
+}
