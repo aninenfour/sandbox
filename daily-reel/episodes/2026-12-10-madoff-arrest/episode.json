@@ -1,0 +1,203 @@
+{
+ "slug": "madoff-arrest",
+ "thumb": {
+  "text": "His own sons turned him in",
+  "hi": [
+   "sons"
+  ],
+  "kicker": "True story",
+  "img": "s15",
+  "zoom": 1.4,
+  "fx": 38,
+  "fy": 20
+ },
+ "highlight": [
+  "secret",
+  "FBI",
+  "Madoff",
+  "sixty-five",
+  "billion",
+  "cash",
+  "million",
+  "calm",
+  "Fake",
+  "warnings",
+  "lie",
+  "fifty",
+  "wobble"
+ ],
+ "scenes": [
+  {
+   "at": "Eighteen years",
+   "img": "s01",
+   "mode": "wide"
+  },
+  {
+   "at": "told his sons a",
+   "img": "s02",
+   "mode": "wide"
+  },
+  {
+   "at": "By the next",
+   "img": "s03",
+   "mode": "wide"
+  },
+  {
+   "at": "the FBI",
+   "img": "s03",
+   "mode": "close",
+   "fx": 50,
+   "fy": 28
+  },
+  {
+   "at": "His name",
+   "img": "s01",
+   "mode": "close",
+   "fx": 50,
+   "fy": 30
+  },
+  {
+   "at": "On paper",
+   "img": "s04",
+   "mode": "wide"
+  },
+  {
+   "at": "had",
+   "img": "s04",
+   "mode": "close",
+   "fx": 50,
+   "fy": 18
+  },
+  {
+   "at": "In real cash",
+   "img": "s05",
+   "mode": "wide"
+  },
+  {
+   "at": "About two",
+   "img": "s05",
+   "mode": "close",
+   "fx": 55,
+   "fy": 50
+  },
+  {
+   "at": "So how",
+   "img": "s06",
+   "mode": "wide"
+  },
+  {
+   "at": "Four steps",
+   "img": "s06",
+   "mode": "close",
+   "fx": 50,
+   "fy": 75
+  },
+  {
+   "at": "Step one",
+   "step": 1
+  },
+  {
+   "at": "Promise calm",
+   "img": "s07",
+   "mode": "wide"
+  },
+  {
+   "at": "About ten",
+   "img": "s07",
+   "mode": "close",
+   "fx": 45,
+   "fy": 55
+  },
+  {
+   "at": "Step two",
+   "step": 2
+  },
+  {
+   "at": "Fake the",
+   "img": "s09",
+   "mode": "wide"
+  },
+  {
+   "at": "Pay old",
+   "img": "s10",
+   "mode": "wide"
+  },
+  {
+   "at": "with new",
+   "img": "s08",
+   "mode": "wide"
+  },
+  {
+   "at": "Step three",
+   "step": 3
+  },
+  {
+   "at": "Survive the",
+   "img": "s11",
+   "mode": "wide"
+  },
+  {
+   "at": "An analyst",
+   "img": "s12",
+   "mode": "wide"
+  },
+  {
+   "at": "four times",
+   "img": "s11",
+   "mode": "close",
+   "fx": 40,
+   "fy": 32
+  },
+  {
+   "at": "Step four",
+   "step": 4
+  },
+  {
+   "at": "The 2008",
+   "img": "s13",
+   "mode": "wide"
+  },
+  {
+   "at": "Clients wanted",
+   "img": "s14",
+   "mode": "wide"
+  },
+  {
+   "at": "and the money",
+   "img": "s15",
+   "mode": "wide"
+  },
+  {
+   "at": "On December",
+   "img": "s16",
+   "mode": "wide"
+  },
+  {
+   "at": "one big lie",
+   "img": "s16",
+   "mode": "close",
+   "fx": 45,
+   "fy": 45
+  },
+  {
+   "at": "They turned",
+   "img": "s20",
+   "mode": "wide"
+  },
+  {
+   "at": "He got",
+   "img": "s17",
+   "mode": "wide"
+  },
+  {
+   "at": "fifty years",
+   "img": "s18",
+   "mode": "wide"
+  },
+  {
+   "at": "If the returns",
+   "img": "s19",
+   "mode": "wide"
+  }
+ ]
+}
