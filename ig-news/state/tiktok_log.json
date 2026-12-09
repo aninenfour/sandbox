@@ -1011,10 +1011,11 @@
   "format": "photo",
   "topic": "News: Washington opened two doors for crypto (401(k) rule + SEC broker proposal)",
   "hook": "Washington opened two doors for $BTC in one day",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b189782e3dd752aafa8ceb7",
   "doc_row": true,
-  "media_commit": "85da51a55e917c56201ba6c3c79492c30d23b82a"
+  "media_commit": "85da51a55e917c56201ba6c3c79492c30d23b82a",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7717118879205461269"
  },
  {
   "id": "2026-12-09-dotmatrix-anywhere",
@@ -1037,5 +1038,16 @@
   "publer_id": "6b1909acdd55126c354135e2",
   "doc_row": false,
   "media_commit": "aa046435d7cb81dc133c3a157f5d6699735c640f"
+ },
+ {
+  "id": "2026-12-10-academy-cpi-bitcoin",
+  "slot": "2026-12-10T19:02:00+08:00",
+  "format": "photo",
+  "topic": "Academy: CPI lands tonight, why Bitcoin cares",
+  "hook": "CPI lands tonight at 21:30 (UTC+8). Here's why $BTC cares",
+  "status": "scheduled",
+  "publer_id": "6b190bf9e3dd752aafa9bcbf",
+  "doc_row": false,
+  "media_commit": "6f884d6c5a9a807376199385e94d9cb69ee05054"
  }
 ]
