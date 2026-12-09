@@ -7,7 +7,9 @@
 //   - Shot tasks (1 shot each): Register, KYC, first deposit >= 50 USDT, first futures trade volume >= 10,000 USDT: user's site screenshot.
 // Art: Hotcoin's own campaign files from hotcoin.com/_next/static/media (goal, ball, prize-porsche/rolex/btc, icon-open-ticket/trial/spot);
 //   umbrella and gift box cropped from the recording; SHIB/PEPE/BONK logos from CoinGecko.
-// Music: scripts/make-luckyshot-beat.py -> public/luckyshot/beat.wav (timeline mirrored there).
+// Sound: scripts/make-luckyshot-sfx.py -> public/luckyshot/beat.wav (real CC0 Freesound recordings, timeline mirrored there).
+// Languages: en / pt / vi / zh. Prize and task wording follows the campaign page's own pt_PT, vi_VN and zh_CN strings where they read naturally
+//   (e.g. 合约仓位券, 合约体验金, 开始射门, 限量 1 份, Vale de Posição de Futuros, Chute para Ganhar). Chinese uses Noto Sans SC (public/fonts, Google Fonts).
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Audio, Img, continueRender, delayRender, interpolate, staticFile, useCurrentFrame} from 'remotion';
 
@@ -28,24 +30,73 @@ export const LUCKY_DURATION = TL.end;
 
 type Art = {src: string; fit: 'cover' | 'contain' | 'coin' | 'crop'; pad?: number};
 type Prize = {t: string; s: string; art: Art; grand?: boolean};
-const P: Prize[] = [
-  {t: 'Porsche 911', s: 'Carrera GTS', art: {src: 'site/prize-porsche.png', fit: 'cover'}, grand: true},
-  {t: 'Rolex', s: 'Datejust 41', art: {src: 'site/prize-rolex.png', fit: 'contain', pad: 14}, grand: true},
-  {t: '1 BTC', s: 'Spot Token', art: {src: 'site/prize-btc.png', fit: 'contain', pad: 18}, grand: true},
-  {t: '500 USDT', s: 'Futures Position Voucher', art: {src: 'site/icon-open-ticket.png', fit: 'contain', pad: 16}},
-  {t: '200 USDT', s: 'Futures Trial Fund', art: {src: 'site/icon-trial.png', fit: 'contain', pad: 14}},
-  {t: '500 USDT', s: 'Spot Token', art: {src: 'site/icon-spot.png', fit: 'contain', pad: 22}},
-  {t: '9th Umbrella', s: 'Hotcoin merch', art: {src: 'umbrella.png', fit: 'crop'}},
-  {t: 'Christmas Gift Box', s: 'Hotcoin merch', art: {src: 'giftbox.png', fit: 'crop'}},
-  {t: '30,000 SHIB', s: 'Spot Token', art: {src: 'cg-shiba-inu.png', fit: 'coin'}},
-  {t: '20,000 PEPE', s: 'Spot Token', art: {src: 'cg-pepe.png', fit: 'coin'}},
-  {t: '5,000 BONK', s: 'Spot Token', art: {src: 'cg-bonk.png', fit: 'coin'}},
-  {t: '100 USDT', s: 'Futures Position Voucher', art: {src: 'site/icon-open-ticket.png', fit: 'contain', pad: 16}},
-  {t: '50 USDT', s: 'Futures Position Voucher', art: {src: 'site/icon-open-ticket.png', fit: 'contain', pad: 16}},
-  {t: '20 USDT', s: 'Futures Position Voucher', art: {src: 'site/icon-open-ticket.png', fit: 'contain', pad: 16}},
-  {t: '100 USDT', s: 'Spot Token', art: {src: 'site/icon-spot.png', fit: 'contain', pad: 22}},
+export type Lang = 'en' | 'pt' | 'vi' | 'zh';
+const ART: Art[] = [
+  {src: 'site/prize-porsche.png', fit: 'cover'}, {src: 'site/prize-rolex.png', fit: 'contain', pad: 14}, {src: 'site/prize-btc.png', fit: 'contain', pad: 18},
+  {src: 'site/icon-open-ticket.png', fit: 'contain', pad: 16}, {src: 'site/icon-trial.png', fit: 'contain', pad: 14}, {src: 'site/icon-spot.png', fit: 'contain', pad: 22},
+  {src: 'umbrella.png', fit: 'crop'}, {src: 'giftbox.png', fit: 'crop'},
+  {src: 'cg-shiba-inu.png', fit: 'coin'}, {src: 'cg-pepe.png', fit: 'coin'}, {src: 'cg-bonk.png', fit: 'coin'},
+  {src: 'site/icon-open-ticket.png', fit: 'contain', pad: 16}, {src: 'site/icon-open-ticket.png', fit: 'contain', pad: 16}, {src: 'site/icon-open-ticket.png', fit: 'contain', pad: 16},
+  {src: 'site/icon-spot.png', fit: 'contain', pad: 22},
 ];
-const N = P.length;
+type Copy = {prizes: [string, string][]; only1: string; btn: string; kicker: string; pill: string; link: string;
+  h1: [string, string, string, string]; h2: [string, string, string, string, string, string];
+  tKicker: string; tTitle: [string, string]; tasks: [string, string][]; plus1: string; count: (n: number) => [string, string]};
+const COPY: Record<Lang, Copy> = {
+  en: {
+    prizes: [['Porsche 911', 'Carrera GTS'], ['Rolex', 'Datejust 41'], ['1 BTC', 'Spot Token'], ['500 USDT', 'Futures Position Voucher'], ['200 USDT', 'Futures Trial Fund'],
+      ['500 USDT', 'Spot Token'], ['9th Umbrella', 'Hotcoin merch'], ['Christmas Gift Box', 'Hotcoin merch'], ['30,000 SHIB', 'Spot Token'], ['20,000 PEPE', 'Spot Token'],
+      ['5,000 BONK', 'Spot Token'], ['100 USDT', 'Futures Position Voucher'], ['50 USDT', 'Futures Position Voucher'], ['20 USDT', 'Futures Position Voucher'], ['100 USDT', 'Spot Token']],
+    only1: 'ONLY 1', btn: 'Shoot Now', kicker: '9TH ANNIVERSARY · LUCKY DRAW', pill: '3 GRAND PRIZES · ONLY 1 OF EACH', link: 'hotcoin.com/en_US/campaign/anniversary9',
+    h1: ['Take your shot at', 'Plus vouchers,', 'One kick.', 'Your shot is'],
+    h2: ['a Porsche 911', 'a Rolex Datejust', 'one whole BTC', 'tokens & merch', 'GOAL!', 'waiting.'],
+    tKicker: 'LUCKY DRAW · SHOOT TO WIN', tTitle: ['Unlock', 'more shots'],
+    tasks: [['Register', 'Sign up on Hotcoin'], ['Complete KYC', 'Verify your identity'], ['First deposit', '50 USDT or more'], ['First futures trade', 'Volume of 10,000 USDT or more']],
+    plus1: '+1 SHOT', count: (n) => [String(n), ' shots to take'],
+  },
+  pt: {
+    prizes: [['Porsche 911', 'Carrera GTS'], ['Rolex', 'Datejust 41'], ['1 BTC', 'Token Spot'], ['500 USDT', 'Vale de Posição de Futuros'], ['200 USDT', 'Fundo de Teste de Futuros'],
+      ['500 USDT', 'Token Spot'], ['Guarda-chuva 9 anos', 'Brinde Hotcoin'], ['Caixa de Natal', 'Brinde Hotcoin'], ['30.000 SHIB', 'Token Spot'], ['20.000 PEPE', 'Token Spot'],
+      ['5.000 BONK', 'Token Spot'], ['100 USDT', 'Vale de Posição de Futuros'], ['50 USDT', 'Vale de Posição de Futuros'], ['20 USDT', 'Vale de Posição de Futuros'], ['100 USDT', 'Token Spot']],
+    only1: 'APENAS 1', btn: 'Chutar agora', kicker: '9º ANIVERSÁRIO · SORTEIO', pill: '3 GRANDES PRÊMIOS · APENAS 1 DE CADA', link: 'hotcoin.com/pt_PT/campaign/anniversary9',
+    h1: ['Chute para ganhar', 'E ainda vales,', 'Um chute.', 'Seu chute'],
+    h2: ['um Porsche 911', 'um Rolex Datejust', '1 BTC inteiro', 'tokens e brindes', 'GOL!', 'está esperando.'],
+    tKicker: 'SORTEIO · CHUTE PARA GANHAR', tTitle: ['Desbloqueie', 'mais chutes'],
+    tasks: [['Cadastre-se', 'Crie sua conta na Hotcoin'], ['Conclua o KYC', 'Verifique sua identidade'], ['Primeiro depósito', '50 USDT ou mais'], ['Primeiro trade de futuros', 'Volume de 10.000 USDT ou mais']],
+    plus1: '+1 CHUTE', count: (n) => [String(n), n === 1 ? ' chute para usar' : ' chutes para usar'],
+  },
+  vi: {
+    prizes: [['Porsche 911', 'Carrera GTS'], ['Rolex', 'Datejust 41'], ['1 BTC', 'Token Spot'], ['500 USDT', 'Phiếu vị thế Futures'], ['200 USDT', 'Quỹ thử nghiệm Futures'],
+      ['500 USDT', 'Token Spot'], ['Ô kỷ niệm 9 năm', 'Quà Hotcoin'], ['Hộp quà Giáng sinh', 'Quà Hotcoin'], ['30.000 SHIB', 'Token Spot'], ['20.000 PEPE', 'Token Spot'],
+      ['5.000 BONK', 'Token Spot'], ['100 USDT', 'Phiếu vị thế Futures'], ['50 USDT', 'Phiếu vị thế Futures'], ['20 USDT', 'Phiếu vị thế Futures'], ['100 USDT', 'Token Spot']],
+    only1: 'CHỈ 1', btn: 'Sút ngay', kicker: 'KỶ NIỆM 9 NĂM · RÚT THĂM MAY MẮN', pill: '3 GIẢI LỚN · MỖI GIẢI CHỈ 1', link: 'hotcoin.com/vi_VN/campaign/anniversary9',
+    h1: ['Sút để thắng', 'Thêm phiếu thưởng,', 'Một cú sút.', 'Lượt sút của bạn'],
+    h2: ['Porsche 911', 'Rolex Datejust', 'trọn 1 BTC', 'token và quà tặng', 'VÀO!', 'đang chờ.'],
+    tKicker: 'RÚT THĂM MAY MẮN · SÚT ĐỂ THẮNG', tTitle: ['Mở khóa', 'thêm lượt sút'],
+    tasks: [['Đăng ký', 'Tạo tài khoản Hotcoin'], ['Hoàn tất KYC', 'Xác minh danh tính'], ['Nạp tiền lần đầu', 'Từ 50 USDT trở lên'], ['Giao dịch Futures đầu tiên', 'Khối lượng từ 10.000 USDT']],
+    plus1: '+1 LƯỢT', count: (n) => [String(n), ' lượt sút'],
+  },
+  zh: {
+    prizes: [['保时捷 911', 'Carrera GTS'], ['劳力士', 'Datejust 41'], ['1 BTC', '现货代币'], ['500 USDT', '合约仓位券'], ['200 USDT', '合约体验金'],
+      ['500 USDT', '现货代币'], ['9周年雨伞', 'Hotcoin 周边'], ['圣诞礼盒', 'Hotcoin 周边'], ['30,000 SHIB', '现货代币'], ['20,000 PEPE', '现货代币'],
+      ['5,000 BONK', '现货代币'], ['100 USDT', '合约仓位券'], ['50 USDT', '合约仓位券'], ['20 USDT', '合约仓位券'], ['100 USDT', '现货代币']],
+    only1: '限量 1 份', btn: '开始射门', kicker: '九周年 · 幸运抽奖', pill: '三大重磅奖品 · 各限量 1 份', link: 'hotcoinv5.com/zh_CN/campaign/anniversary9',
+    h1: ['射门赢取', '更有合约券、', '一脚射门', '你的射门机会'],
+    h2: ['保时捷 911', '劳力士 Datejust', '整整 1 BTC', '代币与周边', '进球！', '等你来！'],
+    tKicker: '幸运抽奖 · 射门赢取', tTitle: ['获得更多', '射门次数'],
+    tasks: [['注册', '注册 Hotcoin 账户'], ['完成 KYC', '完成身份认证'], ['首次充值', '充值 ≥ 50 USDT'], ['首笔合约交易', '交易量 ≥ 10,000 USDT']],
+    plus1: '+1 次', count: (n) => [String(n), ' 次射门机会'],
+  },
+};
+const FONTS: Record<Lang, {sans: string; accent: React.CSSProperties; mono: string}> = {
+  en: {sans: SANS, accent: {fontFamily: SERIF, fontStyle: 'italic', fontWeight: 400}, mono: MONO},
+  pt: {sans: SANS, accent: {fontFamily: SERIF, fontStyle: 'italic', fontWeight: 400}, mono: MONO},
+  vi: {sans: SANS, accent: {fontFamily: SANS, fontStyle: 'italic', fontWeight: 800, letterSpacing: '-0.03em'}, mono: MONO},
+  zh: {sans: '"Inter Tight", NotoSC, sans-serif', accent: {fontFamily: '"Inter Tight", NotoSC, sans-serif', fontWeight: 900}, mono: '"JetBrains Mono", NotoSC, monospace'},
+};
+const N = ART.length;
+let C: Copy = COPY.en, F = FONTS.en; // set per render by LuckyShot
+const prize = (i: number): Prize => ({t: C.prizes[i][0], s: C.prizes[i][1], art: ART[i], grand: i < 3});
 
 // carousel position (float index into P)
 export const pAt = (f: number) => {
@@ -92,11 +143,11 @@ const Card: React.FC<{p: Prize; glow: number}> = ({p, glow}) => (
     background: 'linear-gradient(170deg, #1A1F1C 0%, #0D100E 60%, #0A0C0B 100%)',
     boxShadow: `0 24px 50px rgba(0,0,0,.6), inset 0 0 0 1.5px rgba(184,242,106,${0.18 + glow * 0.6}), 0 0 ${glow * 60}px rgba(184,242,106,${glow * 0.55})`}}>
     <ArtBox art={p.art} w={CARD.w - 32} h={210} />
-    <div style={{marginTop: 18, fontFamily: SANS, fontWeight: 800, fontSize: p.t.length > 13 ? 29 : 36, lineHeight: 1.05, color: WHITE, textAlign: 'center', letterSpacing: '-0.01em'}}>{p.t}</div>
-    <div style={{marginTop: 8, fontFamily: SANS, fontWeight: 600, fontSize: 19, lineHeight: 1.15, color: 'rgba(245,247,242,.55)', textAlign: 'center'}}>{p.s}</div>
+    <div style={{marginTop: 18, fontFamily: F.sans, fontWeight: 800, fontSize: p.t.length > 13 ? 27 : 36, lineHeight: 1.05, color: WHITE, textAlign: 'center', letterSpacing: '-0.01em'}}>{p.t}</div>
+    <div style={{marginTop: 8, fontFamily: F.sans, fontWeight: 600, fontSize: 19, lineHeight: 1.15, color: 'rgba(245,247,242,.55)', textAlign: 'center'}}>{p.s}</div>
     {p.grand && (
-      <div style={{position: 'absolute', top: 26, right: 26, fontFamily: MONO, fontWeight: 700, fontSize: 15, letterSpacing: '0.12em', color: INK, background: LIME,
-        padding: '6px 10px', borderRadius: 8, boxShadow: '0 6px 14px rgba(0,0,0,.4)'}}>ONLY 1</div>
+      <div style={{position: 'absolute', top: 26, right: 26, fontFamily: F.mono, fontWeight: 700, fontSize: 15, letterSpacing: '0.12em', color: INK, background: LIME,
+        padding: '6px 10px', borderRadius: 8, boxShadow: '0 6px 14px rgba(0,0,0,.4)'}}>{C.only1}</div>
     )}
   </div>
 );
@@ -119,7 +170,7 @@ const Carousel: React.FC<{f: number; pop: number; glow: number}> = ({f, pop, glo
         return (
           <div key={i} style={{position: 'absolute', left: CARD.cx - CARD.w / 2, top: CARD.cy - CARD.h / 2, opacity: op,
             transform: `translateX(${x}px) translateY(${a * 14}px) scale(${sc})`, filter: a > 0.6 ? `brightness(${1 - 0.22 * Math.min(1, a - 0.6)})` : undefined}}>
-            <Card p={P[i]} glow={a < 0.5 ? glow * (1 - a * 2) : 0} />
+            <Card p={prize(i)} glow={a < 0.5 ? glow * (1 - a * 2) : 0} />
           </div>
         );
       })}
@@ -172,7 +223,7 @@ const Button: React.FC<{f: number}> = ({f}) => {
       filter: `drop-shadow(0 0 ${18 + pulse * 22 + press * 30}px rgba(184,242,106,${0.45 + pulse * 0.3}))`}}>
       <div style={{position: 'absolute', inset: 0, clipPath: clip, background: `linear-gradient(180deg, #D9FF9E 0%, ${LIME} 45%, #8FD14A 100%)`}} />
       <div style={{position: 'absolute', inset: 5, clipPath: clip, background: 'linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 55%)'}} />
-      <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 44, color: INK, letterSpacing: '-0.01em'}}>Shoot Now</div>
+      <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F.sans, fontWeight: 800, fontSize: C.btn.length > 10 ? 40 : 44, color: INK, letterSpacing: '-0.01em'}}>{C.btn}</div>
     </div>
   );
 };
@@ -207,26 +258,21 @@ const Confetti: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-const TASKS: [string, string][] = [
-  ['Register', 'Sign up on Hotcoin'],
-  ['Complete KYC', 'Verify your identity'],
-  ['First deposit', '50 USDT or more'],
-  ['First futures trade', 'Volume of 10,000 USDT or more'],
-];
 
 const Tasks: React.FC<{f: number}> = ({f}) => {
   const t = f - TL.tasks;
   if (t < -2 || f > TL.cta + 14) return null;
   const inn = out(t / 16), outv = io((f - TL.cta) / 12);
   const done = (k: number) => 34 + k * 20;
+  const TASKS = C.tasks;
   const count = TASKS.filter((_, k) => t >= done(k) + 8).length;
   return (
     <AbsoluteFill style={{opacity: inn * (1 - outv)}}>
       <AbsoluteFill style={{background: 'rgba(7,9,10,.86)'}} />
       <div style={{position: 'absolute', left: 70, right: 70, top: 168, transform: `translateY(${(1 - inn) * 40}px)`}}>
-        <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 22, letterSpacing: '0.2em', color: LIME}}>LUCKY DRAW · SHOOT TO WIN</div>
-        <div style={{marginTop: 18, fontFamily: SANS, fontWeight: 800, fontSize: 92, lineHeight: 0.98, color: WHITE, letterSpacing: '-0.03em'}}>
-          Unlock <span style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 400, color: LIME, fontSize: 112}}>more shots</span>
+        <div style={{fontFamily: F.mono, fontWeight: 700, fontSize: C.tKicker.match(/[\u4e00-\u9fff]/) ? 27 : 22, letterSpacing: '0.2em', color: LIME}}>{C.tKicker}</div>
+        <div style={{marginTop: 18, fontFamily: F.sans, fontWeight: 800, fontSize: 92, lineHeight: 1.02, color: WHITE, letterSpacing: '-0.03em'}}>
+          {C.tTitle[0]} <span style={{...F.accent, color: LIME, fontSize: F.accent.fontFamily === SERIF ? 112 : 92, display: C.tTitle[0].length + C.tTitle[1].length > 20 ? 'block' : 'inline'}}>{C.tTitle[1]}</span>
         </div>
         <div style={{marginTop: 46, display: 'flex', flexDirection: 'column', gap: 20}}>
           {TASKS.map(([a, b], k) => {
@@ -243,19 +289,19 @@ const Tasks: React.FC<{f: number}> = ({f}) => {
                   ) : `0${k + 1}`}
                 </div>
                 <div style={{flex: 1}}>
-                  <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 42, color: WHITE, letterSpacing: '-0.01em'}}>{a}</div>
-                  <div style={{marginTop: 4, fontFamily: SANS, fontWeight: 600, fontSize: 25, color: 'rgba(245,247,242,.6)'}}>{b}</div>
+                  <div style={{fontFamily: F.sans, fontWeight: 800, fontSize: a.length > 20 ? 37 : 42, color: WHITE, letterSpacing: '-0.01em'}}>{a}</div>
+                  <div style={{marginTop: 4, fontFamily: F.sans, fontWeight: 600, fontSize: 25, color: 'rgba(245,247,242,.6)'}}>{b}</div>
                 </div>
-                <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 24, letterSpacing: '0.06em', color: INK, background: LIME, padding: '12px 18px', borderRadius: 14,
-                  transform: `scale(${1 + 0.12 * Math.sin(Math.PI * c01((t - done(k) - 4) / 10))})`}}>+1 SHOT</div>
+                <div style={{flex: 'none', whiteSpace: 'nowrap', fontFamily: F.mono, fontWeight: 700, fontSize: 24, letterSpacing: '0.06em', color: INK, background: LIME, padding: '12px 18px', borderRadius: 14,
+                  transform: `scale(${1 + 0.12 * Math.sin(Math.PI * c01((t - done(k) - 4) / 10))})`}}>{C.plus1}</div>
               </div>
             );
           })}
         </div>
         <div style={{marginTop: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 22, opacity: out((t - 30) / 14)}}>
           <Img src={S('site/ball.png')} style={{width: 74, height: 74, transform: `rotate(${t * 3}deg)`}} />
-          <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 64, color: WHITE, letterSpacing: '-0.02em'}}>
-            <span style={{color: LIME, display: 'inline-block', minWidth: 44, textAlign: 'center'}}>{count}</span> shots to take
+          <div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 64, color: WHITE, letterSpacing: '-0.02em'}}>
+            <span style={{color: LIME, display: 'inline-block', minWidth: 44, textAlign: 'center'}}>{C.count(count)[0]}</span>{C.count(count)[1]}
           </div>
         </div>
       </div>
@@ -263,13 +309,18 @@ const Tasks: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-export const LuckyShot: React.FC = () => {
+const FontFaces: React.FC = () => (
+  <style>{`@font-face{font-family:NotoSC;font-weight:100 900;src:url(${staticFile('fonts/NotoSansSC-VF.ttf')}) format('truetype');font-display:block}`}</style>
+);
+
+export const LuckyShot: React.FC<{lang?: Lang}> = ({lang = 'en'}) => {
   const f = useCurrentFrame();
+  C = COPY[lang]; F = FONTS[lang];
   const [h] = useState(() => delayRender('fonts'));
   useEffect(() => {
-    Promise.all(['800 92px "Inter Tight"', '700 40px "Inter Tight"', '600 20px "Inter Tight"', 'italic 400 110px "Instrument Serif"', '700 22px "JetBrains Mono"']
+    Promise.all(['800 92px "Inter Tight"', '700 40px "Inter Tight"', '600 20px "Inter Tight"', 'italic 400 110px "Instrument Serif"', '700 22px "JetBrains Mono"', 'italic 800 92px "Inter Tight"', ...(lang === 'zh' ? ['900 92px NotoSC', '800 40px NotoSC', '600 20px NotoSC'] : [])]
       .map((x) => document.fonts.load(x))).then(() => setTimeout(() => continueRender(h), 150));
-  }, [h]);
+  }, [h, lang]);
 
   const hitK = f >= TL.hit ? Math.exp(-(f - TL.hit) / 9) : 0;
   const pop = hitK;
@@ -277,13 +328,14 @@ export const LuckyShot: React.FC = () => {
   const shake = f >= TL.hit && f < TL.hit + 12 ? Math.sin((f - TL.hit) * 2.4) * 7 * hitK : 0;
   const sceneDim = f >= TL.tasks && f < TL.cta + 14 ? io((f - TL.tasks) / 14) * (1 - io((f - TL.cta) / 14)) : 0;
 
-  const H1: [number, number, string][] = [[0, TL.spin2, 'Take your shot at'], [TL.spin2, TL.kick, 'Plus vouchers,'], [TL.kick, TL.tasks, 'One kick.'], [TL.cta, 99999, 'Your shot is']];
-  const H2: [number, number, string][] = [[0, TL.r1 + 4, 'a Porsche 911'], [TL.r1 + 4, TL.r2 + 4, 'a Rolex Datejust'], [TL.r2 + 4, TL.spin2, 'one whole BTC'],
-    [TL.spin2, TL.kick, 'tokens & merch'], [TL.hit, TL.tasks, 'GOAL!'], [TL.cta + 6, 99999, 'waiting.']];
+  const H1: [number, number, string][] = [[0, TL.spin2, C.h1[0]], [TL.spin2, TL.kick, C.h1[1]], [TL.kick, TL.tasks, C.h1[2]], [TL.cta, 99999, C.h1[3]]];
+  const H2: [number, number, string][] = [[0, TL.r1 + 4, C.h2[0]], [TL.r1 + 4, TL.r2 + 4, C.h2[1]], [TL.r2 + 4, TL.spin2, C.h2[2]],
+    [TL.spin2, TL.kick, C.h2[3]], [TL.hit, TL.tasks, C.h2[4]], [TL.cta + 6, 99999, C.h2[5]]];
   const grandPill = ip(f, [TL.r1, TL.r1 + 12, TL.spin2, TL.spin2 + 10], [0, 1, 1, 0]);
 
   return (
     <AbsoluteFill style={{background: INK, overflow: 'hidden'}}>
+      <FontFaces />
       <AbsoluteFill style={{transform: `translateX(${shake}px)`, filter: sceneDim ? `blur(${sceneDim * 8}px)` : undefined}}>
         {/* redrawn stage: clean goal plate + our own cards, ball and button */}
         <Img src={S('site/goal.jpg')} style={{position: 'absolute', left: GOAL_IMG.left, top: GOAL_IMG.top, width: GOAL_IMG.w, height: GOAL_IMG.h,
@@ -302,14 +354,14 @@ export const LuckyShot: React.FC = () => {
 
         {/* headline zone */}
         <Img src={S('logo-white.png')} style={{position: 'absolute', left: 540 - 98, top: 58, width: 196}} />
-        <div style={{position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 21, letterSpacing: '0.2em', color: LIME}}>
-          9TH ANNIVERSARY · LUCKY DRAW
+        <div style={{position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center', fontFamily: F.mono, fontWeight: 700, fontSize: lang === 'zh' ? 27 : 21, letterSpacing: '0.2em', color: LIME}}>
+          {C.kicker}
         </div>
-        <Swap f={f} keys={H1} style={{position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 84, color: WHITE, letterSpacing: '-0.03em', lineHeight: 1}} />
-        <Swap f={f} keys={H2} style={{position: 'absolute', left: 0, right: 0, top: 284, textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: 122, color: LIME, lineHeight: 1, letterSpacing: '-0.01em'}} />
+        <Swap f={f} keys={H1} style={{position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: F.sans, fontWeight: 800, fontSize: lang === 'zh' ? 80 : 84, color: WHITE, letterSpacing: '-0.03em', lineHeight: 1}} />
+        <Swap f={f} keys={H2} style={{position: 'absolute', left: 0, right: 0, textAlign: 'center', letterSpacing: '-0.01em', ...F.accent, fontSize: F.accent.fontFamily === SERIF ? 122 : 100, top: F.accent.fontFamily === SERIF ? 284 : 296, color: LIME, lineHeight: 1}} />
         <div style={{position: 'absolute', left: 0, right: 0, top: 432, display: 'flex', justifyContent: 'center', opacity: grandPill, transform: `translateY(${(1 - grandPill) * 12}px)`}}>
-          <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 22, letterSpacing: '0.12em', color: WHITE, padding: '10px 18px', borderRadius: 12, background: 'rgba(255,255,255,.08)', boxShadow: 'inset 0 0 0 1.5px rgba(255,255,255,.18)'}}>
-            3 GRAND PRIZES · ONLY 1 OF EACH
+          <div style={{fontFamily: F.mono, fontWeight: 700, fontSize: 22, letterSpacing: '0.12em', color: WHITE, padding: '10px 18px', borderRadius: 12, background: 'rgba(255,255,255,.08)', boxShadow: 'inset 0 0 0 1.5px rgba(255,255,255,.18)'}}>
+            {C.pill}
           </div>
         </div>
         {/* finale link */}
@@ -318,7 +370,7 @@ export const LuckyShot: React.FC = () => {
           return (
             <div style={{position: 'absolute', left: 0, right: 0, top: 432, display: 'flex', justifyContent: 'center', opacity: v, transform: `translateY(${(1 - v) * 14}px)`}}>
               <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 25, color: WHITE, padding: '12px 22px', borderRadius: 14, background: 'rgba(7,9,10,.6)', boxShadow: `inset 0 0 0 2px ${LIME}`}}>
-                hotcoin.com/en_US/campaign/anniversary9
+                {C.link}
               </div>
             </div>
           );

@@ -162,6 +162,9 @@ export const Root: React.FC = () => (
     <Composition id="Anniv9D-en-4x5" component={Anniv9Dots} defaultProps={{lang: "en" as const}} durationInFrames={ANNIV9D_DURATION} fps={30} width={1080} height={1350} />
     <Composition id="Anniv9D-zh-4x5" component={Anniv9Dots} defaultProps={{lang: "zh" as const}} durationInFrames={ANNIV9D_DURATION} fps={30} width={1080} height={1350} />
     <Composition id="LuckyShot-4x5" component={LuckyShot} durationInFrames={LUCKY_DURATION} fps={30} width={1080} height={1350} />
+    <Composition id="LuckyShot-pt-4x5" component={LuckyShot} defaultProps={{lang: "pt" as const}} durationInFrames={LUCKY_DURATION} fps={30} width={1080} height={1350} />
+    <Composition id="LuckyShot-vi-4x5" component={LuckyShot} defaultProps={{lang: "vi" as const}} durationInFrames={LUCKY_DURATION} fps={30} width={1080} height={1350} />
+    <Composition id="LuckyShot-zh-4x5" component={LuckyShot} defaultProps={{lang: "zh" as const}} durationInFrames={LUCKY_DURATION} fps={30} width={1080} height={1350} />
     <Composition id="EarnPS2-4x5" component={EarnPS2} durationInFrames={EARN_DURATION} fps={30} width={1080} height={1350} />
     <Composition id="EarnWide-16x9" component={EarnWide} durationInFrames={EARNW_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="Style2Logo" component={Style2Logo} durationInFrames={1} fps={30} width={1080} height={1350} />
