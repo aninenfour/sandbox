@@ -17,7 +17,7 @@ const WM = b64(`${ROOT}/hotcoin-tradfi/public/brand/logo-official-${lime ? 'blac
 // defringed cut (proto/defringe.py) when present: no white studio halo on the lime variant (Dec 8)
 const PERSON = b64(fs.existsSync(`${DIR}/art/r10/cut-${photo}-df.png`) ? `${DIR}/art/r10/cut-${photo}-df.png` : `${DIR}/art/r10/cut-${photo}.png`)
 // per-photo framing: waist-up shots use their full height, full-body shots are scaled so the upper body fills the frame
-const FR = {'10': [250, 1500, 42], '09': [300, 2350, 46], '08': [330, 2300, 50], '02': [300, 2350, 46], '06': [300, 2300, 48], '04': [300, 2300, 50], '07': [290, 2350, 48], '05': [300, 2300, 50], '01': [300, 2300, 50], '03': [300, 2300, 44]}[photo] || [300, 2300, 48], SIG = b64(`${DIR}/../brand-assets/r10/signature.png`);
+const FR = {'10': [250, 1500, 42], '09': [300, 2350, 46], '08': [400, 1900, 50], '02': [300, 2350, 46], '06': [300, 2300, 48], '04': [300, 2300, 50], '07': [290, 2350, 48], '05': [300, 2300, 50], '01': [300, 2300, 50], '03': [300, 2300, 44]}[photo] || [300, 2300, 48], SIG = b64(`${DIR}/../brand-assets/r10/signature.png`);
 const amount = (c.headline.match(/[\d,]+/) || ['8,888'])[0];
 const giant = variant === 'amount' ? amount : 'WIN';
 // diagonal strokes (the slash of the Hotcoin "7"), fanned behind the hero, fading out
