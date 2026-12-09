@@ -240,7 +240,40 @@ const FEAR_DECK = {cover: `${ROOT}/linkedin/covers/out/tue-fear.png`, noBlob: tr
      <div style="margin-top:auto;border-top:2px solid #B8F26A;padding-top:32px"><div class="h" style="font-size:60px;margin-top:0">Follow Hotcoin for<br><span style="color:#B8F26A">data</span> every week.</div></div>`,
   ]};
 
+// fed deck (Dec 9): Hotcoin 101 on the Dec 8-9, 2026 FOMC decision.
+// Sources: FOMC meeting dates, federalreserve.gov/monetarypolicy/fomccalendars.htm (read Dec 9, 2026; Dec 8-9 meeting has projections).
+//   Decisions at 14:00 Washington time = 18:00 UTC (EDT) / 19:00 UTC (EST); Dec 9 2026 = Dec 10 03:00 UTC+8.
+// BTC/USDT hourly opens, Binance public data (data-api.binance.vision), Jan 1 2023 to Dec 9 2026. Move = open at the decision
+// hour to the open 24h later. 31 decisions Feb 1 2023 to Oct 28 2026: up 16, down 15; mean |move| 2.41% (median 1.94%).
+// Other days: 19:00 UTC to +24h, excluding +-2 days around a decision, n = 1,321: mean 1.71% (median 1.13%), 3%+ 16.8%, 5%+ 5.9%.
+// Fed days 3%+: 11 of 31 (35.5%); 5%+: 5 of 31 (16.1%). Biggest: 2026-01-28 -6.78, 2024-09-18 +6.16, 2024-12-18 -5.60,
+// 2026-06-17 -5.30, 2024-07-31 -5.20. Liquidation rough rule: ~100% / leverage (see liq deck).
+const FED_MV = [4.25, -0.77, 0.93, -3.39, -0.17, -2.0, 0.76, 1.73, -1.53, 2.52, 3.07, -4.13, -5.2, 6.16, 0.27, -5.6, 2.65, -0.16, 4.9, 0.18, -0.06, 1.8, -3.93, -1.94, -6.78, -2.43, 0.09, -5.3, 0.94, 1.18, 0.04];
+const fedDots = () => `<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:22px;margin-top:48px">${FED_MV.map(v => `<div style="aspect-ratio:1;border-radius:50%;${Math.abs(v) >= 3 ? `background:${v > 0 ? '#17A86B' : '#E5484D'}` : 'border:4px solid #DADDE0'}"></div>`).join('')}</div>`;
+const fedBar = (lab, v, col, sub) => `<div style="padding:30px 0;border-top:1px solid #DADDE0"><div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-weight:700;font-size:38px">${lab}</div><div style="font-family:'JetBrains Mono';font-weight:700;font-size:56px;color:${col}">${v.toFixed(2)}%</div></div>
+  <div style="height:56px;background:#F1F3F5;border-radius:10px;margin-top:18px"><div style="height:100%;width:${v / 2.6 * 100}%;background:${col};border-radius:10px"></div></div><div style="font-weight:600;font-size:28px;color:#5B6168;margin-top:14px">${sub}</div></div>`;
+const FED_DECK = {cover: `${ROOT}/linkedin/covers/out/wed-fed.png`, white: true, slides: [
+  `<div class="k">Fed day · Dec 8 to 9</div><div class="h">The Fed decides<br>US interest rates.</div><div class="s">Its committee meets 8 times a year. Each meeting ends with a decision, a statement and a press conference.</div>
+   <div style="display:flex;gap:28px;margin-top:64px"><div class="card"><div class="t">Washington</div><div class="b">14:00</div><div class="c">Wednesday, Dec 9</div></div><div class="card" style="background:#0B0E11;color:#fff"><div class="t" style="color:#B8F26A">Beijing · UTC+8</div><div class="b">03:00</div><div class="c" style="color:rgba(255,255,255,.75)">Thursday, Dec 10</div></div></div>
+   <div style="margin-top:56px;font-family:'JetBrains Mono';font-weight:700;font-size:20px;letter-spacing:4px;color:#5B6168">2026 DECISION DAYS</div>
+   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px">${['Jan 28', 'Mar 18', 'Apr 29', 'Jun 17', 'Jul 29', 'Sep 16', 'Oct 28', 'Dec 9'].map((d, i) => `<div style="padding:20px 0;text-align:center;border-radius:14px;font-family:'JetBrains Mono';font-weight:700;font-size:30px;${i === 7 ? 'background:#B8F26A;color:#0B0E11' : 'background:#F1F3F5;color:#5B6168'}">${d}</div>`).join('')}</div>
+   <div class="s" style="margin-top:auto;color:#0B0E11">Rates change what cash pays. So money moves between cash, stocks and crypto, often within minutes.</div>`,
+  `<div class="k">Bitcoin · 24 hours after the decision</div><div class="h">Fed days<br>move more.</div><div class="s">Average 24-hour move, up or down.<br>Feb 2023 to Oct 2026.</div>
+   <div style="margin-top:auto;display:flex;align-items:baseline;gap:28px"><div class="num g" style="font-size:190px">+41%</div><div style="font-weight:700;font-size:38px;line-height:1.2;letter-spacing:-.6px">bigger moves<br>on Fed days</div></div>
+   <div style="margin-top:40px">${fedBar('31 Fed days', 2.41, '#0B0E11', 'Median 1.94%')}${fedBar('1,321 other days', 1.71, '#A9AFB5', 'Median 1.13%')}</div>`,
+  `<div class="k">Moves of 3% or more</div><div class="h"><span class="g">11</span> of 31<br>Fed days.</div><div class="s">That is about 1 in 3. On other days it was about 1 in 6. For 5%+ moves: 5 of 31 Fed days vs 6% of other days.</div>${fedDots()}
+   <div style="display:flex;gap:44px;margin-top:40px;font-family:'JetBrains Mono';font-weight:700;font-size:26px;letter-spacing:2px;color:#5B6168"><span><b style="color:#17A86B">●</b> UP 3%+</span><span><b style="color:#E5484D">●</b> DOWN 3%+</span><span>○ SMALLER</span></div>
+   <div style="margin-top:auto;padding-top:34px;border-top:2px solid #0B0E11;display:flex;align-items:center;justify-content:space-between"><div style="font-weight:800;font-size:44px;letter-spacing:-1px">Other days: 1 in 6</div>
+   <div style="display:flex;gap:16px">${[1, 0, 0, 0, 0, 0].map(f => `<div style="width:58px;height:58px;border-radius:50%;${f ? 'background:#0B0E11' : 'border:4px solid #DADDE0'}"></div>`).join('')}</div></div>`,
+  `<div class="k">Which way?</div><div class="h">16 up. 15 down.<br>A coin flip.</div><div class="s">The size of the move is easier to expect than its direction. The five biggest:</div>
+   <div class="tbl">${[['Jan 28, 2026', -6.78], ['Sep 18, 2024', 6.16], ['Dec 18, 2024', -5.60], ['Jun 17, 2026', -5.30], ['Jul 31, 2024', -5.20]].map(([d, v]) => `<div class="tr" style="padding:34px 0"><div class="a" style="font-size:38px">${d}</div><div class="b ${v > 0 ? 'g' : 'r'}">${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%</div></div>`).join('')}</div>`,
+  `<div class="k">Before 03:00</div><div class="h" style="margin-bottom:36px">Plan for the swing,<br>not the direction.</div>
+   <div style="display:flex;flex-direction:column;gap:34px">${check('01', 'Check your leverage', 'A 6.8% move can wipe out a 15x position.')}${check('02', 'Set stops before 03:00', 'Prices can jump in the first minutes.')}${check('03', 'Size down or sit out', 'Missing one move costs less than a forced exit.')}</div>
+   <div style="margin-top:auto;background:#0B0E11;color:#fff;border-radius:24px;padding:40px 44px"><div style="font-weight:800;font-size:50px;letter-spacing:-1.6px;line-height:1.1">A new <span style="color:#B8F26A">101</span> every week.<br>Follow Hotcoin.</div><div style="font-weight:600;font-size:28px;color:rgba(255,255,255,.75);margin-top:14px">Futures trading is high risk. Not financial advice.</div></div>`,
+]};
+
 const DECKS = {
+  fed: FED_DECK,
   fear: FEAR_DECK,
   hiring2: HIRING2_DECK,
   liq: LIQ_DECK,

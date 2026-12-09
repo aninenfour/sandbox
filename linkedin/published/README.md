@@ -6,3 +6,5 @@ Public copies of images already posted on the Hotcoin LinkedIn page, used as a p
 - 2026-12-07: hiring2-01..05.jpg (hiring carousel, Moledao rescan Dec 7: 15 roles, 3 new BD roles)
 - 2026-12-08/fear-01..05.jpg: Data Desk "Fear at 7 out of 100" (Fear and Greed index lows since 2018), LinkedIn Dec 8 13:00.
 - 2026-12-08/archive-fake-money-1945.mp4: archive clip, Doubtful Dollars (1945, Prelinger, PD mark), LinkedIn Dec 8 21:00.
+- 2026-12-09/fed-01..06.jpg: Hotcoin 101 "1 in 3 Fed days moved Bitcoin 3%+" (FOMC dates federalreserve.gov, BTC/USDT hourly public klines), LinkedIn Dec 9 21:00.
+- 2026-12-09/markets.jpg: "357 spot markets, 2 of the top 8 are gold" (Hotcoin public API ticker Dec 9 08:40 UTC+8, CoinGecko logos), LinkedIn Dec 9 13:00.
