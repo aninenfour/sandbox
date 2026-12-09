@@ -836,5 +836,26 @@
   "twitter": "ethena_labs",
   "image": "https://coin-images.coingecko.com/coins/images/36530/large/ethena.png?1711701436",
   "logo": "ena"
+ },
+ "ALLO": {
+  "id": "allora",
+  "name": "Allora",
+  "twitter": "AlloraNetwork",
+  "image": "https://coin-images.coingecko.com/coins/images/70609/large/allo-token.png?1763451165",
+  "logo": "allo"
+ },
+ "HOME": {
+  "id": "home",
+  "name": "HOME",
+  "twitter": "defiapp",
+  "image": "https://coin-images.coingecko.com/coins/images/54873/large/defi-app.png?1742235743",
+  "logo": "home"
+ },
+ "FF": {
+  "id": "falcon-finance-ff",
+  "name": "Falcon Finance",
+  "twitter": "FalconStable",
+  "image": "https://coin-images.coingecko.com/coins/images/69121/large/ff.png?1757573403",
+  "logo": "ff"
  }
 }
