@@ -81,11 +81,21 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   54 s, li45 news-clip; Wilson's "all counterfeiters are strangers" line plus the genuine vs fake portrait) scheduled.
   Hook to today: fake links, apps and support DMs. Tracker row 23 (rev 46).
 
+- Dec 8 results (as of Dec 9 08:45): fear carousel reach 8, 3 likes, 2 clicks (62.5% engagement rate). The 21:00 archive
+  clip is still missing from Publer stats (not failed): owner asked to check the page, no repost without a yes.
+  Hiring carousel 2 now reach 194, 203 clicks (best post of the week). Ep 4 reach 22, 20 views.
+
+- Dec 9: 13:00 Why Hotcoin single "357 spot markets, open 24/7; 2 of the 8 most traded are gold" (Hotcoin public API
+  ticker at 08:40 UTC+8, stablecoin pairs left out: BTC, ETH, SOL, PAXG, XRP, DOGE, HYPE, XAUT; CoinGecko logos;
+  new script linkedin/singles/wed-markets.mjs). 21:00 Hotcoin 101 "1 in 3 Fed days moved Bitcoin 3%+" (6 slides,
+  white style, bar-chart cover wed-fed): 31 FOMC decisions Feb 2023 to Oct 2026, 24h after the decision hour, mean
+  move 2.41% vs 1.71% other days, 3%+ 11 of 31 vs 16.8%, 16 up 15 down; decision Dec 10 03:00 UTC+8. Unsplash had no
+  verified photo of the Fed board building, so no photo cover. Tracker rows 24 to 25 (rev 51).
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
-- "Hiring, then and now" episodes (every 3 days, always 21:00): ep 4 Mon Dec 7 (scheduled), ep 5 Thu Dec 10 (I Want
+- "Hiring, then and now" episodes (every 3 days, always 21:00): ep 5 Thu Dec 10 (I Want
   to Be a Secretary 1941 or Selling as a Career 1953), ep 6 Sat Dec 12 (moved up from Sun). Transcripts in
   linkedin/videos/src/pd/*.txt.
-- Week 3 plan (Beijing): Tue Dec 8 13:00 Data Desk, 21:00 archive or history clip. Wed Dec 9 13:00 Why Hotcoin or
-  behind the scenes, 21:00 Hotcoin 101 on that week's market move. Thu Dec 10 13:00 Data Desk or Geo Desk, 21:00 ep 5.
+- Week 3 plan (Beijing): Thu Dec 10 13:00 Data Desk or Geo Desk, 21:00 ep 5.
   Fri Dec 11 13:00 bots and tools, 21:00 Hotcoin 101. Sat Dec 12 13:00 poll, 21:00 ep 6. Sun Dec 13 rest.
   No promo posts of our own unless a new campaign launches (week 3 rule).
