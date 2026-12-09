@@ -1,0 +1,21 @@
+{
+ "twitter": {
+  "state": "published",
+  "link": "https://x.com/1065817584396713984/status/2130513090450002354",
+  "id": "6b18d28cdd55126c3540cd38",
+  "error": null,
+  "verified_full_text": true
+ },
+ "facebook": {
+  "state": "published",
+  "link": "https://www.facebook.com/107965200554050_1693364359248998",
+  "id": "6b18d2a7dbaad098fc1e4f96",
+  "error": null
+ },
+ "telegram": {
+  "state": "published",
+  "link": "https://t.me/c/2399913285/6194",
+  "id": "6b18d2ade3dd752aafa94c1f",
+  "error": null
+ }
+}

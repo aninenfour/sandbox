@@ -829,5 +829,12 @@
   "twitter": "apecoin",
   "image": "https://coin-images.coingecko.com/coins/images/24383/large/APECOIN.png?1756551529",
   "logo": "ape"
+ },
+ "ENA": {
+  "id": "ethena",
+  "name": "Ethena",
+  "twitter": "ethena_labs",
+  "image": "https://coin-images.coingecko.com/coins/images/36530/large/ethena.png?1711701436",
+  "logo": "ena"
  }
 }

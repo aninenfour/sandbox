@@ -1,0 +1,79 @@
+{
+ "date": "DEC 9",
+ "dow": "WED",
+ "template": "gallery",
+ "window": "Prices at Dec 9 11:41 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Fed rate decision Thu Dec 10, 03:00 UTC+8",
+   "last": 47153.98,
+   "ch": 0.06,
+   "vol": 665670915.65,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "ENA",
+   "name": "Ethena",
+   "kind": "crypto",
+   "handle": "@ethena_labs",
+   "why": "Top 24h gainer on Hotcoin, about $1.2M traded",
+   "last": 0.1069,
+   "ch": 19.44,
+   "vol": 1208264.85,
+   "logo": "ena",
+   "bg": "#1e1e1e",
+   "glow": "#9AA3B5"
+  },
+  {
+   "sym": "AVGOB",
+   "name": "Broadcom",
+   "kind": "tradfi",
+   "handle": "@Broadcom",
+   "why": "Q4 results today, Wed Dec 9, after the US close",
+   "last": 308.5,
+   "ch": -1.67,
+   "vol": 663512.08,
+   "logo": "avgob",
+   "bg": "#cc092f",
+   "glow": "#cc092f"
+  },
+  {
+   "sym": "QQQB",
+   "name": "Nasdaq 100 ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "Fed Dec 10 03:00, then CPI Dec 10 21:30 UTC+8",
+   "last": 643.18,
+   "ch": -0.84,
+   "vol": 649677.75,
+   "logo": "qqqb",
+   "bg": "#000ad2",
+   "glow": "#000ad2"
+  },
+  {
+   "sym": "XAUT",
+   "name": "Tether Gold",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "November US CPI Thu Dec 10, 21:30 UTC+8",
+   "last": 3757.13,
+   "ch": -0.23,
+   "vol": 6850762.4,
+   "logo": "xaut",
+   "bg": "#ffffff",
+   "glow": "#d3b25b"
+  }
+ ],
+ "bg": {
+  "id": "01",
+  "side": "l",
+  "x": 0,
+  "layout": "panel"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "items": [
+  {"sym": "BTC", "kind": "crypto", "handle": "", "why": "Fed rate decision Thu Dec 10, 03:00 UTC+8"},
+  {"sym": "ENA", "kind": "crypto", "why": "Top 24h gainer on Hotcoin, about $1.2M traded"},
+  {"sym": "AVGOB", "kind": "tradfi", "why": "Q4 results today, Wed Dec 9, after the US close"},
+  {"sym": "QQQB", "kind": "tradfi", "why": "Fed Dec 10 03:00, then CPI Dec 10 21:30 UTC+8"},
+  {"sym": "XAUT", "kind": "tradfi", "why": "November US CPI Thu Dec 10, 21:30 UTC+8"}
+ ]
+}
