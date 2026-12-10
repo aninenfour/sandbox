@@ -1073,7 +1073,7 @@
   "hook": "The longest US shutdown lasted 43 days. Stocks rose and $BTC fell 10%",
   "status": "scheduled",
   "publer_id": "6b1a59a4dd55126c35451c4a",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "9a2e2cc41fd5a4f3dd3e66f51a0fae0b298bdf96"
  }
 ]
