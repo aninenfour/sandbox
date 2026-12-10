@@ -92,10 +92,22 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   move 2.41% vs 1.71% other days, 3%+ 11 of 31 vs 16.8%, 16 up 15 down; decision Dec 10 03:00 UTC+8. Unsplash had no
   verified photo of the Fed board building, so no photo cover. Tracker rows 24 to 25 (rev 51).
 
+- Dec 9 results (as of Dec 9 22:45): hiring carousel 2 reach 324, 306 clicks. Fear post reach 21. Ep 4 reach 26.
+  Dec 8 archive clip synced late: live 21:02, reach 20, 13 views (no repost needed). Markets single reach 11.
+  Fed 101 carousel live 21:01.
+
+- Dec 10: 13:00 Data Desk "Bitcoin after the Fed hiked: -3.5% in 35 minutes" (4 slides, white, cover thu-fedhike;
+  FOMC Dec 9 statement: +0.25 to 4.00 to 4.25%, 12-0 vote, second hike since Sep; BTC/USDT 5m: 48,583 at 20:00,
+  50,919 at the 03:00 decision (+4.8%), low 49,123 at 03:35 (-3.5%), 50,093 at 08:35 (-1.6%)). 21:00 Hiring, then
+  and now ep 5 "Salesman, 1953" (Selling as a Career, Coronet 1953, PD; 58 s). First green-flags episode: the film
+  has no bad habits to mock, so the scorecard counts good ones (thennow.page.js `green` mode, sub_fix_at in
+  thennow.mjs). Tracker rows 26 to 27 (rev 55). Other channels post Fed at 10:00/11:00 and CPI at 19:00/20:30;
+  no LinkedIn clash.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
-- "Hiring, then and now" episodes (every 3 days, always 21:00): ep 5 Thu Dec 10 (I Want
-  to Be a Secretary 1941 or Selling as a Career 1953), ep 6 Sat Dec 12 (moved up from Sun). Transcripts in
-  linkedin/videos/src/pd/*.txt.
-- Week 3 plan (Beijing): Thu Dec 10 13:00 Data Desk or Geo Desk, 21:00 ep 5.
-  Fri Dec 11 13:00 bots and tools, 21:00 Hotcoin 101. Sat Dec 12 13:00 poll, 21:00 ep 6. Sun Dec 13 rest.
+- "Hiring, then and now" episodes (every 3 days, always 21:00): ep 6 Sat Dec 12. Last PD candidate left:
+  I Want to Be a Secretary 1941 (positive film, so green-flags format again), or find a new Prelinger film with
+  real red flags for variety. Transcripts in linkedin/videos/src/pd/*.txt.
+- Week 3 plan (Beijing): Fri Dec 11 13:00 bots and tools, 21:00 Hotcoin 101. Sat Dec 12 13:00 poll, 21:00 ep 6.
+  Sun Dec 13 rest. Mon Dec 14: weekly review, Moledao rescan, hiring carousel if roles changed.
   No promo posts of our own unless a new campaign launches (week 3 rule).
