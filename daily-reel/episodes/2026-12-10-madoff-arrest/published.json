@@ -1,0 +1,20 @@
+{
+ "instagram": {
+  "state": "published",
+  "at": "2026-12-10T03:45:00+08:00",
+  "error": null,
+  "url": "https://www.instagram.com/reel/DgvXLVAv_FJ/"
+ },
+ "tiktok": {
+  "state": "published",
+  "at": "2026-12-10T03:45:00+08:00",
+  "error": null,
+  "url": "https://www.tiktok.com/@hotcoin.com/video/7717392798676290824"
+ },
+ "facebook": {
+  "state": "published",
+  "at": "2026-12-10T03:45:00+08:00",
+  "error": null,
+  "url": "https://www.facebook.com/reel/1513403454219774"
+ }
+}
