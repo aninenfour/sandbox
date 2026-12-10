@@ -1,0 +1,194 @@
+{
+ "type": "news",
+ "style": "v2",
+ "date": "DEC 11",
+ "sources": [
+  "Coinbase blog Dec 10 2026 (primary): all stored Bitcoin quantum-protected by Jan 19 2027, 85% of all assets by Feb 28 2027; single-use wallets hiding public keys, 'mitigations that provide strong protections without using full post-quantum cryptography'; BTC migrations began Dec 4, next Dec 16; LTC/DOGE/BCH/DASH/ZEC Dec 14; non-staked ETH, USDC Jan 6; large on-chain transfers expected; 'customer assets face no immediate threat and no action is required' (Decrypt Dec 10 #384980; Cointelegraph Dec 10)",
+  "Code Red memo Dec 3 (Decrypt, Cointelegraph Dec 3; Cointelegraph Dec 10 'a week after')",
+  "$BTC daily closes Oct 1-Dec 10 2026: Hotcoin btc_usdt 1d (bars open 00:00 UTC+8): Oct 1 $84,135.80, Dec 3 $54,641.33, Dec 5 $42,254.42 (lowest close), Dec 10 $47,236.70 (-43.9% vs Oct 1). Live Dec 11 07:41 UTC+8 $47,117. Context: Decrypt Dec 10 'Bitcoin falls below $48,000 as sticky US inflation', Cointelegraph Dec 10 'Bitcoin sinks to $47K' (Nov CPI 3.7% y/y, -0.1% m/m, BLS)"
+ ],
+ "photo_credits": [
+  "Brian Armstrong at TechCrunch Disrupt SF 2018: TechCrunch / Wikimedia Commons, CC BY 2.0",
+  "Code on a dark screen: Markus Spiske / Unsplash (cvBBO4PzWPg)",
+  "Hand holding a bitcoin: Pierre Borthiry - Peiobty / Unsplash (8cPvVJw5AU0)"
+ ],
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "armstrong2.jpg",
+   "photo_pos": "36% 20%",
+   "tag": "BREAKING",
+   "badge": {
+    "src": "logos/BTC.svg",
+    "pos": "tr",
+    "fit": "100%"
+   },
+   "headline": "Coinbase sets a [quantum deadline] for its Bitcoin: {Jan 19}"
+  },
+  {
+   "kind": "nrows",
+   "tag": "WHAT HAPPENED",
+   "title": "Coinbase's quantum timetable",
+   "rows": [
+    {
+     "emoji": "🔑",
+     "l": "First Bitcoin wallets moved",
+     "sub": "next round on Dec 16",
+     "v": "Dec 4"
+    },
+    {
+     "logo": "logos/ETH.svg",
+     "l": "Ether and USDC",
+     "sub": "non-staked ETH",
+     "v": "Jan 6"
+    },
+    {
+     "logo": "logos/BTC.svg",
+     "l": "All stored Bitcoin",
+     "sub": "the cold-storage deadline",
+     "v": "Jan 19",
+     "pos": true
+    },
+    {
+     "emoji": "📦",
+     "l": "85% of all assets",
+     "sub": "if each network is ready",
+     "v": "Feb 28"
+    }
+   ],
+   "text": [
+    "Customers don't need to do anything, but [big on-chain transfers] are expected while the coins move."
+   ],
+   "source": "Decrypt, Cointelegraph"
+  },
+  {
+   "kind": "nchart",
+   "tag": "MEANWHILE",
+   "title": "Bitcoin is down [44%] since Oct 1",
+   "photo": "code_bg.jpg",
+   "logo": "logos/BTC.svg",
+   "series": [
+    84136,
+    85322,
+    84867,
+    85261,
+    85270,
+    85740,
+    83454,
+    81048,
+    82900,
+    83049,
+    83894,
+    82731,
+    83435,
+    81641,
+    82454,
+    81349,
+    81355,
+    81178,
+    81942,
+    82618,
+    84531,
+    81682,
+    81692,
+    79821,
+    80636,
+    80415,
+    80562,
+    80553,
+    81763,
+    77632,
+    77622,
+    77988,
+    77526,
+    77688,
+    80276,
+    76000,
+    75858,
+    75756,
+    76074,
+    75534,
+    73254,
+    73987,
+    71703,
+    68937,
+    65728,
+    64747,
+    64467,
+    64159,
+    63146,
+    63097,
+    59440,
+    59935,
+    60895,
+    62918,
+    59728,
+    58361,
+    60614,
+    60140,
+    59511,
+    59984,
+    58912,
+    61036,
+    59719,
+    54641,
+    51147,
+    42254,
+    46417,
+    47616,
+    46391,
+    50569,
+    47237
+   ],
+   "neg": true,
+   "marks": [
+    {
+     "i": 0,
+     "label": "OCT 1",
+     "v": "$84.1K",
+     "at": "below"
+    },
+    {
+     "i": 63,
+     "label": "CODE RED, DEC 3",
+     "v": "$54.6K",
+     "neg": true,
+     "at": "above"
+    }
+   ],
+   "head": {
+    "label": "DEC 10 CLOSE",
+    "v": "$47.2K"
+   },
+   "dates": [
+    "Oct 1",
+    "Nov 1",
+    "Dec 10"
+   ],
+   "text": "Quantum fear and sticky US inflation kept the selling going.",
+   "source": "$BTC daily closes, Hotcoin price"
+  },
+  {
+   "kind": "nphoto",
+   "tag": "THE CATCH",
+   "title": "A stopgap, not a cure",
+   "photo": "btc_hand.jpg",
+   "overlay": "Single-use wallets hide the key until the coins move",
+   "text": [
+    "Coinbase says it is not full post-quantum cryptography yet, and that customer assets face [no immediate threat]."
+   ],
+   "source": "Decrypt, Cointelegraph"
+  },
+  {
+   "kind": "end"
+  }
+ ],
+ "captions": {
+  "ig": "Coinbase wants all its stored $BTC quantum-proof by Jan 19 👇\n\n🔑 The coins are moving to fresh single-use wallets that keep the key hidden until they are spent. Customers don't need to do anything.\n📉 Meanwhile $BTC closed Thursday at $47.2K, down 44% since Oct 1.\n\nWould you move your own coins to a fresh wallet? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #QuantumComputing #CryptoNews #CryptoSecurity #Hotcoin",
+  "fb": "Coinbase wants all its stored $BTC quantum-proof by Jan 19 👇\n\n🔑 The coins are moving to fresh single-use wallets that keep the key hidden until they are spent. Customers don't need to do anything.\n📉 Meanwhile $BTC closed Thursday at $47.2K, down 44% since Oct 1.\n\nWould you move your own coins to a fresh wallet? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Bitcoin #QuantumComputing #CryptoNews #CryptoSecurity #Hotcoin",
+  "story": "New post: Coinbase sets a Jan 19 quantum deadline for $BTC",
+  "tiktok": "Coinbase wants all its stored $BTC quantum-proof by Jan 19 👇 The coins move to fresh single-use wallets that hide the key until they are spent, and customers don't need to do anything. Would you move your own coins too? Yes/No Not financial advice. #bitcoin #quantum #crypto #cryptonews #fintok",
+  "x_research": "Coinbase wants all its stored $BTC quantum-proof by Jan 19.\n\nThe coins go to fresh single-use wallets that hide the key until they move.\nIt's a stopgap, not full post-quantum crypto.\n\nSmart move or overkill? 👇\n\n#Bitcoin #Quantum",
+  "first_comment": "Sources: Decrypt and Cointelegraph (Dec 10). $BTC daily closes: Hotcoin price.\nPhotos: Brian Armstrong by TechCrunch via Wikimedia Commons (CC BY 2.0); code screen by Markus Spiske / Unsplash; hand holding a bitcoin by Pierre Borthiry - Peiobty / Unsplash.\nNot financial advice."
+ }
+}
