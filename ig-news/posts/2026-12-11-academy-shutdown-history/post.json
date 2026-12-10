@@ -1,0 +1,218 @@
+{
+ "type": "tutorial",
+ "style": "v2",
+ "variant": "a",
+ "date": "DEC 11",
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "cover.jpg",
+   "photo_pos": "50% 30%",
+   "tag": "MONEY HISTORY",
+   "headline": "Stocks rose in the longest US shutdown. [Bitcoin] fell 10%"
+  },
+  {
+   "kind": "tslide",
+   "photo": "p_closed.jpg",
+   "photo_pos": "50% 50%",
+   "title": "Stocks rose <span class='g'>both times</span>. Bitcoin fell both times",
+   "paras": [
+    "The government closed for 35 days in 2018-19 and for 43 days in 2025."
+   ],
+   "visual": {
+    "type": "bars",
+    "title": "Change during each shutdown",
+    "items": [
+     {
+      "l": "S&P 500, 2018-19",
+      "v": 10.3,
+      "txt": "+10.3%"
+     },
+     {
+      "l": "Bitcoin, 2018-19",
+      "v": -7.5,
+      "txt": "-7.5%",
+      "color": "#E5322D"
+     },
+     {
+      "l": "S&P 500, 2025",
+      "v": 2.4,
+      "txt": "+2.4%"
+     },
+     {
+      "l": "Bitcoin, 2025",
+      "v": -9.6,
+      "txt": "-9.6%",
+      "color": "#E5322D"
+     }
+    ]
+   },
+   "source": "S&P 500 closes: Yahoo Finance, FRED. Shutdown dates: AP, PBS"
+  },
+  {
+   "kind": "nchart",
+   "tag": "HOTCOIN ACADEMY",
+   "title": "Bitcoin in the shutdown",
+   "photo": "c_bg.jpg",
+   "logo": "logos/BTC.svg",
+   "series": [
+    113106.16,
+    117417.73,
+    119910.79,
+    122271.01,
+    121784.32,
+    122803.17,
+    125000.01,
+    121869.08,
+    122200.6,
+    121158.42,
+    118995.85,
+    111793.21,
+    113214.32,
+    114312.1,
+    112872.95,
+    110788.98,
+    108602.83,
+    106803.55,
+    106948.75,
+    108482.71,
+    111133.17,
+    113368.92,
+    108416.5,
+    109894.83,
+    110046.92,
+    111385.19,
+    113694.98,
+    114945.97,
+    114662.33,
+    111504.08,
+    107711.56,
+    110213.04,
+    110295.33,
+    110117.49,
+    105742.39,
+    103197.02,
+    103719.21,
+    102014.49,
+    100810.92,
+    101711.45,
+    103762.17,
+    105056.53,
+    103488.02,
+    102229.56
+   ],
+   "dates": [
+    "Sep 30, 2025",
+    "Oct 21",
+    "Nov 12"
+   ],
+   "marks": [
+    {
+     "i": 6,
+     "label": "RECORD, OCT 6",
+     "v": "$125.0K",
+     "at": "above",
+     "lead": 50
+    },
+    {
+     "i": 11,
+     "label": "TARIFF CRASH",
+     "v": "$111.8K",
+     "at": "below",
+     "neg": true
+    }
+   ],
+   "head": {
+    "label": "NOV 12",
+    "v": "$102.2K"
+   },
+   "text": "A record in week one. Then the [tariff crash] took over.",
+   "source": "$BTC daily closes, Hotcoin price"
+  },
+  {
+   "kind": "nmath",
+   "photo": "m_dome.jpg",
+   "photo_pos": "50% 40%",
+   "tag": "THE MATH",
+   "title": "$1,000 through the last shutdown",
+   "tags": [
+    {
+     "x": 300,
+     "y": 560,
+     "l": "S&P 500",
+     "v": "+2.4%",
+     "pos": true,
+     "rot": -6
+    },
+    {
+     "x": 780,
+     "y": 440,
+     "l": "Bitcoin",
+     "v": "-9.6%",
+     "neg": true,
+     "rot": 5,
+     "drop": 50
+    }
+   ],
+   "eq": [
+    [
+     {
+      "v": "$1,000",
+      "l": "S&P 500, Sep 30"
+     },
+     "+",
+     {
+      "v": "2.4%",
+      "l": "43 days later"
+     },
+     "=",
+     {
+      "v": "$1,024",
+      "l": "Nov 12, 2025"
+     }
+    ],
+    [
+     {
+      "v": "$1,000",
+      "l": "Bitcoin, Sep 30"
+     },
+     "−",
+     {
+      "v": "9.6%",
+      "l": "43 days later"
+     },
+     "=",
+     {
+      "v": "$904",
+      "l": "Nov 12, 2025",
+      "neg": true
+     }
+    ]
+   ],
+   "text": "The next deadline is [Dec 11]. History is a guide, not a promise.",
+   "source": "S&P 500: Yahoo Finance, FRED. $BTC: Hotcoin price"
+  }
+ ],
+ "sources": [
+  "Shutdown dates: 2025 Oct 1 (00:01 ET) to Nov 12 (Trump signed 10:24 pm ET), 43 days, longest ever (Wikipedia, PBS 'ending record 43 day shutdown', Business Insider: previous record 35 days); 2018-19 Dec 22 2018 to Jan 25 2019, 35 days (AOL/Reuters factbox, Wikipedia)",
+  "S&P 500 closes (Yahoo ^GSPC = FRED SP500): Dec 21 2018 2416.62 -> Jan 25 2019 2664.76 = +10.27%; Sep 30 2025 6688.46 -> Nov 12 2025 6850.92 = +2.43%",
+  "$BTC 2018-19 (no public source named): Yahoo BTC-USD Dec 21 2018 3896.54 -> Jan 25 2019 3599.77 = -7.62%; Bitstamp (internal only) 3841.08 -> 3560.00 = -7.32%; shown -7.5%",
+  "$BTC 2025: Hotcoin 1d klines (bars open 00:00 UTC+8) Sep 30 bar close 113,106.16 -> Nov 12 bar close 102,229.56 = -9.62%; Yahoo BTC-USD Sep 30 114,056.09 -> Nov 12 101,663.19 = -10.87%. Record: Hotcoin Oct 6 bar 125,000.01, Yahoo Oct 6 124,752.53. Tariff crash Oct 10 (US time): Hotcoin Oct 11 bar close 111,793.21 (Yahoo Oct 10 113,214.37)",
+  "nmath: $1,000 x 1.0243 = $1,024.3; $1,000 x (1 - 0.0962) = $903.8",
+  "Deadline: stopgap runs through Fri Dec 11 2026; House passed a CR (344-74) Wed Dec 9 through Mar 19, Senate pending; prediction markets ~23-30% shutdown odds (Breaking Defense Dec 2026, Yahoo News, mlq.ai, news-usa.today)"
+ ],
+ "photo_credits": [
+  "US Capitol with flag: Andy Feliciotti / Unsplash (MCWONeEXhC4)",
+  "Closed sign: Tim Mossholder / Unsplash (C8jNJslQM3A)",
+  "Calculator and charts: Jakub Zerdzicki / Unsplash (ip7GFn5JqX8)",
+  "Capitol dome at sunset: Sebastian Schuster / Unsplash (GMCDmnG08X8)"
+ ],
+ "captions": {
+  "ig": "The longest US shutdown lasted 43 days. Stocks rose and $BTC fell 10% 👇\n\n🏛️ Washington has until Dec 11 (US time) to pass new funding, or the government shuts down again.\n📉 In the last two long shutdowns, 2018-19 and 2025, the S&P 500 ended higher both times and $BTC ended lower both times.\n\nWould a shutdown make you sell? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#GovernmentShutdown #Bitcoin #Stocks #HotcoinAcademy #Hotcoin",
+  "fb": "The longest US shutdown lasted 43 days. Stocks rose and $BTC fell 10% 👇\n\n🏛️ Washington has until Dec 11 (US time) to pass new funding, or the government shuts down again.\n📉 In the last two long shutdowns, 2018-19 and 2025, the S&P 500 ended higher both times and $BTC ended lower both times.\n\nWould a shutdown make you sell? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#GovernmentShutdown #Bitcoin #Stocks #HotcoinAcademy #Hotcoin",
+  "tiktok": "The longest US shutdown lasted 43 days. Stocks rose and $BTC fell 10% 👇 Washington has until Dec 11 (US time) to pass new funding. In the 2018-19 and 2025 shutdowns, the S&P 500 ended higher and $BTC ended lower both times. Would a shutdown make you sell? Yes/No Not financial advice. #governmentshutdown #bitcoin #stocks #crypto #fintok",
+  "story": "New post: Stocks rose in the longest US shutdown. $BTC fell 10%",
+  "x_research": "The longest US shutdown ran 43 days.\n\nThe S&P 500 rose 2.4%.\n$BTC fell almost 10%.\n\nThe next funding deadline is Dec 11. Shutdown or deal? 👇\n\n#Bitcoin #Shutdown",
+  "first_comment": "Sources: shutdown dates from AP, PBS and Wikipedia (Dec 22 2018 to Jan 25 2019, 35 days; Oct 1 to Nov 12 2025, 43 days). Funding deadline Dec 11 (Breaking Defense, Yahoo News). S&P 500 closes from Yahoo Finance, checked with FRED. $BTC 2025 daily closes, Hotcoin price; 2018-19 $BTC closes cross-checked with Yahoo Finance. The sums are ours, so check them.\nPhotos: Andy Feliciotti, Tim Mossholder, Jakub Zerdzicki, Sebastian Schuster / Unsplash\nNot financial advice."
+ }
+}
