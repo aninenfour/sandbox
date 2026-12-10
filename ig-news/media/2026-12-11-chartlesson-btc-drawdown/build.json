@@ -1,0 +1,76 @@
+{
+ "id": "2026-12-11-chartlesson-btc-drawdown",
+ "topic": "How deep [Bitcoin] falls from its top",
+ "duration_s": 38.3,
+ "music": {
+  "mixkit_id": "234",
+  "credit": "Music: \"Thinking About You\" by Arulo (Mixkit)",
+  "start": 0.0,
+  "lufs": -22.5
+ },
+ "data_source": "Binance BTCUSDT 1w (data-api.binance.vision; INTERNAL ONLY, public text names no source)",
+ "fetched": "2026-12-10T23:51:26+00:00",
+ "check": {
+  "bar": "2026-11-30",
+  "source": "Binance BTCUSDT 1w",
+  "src_close": 46428.74,
+  "yahoo_close": 46408.95,
+  "coingecko_close": 46403.46,
+  "flags": []
+ },
+ "copy": {
+  "steps": [
+   {
+    "title": "$BTC is 63% under its top",
+    "note": [
+     "The red panel shows how far each week",
+     "closed under the highest price so far."
+    ],
+    "marks": [
+     "top $126.2K",
+     "now -63% "
+    ]
+   },
+   {
+    "title": "2018: the drop reached 84%",
+    "note": [
+     "The top in Dec 2017 was $19.8K.",
+     "A year later a week closed at $3.2K."
+    ],
+    "marks": [
+     "top $19.8K",
+     "bottom $3.2K",
+     " "
+    ]
+   },
+   {
+    "title": "2022: the drop reached 76%",
+    "note": [
+     "The top in Nov 2021 was $69K.",
+     "One year later a week closed at $16.3K."
+    ],
+    "marks": [
+     "top $69K",
+     "bottom $16.3K",
+     " "
+    ]
+   },
+   {
+    "title": "Now: 63% under the top",
+    "note": [
+     "The top in Oct 2025 was $126.2K.",
+     "This week so far: $47K."
+    ],
+    "marks": [
+     "top $126.2K",
+     "now -63% "
+    ]
+   }
+  ],
+  "sowhat": [
+   "Drawdown shows how far price sits [under its last top].",
+   "The last two bear markets bottomed [76% to 84%] down.",
+   "Past drops don't say where this one stops."
+  ]
+ }
+}

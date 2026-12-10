@@ -1,0 +1,181 @@
+{
+  "id": "2026-12-11-chartlesson-btc-drawdown",
+  "episode": 4,
+  "topic": "How deep [Bitcoin] falls from its top",
+  "asset": {
+    "symbol": "BTCUSDT",
+    "pair": "BTC/USDT",
+    "name": "Bitcoin",
+    "ticker": "BTC",
+    "logo": "BTC.svg",
+    "yahoo": "BTC-USD",
+    "coingecko": "bitcoin",
+    "hotcoin": "btc_usdt"
+  },
+  "interval": "1w",
+  "start": "2017-08-14",
+  "scale": "log",
+  "indicators": [],
+  "panel": {
+    "id": "dd",
+    "type": "drawdown",
+    "levels": [
+      -50
+    ],
+    "label": "",
+    "color": "red"
+  },
+  "steps": [
+    {
+      "title": "$BTC is 63% under its top",
+      "note": [
+        "The red panel shows how far each week",
+        "closed under the highest price so far."
+      ],
+      "marks": [
+        {
+          "type": "ring",
+          "t": "2025-10-06",
+          "on": "high",
+          "color": "green",
+          "text": "top",
+          "sub": "{high:k}",
+          "at": 0
+        },
+        {
+          "type": "panel_ring",
+          "t": "2026-12-07",
+          "color": "red",
+          "text": "now {dd:0}%",
+          "at": 0
+        }
+      ],
+      "dur": 3.8
+    },
+    {
+      "title": "2018: the drop reached 84%",
+      "focus": [
+        "2017-08-14",
+        "2019-07-01"
+      ],
+      "note": [
+        "The top in Dec 2017 was {high@2017-12-11:k}.",
+        "A year later a week closed at {close@2018-12-10:k}."
+      ],
+      "marks": [
+        {
+          "type": "ring",
+          "t": "2017-12-11",
+          "on": "high",
+          "color": "green",
+          "text": "top",
+          "sub": "{high:k}",
+          "at": 0.5
+        },
+        {
+          "type": "ring",
+          "t": "2018-12-10",
+          "on": "low",
+          "color": "red",
+          "text": "bottom",
+          "sub": "{close:k}",
+          "at": 2.2
+        },
+        {
+          "type": "panel_ring",
+          "t": "2018-12-10",
+          "color": "red",
+          "text": "",
+          "at": 3.4
+        }
+      ],
+      "dur": 8.0
+    },
+    {
+      "title": "2022: the drop reached 76%",
+      "focus": [
+        "2021-01-04",
+        "2023-06-26"
+      ],
+      "note": [
+        "The top in Nov 2021 was {high@2021-11-08:k}.",
+        "One year later a week closed at {close@2022-11-14:k}."
+      ],
+      "marks": [
+        {
+          "type": "ring",
+          "t": "2021-11-08",
+          "on": "high",
+          "color": "green",
+          "text": "top",
+          "sub": "{high:k}",
+          "at": 0.5
+        },
+        {
+          "type": "ring",
+          "t": "2022-11-14",
+          "on": "low",
+          "color": "red",
+          "text": "bottom",
+          "sub": "{close:k}",
+          "at": 2.2
+        },
+        {
+          "type": "panel_ring",
+          "t": "2022-11-14",
+          "color": "red",
+          "text": "",
+          "at": 3.4
+        }
+      ],
+      "dur": 8.0
+    },
+    {
+      "title": "Now: 63% under the top",
+      "focus": [
+        "2025-01-06",
+        null
+      ],
+      "note": [
+        "The top in Oct 2025 was {high@2025-10-06:k}.",
+        "This week so far: {close@2026-12-07:k}."
+      ],
+      "marks": [
+        {
+          "type": "ring",
+          "t": "2025-10-06",
+          "on": "high",
+          "color": "green",
+          "text": "top",
+          "sub": "{high:k}",
+          "at": 0.5
+        },
+        {
+          "type": "panel_ring",
+          "t": "2026-12-07",
+          "color": "red",
+          "text": "now {dd:0}%",
+          "at": 2.2
+        }
+      ],
+      "dur": 8.0
+    }
+  ],
+  "sowhat": {
+    "title": "So what does it mean?",
+    "points": [
+      "Drawdown shows how far price sits [under its last top].",
+      "The last two bear markets bottomed [76% to 84%] down.",
+      "Past drops don't say where this one stops."
+    ],
+    "footer": "Not a prediction. Just what the chart shows."
+  },
+  "cta": "Track $BTC live on Hotcoin",
+  "captions": {
+    "ig": "$BTC sits 63% under its record top 👇\n\n📉 In 2018 the drop from the top reached 84%. In 2022 it reached 76%.\n📊 The Oct 2025 top was $126.2K. This week $BTC trades near $47K.\n\nIs the bottom already in? Yes/No\n\nWeekly candles, this week so far (Dec 11). Not financial advice.\n\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #ChartLesson #TechnicalAnalysis #CryptoTrading #Hotcoin",
+    "tiktok": "$BTC sits 63% under its record top 👇 In 2018 the drop reached 84%, and in 2022 it reached 76%. Is the bottom already in? Yes/No Not financial advice. #bitcoin #crypto #chartlesson #trading #fintok",
+    "x_research": "$BTC sits 63% under its record top.\n\nThe 2018 bear market went to -84%.\nThe 2022 one went to -76%.\n\nBottom already in? 👇\n\n#Bitcoin #ChartLesson",
+    "tg": "$BTC sits 63% under its record top 📉\nChart lesson #4: how deep Bitcoin falls from its top. Is the bottom already in? 👇 Not financial advice.",
+    "first_comment": "Data: $BTC weekly candles since 2017. Drawdown = each weekly close against the highest price so far, this week so far (Dec 11). Cross-checked with Yahoo Finance and CoinGecko.\nNot financial advice."
+  }
+}

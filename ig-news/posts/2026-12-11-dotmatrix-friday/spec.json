@@ -1,0 +1,72 @@
+{
+  "id": "2026-12-11-dotmatrix-friday",
+  "out_dir": "ig-news/media/2026-12-11-dotmatrix-friday",
+  "music": {
+    "path": "ig-news/assets/music/744.mp3",
+    "start": 0.0,
+    "credit": "Music: \"House 02\" by Lily J (Mixkit, Mixkit Stock Music Free License)"
+  },
+  "scenes": [
+    {
+      "subject": {
+        "type": "chart",
+        "seed": 77
+      },
+      "text": "Every candle,\nas it prints",
+      "accent": "prints",
+      "dur": 2.6
+    },
+    {
+      "subject": {
+        "type": "photo",
+        "cutout": "ig-news/posts/2026-12-11-dotmatrix-friday/xrp.png",
+        "equalize": 0.8,
+        "floor": 0.2
+      },
+      "text": "XRP at midnight?\nStill trading",
+      "accent": "trading",
+      "dur": 2.4,
+      "reveal": "scan_lr"
+    },
+    {
+      "subject": {
+        "type": "photo",
+        "cutout": "ig-news/posts/2026-12-11-dotmatrix-friday/doge.png",
+        "equalize": 0.8,
+        "floor": 0.2
+      },
+      "text": "Dogecoin, just\none tap away",
+      "accent": "tap",
+      "dur": 2.4,
+      "reveal": "sparkle"
+    },
+    {
+      "subject": {
+        "type": "photo",
+        "cutout": "ig-news/assets/dotmotion/bull.png",
+        "equalize": 0.6,
+        "floor": 0.18
+      },
+      "text": "Big swings?\nSet a stop-loss",
+      "accent": "stop-loss",
+      "dur": 2.4,
+      "reveal": "scan_tb"
+    },
+    {
+      "end": true,
+      "text": "Trade crypto\non Hotcoin",
+      "accent": "Hotcoin",
+      "pill": "Download Hotcoin",
+      "dur": 3.2,
+      "reveal": "ripple"
+    }
+  ],
+  "captions": {
+    "ig": "$XRP at midnight? Still trading 🟩\n\n$BTC, $XRP, $DOGE and more move live every second, and a stop-loss can guard you on the big swings.\n\nDo you use a stop-loss? Yes/No\n\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Crypto #XRP #Dogecoin #Trading #Hotcoin",
+    "fb": "$XRP at midnight? Still trading 🟩\n\n$BTC, $XRP, $DOGE and more move live every second, and a stop-loss can guard you on the big swings.\n\nDo you use a stop-loss? Yes/No\n\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Crypto #XRP #Dogecoin #Trading #Hotcoin",
+    "tiktok": "$XRP at midnight? Still trading 🟩 $BTC, $XRP and $DOGE move live every second, and a stop-loss can guard you on the big swings. Do you use a stop-loss? Yes/No Not financial advice. #crypto #xrp #dogecoin #trading #fintok",
+    "x_main": "$XRP at midnight? Still trading.\n\nDo you use a stop-loss? 👀\n\n#Crypto #XRP",
+    "tg": "$XRP at midnight? Still trading 🟩\nDo you use a stop-loss? 👇",
+    "first_comment": "Music: \"House 02\" by Lily J, Mixkit Stock Music Free License\nNot financial advice."
+  }
+}
