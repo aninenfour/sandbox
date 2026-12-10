@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="NetZero symbol">
+  <path fill="#198463" fill-rule="nonzero" transform="matrix(0.09 0 0 0.09 -6.43 -6.43)" d="M 295,361 L 444,238 Q 464,222 500,222 L 815,222 Q 863,222 890,264 L 1076,582 Q 1112,644 1066,692 L 877,828 L 877,580 L 784,410 L 711,410 L 711,620 L 447,361 Z"/>
+  <path fill="#123F36" fill-rule="nonzero" transform="matrix(-0.09 0 0 -0.09 106.43 106.43)" d="M 295,361 L 444,238 Q 464,222 500,222 L 815,222 Q 863,222 890,264 L 1076,582 Q 1112,644 1066,692 L 877,828 L 877,580 L 784,410 L 711,410 L 711,620 L 447,361 Z"/>
+</svg>
