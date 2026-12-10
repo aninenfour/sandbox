@@ -278,5 +278,20 @@
       "Telegram"
     ],
     "note": "pose 08 framed smaller (400, 1900) so the signature clears the raised arm; defringed cut"
+  },
+  {
+    "date": "2026-12-10",
+    "time": "13:58 UTC+8 (scheduled), Telegram 14:00",
+    "slugs": [
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "kv-lime-win",
+    "pose": "02",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ],
+    "note": "defringed cut with HOLES seeds for the finger gaps (pose 02)"
   }
 ]
