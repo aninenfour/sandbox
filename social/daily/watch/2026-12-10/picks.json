@@ -1,0 +1,9 @@
+{
+ "items": [
+  {"sym": "BTC", "kind": "crypto", "handle": "", "why": "Fed raised rates 0.25 pt to 4% to 4.25% on Dec 9"},
+  {"sym": "ETH", "kind": "crypto", "why": "November US CPI today, Dec 10, 21:30 UTC+8"},
+  {"sym": "KITE", "kind": "crypto", "why": "Top crypto gainer on Hotcoin, about $1.3M traded"},
+  {"sym": "AVGOB", "kind": "tradfi", "why": "Q4 revenue $35.4B, guides $38.7B for next quarter"},
+  {"sym": "SPYB", "kind": "tradfi", "why": "First CPI print after the Fed hike: today 21:30 UTC+8"}
+ ]
+}

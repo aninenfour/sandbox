@@ -1,0 +1,79 @@
+{
+ "date": "DEC 10",
+ "dow": "THU",
+ "template": "gallery",
+ "window": "Prices at Dec 10 11:42 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Fed raised rates 0.25 pt to 4% to 4.25% on Dec 9",
+   "last": 49007.48,
+   "ch": 3.89,
+   "vol": 1069313609.37,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "ETH",
+   "name": "Ethereum",
+   "kind": "crypto",
+   "handle": "@ethereum",
+   "why": "November US CPI today, Dec 10, 21:30 UTC+8",
+   "last": 1483.45,
+   "ch": 4.93,
+   "vol": 270767343.89,
+   "logo": "eth",
+   "bg": "#ffffff",
+   "glow": "#62688f"
+  },
+  {
+   "sym": "KITE",
+   "name": "Kite",
+   "kind": "crypto",
+   "handle": "@GoKiteAI",
+   "why": "Top crypto gainer on Hotcoin, about $1.3M traded",
+   "last": 0.1122,
+   "ch": 13.79,
+   "vol": 1330965.85,
+   "logo": "kite",
+   "bg": "#ffffff",
+   "glow": "#bdb099"
+  },
+  {
+   "sym": "AVGOB",
+   "name": "Broadcom",
+   "kind": "tradfi",
+   "handle": "@Broadcom",
+   "why": "Q4 revenue $35.4B, guides $38.7B for next quarter",
+   "last": 322.63,
+   "ch": 4.57,
+   "vol": 751881.19,
+   "logo": "avgob",
+   "bg": "#cc092f",
+   "glow": "#cc092f"
+  },
+  {
+   "sym": "SPYB",
+   "name": "S&P 500 ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "First CPI print after the Fed hike: today 21:30 UTC+8",
+   "last": 720.6,
+   "ch": -0.01,
+   "vol": 712349.9,
+   "logo": "spyb",
+   "bg": "#fcfcfc",
+   "glow": "#f8ab25"
+  }
+ ],
+ "bg": {
+  "id": "15",
+  "side": "r",
+  "x": 0,
+  "layout": "split"
+ }
+}
