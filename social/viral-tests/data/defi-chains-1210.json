@@ -1,0 +1,39 @@
+{
+ "pulled": "2026-12-10 ~08:15 UTC",
+ "source": "api.llama.fi/v2/chains (default TVL)",
+ "total": 59932234071.0,
+ "chains": 426,
+ "top": [
+  {
+   "name": "Ethereum",
+   "tvl": 32714531227.0
+  },
+  {
+   "name": "Solana",
+   "tvl": 4241730635.0
+  },
+  {
+   "name": "Tron",
+   "tvl": 3830016443.0
+  },
+  {
+   "name": "Base",
+   "tvl": 3770970811.0
+  },
+  {
+   "name": "BNB Chain",
+   "tvl": 3617394670.0
+  },
+  {
+   "name": "Hyperliquid L1",
+   "tvl": 2194408462.0
+  },
+  {
+   "name": "Arbitrum",
+   "tvl": 1071736983.0
+  }
+ ],
+ "others": 8491444841.0,
+ "year_ago_total": 117800000000.0,
+ "year_ago_eth_share": 58.5
+}
