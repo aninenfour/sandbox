@@ -780,5 +780,34 @@
   ],
   "owner_decision": "Team-authored posts keep missing cashtags (11 today) and the anniversary hashtag pair (Ronaldinho Spot Challenge, Lucky Draw): should the desk lint team captions before they are scheduled?",
   "skipped": false
+ },
+ {
+  "date": "2026-12-11",
+  "time_utc": "2026-12-10T22:50Z",
+  "looked_at": "Publer IG + FB post insights Dec 3-11 (IG synced past the Dec 10 10:00 Fed news, not yet the 19:00 CPI Academy; FB same); every published post Dec 10 06:50 to Dec 11 06:50 UTC+8 on all channels (44: IG, FB, Story, TikTok, X main, Research X, Hotcoin Portugues X, TG, LinkedIn), no failed posts; everything scheduled to Dec 12 18:50 (6: Portugues X CPI meme Dec 11 08:27, shutdown Academy IG/FB 19:00, TikTok 19:02, Story 19:05, Research X 20:30). Renders of the last 24 h: Fed news 5 slides + Story, Fed shrug MEME REACT contact sheet (sent to owner, not scheduled), shutdown Academy 4 slides + Story. lint_public_text.py: shutdown Academy, Fed news post.json, MEME REACT spec.json all PASS.",
+  "metrics_summary": "IG desk carousels Dec 5-9 (news + Academy + weekly) average ~41 reach (2009 coins 77, EF 63, Washington 49, stablecoins 45, Nvidia 40, Bogle 27, weekly 19, 1% Academy 12); evening 19:00 carousels sit at 12-45 vs morning news 40-77. Reels: quantum 154, Brooklyn 136, tier list 134, Buffett WHAT IF 126, chart lesson #3 96, Madoff 32 IG / 237 FB. FB carousels 7-16.",
+  "fed_cpi_vs_desk": "Fed news (Dec 10 10:00): 19 IG reach / 7 FB, 0 likes, under half the ~41 desk carousel average (partial sync); CPI Academy (Dec 10 19:00): not synced yet, judge at the Dec 12 review.",
+  "shutdown_check": "Line 'Washington has until Dec 11 (US time)' is still correct. House passed the CR (funding to Mar 19, 2027) on Wed Dec 9; the Senate has NOT passed it and votes Friday Dec 11 (US); funding lapses 11:59 pm ET Fri Dec 11 = 12:59 UTC+8 Sat Dec 12 (KCCI/Hearst status check updated Dec 10 15:46 CST; Fox News / governmentshutdowntracker.com / mlq.ai Dec 9-10; consistent with the spec's sources). All 5 posts go out Dec 11 19:00-20:30 UTC+8 = 06:00-07:30 ET, before the Senate vote, so slide 4 'The next deadline is Dec 11' and every caption stay accurate. No caption or slide changed. For the 07:40 run: if the Dec 12 run covers news, check whether the Senate passed the CR or a shutdown began at 12:01 am ET Dec 12 (13:01 UTC+8).",
+  "cpi_check": "Nov CPI is out (BLS Dec 10 08:30 ET: -0.1% m/m, 3.7% y/y, core 2.9% per the team's Portugues X post). Nothing scheduled in the next 36 h frames CPI as upcoming: shutdown Academy does not mention CPI; Portugues X 08:27 meme ('hoje, 10:29, um minuto antes do CPI', caption past tense) goes out 21:27 Brasilia on Dec 10, the same day, so it is retrospective. Nothing to fix.",
+  "public_text": {
+   "checked": 50,
+   "competitor_hits": 0,
+   "missing_cashtags": 12,
+   "fixed": 0,
+   "detail": "No competitor exchange as source, price label, chart label or logo in any caption or desk slide; no em dash in any caption. LinkedIn FOMC study says 'BTC/USDT 5-minute prices from public exchange data' (no name); DeFi posts name BNB Chain as a chain, not an exchange; shutdown Academy keeps Bitstamp in internal sources only. Fed news CTA phone is the Hotcoin app. Desk posts all cashtagged. Team posts (published, logged, not fixed, owner decision pending): no $NZERO on NetZero 'Coming Soon' FB https://www.facebook.com/107965200554050_1694630009122433, X https://x.com/1065817584396713984/status/2130913080171241939, TG https://t.me/c/2399913285/6203; Ethereum/Solana/Tron without cashtags on DeFi TG https://t.me/c/2399913285/6205, FB https://www.facebook.com/107965200554050_1694734922445275, LinkedIn https://www.linkedin.com/feed/update/urn:li:share:7536715722576580610 (the X copy has $ETH $SOL $TRX); 'bitcoin' without $BTC on Portugues X https://x.com/1895401255163576320/status/2130820655885021393; USDT as a reward unit without $USDT on Spot Challenge #25 TG https://t.me/c/2399913285/6202, FB https://www.facebook.com/107965200554050_1694604592458308, X https://x.com/1065817584396713984/status/2130904962666225915, AMA X https://x.com/1065817584396713984/status/2130931778353496346, Portugues TradFi X https://x.com/1895401255163576320/status/2131008141160583415 (7 real assets + 5 USDT reward units = 12)."
+  },
+  "anniversary_hashtags": "7 team posts (published, logged) about Ronaldinho / the 9th anniversary do not end with #Hotcoin9Years #Hotcoin9thAnniversary: Spot Challenge #25 TG/FB/X (13:58-14:00), Portugues TradFi with Ronaldinho X (20:48), Anniversary AMA X (15:45, tag mid-text only), Pattaya trip X (13:18, #Hotcoin9thAnniversary mid-text only), NZERO giveaway X (18:06, ends '#Hotcoin9thAnniversary #NZERO'). Portugues X Pattaya (22:47) complies.",
+  "dated_price_rule": "Shutdown Academy: only historical $BTC prices (Sep 30-Nov 12 2025, Hotcoin price, dated on the chart). MEME REACT (not scheduled) shows 'BTC, DEC 10, 7:45 AM, Hotcoin price', dated. Complies.",
+  "video_layout_rule": "No 9:16 video scheduled in the next 36 h. MEME REACT Fed shrug (sent to owner) keeps the meme-on-the-bottom concept (allowed exception). DOT MATRIX + CHART LESSON #4 are due today from the 07:40 run.",
+  "normal_sentences_rule": "Shutdown Academy and Fed news use sentences on slides and captions; no Me:/Him:, no repeated badge. Team LinkedIn FOMC study and DeFi posts use arrow stat lists (logged before).",
+  "findings": [
+   "Shutdown Academy (scheduled 19:00): cover, bars (+10.3/-7.5, +2.4/-9.6), nchart (record $125.0K, tariff crash $111.8K, Nov 12 $102.2K) and nmath ($1,024 / $904) all clean and match the spec; Story fine. Hook 'The longest US shutdown lasted 43 days. Stocks rose and $BTC fell 10%' is clear; keep.",
+   "Fed news (published): strong quote and bars slides; hook fine. Shorter alternative: 'Trump begged for a giant cut. The Fed hiked.'",
+   "Pattern: IG evening 19:00 carousels (Academy/weekly/holders) reach 12-45, morning news carousels 40-77 and Reels 96-154. Worth a slot test, but slot moves are a Monday best-times decision (REVIEW 1); flag for the Dec 14 review.",
+   "Portugues X 08:27 CPI meme uses the 'distracted boyfriend' stock photo (team post, not touched): stock-photo rights are the team's call."
+  ],
+  "changes": [],
+  "owner_decision": "Team posts still miss cashtags (12) and the anniversary pair (7): should the desk lint team captions before they are scheduled? Also: evening 19:00 carousels underperform morning ones on IG; try Academy at a morning slot next week?",
+  "skipped": true
  }
 ]
