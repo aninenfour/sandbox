@@ -857,5 +857,12 @@
   "twitter": "FalconStable",
   "image": "https://coin-images.coingecko.com/coins/images/69121/large/ff.png?1757573403",
   "logo": "ff"
+ },
+ "FET": {
+  "id": "fetch-ai",
+  "name": "Artificial Superintelligence Alliance",
+  "twitter": "ASI_Alliance",
+  "image": "https://coin-images.coingecko.com/coins/images/5681/large/ASI.png?1719827289",
+  "logo": "fet"
  }
 }

@@ -1,0 +1,59 @@
+{
+ "window": "24H to Dec 10 22:04 (UTC+8)",
+ "date": "DEC 10",
+ "day": "2026-12-10",
+ "template": "podium",
+ "gainers": [
+  {
+   "sym": "KITE",
+   "name": "Kite",
+   "ch": 14.27,
+   "vol": 1308849.46,
+   "handle": "@GoKiteAI",
+   "logo": "kite",
+   "bg": "#ffffff",
+   "glow": "#bdb099"
+  },
+  {
+   "sym": "MUUB",
+   "name": "Direxion MU Bull 2X ETF (bStocks Tokenized ETF)",
+   "ch": 12.54,
+   "vol": 791627.31,
+   "handle": "",
+   "logo": "muub",
+   "bg": "#0063a6",
+   "glow": "#0063a6"
+  },
+  {
+   "sym": "APE",
+   "name": "ApeCoin",
+   "ch": 12.36,
+   "vol": 233225.34,
+   "handle": "@apecoin",
+   "logo": "ape",
+   "bg": "#0f59ee",
+   "glow": "#0048d4"
+  },
+  {
+   "sym": "FET",
+   "name": "Artificial Superintelligence Alliance",
+   "ch": 12.28,
+   "vol": 410172.31,
+   "handle": "@ASI_Alliance",
+   "logo": "fet",
+   "bg": "#ffffff",
+   "glow": "#9AA3B5"
+  },
+  {
+   "sym": "DPS",
+   "name": "",
+   "ch": 11.6,
+   "vol": 83800.72,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  }
+ ],
+ "link": "📊 $KITE live price and chart: https://www.hotcoin.com/en_US/price/kite/"
+}
