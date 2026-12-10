@@ -2,6 +2,48 @@
  "_note": "Hotcoin Learn articles mapped 17/11/2026 from hotcoin.com/en_US/learn/ (date = cover image upload date in img.hotbtech.cn/cms/support/<date>/). pt_PT pages exist but the article body is English (only site UI is Portuguese). One Learn post per day max, newest OK first; skip days when nothing is left. PT X: pt-BR hook + pt_PT link in first reply. FB + Hotcoin Research X: English copy + en_US link. Queue empty after 26/11 (rainbow chart on hold): skip Learn days until new articles appear. 29/11: 6 new articles mapped (dates ~27-28/11 from image folders).",
  "queue": [
   {
+   "slug": "hotcoin-tp-sl-guide",
+   "date": "2026-12-09",
+   "title": "How to Set Take Profit and Stop Loss on Hotcoin Futures: App and Web Steps",
+   "pt_hook": "Stop loss: gatilho pelo preço de marcação, antes da liquidação",
+   "status": "posted 10/12 (PT 16:23, Research 16:37, FB 16:48; text only, article images are product UI screenshots)"
+  },
+  {
+   "slug": "hotcoin-prediction-market-guide",
+   "date": "2026-12-10",
+   "title": "How to Play Hotcoin Prediction Markets? Betting, Settlement, and Rules",
+   "pt_hook": "Mercado de previsão: preço = probabilidade, 1 USDT por share certa",
+   "status": "queued"
+  },
+  {
+   "slug": "hotcoin-grid-bot-guide",
+   "date": "2026-12-09",
+   "title": "Hotcoin Grid Trading Bot Tutorial: Futures and Neutral Grids",
+   "pt_hook": "Robô de grid: long, short e neutro, alavancagem de 2x a 5x pra começar",
+   "status": "queued"
+  },
+  {
+   "slug": "hotcoin-startup-guide",
+   "date": "2026-12-09",
+   "title": "How to Join Hotcoin Startup: Subscription, Allocation, and Token Claim",
+   "pt_hook": "Startup: subscrição, rateio proporcional e tokens direto na conta spot",
+   "status": "queued"
+  },
+  {
+   "slug": "hotcoin-pre-market-trading-guide",
+   "date": "2026-12-09",
+   "title": "Hotcoin Pre-Market Trading Guide: Orders, Delivery and FAQs",
+   "pt_hook": "Pré-mercado: ordens, entrega e o que não dá pra cancelar",
+   "status": "queued"
+  },
+  {
+   "slug": "hotcoin-system-status-guide",
+   "date": "2026-12-10",
+   "title": "How to Check Hotcoin System Status: Maintenance Announcements and Deposit/Withdrawal Suspensions",
+   "pt_hook": "Manutenção e saques suspensos: onde conferir (e golpe de falsa manutenção)",
+   "status": "queued"
+  },
+  {
    "slug": "crypto-scams-list-7-common-tactics",
    "date": "2026-11-28",
    "title": "Crypto Scams List: 7 Common Tactics, Their Red Flags, and What to Check",

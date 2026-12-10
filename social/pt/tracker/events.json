@@ -153,6 +153,24 @@
    "url": "https://www.hotcoin.com/en_US/announcement/HotcoinWillDelistandRelistSNXXBUSDTSpotTradingPairFollowingReverseStockSplit/",
    "hook": "Futuros SNXXUSDT: novas posições suspensas 07/12 03:30, posições fechadas 04:00 Brasília, relist est. 08/12 04:00. Spot SNXXB: sai 07/12 05:00, saldo ajustado 8:1, relist est. 08/12 12:30. Reminder scheduled Sun 06/12 20:13.",
    "reward_type": "n/a"
+  },
+  {
+   "id": "tradfi-carnival-r2",
+   "pt": "TradFi taxa zero, rodada 2 (com Ronaldinho)",
+   "start": "2026-12-09T16:00:00+00:00",
+   "end": "2026-12-23T15:59:00+00:00",
+   "url": "https://www.hotcoin.com/en_US/announcement/tradfi-0-fee-carnival-round-2/",
+   "hook": "Taxa zero em todo TradFi (ouro, forex, ações EUA, índices); 100% da taxa elegível volta como Futures Trial Funds (budget 100.000 USDT, até 300 USDT/pessoa). 1ª operação TradFi com 500 USDT de volume: 5 USDT. Faixas por volume 10k/50k/100k/500k/1M: 5/10/20/50/100 USDT, só a maior faixa, não acumulam. Pool 600.000 USDT (eventos 2 e 3) até acabar. Tudo pago como Futures Trial Funds em até 7 dias úteis após o fim. Precisa clicar Join Now. Launch PT 10/12 09:48.",
+   "reward_type": "Futures Trial Funds"
+  },
+  {
+   "id": "cyph-reverse-split",
+   "pt": "CYPHUSDT grupamento 1:10 (delist/relist)",
+   "start": "2026-12-10T06:30:00+00:00",
+   "end": "2026-12-11T03:00:00+00:00",
+   "url": "https://www.hotcoin.com/en_US/announcement/HotcoinWillDelistandRelistCYPHUSDTPerpetualFuturesFollowingReverseStockSplit/",
+   "hook": "Futuros CYPHUSDT: novas posições suspensas 10/12 03:30, posições fechadas e delist 04:00 Brasília (já passou quando lido às 07:43), relist est. 11/12 00:00 Brasília. Notice only, no PT post (already in effect).",
+   "reward_type": "n/a"
   }
  ]
 }
