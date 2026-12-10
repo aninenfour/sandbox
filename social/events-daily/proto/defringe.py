@@ -5,13 +5,14 @@
 # low-saturation pixels and made transparent. Teeth/eyes are never seeded. Add a seed when a new pose shows a white gap.
 import sys, numpy as np, cv2
 from PIL import Image
-HOLES = {'09': [(138, 174)]}   # gap between pointing hand, hat and neck (Dec 8)
+HOLES = {'09': [(138, 174)],   # gap between pointing hand, hat and neck (Dec 8)
+         '02': [(109, 180), (84, 193), (126, 195), (130, 224), (134, 239), (103, 296)]}   # finger gaps + wrist (Dec 10)
 for nn in sys.argv[1:]:
     im = np.array(Image.open(f'art/r10/cut-{nn}.png').convert('RGBA')).astype(np.float32)
     rgb, a = im[..., :3], im[..., 3]
     for sx, sy in HOLES.get(nn, []):
         mn, mx = rgb.min(axis=2), rgb.max(axis=2)
-        light = ((mn > 175) & (mx - mn < 30)).astype(np.uint8)
+        light = ((mn > 175) & (mx - mn < 30) & (a > 0)).astype(np.uint8)   # never flood the transparent background
         n, lab = cv2.connectedComponents(light, connectivity=8)
         if lab[sy, sx]:
             hole = cv2.dilate((lab == lab[sy, sx]).astype(np.uint8), np.ones((3, 3), np.uint8))
