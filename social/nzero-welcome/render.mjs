@@ -84,6 +84,6 @@ const p = await b.newPage({viewport: {width: 1080, height: 1350}, deviceScaleFac
 await p.goto('file://' + DIR + 'out/poster.html', {waitUntil: 'networkidle'});
 await p.evaluate(() => document.fonts.ready);
 await p.waitForTimeout(400);
-await p.screenshot({path: DIR + 'hotcoin-nzero-welcome.png'});
+await p.screenshot({path: DIR + 'hotcoin-nzero-welcome-map.png'});
 await b.close();
 console.log('ok');

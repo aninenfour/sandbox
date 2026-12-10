@@ -1,6 +1,6 @@
 # Welcome $NZERO to Hotcoin giveaway (X)
 
-Poster: hotcoin-nzero-welcome.png / .jpg, 1080x1350 @2x (render.mjs), transit-map look.
+Poster: hotcoin-nzero-welcome.png / .jpg (Canva AI background, render-visual.mjs), 1080x1350 @2x. Alt: hotcoin-nzero-welcome-map.png (transit map, render.mjs).
 Rewards: $500 total in futures trial vouchers, one reward per UID (same mechanics as BTH and BLZ)
 - 10 random UIDs x $20 (follow both, like, repost, reply with Hotcoin UID)
 - 60 x $5, first come first served, new users via https://www.hotcoin.com/r/Collab
