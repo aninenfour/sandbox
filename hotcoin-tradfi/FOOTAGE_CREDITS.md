@@ -399,8 +399,9 @@ Public-domain educational films from the Prelinger Archives on archive.org (Crea
 - How to Keep a Job (Coronet Instructional Films, 1949): archive.org/details/HowtoKee1949 (EP 1, interview scene 1:13 to 2:48)
 - Office Etiquette (Encyclopaedia Britannica Films, 1950): archive.org/details/OfficeEt1950 (EP 3, Dec 4: 6:29 to 6:45, 7:06 to 7:21, 9:03 to 9:17, end card frame 9:08)
 - Office Courtesy: Meeting the Public (Encyclopaedia Britannica Films, 1952): archive.org/details/OfficeCo1952 (EP 4, Dec 7: 4:19 to 4:37, 5:49 to 5:59, 6:13 to 6:28, end card frame 10:18)
-- Candidates for later episodes, same licence: I Want to Be a Secretary (Coronet, 1941)
-  archive.org/details/IWanttoB1941; Selling as a Career (1953) archive.org/details/selling_as_a_career
+- Selling as a Career (Coronet Instructional Films, 1953): archive.org/details/selling_as_a_career, CC public domain mark
+  (EP 5, Dec 10: 3:17.6 to 3:28.2, 6:19.8 to 6:27.4, 6:41.9 to 6:55.0, 7:02.6 to 7:05.4, 7:09.5 to 7:17.0, 7:26.3 to 7:36.4, end card frame 6:42.5)
+- Candidate for a later episode, same licence: I Want to Be a Secretary (Coronet, 1941) archive.org/details/IWanttoB1941
 - LinkedIn archive clip "archive-fake-money-1945" (Dec 8, 2026): "Doubtful Dollars" (1945, produced with the US Secret Service,
   Prelinger Archives), archive.org/details/doubtful_dollars, Public Domain mark. Clips 7:22 to 7:39, 7:49 to 8:02,
   12:28 to 12:52 (Secret Service chief Frank J. Wilson on camera, genuine vs counterfeit portrait). News clip, no endorsement implied.

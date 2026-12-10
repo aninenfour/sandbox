@@ -2,6 +2,7 @@
 // { logo, ep, kicker, head1, head2, year, flags:[[t,text]], subs:[[a,b,text]], clipEnd, end:{...} }
 const W = 1080, H = 1350, c = document.getElementById('c'), x = c.getContext('2d');
 const PAPER = '#F3F0E8', INK = '#0B0E11', MUTE = 'rgba(11,14,17,.55)', RED = '#E5484D', LIME = '#B8F26A', GREEN = '#17A86B';
+const FC = CFG.green ? '#2DBD85' : '#E5484D', FLAGW = CFG.green ? 'GREEN FLAGS' : 'RED FLAGS'; // ep 5+: green-flag episodes (good habits)
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = t => 1 - Math.pow(1 - clamp(t), 3);
 const back = t => { t = clamp(t); const s = 1.7; return 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2); };
 let LOGO, LOGOW; const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; });
@@ -28,7 +29,7 @@ window.draw = (t, frame) => {
     x.drawImage(LOGO, 64, 58, 38 * LOGO.width / LOGO.height, 38);
     txt(CFG.kicker, W - 64, 78, '700 20px "JetBrains Mono"', MUTE, 1, 'right');
     txt(CFG.head1, 64, 166, '800 62px "Inter Tight"', INK);
-    txt(CFG.head2, 64, 240, '800 62px "Inter Tight"', RED);
+    txt(CFG.head2, 64, 240, '800 62px "Inter Tight"', CFG.green ? GREEN : RED);
     // footage with a slow push-in, film frame
     if (frame) { x.save(); rr(FX, FY, FW, FH, 22); x.clip(); const z = 1.02 + 0.03 * (t / E);
       x.filter = 'contrast(1.08) saturate(1.05)'; x.drawImage(frame, FX - (FW * z - FW) / 2, FY - (FH * z - FH) / 2, FW * z, FH * z); x.filter = 'none';
@@ -46,11 +47,11 @@ window.draw = (t, frame) => {
     const on = CFG.flags.filter(f => t >= f[0]).length;
     txt(CFG.scoreLabel || 'INTERVIEW SCORECARD', 96, CY + 40, '700 21px "JetBrains Mono"', 'rgba(243,240,232,.6)');
     const ca = clamp((t - (CFG.flags[on - 1] || [0])[0]) / 0.25), pulse = on ? 1 + 0.25 * Math.sin(Math.PI * clamp((t - CFG.flags[on - 1][0]) / 0.35)) : 1;
-    x.save(); x.translate(984, CY + 40); x.scale(pulse, pulse); txt(`RED FLAGS ${on}/${CFG.flags.length}`, 0, 0, '800 24px "JetBrains Mono"', on ? RED : 'rgba(243,240,232,.6)', 1, 'right'); x.restore();
+    x.save(); x.translate(984, CY + 40); x.scale(pulse, pulse); txt(`${FLAGW} ${on}/${CFG.flags.length}`, 0, 0, '800 24px "JetBrains Mono"', on ? FC : 'rgba(243,240,232,.6)', 1, 'right'); x.restore();
     CFG.flags.forEach(([ft, s], i) => { const y = CY + 98 + i * 58, k = clamp((t - ft) / 0.3);
-      x.strokeStyle = k > 0 ? RED : 'rgba(243,240,232,.35)'; x.lineWidth = 3; rr(96, y - 19, 38, 38, 8); x.stroke();
-      if (k > 0) { x.save(); x.globalAlpha = 0.18 * (1 - clamp((t - ft - 0.4) / 0.8)); x.fillStyle = RED; rr(84, y - 27, 912, 54, 12); x.fill(); x.restore(); cross(115, y, 18, RED, (t - ft) / 0.35); }
-      const sh = k > 0 && k < 1 ? Math.sin(t * 80) * 4 * (1 - k) : 0;
+      x.strokeStyle = k > 0 ? FC : 'rgba(243,240,232,.35)'; x.lineWidth = 3; rr(96, y - 19, 38, 38, 8); x.stroke();
+      if (k > 0) { x.save(); x.globalAlpha = 0.18 * (1 - clamp((t - ft - 0.4) / 0.8)); x.fillStyle = FC; rr(84, y - 27, 912, 54, 12); x.fill(); x.restore(); (CFG.green ? tick : cross)(115, y, CFG.green ? 22 : 18, FC, (t - ft) / 0.35); }
+      const sh = !CFG.green && k > 0 && k < 1 ? Math.sin(t * 80) * 4 * (1 - k) : 0;
       txt(s, 156 + sh, y + 1, '700 33px "Inter Tight"', k > 0 ? '#FFFFFF' : 'rgba(243,240,232,.38)'); });
   }
   // end card, photo version (owner, Nov 30): the episode's character full-bleed, title + 3 checks, nothing else

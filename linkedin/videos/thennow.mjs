@@ -27,8 +27,8 @@ const nSrc = fs.readdirSync(FR).length;
 const toOut = (s) => { let off = 0; for (const [a, b] of segs) { if (s >= a && s <= b) return off + s - a; off += b - a; } return null; };
 const tr = JSON.parse(fs.readFileSync(`${DIR}/src/pd/${EP.transcript}`, 'utf8'));
 // one subtitle per spoken sentence (wrapped to 2 lines on the page); very long sentences split in two halves
-const fix = EP.sub_fix || {}; const subs = [];
-for (const seg of tr) { const ws = []; for (const [a, b, w] of seg.words) { const oa = toOut(a); if (oa === null) continue; ws.push([oa, toOut(b) ?? oa + 0.3, fix[w.trim()] ?? w.trim()]); }
+const fix = EP.sub_fix || {}, fixAt = EP.sub_fix_at || {}; const subs = []; // sub_fix_at: {"452.4": "has"} fixes one word by its source start time
+for (const seg of tr) { const ws = []; for (const [a, b, w] of seg.words) { const oa = toOut(a); if (oa === null) continue; ws.push([oa, toOut(b) ?? oa + 0.3, fixAt[a.toFixed(1)] ?? fix[w.trim()] ?? w.trim()]); }
   if (!ws.length) continue; const text = ws.map(w => w[2]).join(' ');
   const parts = text.length > 76 ? [ws.slice(0, Math.ceil(ws.length / 2)), ws.slice(Math.ceil(ws.length / 2))] : [ws];
   for (const pw of parts) subs.push([pw[0][0], pw[pw.length - 1][1], pw.map(w => w[2]).join(' ')]); }

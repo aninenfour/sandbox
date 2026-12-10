@@ -8,3 +8,5 @@ Public copies of images already posted on the Hotcoin LinkedIn page, used as a p
 - 2026-12-08/archive-fake-money-1945.mp4: archive clip, Doubtful Dollars (1945, Prelinger, PD mark), LinkedIn Dec 8 21:00.
 - 2026-12-09/fed-01..06.jpg: Hotcoin 101 "1 in 3 Fed days moved Bitcoin 3%+" (FOMC dates federalreserve.gov, BTC/USDT hourly public klines), LinkedIn Dec 9 21:00.
 - 2026-12-09/markets.jpg: "357 spot markets, 2 of the top 8 are gold" (Hotcoin public API ticker Dec 9 08:40 UTC+8, CoinGecko logos), LinkedIn Dec 9 13:00.
+- 2026-12-10/fedhike-01..04.jpg: Data Desk "Bitcoin -3.5% in 35 minutes after the Fed hiked" (FOMC statements federalreserve.gov, BTC/USDT 5m public klines), LinkedIn Dec 10 13:00.
+- 2026-12-10/thennow-ep5.mp4: Hiring, then and now ep 5 "Salesman, 1953. Count the green flags." (Selling as a Career, Coronet 1953, Prelinger, PD mark), LinkedIn Dec 10 21:00.

@@ -1,0 +1,27 @@
+{
+  "name": "thennow-ep5-salesman-1953",
+  "src": "selling_as_a_career.mp4",
+  "source_note": "Selling as a Career (Coronet Instructional Films, 1953), Prelinger Archives, archive.org/details/selling_as_a_career, CC public domain mark",
+  "transcript": "selling_as_a_career.txt.json",
+  "segments": [[197.6, 208.2], [379.8, 387.4], [401.9, 415.0], [422.6, 425.4], [429.5, 437.0], [446.3, 456.4]],
+  "flags": [[206.6, "Does his homework on every client"], [412.2, "Owns the complaint, offers a fix"], [432.5, "Proves it instead of promising"]],
+  "endDur": 6.5,
+  "card": {
+    "kicker": "HIRING, THEN AND NOW · EP 5",
+    "head1": "Salesman, 1953.",
+    "head2": "Count the green flags.",
+    "year": "1953",
+    "green": true,
+    "end": {
+      "h1": "Same job in 2026.",
+      "h2": "Still works:",
+      "tips": ["Read the client's history before you call", "Treat a complaint as a clue", "Show proof, not promises"],
+      "bgAt": 402.5,
+      "bgX": 0.5,
+      "bgY": 110
+    },
+    "scoreLabel": "SALES SCORECARD"
+  },
+  "sub_fix": {"Majes?": "Majors?", "Magus.": "Majors."},
+  "sub_fix_at": {"452.4": "has"}
+}

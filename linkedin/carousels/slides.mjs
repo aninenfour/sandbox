@@ -272,7 +272,38 @@ const FED_DECK = {cover: `${ROOT}/linkedin/covers/out/wed-fed.png`, white: true,
    <div style="margin-top:auto;background:#0B0E11;color:#fff;border-radius:24px;padding:40px 44px"><div style="font-weight:800;font-size:50px;letter-spacing:-1.6px;line-height:1.1">A new <span style="color:#B8F26A">101</span> every week.<br>Follow Hotcoin.</div><div style="font-weight:600;font-size:28px;color:rgba(255,255,255,.75);margin-top:14px">Futures trading is high risk. Not financial advice.</div></div>`,
 ]};
 
+// fedhike deck (Dec 10): Data Desk on the Dec 9, 2026 FOMC decision.
+// Sources: FOMC statements, federalreserve.gov/newsevents/pressreleases/monetaryYYYYMMDDa.htm (read Dec 10, 2026, 08:50 UTC+8):
+//   Dec 9 2026 raise 1/4 pt to 4 to 4-1/4% (vote 12-0); Oct 28 2026 hold 3-3/4 to 4; Sep 16 2026 raise to 3-3/4 to 4;
+//   Jan 28, Mar 18, Apr 29, Jun 17, Jul 29 2026 hold 3-1/2 to 3-3/4; Dec 10 2025 cut to 3-1/2 to 3-3/4; Oct 29 2025 cut to
+//   3-3/4 to 4; Sep 17 2025 cut to 4 to 4-1/4; Jul 30 2025 hold 4-1/4 to 4-1/2. Statement quotes from the Dec 9 statement.
+// BTC/USDT 5-minute klines, Binance public data (data-api.binance.vision), Dec 9 12:00 UTC to Dec 10 00:35 UTC:
+//   open Dec 9 12:00 UTC (20:00 UTC+8) 48,582.58; open at the decision 19:00 UTC (03:00 UTC+8) 50,919.22 (+4.8%);
+//   low 49,123.00 in the 19:35 UTC candle (03:35 UTC+8), -3.53%; close 00:35 UTC (08:35 UTC+8) 50,092.57, -1.62%.
+const RATES = [['Jul 30, 25', 4.5, 'h'], ['Sep 17', 4.25, 'c'], ['Oct 29', 4.0, 'c'], ['Dec 10', 3.75, 'c'], ['Jan 28, 26', 3.75, 'h'], ['Mar 18', 3.75, 'h'], ['Apr 29', 3.75, 'h'], ['Jun 17', 3.75, 'h'], ['Jul 29', 3.75, 'h'], ['Sep 16', 4.0, 'u'], ['Oct 28', 4.0, 'h'], ['Dec 9, 26', 4.25, 'u']];
+const rateChart = () => { const W = 936, H = 560, n = RATES.length, x = i => 130 + i / (n - 1) * (W - 150), y = v => H - (v - 3.5) / 1.1 * H + 10;
+  let d = `M${x(0)} ${y(RATES[0][1])}`; RATES.forEach(([, v], i) => { if (i) d += ` L${x(i)} ${y(RATES[i - 1][1])} L${x(i)} ${y(v)}`; });
+  return `<svg viewBox="-10 -20 956 690" style="width:100%;margin-top:auto">
+    ${[3.75, 4.0, 4.25, 4.5].map(g => `<line x1="110" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="#E4E7EA" stroke-width="2"/><text x="0" y="${y(g) + 8}" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096">${g.toFixed(2)}%</text>`).join('')}
+    <path d="${d}" fill="none" stroke="#0B0E11" stroke-width="6" stroke-linejoin="round"/>
+    ${RATES.map(([lab, v, k], i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${k === 'u' ? 14 : 9}" fill="${k === 'u' ? '#E5484D' : k === 'c' ? '#17A86B' : '#fff'}" stroke="${k === 'h' ? '#0B0E11' : '#fff'}" stroke-width="4"/>`).join('')}
+    <text x="${x(n - 1)}" y="${y(4.25) - 34}" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="24" fill="#E5484D">DEC 9: +0.25</text>
+    <text x="${x(9)}" y="${y(4.0) - 30}" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="24" fill="#E5484D">SEP 16: +0.25</text>
+    <text x="${x(0)}" y="${H + 62}" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096">JUL 2025</text>
+    <text x="${x(n - 1)}" y="${H + 62}" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096">DEC 2026</text></svg>
+    <div style="display:flex;gap:40px;margin-top:22px;font-family:'JetBrains Mono';font-weight:700;font-size:24px;letter-spacing:2px;color:#5B6168"><span><b style="color:#17A86B">●</b> CUT</span><span>○ HOLD</span><span><b style="color:#E5484D">●</b> HIKE</span><span style="margin-left:auto">UPPER BOUND</span></div>`; };
+const FEDHIKE_DECK = {cover: `${ROOT}/linkedin/covers/out/thu-fedhike.png`, white: true, slides: [
+  `<div class="k">US interest rates · Dec 9 decision</div><div class="h">Second hike<br>in three months.</div><div class="s">The range is now <b style="color:#0B0E11">4.00 to 4.25%</b>, back where it was in Sep 2025. The vote was 12 to 0.</div>${rateChart()}`,
+  `<div class="k">Bitcoin around the decision · UTC+8</div><div class="h">Up into it.<br>Down on it.</div>
+   <div class="tbl">${[['Dec 9, 20:00', '$48,583', ''], ['Dec 10, 03:00 · decision', '$50,919', '+4.8%'], ['03:35 · low', '$49,123', '−3.5%'], ['08:35', '$50,093', '−1.6%']].map(([a, b, c]) => `<div class="tr" style="grid-template-columns:1fr 240px 170px;padding:44px 0"><div class="a" style="font-size:38px">${a}</div><div class="b" style="text-align:right">${b}</div><div class="b ${c.startsWith('+') ? 'g' : 'r'}" style="text-align:right">${c}</div></div>`).join('')}</div>
+   <div class="s" style="margin-top:36px">Bitcoin climbed 4.8% in the 7 hours before the decision, then gave back 3.5% in 35 minutes. Changes are vs the row above, last row vs the decision.</div>`,
+  `<div class="k">In the Fed's own words · Dec 9</div><div class="h" style="margin-bottom:40px">Why they hiked.</div>
+   ${['Inflation remains elevated.', 'Economic activity is expanding at a strong pace.', 'Job gains have kept pace with the workforce.'].map(q => `<div style="border-left:8px solid #B8F26A;padding:18px 0 18px 34px;margin-bottom:34px;font-weight:800;font-size:58px;letter-spacing:-2px;line-height:1.1">“${q}”</div>`).join('')}
+   <div style="margin-top:auto;background:#0B0E11;color:#fff;border-radius:24px;padding:40px 44px"><div style="font-weight:800;font-size:44px;letter-spacing:-1.4px;line-height:1.15">Yesterday: 1 in 3 Fed days<br>moved Bitcoin 3%+.<br><span style="color:#B8F26A">This one: −3.5% in 35 minutes.</span></div><div style="font-weight:600;font-size:28px;color:rgba(255,255,255,.75);margin-top:16px">Futures trading is high risk. Not financial advice.</div></div>`,
+]};
+
 const DECKS = {
+  fedhike: FEDHIKE_DECK,
   fed: FED_DECK,
   fear: FEAR_DECK,
   hiring2: HIRING2_DECK,
