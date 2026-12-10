@@ -1059,9 +1059,21 @@
   "format": "photo",
   "topic": "News: Trump wanted a giant cut, the Fed hiked, $BTC shrugged",
   "hook": "Trump wanted a giant rate cut. The Fed hiked instead",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b19e98adbaad098fc2177d2",
   "doc_row": true,
-  "media_commit": "827a4198cb753815fe278e44d9eb0bad4a24c3f5"
+  "media_commit": "827a4198cb753815fe278e44d9eb0bad4a24c3f5",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7717489958583356693"
+ },
+ {
+  "id": "2026-12-11-academy-shutdown-history",
+  "slot": "2026-12-11T19:02:00+08:00",
+  "format": "photo",
+  "topic": "Academy: Stocks rose in the longest US shutdown, $BTC fell 10%",
+  "hook": "The longest US shutdown lasted 43 days. Stocks rose and $BTC fell 10%",
+  "status": "scheduled",
+  "publer_id": "6b1a59a4dd55126c35451c4a",
+  "doc_row": false,
+  "media_commit": "9a2e2cc41fd5a4f3dd3e66f51a0fae0b298bdf96"
  }
 ]

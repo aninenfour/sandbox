@@ -4238,7 +4238,7 @@
   "slot": "2026-12-10T10:00:00+08:00",
   "title": "Trump asked for a giant cut. Warsh hiked again: FOMC +25 bp to 4.00-4.25% (12-0, Dec 9 14:00 ET = Dec 10 03:00 UTC+8), second hike this year (Sep 16); median plan 4.6% end-2027 (two more hikes), 17 of 18 see higher rates; PCE 3.8% Oct. Trump Dec 6 Truth Social: 'We don't need a little rate cut, we need a giant one.' $BTC Hotcoin 15m closes $50,915 (03:00) -> $49,538 (03:30, -2.7%), back above $50K by 04:30, $50.6K at 07:45",
   "score": 12,
-  "status": "scheduled",
+  "status": "published",
   "layouts": [
    "nhero",
    "nquote",
@@ -4268,7 +4268,8 @@
    "x_research": "6b19e9d2dbaad098fc217820"
   },
   "media_commit": "827a4198cb753815fe278e44d9eb0bad4a24c3f5",
-  "note": "07:40 run Dec 10. Score 12 (hook 3, relevance 3, fresh 3, visual 3). Candidates: Fed hike (picked), Google 21-second quantum estimate + 83 firms post-quantum letter (11, but quantum already covered Dec 4 meme / Dec 7 news / team Reel), French 5-year jail bill for privacy coins (10). Team Fed posts were pre-decision only in English (Dec 9 16:56 'how BTC moves after Fed days', LinkedIn 21:01 study) and the post-decision news only on Hotcoin Portugues X (03:37); angle here = Trump vs Warsh + 2027 plan + $BTC dip/recovery, no Fed-day volatility stats, no CPI explainer (19:00 Academy). Slots: IG/FB 10:00, TikTok 10:02, Story 10:05, Research X 11:00. Publer media upload timed out, posts made with media_urls (SHA-pinned); every submit timed out but created exactly one post (checked by listing). IG thumbnail = slide 1 (checked). Photos: Warsh official portrait + webtake (Commons; license lookup rate-limited), Trump official portrait (Daniel Torok, public domain) re-framed for nquote (scaled 70% on its own blurred copy so the bubble clears the mouth)."
+  "note": "07:40 run Dec 10. Score 12 (hook 3, relevance 3, fresh 3, visual 3). Candidates: Fed hike (picked), Google 21-second quantum estimate + 83 firms post-quantum letter (11, but quantum already covered Dec 4 meme / Dec 7 news / team Reel), French 5-year jail bill for privacy coins (10). Team Fed posts were pre-decision only in English (Dec 9 16:56 'how BTC moves after Fed days', LinkedIn 21:01 study) and the post-decision news only on Hotcoin Portugues X (03:37); angle here = Trump vs Warsh + 2027 plan + $BTC dip/recovery, no Fed-day volatility stats, no CPI explainer (19:00 Academy). Slots: IG/FB 10:00, TikTok 10:02, Story 10:05, Research X 11:00. Publer media upload timed out, posts made with media_urls (SHA-pinned); every submit timed out but created exactly one post (checked by listing). IG thumbnail = slide 1 (checked). Photos: Warsh official portrait + webtake (Commons; license lookup rate-limited), Trump official portrait (Daniel Torok, public domain) re-framed for nquote (scaled 70% on its own blurred copy so the bubble clears the mouth).",
+  "ig_url": "https://www.instagram.com/p/DgwCCuaClD6/"
  },
  {
   "id": "2026-12-10-memereact-fed-shrug",
@@ -4305,5 +4306,42 @@
   "title": "CHART LESSON not due",
   "status": "skipped",
   "note": "Lesson days Dec 2, 5, 8, 11: next Dec 11 17:30."
+ },
+ {
+  "id": "2026-12-10-reel-skip",
+  "type": "reel",
+  "slot": "2026-12-10T21:30:00+08:00",
+  "title": "No 21:30 Reel on Thursday",
+  "status": "skipped",
+  "note": "PLAYBOOK 7b: WHAT IF B2 Wed + Sun, tier list Sat, IN COMMON stopped; Thursday has no 21:30 Reel. DOT MATRIX next Dec 11 16:00 (07:40 run)."
+ },
+ {
+  "id": "2026-12-11-academy-shutdown-history",
+  "type": "academy",
+  "slot": "2026-12-11T19:00:00+08:00",
+  "title": "Money History: Stocks rose in the longest US shutdown, Bitcoin fell 10%. Bars: S&P 500 +10.3% / BTC -7.5% (Dec 22 2018-Jan 25 2019, 35 days), S&P 500 +2.4% / BTC -9.6% (Oct 1-Nov 12 2025, 43 days). nchart $BTC daily Sep 30-Nov 12 2025 (Hotcoin price): record Oct 6 $125.0K, tariff crash $111.8K, Nov 12 $102.2K. nmath $1,000 + 2.4% = $1,024 / $1,000 - 9.6% = $904. Variant a, 4 slides, no CTA",
+  "status": "scheduled",
+  "variant": "a",
+  "layouts": [
+   "nhero",
+   "tslide-bars",
+   "nchart",
+   "nmath"
+  ],
+  "publer_ids": {
+   "ig": "6b1a5916dd55126c35451b74",
+   "fb": "6b1a5979e3dd752aafad90b9",
+   "ig_story": "6b1a594fdbaad098fc2295de",
+   "tiktok": "6b1a59a4dd55126c35451c4a",
+   "x_research": "6b1a59eee3dd752aafad9206"
+  },
+  "sources": [
+   "Shutdown dates: Wikipedia, PBS, Business Insider (43 days, record; previous 35 days)",
+   "S&P 500: Yahoo ^GSPC = FRED SP500 (2416.62->2664.76; 6688.46->6850.92)",
+   "$BTC 2025: Hotcoin 1d klines (113,106.16->102,229.56, -9.62%), Yahoo BTC-USD -10.87%; 2018-19: Yahoo -7.62%, Bitstamp internal -7.32%",
+   "Dec 11 deadline: Breaking Defense, Yahoo News, mlq.ai (House passed CR Dec 9, Senate pending, ~23-30% shutdown odds)"
+  ],
+  "note": "Calendar Dec 11 Academy CHANGED from 'Myth vs Fact: Bitcoin always pumps after a halving year' (overlaps the Dec 17 CHART LESSON halving-cycle topic) to the US shutdown history, tied to the Dec 11 funding deadline. No live price on the slides (history only). If the Senate passes funding before 19:00 Dec 11, the 07:40 run may update the captions only (update_publer_post): 'Washington has until Dec 11' -> 'Congress just avoided another one'. All submits timed out but each created exactly one post (checked by listing). Published via commit-pinned media_urls.",
+  "media_commit": "9a2e2cc41fd5a4f3dd3e66f51a0fae0b298bdf96"
  }
 ]
