@@ -1085,7 +1085,7 @@
   "hook": "Coinbase wants all its stored $BTC quantum-proof by Jan 19",
   "status": "scheduled",
   "publer_id": "6b1b3a4cd3f048765e2a42a1",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "f162a2895cd77648ca1cc8e559867e08ee1e2bf5"
  },
  {
@@ -1096,7 +1096,7 @@
   "hook": "$XRP at midnight? Still trading",
   "status": "scheduled",
   "publer_id": "6b1b3ce326d549101227c2da",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "12e945667665cab1ed99c8fce459ea789834cfaa"
  },
  {
@@ -1107,7 +1107,7 @@
   "hook": "$BTC sits 63% under its record top",
   "status": "scheduled",
   "publer_id": "6b1b3e22d3f048765e2a47b9",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "12e945667665cab1ed99c8fce459ea789834cfaa"
  }
 ]
