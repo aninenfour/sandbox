@@ -104,10 +104,22 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   thennow.mjs). Tracker rows 26 to 27 (rev 55). Other channels post Fed at 10:00/11:00 and CPI at 19:00/20:30;
   no LinkedIn clash.
 
+- Dec 10 results (as of Dec 11 08:40): Fed hike carousel live 13:00, reach 6, 1 like, 3 clicks. Ep 5 live 21:02
+  (owner page link in tracker row 27), no Publer stats yet. Fed 101 carousel reach 9, 6 clicks.
+
+- Dec 11: 13:00 Bots and tools single "90% win rate. Still lost money." (copy trading, illustrative worked example:
+  A 9 wins of +3% then -30% = 913 USDT, -8.7%; B 5 of 10 wins, +6%/-2% = 1,210 USDT, +21.0%; script
+  linkedin/singles/fri-copy.mjs). Hotcoin's site shows Copy Trading but no grid bot, so P6 stays on copy trading.
+  21:00 Hotcoin 101 "Market vs limit orders" (5 slides, dark, new depth-chart cover fri-slip): a $1M market buy against
+  Hotcoin's public order books (api.hotcoinfin.com/v1/depth, Dec 11 08:35 UTC+8) costs BTC $1.12, ETH $16, SOL $330,
+  XRP $994, DOGE $3,500 above the best ask; $100K fills at the best price on BTC, ETH, SOL, XRP. Snapshot saved in
+  linkedin/carousels/data/hotcoin-depth-2026-12-11.json. Smaller pairs have thin books (a $10K buy can cost 1% to 29%),
+  so the deck only names majors and teaches "limit orders for thin books". Tracker rows 28 to 29 (rev 59).
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - "Hiring, then and now" episodes (every 3 days, always 21:00): ep 6 Sat Dec 12. Last PD candidate left:
   I Want to Be a Secretary 1941 (positive film, so green-flags format again), or find a new Prelinger film with
   real red flags for variety. Transcripts in linkedin/videos/src/pd/*.txt.
-- Week 3 plan (Beijing): Fri Dec 11 13:00 bots and tools, 21:00 Hotcoin 101. Sat Dec 12 13:00 poll, 21:00 ep 6.
+- Week 3 plan (Beijing): Sat Dec 12 13:00 poll (idea: "Market or limit: which do you use most?", follows the 101), 21:00 ep 6.
   Sun Dec 13 rest. Mon Dec 14: weekly review, Moledao rescan, hiring carousel if roles changed.
   No promo posts of our own unless a new campaign launches (week 3 rule).
