@@ -1,0 +1,17 @@
+{
+ "instagram": {
+  "state": "scheduled",
+  "at": "2026-12-11T12:15:00+08:00",
+  "error": null
+ },
+ "tiktok": {
+  "state": "scheduled",
+  "at": "2026-12-11T12:15:00+08:00",
+  "error": null
+ },
+ "facebook": {
+  "state": "scheduled",
+  "at": "2026-12-11T12:15:00+08:00",
+  "error": null
+ }
+}

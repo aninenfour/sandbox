@@ -1,0 +1,10 @@
+{
+  "src": "src/vitalik.mp4",
+  "segments": [[98.66, 105.75], [122.7, 128.85], [129.3, 139.65], [150.6, 155.45]],
+  "transcript": "src/vitalik.txt.json",
+  "crop": "600:656:568:0",
+  "kicker": "2014 · VITALIK BUTERIN",
+  "headline": "In 2014, the young man behind Ethereum explained his idea, a year before it went live. Watch what he said it could do",
+  "hi": ["Ethereum"],
+  "sub_fix": {"DAPs": "dapps"}
+}
