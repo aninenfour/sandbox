@@ -302,7 +302,55 @@ const FEDHIKE_DECK = {cover: `${ROOT}/linkedin/covers/out/thu-fedhike.png`, whit
    <div style="margin-top:auto;background:#0B0E11;color:#fff;border-radius:24px;padding:40px 44px"><div style="font-weight:800;font-size:44px;letter-spacing:-1.4px;line-height:1.15">Yesterday: 1 in 3 Fed days<br>moved Bitcoin 3%+.<br><span style="color:#B8F26A">This one: −3.5% in 35 minutes.</span></div><div style="font-weight:600;font-size:28px;color:rgba(255,255,255,.75);margin-top:16px">Futures trading is high risk. Not financial advice.</div></div>`,
 ]};
 
+// slip deck (Dec 11): Hotcoin 101 on market vs limit orders and slippage.
+// Sources: Hotcoin public order books, api.hotcoinfin.com/v1/depth?symbol=<pair>&step=0 (100 levels a side), snapshot
+//   timestamps 1796949311-1796949312 = Dec 11, 2026 08:35 UTC+8, saved in linkedin/carousels/data/hotcoin-depth-2026-12-11.json.
+//   Extra cost = order size minus (coins received x best ask), walking the ask side, no fees. 1,000,000 USDT market buy:
+//   BTC 1.12 (0.0001%), ETH 16.04 (0.0016%), SOL 330.32 (0.033%), XRP 994.42 (0.0995%), DOGE 3,499.90 (0.35%).
+//   100,000 USDT: BTC, ETH, SOL, XRP 0.00 (filled inside the best ask), DOGE 52.40. Spreads: BTC 0.03 (46,887.74/46,887.77),
+//   ETH 0.05, SOL 0.03, XRP 0.0005, DOGE 0.00003. Slide 2 order book is illustrative (made-up coin, round numbers).
+//   Coin logos: CoinGecko /coins/markets image field (linkedin/singles/src).
+const SLIP_EX = [[1.000, 3000], [1.002, 3000], [1.005, 2000], [1.010, 5000]];
+const slipEx = () => { let rem = 10000, qty = 0; const rows = SLIP_EX.map(([p, v]) => { const f = Math.min(rem, v); rem -= f; qty += f / p; return [p, v, f]; });
+  return {rows, qty, extra: 10000 - qty * SLIP_EX[0][0], avg: 10000 / qty}; };
+const SLIP_REAL = [['bitcoin.png', 'Bitcoin', 'BTC', 1.12], ['ethereum.png', 'Ether', 'ETH', 16.04], ['solana.png', 'Solana', 'SOL', 330.32], ['ripple.png', 'XRP', 'XRP', 994.42], ['dogecoin.png', 'Dogecoin', 'DOGE', 3499.90]];
+const COINLOGO = (f) => b64(`${ROOT}/linkedin/singles/src/${f}`, f.endsWith('.jpg') ? 'image/jpeg' : 'image/png');
+const darkCard = (t, b, c, hi) => `<div style="flex:1;border-radius:24px;padding:40px 36px;${hi ? 'background:#B8F26A;color:#0B0E11' : 'border:2px solid rgba(242,244,239,.35)'}"><div style="font-family:'JetBrains Mono';font-weight:700;font-size:22px;letter-spacing:3px">${t}</div><div style="font-weight:800;font-size:66px;letter-spacing:-2.4px;line-height:1.05;margin-top:24px">${b}</div><div style="font-weight:600;font-size:33px;line-height:1.3;margin-top:22px;opacity:.82">${c}</div></div>`;
+const darkCheck = (n, t, s) => `<div style="display:flex;gap:28px;padding:40px 0;border-top:1px solid rgba(255,255,255,.18)"><div style="font-family:'JetBrains Mono';font-weight:700;font-size:28px;color:#B8F26A;min-width:56px;padding-top:8px">${n}</div><div><div style="font-weight:800;font-size:48px;letter-spacing:-1.4px">${t}</div><div style="font-weight:600;font-size:30px;color:rgba(242,244,239,.72);margin-top:8px">${s}</div></div></div>`;
+const mono = (sz, col) => `font-family:'JetBrains Mono';font-weight:700;font-size:${sz}px;${col ? `color:${col};` : ''}`;
+const SLIP_DECK = {cover: `${ROOT}/linkedin/covers/out/fri-slip.png`, slides: [
+  `<div class="k">The basics</div><div class="h">Two ways to buy.</div>
+   <div style="display:flex;gap:28px;margin-top:56px">${darkCard('MARKET ORDER', 'Buy now.', 'Fills right away at the best prices sellers offer. Your average price can drift as it fills.', 1)}${darkCard('LIMIT ORDER', 'Buy at your price.', 'Fills only at your price or better. It can wait, or never fill.', 0)}</div>
+   <div style="margin-top:auto">
+     <div style="${mono(20, 'rgba(242,244,239,.6)')}letter-spacing:4px">BTC/USDT ON HOTCOIN · DEC 11, 08:35 UTC+8</div>
+     <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;margin-top:22px">
+       <div style="background:rgba(45,189,133,.16);border-left:8px solid #2DBD85;border-radius:12px;padding:24px 28px"><div style="${mono(20, '#2DBD85')}letter-spacing:3px">BEST BUY ORDER</div><div style="${mono(40)}margin-top:8px">$46,887.74</div></div>
+       <div style="text-align:center"><div style="${mono(20, '#B8F26A')}letter-spacing:3px">SPREAD</div><div style="font-weight:900;font-size:58px;letter-spacing:-2px;color:#B8F26A">3¢</div></div>
+       <div style="background:rgba(246,70,93,.16);border-right:8px solid #F6465D;border-radius:12px;padding:24px 28px;text-align:right"><div style="${mono(20, '#F6465D')}letter-spacing:3px">BEST SELL ORDER</div><div style="${mono(40)}margin-top:8px">$46,887.77</div></div></div>
+     <div class="s" style="font-size:32px">A market buy starts at the best sell order. If that order is too small, it moves on to the next one.</div></div>`,
+  (() => { const e = slipEx(); return `<div class="k">Example · buy 10,000 USDT of a small coin</div><div class="h">How a market<br>order fills.</div>
+   <div style="margin-top:50px;${mono(20, 'rgba(242,244,239,.6)')}letter-spacing:3px;display:grid;grid-template-columns:200px 1fr 200px;gap:24px"><span>PRICE</span><span>SELL ORDERS ON THE BOOK</span><span style="text-align:right">YOU TAKE</span></div>
+   ${e.rows.map(([p, v, f]) => `<div style="display:grid;grid-template-columns:200px 1fr 200px;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.14)">
+     <div style="${mono(38, '#F6465D')}">${p.toFixed(3)}</div>
+     <div style="position:relative;height:54px;background:rgba(242,244,239,.08);border-radius:8px;width:${v / 5000 * 70}%"><div style="position:absolute;left:0;top:0;bottom:0;width:${f / v * 100}%;background:#B8F26A;border-radius:8px"></div><div style="position:absolute;left:calc(100% + 14px);top:10px;${mono(26, 'rgba(242,244,239,.6)')}white-space:nowrap">$${v.toLocaleString('en-US')}</div></div>
+     <div style="${mono(34, f ? '#B8F26A' : 'rgba(242,244,239,.4)')}text-align:right">${f ? '$' + f.toLocaleString('en-US') : '-'}</div></div>`).join('')}
+   <div class="s" style="font-size:32px;margin-top:34px">Your order takes the cheapest sell orders first, then the next price up. The more levels it eats, the worse your average.</div>
+   <div style="margin-top:auto;display:flex;gap:28px;align-items:flex-end">
+     <div style="flex:1"><div style="${mono(20, 'rgba(242,244,239,.6)')}letter-spacing:3px">BEST PRICE</div><div style="${mono(52)}margin-top:10px">1.000</div></div>
+     <div style="flex:1"><div style="${mono(20, 'rgba(242,244,239,.6)')}letter-spacing:3px">YOUR AVERAGE</div><div style="${mono(52)}margin-top:10px">${e.avg.toFixed(4)}</div></div>
+     <div style="flex:1.2;background:#F6465D;color:#fff;border-radius:20px;padding:22px 28px"><div style="${mono(20)}letter-spacing:3px">SLIPPAGE</div><div style="font-weight:900;font-size:56px;letter-spacing:-2px;margin-top:6px">$${e.extra.toFixed(2)}</div><div style="font-weight:700;font-size:24px">+${((e.avg - 1) * 100).toFixed(2)}% vs the best price</div></div></div>`; })(),
+  `<div class="k">Hotcoin order books · Dec 11, 08:35 UTC+8</div><div class="h">Same $1M order.<br>Different cost.</div><div class="s">Extra paid vs the best price, for a $1,000,000 market buy.</div>
+   <div style="margin-top:44px">${SLIP_REAL.map(([f, n, t, v]) => `<div style="display:grid;grid-template-columns:64px 250px 1fr;gap:22px;align-items:center;padding:20px 0;border-top:1px solid rgba(255,255,255,.14)">
+     <img src="${COINLOGO(f)}" style="width:60px;height:60px;border-radius:50%;object-fit:cover"><div style="font-weight:700;font-size:38px;letter-spacing:-.8px">${n} <span style="${mono(22, 'rgba(242,244,239,.55)')}">${t}</span></div>
+     <div style="display:flex;align-items:center;gap:18px"><div style="height:44px;border-radius:8px;flex:none;background:${v > 1000 ? '#F6465D' : '#B8F26A'};width:${Math.max(6, v / 3499.9 * 380)}px"></div><div style="${mono(36)}white-space:nowrap">$${v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2)}</div></div></div>`).join('')}</div>
+   <div style="margin-top:auto;border-top:2px solid #B8F26A;padding-top:30px;font-weight:700;font-size:36px;letter-spacing:-.6px;line-height:1.3">At $100,000, BTC, ETH, SOL and XRP all filled at the best price: <span style="color:#B8F26A">$0 extra.</span></div>`,
+  `<div class="k">Before you click buy</div><div class="h" style="margin-bottom:36px">Market or limit?</div>
+   <div style="display:flex;flex-direction:column;gap:20px">${darkCheck('01', 'Market for deep books', 'Bitcoin and Ether: even $1M barely moves the price.')}${darkCheck('02', 'Limit for thin books', 'Smaller coins have fewer orders. Name your price.')}${darkCheck('03', 'Check the book first', 'The spread and the depth are on every trade page.')}</div>
+   <div style="margin-top:auto;background:#B8F26A;color:#0B0E11;border-radius:24px;padding:40px 44px"><div style="font-weight:800;font-size:50px;letter-spacing:-1.6px;line-height:1.1">A new 101 every week.<br>Follow Hotcoin.</div><div style="font-weight:600;font-size:28px;margin-top:14px;opacity:.8">Data from our public order books. Not financial advice.</div></div>`,
+]};
+
 const DECKS = {
+  slip: SLIP_DECK,
   fedhike: FEDHIKE_DECK,
   fed: FED_DECK,
   fear: FEAR_DECK,

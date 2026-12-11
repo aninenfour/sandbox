@@ -30,6 +30,29 @@ const THEMES = {
 // chrome candlestick (body + wick), optional tint for up/down
 const candle = ([x, y, h, s = 1, tint]) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="13" y="-34" width="4" height="${h + 68}" fill="url(#chr)"/><rect x="0" y="0" width="30" height="${h}" rx="3" fill="url(#chr)"/>${tint ? `<rect x="0" y="0" width="30" height="${h}" rx="3" fill="${tint}" opacity=".55"/>` : ''}<rect x="0" y="0" width="30" height="${h}" rx="3" fill="url(#hl)"/></g>`;
 
+// fri-slip (Dec 11): BTC/USDT order book snapshot from Hotcoin's public API (api.hotcoinfin.com/v1/depth, step=0),
+// timestamp 1796949311 = Dec 11, 2026 08:35 UTC+8, saved in linkedin/carousels/data/hotcoin-depth-2026-12-11.json.
+// A 1,000,000 USDT market buy fills at an average 0.0001% above the best ask (46,887.77): 1.12 USDT extra in total.
+const depthSvg = (sym, pct) => {
+  const d = JSON.parse(fs.readFileSync(`${ROOT}/linkedin/carousels/data/hotcoin-depth-2026-12-11.json`, 'utf8'))[sym];
+  const asks = d.asks.map(([p, q]) => [+p, +q]).sort((a, b) => a[0] - b[0]), bids = d.bids.map(([p, q]) => [+p, +q]).sort((a, b) => b[0] - a[0]);
+  const mid = (asks[0][0] + bids[0][0]) / 2, lo = mid * (1 - pct / 100), hi = mid * (1 + pct / 100);
+  const X0 = 96, X1 = 984, Y0 = 1130, HH = 420, x = (p) => X0 + (p - lo) / (hi - lo) * (X1 - X0);
+  const step = (side, sign) => { let c = 0; const pts = []; for (const [p, q] of side) { if ((sign > 0 && p > hi) || (sign < 0 && p < lo)) break; pts.push([p, c]); c += p * q; pts.push([p, c]); } pts.push([sign > 0 ? hi : lo, c]); return pts; };
+  const A = step(asks, 1), B = step(bids, -1), max = Math.max(A[A.length - 1][1], B[B.length - 1][1]) * 1.08, y = (v) => Y0 - v / max * HH;
+  const path = (pts) => pts.map(([p, c], i) => `${i ? 'L' : 'M'}${x(p).toFixed(1)} ${y(c).toFixed(1)}`).join(' ');
+  const area = (pts) => `${path(pts)} L${x(pts[pts.length - 1][0]).toFixed(1)} ${Y0} L${x(pts[0][0]).toFixed(1)} ${Y0} Z`;
+  const m = (v) => `$${(v / 1e6).toFixed(1)}M`, lab = (t, xx, yy, a, col) => `<text x="${xx}" y="${yy}" text-anchor="${a}" font-family="JetBrains Mono" font-weight="700" font-size="24" letter-spacing="2" fill="${col}">${t}</text>`;
+  return `<path d="${area(B)}" fill="rgba(45,189,133,.22)"/><path d="${path(B)}" fill="none" stroke="#2DBD85" stroke-width="5"/>
+    <path d="${area(A)}" fill="rgba(246,70,93,.20)"/><path d="${path(A)}" fill="none" stroke="#F6465D" stroke-width="5"/>
+    <line x1="${X0}" x2="${X1}" y1="${Y0}" y2="${Y0}" stroke="rgba(242,244,239,.5)" stroke-width="3"/>
+    <line x1="${x(mid)}" x2="${x(mid)}" y1="${Y0 - HH - 20}" y2="${Y0 + 12}" stroke="#B8F26A" stroke-width="3" stroke-dasharray="8 8"/>
+    ${lab('$' + Math.round(mid).toLocaleString('en-US'), x(mid), Y0 - HH - 34, 'middle', '#B8F26A')}
+    ${lab('BUY ORDERS ' + m(B[B.length - 1][1]), X0, y(B[B.length - 1][1]) - 20, 'start', '#2DBD85')}
+    ${lab('SELL ORDERS ' + m(A[A.length - 1][1]), X1, y(A[A.length - 1][1]) - 20, 'end', '#F6465D')}
+    ${lab('−' + pct + '%', X0, Y0 + 44, 'start', 'rgba(242,244,239,.6)')}${lab('+' + pct + '%', X1, Y0 + 44, 'end', 'rgba(242,244,239,.6)')}
+    ${lab('BTC/USDT · HOTCOIN ORDER BOOK · DEC 11, 08:35 UTC+8', X0, Y0 - HH - 96, 'start', 'rgba(242,244,239,.6)')}`;
+};
 const COVERS = [
   {id: 'thu-bots', theme: 'dark', v: 0, title: 'Who trades crypto on-chain?', head: 'Bots make <b class="ch">2/3</b><br>of the trades',
    obj: {n: 'robot', x: 300, y: 690, w: 900}, candles: [[96, 760, 110, .9], [168, 850, 70, .7]], swipe: true},
@@ -64,6 +87,8 @@ const COVERS = [
   {id: 'thu-fedhike', theme: 'white', v: 0, title: 'Bitcoin after the Fed hiked · Dec 10', head: '<b class="red">−3.5%</b>',
    sub: 'in 35 minutes. The Fed raised rates to 4.00 to 4.25%.', obj: null, candles: [], noBlobs: true, noStip: true,
    svg: `<line x1="96" x2="984" y1="1004" y2="1004" stroke="#E4E7EA" stroke-width="2"/><line x1="96" x2="984" y1="879" y2="879" stroke="#E4E7EA" stroke-width="2"/><line x1="96" x2="984" y1="753" y2="753" stroke="#E4E7EA" stroke-width="2"/><rect x="590.0" y="670" width="41.2" height="480" fill="rgba(229,72,77,.10)"/><line x1="590.0" x2="590.0" y1="650" y2="1140" stroke="#0B0E11" stroke-width="3" stroke-dasharray="10 8"/><path d="M96.0 1051.1 L101.9 1052.1 L107.8 1046.2 L113.6 1036.2 L119.5 1035.5 L125.4 1028.5 L131.3 1002.2 L137.2 965.1 L143.0 945.8 L148.9 937.4 L154.8 940.8 L160.7 926.4 L166.6 914.8 L172.5 906.2 L178.3 936.2 L184.2 932.2 L190.1 912.4 L196.0 911.4 L201.9 924.1 L207.7 910.0 L213.6 916.0 L219.5 911.0 L225.4 917.2 L231.3 927.6 L237.1 911.1 L243.0 914.4 L248.9 926.3 L254.8 935.1 L260.7 939.1 L266.5 933.4 L272.4 898.6 L278.3 878.7 L284.2 848.4 L290.1 820.3 L295.9 785.4 L301.8 806.1 L307.7 817.2 L313.6 801.7 L319.5 806.3 L325.4 821.5 L331.2 797.1 L337.1 795.5 L343.0 791.2 L348.9 788.8 L354.8 797.4 L360.6 804.0 L366.5 808.9 L372.4 805.9 L378.3 800.8 L384.2 803.9 L390.0 794.7 L395.9 788.1 L401.8 778.9 L407.7 793.9 L413.6 788.3 L419.4 783.7 L425.3 785.3 L431.2 775.1 L437.1 784.6 L443.0 792.2 L448.8 772.5 L454.7 777.2 L460.6 756.9 L466.5 776.0 L472.4 780.3 L478.3 792.6 L484.1 829.1 L490.0 794.2 L495.9 779.5 L501.8 784.5 L507.7 778.1 L513.5 778.6 L519.4 760.7 L525.3 768.6 L531.2 771.5 L537.1 776.7 L542.9 783.2 L548.8 778.4 L554.7 767.8 L560.6 785.3 L566.5 790.6 L572.3 781.3 L578.2 762.6 L584.1 763.0 L590.0 845.3 L595.9 889.1 L601.7 922.3 L607.6 901.2 L613.5 938.5 L619.4 937.4 L625.3 926.8 L631.2 901.2 L637.0 899.8 L642.9 926.4 L648.8 904.5 L654.7 889.0 L660.6 877.0 L666.4 864.8 L672.3 896.4 L678.2 933.5 L684.1 924.6 L690.0 916.4 L695.8 912.8 L701.7 908.4 L707.6 877.2 L713.5 888.1 L719.4 884.6 L725.2 859.2 L731.1 861.2 L737.0 855.2 L742.9 857.9 L748.8 849.8 L754.6 856.3 L760.5 862.3 L766.4 866.0 L772.3 852.2 L778.2 868.6 L784.1 887.6 L789.9 885.4 L795.8 876.9 L801.7 873.7 L807.6 862.6 L813.5 862.3 L819.3 850.7 L825.2 842.5 L831.1 863.2 L837.0 844.8 L842.9 843.7 L848.7 843.9 L854.6 833.8 L860.5 825.2 L866.4 832.4 L872.3 841.4 L878.1 840.9 L884.0 848.3 L889.9 846.2 L895.8 835.1 L901.7 840.4 L907.5 826.9 L913.4 803.8 L919.3 807.1 L925.2 809.7 L931.1 820.6 L937.0 824.1 L942.8 851.9 L948.7 853.4 L954.6 855.5 L960.5 858.1 L966.4 868.7 L972.2 862.2 L978.1 878.2 L984.0 866.9" fill="none" stroke="#0B0E11" stroke-width="5" stroke-linejoin="round"/><line x1="631.2" x2="631.2" y1="901.2" y2="988.8" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/><text x="96.0" y="994.3" text-anchor="start" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096" stroke="#fff" stroke-width="8" paint-order="stroke">$49K</text><text x="96.0" y="868.6" text-anchor="start" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096" stroke="#fff" stroke-width="8" paint-order="stroke">$50K</text><text x="96.0" y="742.9" text-anchor="start" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096" stroke="#fff" stroke-width="8" paint-order="stroke">$51K</text><text x="576.0" y="640.0" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="24" fill="#0B0E11" stroke="#fff" stroke-width="8" paint-order="stroke">03:00 FED HIKES</text><circle cx="590.0" cy="763.0" r="11" fill="#0B0E11" stroke="#fff" stroke-width="4"/><circle cx="631.2" cy="988.8" r="12" fill="#E5484D" stroke="#fff" stroke-width="4"/><text x="653.2" y="1028.8" text-anchor="start" font-family="JetBrains Mono" font-weight="700" font-size="24" fill="#E5484D" stroke="#fff" stroke-width="8" paint-order="stroke">$49,123 AT 03:35</text><text x="96.0" y="1180.0" text-anchor="start" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096" stroke="#fff" stroke-width="8" paint-order="stroke">DEC 9, 20:00</text><text x="984.0" y="1180.0" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#8A9096" stroke="#fff" stroke-width="8" paint-order="stroke">DEC 10, 08:35 (UTC+8)</text>`, swipe: true},
+  {id: 'fri-slip', theme: 'dark', v: 0, title: 'Hotcoin 101 · Market and limit orders', head: '<span style="font-size:104px;letter-spacing:-4.5px">$1M of Bitcoin.<br><b style="color:#B8F26A;font-weight:900">$1.12</b> of slippage.</span>',
+   sub: 'One market order against our live order book.', obj: null, candles: [], noBlobs: true, noStip: true, svgFn: () => depthSvg('btc_usdt', 0.5), swipe: true},
 ];
 
 
@@ -128,7 +153,7 @@ canvas,svg{position:absolute;left:0;top:0}
  ${blobs}
 </svg>
 <canvas id="stip" width="1080" height="1350"></canvas>
-<svg width="1080" height="1350">${(c.candles || []).map(candle).join('')}${c.svg || ''}</svg>
+<svg width="1080" height="1350">${(c.candles || []).map(candle).join('')}${c.svg || ''}${c.svgFn ? c.svgFn() : ''}</svg>
 ${objHtml}
 <img src="${LOGO[T.logo]}" style="position:absolute;left:72px;top:68px;height:40px">
 <div style="position:absolute;left:72px;right:72px;top:160px">
