@@ -1,160 +1,162 @@
 {
- "placeholder": true,
- "duration": 8.995,
+ "voice": "bIHbv24MWmeRgasZH58o",
+ "model": "eleven_v3",
+ "duration": 9.237,
  "words": [
   {
    "word": "So",
    "start": 0.0,
-   "end": 0.21,
+   "end": 0.412,
    "at": 0.0,
-   "until": 6.3
+   "until": 12.4
   },
   {
    "word": "free",
-   "start": 0.27,
-   "end": 0.57,
-   "at": 8.1,
-   "until": 17.1
+   "start": 0.577,
+   "end": 1.237,
+   "at": 17.3,
+   "until": 37.1
   },
   {
    "word": "trading",
-   "start": 0.63,
-   "end": 1.065,
-   "at": 18.9,
-   "until": 31.9
+   "start": 1.309,
+   "end": 1.814,
+   "at": 39.3,
+   "until": 54.4
   },
   {
    "word": "isn't",
-   "start": 1.125,
-   "end": 1.47,
-   "at": 33.8,
-   "until": 44.1
+   "start": 1.876,
+   "end": 2.144,
+   "at": 56.3,
+   "until": 64.3
   },
   {
    "word": "really",
-   "start": 1.53,
-   "end": 1.92,
-   "at": 45.9,
-   "until": 57.6
+   "start": 2.192,
+   "end": 2.474,
+   "at": 65.8,
+   "until": 74.2
   },
   {
    "word": "free.",
-   "start": 1.98,
-   "end": 2.28,
-   "at": 59.4,
-   "until": 68.4
+   "start": 2.59,
+   "end": 3.381,
+   "at": 77.7,
+   "until": 101.4
   },
   {
    "word": "It's",
-   "start": 2.79,
-   "end": 3.09,
-   "at": 83.7,
-   "until": 92.7
+   "start": 3.684,
+   "end": 4.371,
+   "at": 110.5,
+   "until": 131.1
   },
   {
    "word": "worth",
-   "start": 3.15,
-   "end": 3.495,
-   "at": 94.5,
-   "until": 104.9
+   "start": 4.412,
+   "end": 4.619,
+   "at": 132.4,
+   "until": 138.6
   },
   {
    "word": "knowing",
-   "start": 3.555,
-   "end": 3.99,
-   "at": 106.7,
-   "until": 119.7
+   "start": 4.66,
+   "end": 4.948,
+   "at": 139.8,
+   "until": 148.4
   },
   {
    "word": "who's",
-   "start": 4.05,
-   "end": 4.395,
-   "at": 121.5,
-   "until": 131.8
+   "start": 4.99,
+   "end": 5.196,
+   "at": 149.7,
+   "until": 155.9
   },
   {
    "word": "on",
-   "start": 4.455,
-   "end": 4.665,
-   "at": 133.7,
-   "until": 139.9
+   "start": 5.224,
+   "end": 5.278,
+   "at": 156.7,
+   "until": 158.3
   },
   {
    "word": "the",
-   "start": 4.725,
-   "end": 4.98,
-   "at": 141.8,
-   "until": 149.4
+   "start": 5.299,
+   "end": 5.361,
+   "at": 159.0,
+   "until": 160.8
   },
   {
    "word": "other",
-   "start": 5.04,
-   "end": 5.385,
-   "at": 151.2,
-   "until": 161.5
+   "start": 5.402,
+   "end": 5.608,
+   "at": 162.1,
+   "until": 168.2
   },
   {
    "word": "side",
-   "start": 5.445,
-   "end": 5.745,
-   "at": 163.4,
-   "until": 172.3
+   "start": 5.658,
+   "end": 5.856,
+   "at": 169.7,
+   "until": 175.7
   },
   {
    "word": "of",
-   "start": 5.805,
-   "end": 6.015,
-   "at": 174.1,
-   "until": 180.4
+   "start": 5.884,
+   "end": 5.938,
+   "at": 176.5,
+   "until": 178.1
   },
   {
    "word": "your",
-   "start": 6.075,
-   "end": 6.375,
-   "at": 182.2,
-   "until": 191.2
+   "start": 5.971,
+   "end": 6.103,
+   "at": 179.1,
+   "until": 183.1
   },
   {
    "word": "order...",
-   "start": 6.435,
-   "end": 6.78,
-   "at": 193.0,
-   "until": 203.4
+   "start": 6.172,
+   "end": 7.505,
+   "at": 185.2,
+   "until": 225.2
   },
   {
    "word": "and",
-   "start": 7.39,
-   "end": 7.645,
-   "at": 221.7,
-   "until": 229.3
+   "start": 7.588,
+   "end": 7.835,
+   "at": 227.6,
+   "until": 235.1
   },
   {
    "word": "how",
-   "start": 7.705,
-   "end": 7.96,
-   "at": 231.2,
-   "until": 238.8
+   "start": 7.876,
+   "end": 8.0,
+   "at": 236.3,
+   "until": 240.0
   },
   {
    "word": "they",
-   "start": 8.02,
-   "end": 8.32,
-   "at": 240.6,
-   "until": 249.6
+   "start": 8.049,
+   "end": 8.247,
+   "at": 241.5,
+   "until": 247.4
   },
   {
    "word": "get",
-   "start": 8.38,
-   "end": 8.635,
-   "at": 251.4,
-   "until": 259.1
+   "start": 8.289,
+   "end": 8.412,
+   "at": 248.7,
+   "until": 252.4
   },
   {
    "word": "paid.",
-   "start": 8.695,
-   "end": 8.995,
-   "at": 260.9,
-   "until": 269.8
+   "start": 8.511,
+   "end": 9.237,
+   "at": 255.3,
+   "until": 277.1
   }
- ]
+ ],
+ "tempo": 0.97
 }

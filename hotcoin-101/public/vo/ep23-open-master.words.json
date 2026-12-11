@@ -1,125 +1,127 @@
 {
- "placeholder": true,
- "duration": 7.505,
+ "voice": "bIHbv24MWmeRgasZH58o",
+ "model": "eleven_v3",
+ "duration": 7.2,
  "words": [
   {
    "word": "You",
    "start": 0.0,
-   "end": 0.255,
+   "end": 0.08,
    "at": 0.0,
-   "until": 7.7
+   "until": 2.4
   },
   {
    "word": "tap",
-   "start": 0.315,
-   "end": 0.57,
-   "at": 9.4,
-   "until": 17.1
+   "start": 0.16,
+   "end": 0.4,
+   "at": 4.8,
+   "until": 12.0
   },
   {
    "word": "buy",
-   "start": 0.63,
-   "end": 0.885,
-   "at": 18.9,
-   "until": 26.6
+   "start": 0.52,
+   "end": 0.88,
+   "at": 15.6,
+   "until": 26.4
   },
   {
    "word": "on",
-   "start": 0.945,
-   "end": 1.155,
-   "at": 28.3,
-   "until": 34.6
+   "start": 0.907,
+   "end": 0.96,
+   "at": 27.2,
+   "until": 28.8
   },
   {
    "word": "a",
-   "start": 1.215,
-   "end": 1.38,
-   "at": 36.5,
-   "until": 41.4
+   "start": 1.0,
+   "end": 1.04,
+   "at": 30.0,
+   "until": 31.2
   },
   {
    "word": "zero-commission",
-   "start": 1.44,
-   "end": 2.235,
-   "at": 43.2,
-   "until": 67.0
+   "start": 1.088,
+   "end": 1.76,
+   "at": 32.6,
+   "until": 52.8
   },
   {
    "word": "app,",
-   "start": 2.295,
-   "end": 2.55,
-   "at": 68.8,
-   "until": 76.5
+   "start": 1.84,
+   "end": 2.4,
+   "at": 55.2,
+   "until": 72.0
   },
   {
    "word": "and",
-   "start": 2.83,
-   "end": 3.085,
-   "at": 84.9,
-   "until": 92.5
+   "start": 2.44,
+   "end": 2.56,
+   "at": 73.2,
+   "until": 76.8
   },
   {
    "word": "the",
-   "start": 3.145,
-   "end": 3.4,
-   "at": 94.3,
-   "until": 102.0
+   "start": 2.61,
+   "end": 2.76,
+   "at": 78.3,
+   "until": 82.8
   },
   {
    "word": "trade's",
-   "start": 3.46,
-   "end": 3.895,
-   "at": 103.8,
-   "until": 116.8
+   "start": 2.793,
+   "end": 3.04,
+   "at": 83.8,
+   "until": 91.2
   },
   {
    "word": "free.",
-   "start": 3.955,
-   "end": 4.255,
-   "at": 118.7,
-   "until": 127.6
+   "start": 3.136,
+   "end": 3.84,
+   "at": 94.1,
+   "until": 115.2
   },
   {
    "word": "So...",
-   "start": 4.765,
-   "end": 4.975,
-   "at": 142.9,
-   "until": 149.2
+   "start": 4.187,
+   "end": 5.44,
+   "at": 125.6,
+   "until": 163.2
   },
   {
    "word": "who's",
-   "start": 5.585,
-   "end": 5.93,
-   "at": 167.6,
-   "until": 177.9
+   "start": 5.46,
+   "end": 5.68,
+   "at": 163.8,
+   "until": 170.4
   },
   {
    "word": "actually",
-   "start": 5.99,
-   "end": 6.47,
-   "at": 179.7,
-   "until": 194.1
+   "start": 5.724,
+   "end": 6.08,
+   "at": 171.7,
+   "until": 182.4
   },
   {
    "word": "paying",
-   "start": 6.53,
-   "end": 6.92,
-   "at": 195.9,
-   "until": 207.6
+   "start": 6.137,
+   "end": 6.48,
+   "at": 184.1,
+   "until": 194.4
   },
   {
    "word": "for",
-   "start": 6.98,
-   "end": 7.235,
-   "at": 209.4,
-   "until": 217.1
+   "start": 6.54,
+   "end": 6.72,
+   "at": 196.2,
+   "until": 201.6
   },
   {
    "word": "it?",
-   "start": 7.295,
-   "end": 7.505,
-   "at": 218.8,
-   "until": 225.2
+   "start": 6.773,
+   "end": 7.2,
+   "at": 203.2,
+   "until": 216.0
   }
- ]
+ ],
+ "tempo": 1.0
 }

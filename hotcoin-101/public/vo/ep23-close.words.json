@@ -1,0 +1,161 @@
+{
+ "voice": "bIHbv24MWmeRgasZH58o",
+ "model": "eleven_v3",
+ "duration": 8.96,
+ "words": [
+  {
+   "word": "So",
+   "start": 0,
+   "end": 0.4,
+   "at": 0,
+   "until": 12
+  },
+  {
+   "word": "free",
+   "start": 0.56,
+   "end": 1.2,
+   "at": 16.8,
+   "until": 36
+  },
+  {
+   "word": "trading",
+   "start": 1.27,
+   "end": 1.76,
+   "at": 38.1,
+   "until": 52.8
+  },
+  {
+   "word": "isn't",
+   "start": 1.82,
+   "end": 2.08,
+   "at": 54.6,
+   "until": 62.4
+  },
+  {
+   "word": "really",
+   "start": 2.126,
+   "end": 2.4,
+   "at": 63.8,
+   "until": 72
+  },
+  {
+   "word": "free.",
+   "start": 2.512,
+   "end": 3.28,
+   "at": 75.4,
+   "until": 98.4
+  },
+  {
+   "word": "It's",
+   "start": 3.573,
+   "end": 4.24,
+   "at": 107.2,
+   "until": 127.2
+  },
+  {
+   "word": "worth",
+   "start": 4.28,
+   "end": 4.48,
+   "at": 128.4,
+   "until": 134.4
+  },
+  {
+   "word": "knowing",
+   "start": 4.52,
+   "end": 4.8,
+   "at": 135.6,
+   "until": 144
+  },
+  {
+   "word": "who's",
+   "start": 4.84,
+   "end": 5.04,
+   "at": 145.2,
+   "until": 151.2
+  },
+  {
+   "word": "on",
+   "start": 5.067,
+   "end": 5.12,
+   "at": 152,
+   "until": 153.6
+  },
+  {
+   "word": "the",
+   "start": 5.14,
+   "end": 5.2,
+   "at": 154.2,
+   "until": 156
+  },
+  {
+   "word": "other",
+   "start": 5.24,
+   "end": 5.44,
+   "at": 157.2,
+   "until": 163.2
+  },
+  {
+   "word": "side",
+   "start": 5.488,
+   "end": 5.68,
+   "at": 164.6,
+   "until": 170.4
+  },
+  {
+   "word": "of",
+   "start": 5.707,
+   "end": 5.76,
+   "at": 171.2,
+   "until": 172.8
+  },
+  {
+   "word": "your",
+   "start": 5.792,
+   "end": 5.92,
+   "at": 173.8,
+   "until": 177.6
+  },
+  {
+   "word": "order...",
+   "start": 5.987,
+   "end": 7.28,
+   "at": 179.6,
+   "until": 218.4
+  },
+  {
+   "word": "and",
+   "start": 7.36,
+   "end": 7.6,
+   "at": 220.8,
+   "until": 228
+  },
+  {
+   "word": "how",
+   "start": 7.64,
+   "end": 7.76,
+   "at": 229.2,
+   "until": 232.8
+  },
+  {
+   "word": "they",
+   "start": 7.808,
+   "end": 8,
+   "at": 234.2,
+   "until": 240
+  },
+  {
+   "word": "get",
+   "start": 8.04,
+   "end": 8.16,
+   "at": 241.2,
+   "until": 244.8
+  },
+  {
+   "word": "paid.",
+   "start": 8.256,
+   "end": 8.96,
+   "at": 247.7,
+   "until": 268.8
+  }
+ ]
+}
