@@ -1083,10 +1083,11 @@
   "format": "photo",
   "topic": "News: Coinbase sets a Jan 19 quantum deadline for its Bitcoin",
   "hook": "Coinbase wants all its stored $BTC quantum-proof by Jan 19",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1b3a4cd3f048765e2a42a1",
   "doc_row": true,
-  "media_commit": "f162a2895cd77648ca1cc8e559867e08ee1e2bf5"
+  "media_commit": "f162a2895cd77648ca1cc8e559867e08ee1e2bf5",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7717861198548585780"
  },
  {
   "id": "2026-12-11-dotmatrix-friday",
@@ -1109,5 +1110,16 @@
   "publer_id": "6b1b3e22d3f048765e2a47b9",
   "doc_row": true,
   "media_commit": "12e945667665cab1ed99c8fce459ea789834cfaa"
+ },
+ {
+  "id": "2026-12-12-academy-funding-rate",
+  "slot": "2026-12-12T19:02:00+08:00",
+  "format": "photo",
+  "topic": "Academy: what funding costs a $BTC long in a year",
+  "hook": "Holding a $BTC long? At 0.01% funding it costs about 11% a year",
+  "status": "scheduled",
+  "publer_id": "6b1bab5a26d549101228959d",
+  "doc_row": false,
+  "media_commit": "368e8704f6f103dd2ac3752905613e0cc881300e"
  }
 ]
