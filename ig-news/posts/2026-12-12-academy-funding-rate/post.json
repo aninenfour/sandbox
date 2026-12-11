@@ -1,0 +1,91 @@
+{
+ "type": "tutorial",
+ "style": "v2",
+ "variant": "b",
+ "date": "DEC 12",
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "cover.jpg",
+   "photo_pos": "50% 25%",
+   "tag": "CRYPTO 101",
+   "headline": "Holding a [long]? Funding can eat {11% a year}"
+  },
+  {
+   "kind": "tslide",
+   "photo": "p_phone.jpg",
+   "photo_pos": "50% 30%",
+   "title": "Futures that never end charge a <span class='g'>funding fee</span>",
+   "paras": [
+    "Perpetual futures have no end date. To keep their price close to the real coin, traders pay each other a small fee, usually every 8 hours."
+   ],
+   "visual": {
+    "type": "table",
+    "title": "Who pays who",
+    "cols": ["Funding rate", "Who pays", "What it means"],
+    "rows": [
+     ["Above zero", "Longs pay shorts", "Bulls are keener"],
+     ["Below zero", "Shorts pay longs", "Bears are keener"]
+    ]
+   },
+   "source": "How perpetual futures funding works (futures guides, CoinGlass)"
+  },
+  {
+   "kind": "nmath",
+   "photo": "m_tablet.jpg",
+   "photo_pos": "50% 50%",
+   "tag": "THE MATH",
+   "title": "What a long pays at the usual rate",
+   "tags": [
+    {"x": 300, "y": 380, "l": "Your long", "v": "$10,000", "rot": -5, "drop": 60},
+    {"x": 780, "y": 520, "l": "Funding, every 8 hours", "v": "0.01%", "neg": true, "rot": 5, "drop": 50}
+   ],
+   "eq": [
+    [{"v": "$10,000", "l": "Your long"}, "x", {"v": "0.01%", "l": "Every 8 hours"}, "=", {"v": "$1", "l": "Each payment"}],
+    [{"v": "$1", "l": "Each payment"}, "x", {"v": "1,095", "l": "3 a day for a year"}, "=", {"v": "$1,095", "l": "In one year, ~11%", "neg": true}]
+   ],
+   "text": "When the rate goes below zero, it flips and [longs get paid] instead.",
+   "source": "Our math: $10,000 x 0.01% = $1; 3 x 365 = 1,095 payments"
+  },
+  {
+   "kind": "tslide",
+   "photo": "p_trader.jpg",
+   "photo_pos": "50% 35%",
+   "title": "With leverage the same fee <span class='g'>gets bigger</span>",
+   "paras": [
+    "Funding is charged on the whole position, not on the money you put in. At 10x, one year at 0.01% costs <r>more than your whole $1,000</r>."
+   ],
+   "visual": {
+    "type": "bars",
+    "title": "One year of funding at 0.01% on $1,000 of your money",
+    "items": [
+     {"l": "No leverage", "v": 110, "txt": "~$110", "color": "#9AA0A5"},
+     {"l": "5x", "v": 548, "txt": "~$548", "color": "#9AA0A5"},
+     {"l": "10x", "v": 1095, "txt": "$1,095", "color": "#E5322D"},
+     {"l": "20x", "v": 2190, "txt": "$2,190", "color": "#E5322D"}
+    ]
+   },
+   "source": "Our math: position x 0.01% x 1,095 payments"
+  }
+ ],
+ "sources": [
+  "Funding mechanics + 0.01% per 8 h baseline: Binance Futures FAQ 'Introduction to Binance Futures Funding Rates' (interest 0.03%/day, funding = premium + clamp(interest - premium, 0.05%, -0.05%), so 0.01% per 8 h when the premium is small; settlement every 8 h); CoinGlass learn 'Funding Rates' and Trust Wallet glossary (positive = longs pay shorts, negative = shorts pay longs, typically every 8 h; some markets 1 h / 4 h). INTERNAL ONLY, no exchange named in public text",
+  "This week's BTC funding (internal check, two venues): OKX BTC-USDT-SWAP 8 h prints Dec 7 16:00 to Dec 11 08:00 UTC+8 between -0.0107% and +0.0022% (avg of last 100 prints Nov 8-Dec 11: +0.0025%, max 0.0100%); Deribit BTC-PERPETUAL interest_8h last 4 days avg -0.0046%, max 0.0000%, min -0.0180%. Public text says only 'near zero or below'",
+  "Math: $10,000 x 0.01% = $1 per payment; 3 payments/day x 365 = 1,095; $1,095/yr = 10.95% (~11%). On $1,000 margin: 1x $109.50 (~$110), 5x $547.50 (~$548), 10x $1,095 (109.5% of margin), 20x $2,190",
+  "No live price in this post (built Dec 11 15:45 UTC+8 for Dec 12 19:00), so nothing needs a date stamp except 'this week' (Dec 7-11)"
+ ],
+ "photo_credits": [
+  "Man checking his phone: Amirali Parsa / Unsplash (664eGz6v0sg)",
+  "Man with phone in a cafe: Chris Lynch / Unsplash (K0qkydn1okw)",
+  "Tablet with candlestick chart: Jakub Zerdzicki / Unsplash (tFecc1boKYc)",
+  "Trader at laptops: Adam Nowakowski / Unsplash (MFms-wkv3Ow)"
+ ],
+ "captions": {
+  "ig": "Holding a $BTC long? At 0.01% funding it costs about 11% a year 👇\n\n⏱️ Perpetual futures charge funding about every 8 hours. When the rate is above zero, longs pay shorts.\n💸 At the usual 0.01%, a $10,000 long pays about $1,095 in a year. At 10x on $1,000, that's more than your whole stake.\n\nDo you check the funding rate before you open a trade? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#FundingRate #CryptoFutures #Bitcoin #HotcoinAcademy #Hotcoin",
+  "fb": "Holding a $BTC long? At 0.01% funding it costs about 11% a year 👇\n\n⏱️ Perpetual futures charge funding about every 8 hours. When the rate is above zero, longs pay shorts.\n💸 At the usual 0.01%, a $10,000 long pays about $1,095 in a year. At 10x on $1,000, that's more than your whole stake.\n\nDo you check the funding rate before you open a trade? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#FundingRate #CryptoFutures #Bitcoin #HotcoinAcademy #Hotcoin",
+  "tiktok": "Holding a $BTC long? At 0.01% funding it costs about 11% a year 👇 A $10,000 long pays $1 every 8 hours, about $1,095 in a year. At 10x on $1,000, that's more than your whole stake. Do you check funding before you trade? Yes/No Not financial advice. #fundingrate #bitcoin #cryptofutures #crypto #fintok",
+  "story": "New post: What funding costs a $BTC long in a year",
+  "x_research": "A 0.01% fee can cost a $BTC long 11% a year.\n\nOn a $10,000 long it's $1 every 8 hours.\nAt 10x leverage, a year of it is more than your whole stake.\nIn this week's drop, funding sat near zero or below.\n\nDo you check it before a trade? 👇\n\n#Bitcoin #FundingRate",
+  "first_comment": "Sources: how funding works and the common 0.01% every 8 hours, from futures trading guides and CoinGlass. The sums are ours, so check them: $10,000 x 0.01% = $1 per payment, 3 a day for 365 days = $1,095.\nPhotos: Amirali Parsa, Chris Lynch, Jakub Zerdzicki, Adam Nowakowski / Unsplash\nNot financial advice."
+ }
+}
