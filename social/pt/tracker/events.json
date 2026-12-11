@@ -171,6 +171,15 @@
    "url": "https://www.hotcoin.com/en_US/announcement/HotcoinWillDelistandRelistCYPHUSDTPerpetualFuturesFollowingReverseStockSplit/",
    "hook": "Futuros CYPHUSDT: novas posições suspensas 10/12 03:30, posições fechadas e delist 04:00 Brasília (já passou quando lido às 07:43), relist est. 11/12 00:00 Brasília. Notice only, no PT post (already in effect).",
    "reward_type": "n/a"
+  },
+  {
+   "id": "stardrop-predict",
+   "pt": "Stardrop x PREDICT",
+   "start": "2026-12-12T00:00:00+08:00",
+   "end": "2026-12-18T23:59:00+08:00",
+   "url": "https://www.hotcoin.com/en_US/announcement/stardrop-predict/",
+   "hook": "Airdrop de tokens PREDICT no valor de 10.000 USDT, dividido por Stars (depósito líquido 50 a 1.000 USDT = 10 a 500 Stars; trade spot PREDICT/USDT 200 a 5.000 USDT = 100 a 3.000 Stars); até US$ 1.000 por pessoa; Join Now obrigatório; créditos até 7 dias úteis após o fim",
+   "reward_type": "PREDICT"
   }
  ]
 }
