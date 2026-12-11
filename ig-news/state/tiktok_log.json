@@ -1133,7 +1133,7 @@
   "hook": "Ledger tells some $BTC users to move their coins today",
   "status": "scheduled",
   "publer_id": "6b1c8bb415dbf8a1d107aab4",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "afd578f49d5760fc160d3877cf18a39f16152f60"
  }
 ]
