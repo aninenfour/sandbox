@@ -1,0 +1,59 @@
+{
+ "window": "24H to Dec 11 22:04 (UTC+8)",
+ "date": "DEC 11",
+ "day": "2026-12-11",
+ "template": "orbit",
+ "gainers": [
+  {
+   "sym": "BARD",
+   "name": "Lombard",
+   "ch": 47.37,
+   "vol": 326703.69,
+   "handle": "@lombard_finance",
+   "logo": "bard",
+   "bg": "#00e676",
+   "glow": "#00e676"
+  },
+  {
+   "sym": "URNA",
+   "name": "",
+   "ch": 30.67,
+   "vol": 105527.8,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "RIVER",
+   "name": "River",
+   "ch": 27.36,
+   "vol": 234188.88,
+   "handle": "@RiverdotInc",
+   "logo": "river",
+   "bg": "#000000",
+   "glow": "#248afe"
+  },
+  {
+   "sym": "DPS",
+   "name": "",
+   "ch": 16.01,
+   "vol": 86717.49,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "UNC",
+   "name": "",
+   "ch": 15.9,
+   "vol": 220282.72,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  }
+ ],
+ "link": "📊 $BARD live price and chart: https://www.hotcoin.com/en_US/price/lombard-bard/"
+}
