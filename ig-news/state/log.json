@@ -4321,7 +4321,7 @@
   "type": "academy",
   "slot": "2026-12-11T19:00:00+08:00",
   "title": "Money History: Stocks rose in the longest US shutdown, Bitcoin fell 10%. Bars: S&P 500 +10.3% / BTC -7.5% (Dec 22 2018-Jan 25 2019, 35 days), S&P 500 +2.4% / BTC -9.6% (Oct 1-Nov 12 2025, 43 days). nchart $BTC daily Sep 30-Nov 12 2025 (Hotcoin price): record Oct 6 $125.0K, tariff crash $111.8K, Nov 12 $102.2K. nmath $1,000 + 2.4% = $1,024 / $1,000 - 9.6% = $904. Variant a, 4 slides, no CTA",
-  "status": "scheduled",
+  "status": "published",
   "variant": "a",
   "layouts": [
    "nhero",
@@ -4344,7 +4344,8 @@
   ],
   "note": "Calendar Dec 11 Academy CHANGED from 'Myth vs Fact: Bitcoin always pumps after a halving year' (overlaps the Dec 17 CHART LESSON halving-cycle topic) to the US shutdown history, tied to the Dec 11 funding deadline. No live price on the slides (history only). If the Senate passes funding before 19:00 Dec 11, the 07:40 run may update the captions only (update_publer_post): 'Washington has until Dec 11' -> 'Congress just avoided another one'. All submits timed out but each created exactly one post (checked by listing). Published via commit-pinned media_urls.",
   "media_commit": "9a2e2cc41fd5a4f3dd3e66f51a0fae0b298bdf96",
-  "shutdown_check_1540": "Dec 11 15:45 UTC+8 (02:45 ET Fri): no report that the Senate passed the stopgap. WGAL/AP Dec 10 4:46 PM EST: House passed a CR through March, Senate set to vote Friday before the 11:59 pm deadline, needs 60 votes. Yahoo Dec 2: no vote scheduled; Iran war funding dispute. No two current sources report passage, so 'Washington has until Dec 11 (US time)' stays true; captions left unchanged."
+  "shutdown_check_1540": "Dec 11 15:45 UTC+8 (02:45 ET Fri): no report that the Senate passed the stopgap. WGAL/AP Dec 10 4:46 PM EST: House passed a CR through March, Senate set to vote Friday before the 11:59 pm deadline, needs 60 votes. Yahoo Dec 2: no vote scheduled; Iran war funding dispute. No two current sources report passage, so 'Washington has until Dec 11 (US time)' stays true; captions left unchanged.",
+  "ig_url": "https://www.instagram.com/p/DgzkrcbG-qE/"
  },
  {
   "id": "2026-12-11-coinbase-quantum-deadline",
@@ -4388,7 +4389,7 @@
   "type": "dotmatrix",
   "slot": "2026-12-11T16:00:00+08:00",
   "title": "DOT MATRIX #8: Every candle, as it prints / XRP at midnight? Still trading / Dogecoin, just one tap away / Big swings? Set a stop-loss / end card Trade crypto on Hotcoin + Download Hotcoin (13.0 s)",
-  "status": "scheduled",
+  "status": "published",
   "scenes": [
    "candle chart seed 77",
    "XRP logo (assets/logos/XRP.svg rendered + padded)",
@@ -4412,14 +4413,15 @@
   },
   "music": "Mixkit 744 'House 02' by Lily J, from 0.0 s, -14 LUFS (Mixkit free licence; first use)",
   "media_commit": "12e945667665cab1ed99c8fce459ea789834cfaa",
-  "note": "07:40 run Dec 11 (due: last Dec 9, every 2 days). No subject repeated from Dec 9 (man/SOL/NVDA/USDT). Cover (lit candle chart + copy at frame 0), contact sheets, safezones and TikTok last frame (symbol + Hotcoin, no CTA) checked. DOGE logo reads busy in dots but recognisable as a coin. Lint PASS. Videos by SHA-pinned media_url; 5 submits timed out, each created exactly one post (checked by listing)."
+  "note": "07:40 run Dec 11 (due: last Dec 9, every 2 days). No subject repeated from Dec 9 (man/SOL/NVDA/USDT). Cover (lit candle chart + copy at frame 0), contact sheets, safezones and TikTok last frame (symbol + Hotcoin, no CTA) checked. DOGE logo reads busy in dots but recognisable as a coin. Lint PASS. Videos by SHA-pinned media_url; 5 submits timed out, each created exactly one post (checked by listing).",
+  "ig_url": "https://www.instagram.com/reel/DgzQTWiiAV5/"
  },
  {
   "id": "2026-12-11-chartlesson-btc-drawdown",
   "type": "reel-chartlesson",
   "slot": "2026-12-11T17:30:00+08:00",
   "title": "CHART LESSON #4: How deep Bitcoin falls from its top ($BTC weekly since Aug 2017, drawdown panel = weekly close vs highest high so far): 2018 -84% (top Dec 2017 $19.8K, week of Dec 10 2018 close $3.2K), 2022 -76% (top Nov 2021 $69K, week of Nov 14 2022 close $16.3K), now -63% (top Oct 2025 $126.2K, this week so far $47.0K, Dec 11)",
-  "status": "scheduled",
+  "status": "published",
   "platforms": [
    "ig_reel 17:30 (v916)",
    "tiktok 17:32 (v916_tiktok)",
@@ -4438,7 +4440,8 @@
   ],
   "music": "Mixkit #234 'Thinking About You' by Arulo, -22.5 LUFS bed",
   "media_commit": "12e945667665cab1ed99c8fce459ea789834cfaa",
-  "note": "07:40 run Dec 11. Topic = first queue item (new, not in done). Titles written as plain percentages (token output was '-63%' which read 'is -63% under'); panel ring labels dropped on the 2018/2022 steps (they collided with the 'bottom' ring label). Cover, contact sheet, safezones, v45/v45_tiktok first+last frames checked. Note: the drawdown panel keeps a small default 'DRAWDOWN' label top-left over the line (template). Lint PASS. 4 submits (3 timed out) each created exactly one post."
+  "note": "07:40 run Dec 11. Topic = first queue item (new, not in done). Titles written as plain percentages (token output was '-63%' which read 'is -63% under'); panel ring labels dropped on the 2018/2022 steps (they collided with the 'bottom' ring label). Cover, contact sheet, safezones, v45/v45_tiktok first+last frames checked. Note: the drawdown panel keeps a small default 'DRAWDOWN' label top-left over the line (template). Lint PASS. 4 submits (3 timed out) each created exactly one post.",
+  "ig_url": "https://www.instagram.com/reel/DgzaWZrsPp2/"
  },
  {
   "id": "2026-12-11-memereact-skip",
@@ -4490,5 +4493,70 @@
   ],
   "media_commit": "368e8704f6f103dd2ac3752905613e0cc881300e",
   "note": "15:40 run Dec 11. Calendar topic for Dec 12 kept (Crypto 101: what a funding rate costs you); no overlap with Fed hike, CPI, shutdown, quantum, drawdowns, 1% rule or chart lesson topics. Variant b (Dec 11 was a). No live price in the post, so no date stamp needed. Photos Unsplash: Amirali Parsa (cover), Chris Lynch, Jakub Zerdzicki, Adam Nowakowski. Every submit timed out at 60 s but each created exactly one post (checked with list_publer_posts before the next call). An upload_publer_media_from_url call also timed out (media library only, unused); posts used media_urls."
+ },
+ {
+  "id": "2026-12-12-ledger-taproot-move-funds",
+  "type": "news",
+  "slot": "2026-12-12T10:00:00+08:00",
+  "title": "Ledger tells some Bitcoin users to move coins today: Taproot (bc1p) addresses that sent BTC with Ledger Bitcoin app < 2.6.0 can leak the private key (nonce bias); Galaxy Research ~52,000 addresses holding 1,211 BTC exposed (= ~$56.8M at Hotcoin price $46.9K, Dec 12 07:42), 22 addresses emptied Dec 1-10 (1.1 BTC); app 2.6.0 shipped Nov 12, warning Dec 11 = 29 days; 7 more apps (Kaspa, Qtum...) added Dec 11. nmath 1,211 x $46.9K = ~$56.8M, nbig 29, nphoto what to do",
+  "score": 11,
+  "score_note": "Hook 3, Relevance 3, Freshness 3 (Dec 11 08:14 ET), Visual 2 (real Ledger Nano X photos, no Commons photo of CEO Pascal Gauthier; Commons API rate-limited). Runner-ups: US shutdown (Senate cloture 85-14 Dec 11, final vote still pending at 07:40 UTC+8 = 18:40 ET Fri; Reuters/NBC/GovExec 'advances' headlines; not reported before it happens, low stakes if it passes), Goldman drops Bitcoin income ETF (The Block, Cointelegraph), miner hashprice 63% under 2022 lows (one source), TD Cowen cuts 2027 BTC target to $104K (forecast)",
+  "status": "scheduled",
+  "layouts": [
+   "nhero",
+   "nmath",
+   "nbig",
+   "nphoto"
+  ],
+  "platforms": [
+   "ig 10:00",
+   "fb 10:00",
+   "tiktok 10:02 (tt/ 1080x1350, slides 01-04)",
+   "ig_story 10:05",
+   "x_research 11:00 (slides 01-04)"
+  ],
+  "publer_ids": {
+   "ig": "6b1c8b2fc02012e84554b30f",
+   "fb": "6b1c8b71a9707cfc320fd912",
+   "tiktok": "6b1c8bb415dbf8a1d107aab4",
+   "ig_story": "6b1c8bf315dbf8a1d107aaf2",
+   "x_research": "6b1c8c02a9707cfc320fd9ad"
+  },
+  "sources": [
+   "The Block Dec 11 (Ledger confirms flaw, move funds today; Galaxy figures)",
+   "Cointelegraph Dec 11 (patched in November, 2.6.0 changelog Nov 12; Galaxy figures; 7 more apps)",
+   "FinanceFeeds Dec 11 headline 'Fix came 29 days before the warning'",
+   "$BTC Hotcoin btc_usdt 46,913.69 Dec 12 07:42 UTC+8"
+  ],
+  "photo_credits": [
+   "Amjith S / Unsplash (60i7x5CHOGs, 7vyhymEWs9M)",
+   "Adrian Swancar / Unsplash (JXXdS4gbCTI)"
+  ],
+  "media_commit": "afd578f49d5760fc160d3877cf18a39f16152f60",
+  "note": "07:40 run Dec 12. Ledger is a wallet maker (not an exchange); no Ledger logo drawn (BTC badge only, real photos of the device). Slide 4 overlay shortened once to avoid an orphan word. IG/FB/TikTok/X submits timed out but each created exactly one post (checked by listing); Publer thumbnails = cover. Lint PASS, render no warnings."
+ },
+ {
+  "id": "2026-12-12-memereact-skip",
+  "type": "reel-memereact",
+  "slot": "2026-12-12T12:30:00+08:00",
+  "title": "MEME REACT not made",
+  "status": "skipped",
+  "note": "Last one Dec 10 (Fed shrug). Today's top story is a wallet security warning with real victims, not a market mood; shutdown outcome not known yet."
+ },
+ {
+  "id": "2026-12-12-dotmatrix-skip",
+  "type": "dotmatrix",
+  "slot": "2026-12-12T16:00:00+08:00",
+  "title": "DOT MATRIX not due",
+  "status": "skipped",
+  "note": "Last one Dec 11 (#8); next due Sun Dec 13 16:00 (built by the Dec 13 07:40 run)."
+ },
+ {
+  "id": "2026-12-12-chartlesson-skip",
+  "type": "reel-chartlesson",
+  "slot": "2026-12-12T17:30:00+08:00",
+  "title": "CHART LESSON not due",
+  "status": "skipped",
+  "note": "Lesson days Dec 2, 5, 8, 11, 14: next Dec 14 17:30."
  }
 ]
