@@ -1,0 +1,112 @@
+{
+ "type": "news",
+ "style": "v2",
+ "date": "DEC 12",
+ "sources": [
+  "The Block Dec 11 2026 08:14 ET ('Ledger confirms flaw in older Bitcoin app versions, urges affected Taproot users to move funds today'): Taproot (bc1p) addresses that SENT bitcoin with Ledger Bitcoin app < 2.6.0; 'treat the whole account as potentially at risk and move your funds today'; 'The next address in the same Taproot account is not enough'; bc1q / 3 / 1 addresses and receive-only Taproot not at risk; recovery phrases not affected; Nano S: move to Native SegWit. Galaxy Research: ~1,211 BTC potential exposure, ~52,000 addresses that signed ~55+ inputs, 22 Taproot addresses emptied Dec 1-10 totalling 1.1 BTC. Robert Clarke flagged it.",
+  "Cointelegraph Dec 11 2026 ('Ledger says Bitcoin Taproot flaw was patched in November'): app 2.6.0, GitHub changelog dated Nov 12, 'general security hardening'; Galaxy: ~52,000 Taproot addresses holding 1,211 BTC signed >= 55 inputs; 22 addresses emptied Dec 1 to Thursday, 1.1 BTC; Ledger acknowledged on X on Friday (Dec 11). Cointelegraph Dec 11 'Ledger finds 7 more apps affected' (Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi, Solar; nonce bias in SDK). FinanceFeeds Dec 11 headline: 'Fix came 29 days before the warning' (Nov 12 -> Dec 11 = 29 days).",
+  "$BTC Hotcoin btc_usdt last 46,913.69 (Dec 12 07:42 UTC+8, 24h -0.38%); 1,211 x 46,913.69 = $56.81M. Context: Decrypt Dec 11 'Bitcoin slides under $46K'."
+ ],
+ "photo_credits": [
+  "Ledger Nano X with a Bitcoin sticker: Amjith S / Unsplash (60i7x5CHOGs)",
+  "Ledger Nano X on a keyboard: Amjith S / Unsplash (7vyhymEWs9M)",
+  "Man holding a phone in blue light: Adrian Swancar / Unsplash (JXXdS4gbCTI)"
+ ],
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "nanox_close.jpg",
+   "photo_pos": "40% 50%",
+   "tag": "BREAKING",
+   "badge": {
+    "src": "logos/BTC.svg",
+    "pos": "tr",
+    "fit": "100%"
+   },
+   "headline": "Ledger tells some [Bitcoin] users to {move coins today}"
+  },
+  {
+   "kind": "nmath",
+   "photo": "ledger_dark.jpg",
+   "photo_pos": "45% 40%",
+   "tag": "WHAT'S AT RISK",
+   "title": "About [$56.8M] in $BTC could be exposed",
+   "tags": [
+    {
+     "x": 300,
+     "y": 560,
+     "l": "Addresses at risk",
+     "v": "~52,000",
+     "rot": -5,
+     "dark": true
+    },
+    {
+     "x": 820,
+     "y": 430,
+     "l": "Already emptied",
+     "v": "22 wallets",
+     "neg": true,
+     "rot": 5,
+     "drop": 50
+    }
+   ],
+   "eq": [
+    [
+     {
+      "v": "1,211",
+      "l": "BTC exposed"
+     },
+     "x",
+     {
+      "v": "$46.9K",
+      "l": "Hotcoin price, Dec 12"
+     },
+     "=",
+     {
+      "v": "~$56.8M",
+      "l": "At risk",
+      "neg": true
+     }
+    ]
+   ],
+   "text": "Galaxy's count. The 22 emptied wallets held 1.1 BTC.",
+   "source": "Galaxy Research via The Block and Cointelegraph; $BTC Hotcoin price"
+  },
+  {
+   "kind": "nbig",
+   "tag": "THE CATCH",
+   "title": "The fix came first, the warning later",
+   "kicker": "DAYS FROM FIX TO WARNING",
+   "big": "29",
+   "neg": true,
+   "label": "App 2.6.0 shipped Nov 12. The warning came Dec 11.",
+   "text": [
+    "Ledger says the update was [general hardening], not a reply to an attack."
+   ],
+   "source": "Cointelegraph, The Block"
+  },
+  {
+   "kind": "nphoto",
+   "tag": "WHAT TO DO",
+   "title": "Does your address start with bc1p?",
+   "photo": "phone_man.jpg",
+   "overlay": "Update first, then move coins",
+   "text": [
+    "Only Taproot accounts that sent coins are at risk.",
+    "Your recovery phrase is fine, and [bc1q, 3 and 1] addresses are safe."
+   ],
+   "source": "The Block, Cointelegraph"
+  },
+  {
+   "kind": "end"
+  }
+ ],
+ "captions": {
+  "ig": "Ledger tells some $BTC users to move their coins today 👇\n\n🔓 Old versions of Ledger's Bitcoin app can leak the key of Taproot (bc1p) addresses that sent coins many times. The fix shipped 29 days before the warning.\n🧮 Galaxy counts 1,211 $BTC in exposed addresses, about $56.8M at today's Hotcoin price.\n\nDoes your $BTC address start with bc1p? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #Ledger #CryptoSecurity #CryptoNews #Hotcoin",
+  "fb": "Ledger tells some $BTC users to move their coins today 👇\n\n🔓 Old versions of Ledger's Bitcoin app can leak the key of Taproot (bc1p) addresses that sent coins many times. The fix shipped 29 days before the warning.\n🧮 Galaxy counts 1,211 $BTC in exposed addresses, about $56.8M at today's Hotcoin price.\n\nDoes your $BTC address start with bc1p? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Bitcoin #Ledger #CryptoSecurity #CryptoNews #Hotcoin",
+  "story": "New post: Ledger tells some $BTC users to move coins today",
+  "tiktok": "Ledger tells some $BTC users to move their coins today 👇 Old versions of its Bitcoin app can leak the key of Taproot addresses that sent coins many times, and about 1,211 $BTC sits in exposed addresses. Does your address start with bc1p? Yes/No Not financial advice. #bitcoin #ledger #cryptosecurity #crypto #fintok",
+  "x_research": "Ledger just told some $BTC users to move their coins today.\n\nOld Bitcoin app versions can leak the key of Taproot addresses that sent many times.\nThe fix shipped 29 days before the warning.\n\nStill trust your hardware wallet? Yes/No 👇\n\n#Bitcoin #Ledger",
+  "first_comment": "Sources: The Block and Cointelegraph (Dec 11), Galaxy Research figures as reported by both. $BTC: Hotcoin price, Dec 12.\nPhotos: Ledger Nano X by Amjith S / Unsplash (two photos); phone in blue light by Adrian Swancar / Unsplash.\nNot financial advice."
+ }
+}
