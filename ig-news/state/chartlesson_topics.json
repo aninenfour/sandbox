@@ -52,16 +52,27 @@
     "telegram": "6b17473a03cac13bbc23c81b"
    },
    "music": "Mixkit #135 Sleepy Cat"
-  }
- ],
- "queue": [
+  },
   {
    "date": "2026-12-11",
+   "slot": "17:30",
+   "id": "2026-12-11-chartlesson-btc-drawdown",
    "topic": "How deep Bitcoin falls from its top",
    "asset": "BTC/USDT",
    "interval": "1w",
-   "idea": "drawdown from all-time high, panel drawdown: 2018, 2022 and now"
-  },
+   "idea": "drawdown panel (weekly close vs highest high so far) since Aug 2017: 2018 -84%, 2022 -76%, now -63%",
+   "spec": "ig-news/chartlesson/lessons/2026-12-11-btc-drawdown.json",
+   "status": "scheduled",
+   "publer": {
+    "ig_reel": "6b1b3de226d549101227c427",
+    "tiktok": "6b1b3e22d3f048765e2a47b9",
+    "x_research": "6b1b3e5fd3f048765e2a47f4",
+    "telegram": "6b1b3ea8d3f048765e2a4841"
+   },
+   "music": "Mixkit #234 Thinking About You"
+  }
+ ],
+ "queue": [
   {
    "date": "2026-12-14",
    "topic": "Golden cross and death cross, explained",

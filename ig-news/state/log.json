@@ -4209,7 +4209,7 @@
   "type": "academy",
   "slot": "2026-12-10T19:00:00+08:00",
   "title": "Crypto 101: CPI lands tonight, here's why Bitcoin cares. Bars: US CPI y/y Dec 2020 1.4%, Jun 2022 9.1%, Sep 2024 2.4%, Sep 2026 3.7% (BLS). nchart $BTC monthly closes Jan 2021-Dec 2026 (Hotcoin price, $48.2K Dec 9), marks CPI peak Jun 2022 $19.1K / CPI 2.4% Sep 2024 $63.6K; 2022 -65%. nmath: $100 + 30% = ~$130 (CPI Dec 2020 260.474 -> Oct 2026 337.511), $100 / 1.30 = ~$77. Variant b, 4 slides, no CTA",
-  "status": "scheduled",
+  "status": "published",
   "variant": "b",
   "layouts": [
    "nhero",
@@ -4230,7 +4230,8 @@
    "$BTC: Hotcoin 1M klines, cross-checked Yahoo BTC-USD (2022: -65.4% Hotcoin, -64.3% Yahoo)"
   ],
   "note": "Calendar Dec 10 Academy CHANGED from 'what the Fed decision did to BTC, gold and stocks' (needs the 03:00 result, which this run can't see) to a CPI explainer for the 21:30 UTC+8 CPI release (owner idea). W50 nmath Academy 3 of 3 (Dec 8, 9, 10). Collision warning on the nmath tag fixed (tags moved), sums check (render.py no warnings). Upload_publer_media_from_url timed out, so posts use commit-pinned media_urls. 4 of 5 submits timed out but each created exactly one post (checked by listing).",
-  "media_commit": "6f884d6c5a9a807376199385e94d9cb69ee05054"
+  "media_commit": "6f884d6c5a9a807376199385e94d9cb69ee05054",
+  "ig_url": "https://www.instagram.com/p/Dgw_4K5G4zp/"
  },
  {
   "id": "2026-12-10-fed-hikes-again",
@@ -4343,5 +4344,106 @@
   ],
   "note": "Calendar Dec 11 Academy CHANGED from 'Myth vs Fact: Bitcoin always pumps after a halving year' (overlaps the Dec 17 CHART LESSON halving-cycle topic) to the US shutdown history, tied to the Dec 11 funding deadline. No live price on the slides (history only). If the Senate passes funding before 19:00 Dec 11, the 07:40 run may update the captions only (update_publer_post): 'Washington has until Dec 11' -> 'Congress just avoided another one'. All submits timed out but each created exactly one post (checked by listing). Published via commit-pinned media_urls.",
   "media_commit": "9a2e2cc41fd5a4f3dd3e66f51a0fae0b298bdf96"
+ },
+ {
+  "id": "2026-12-11-coinbase-quantum-deadline",
+  "type": "news",
+  "slot": "2026-12-11T10:00:00+08:00",
+  "title": "Coinbase sets a quantum deadline for its Bitcoin: Jan 19 (all stored BTC in fresh single-use wallets that hide the public key; Dec 4 first BTC wallets, Dec 16 next round, Jan 6 non-staked ETH + USDC, Feb 28 85% of all assets; not full post-quantum crypto; 'no immediate threat', no customer action). nchart $BTC daily closes Oct 1 $84.1K -> Dec 10 $47.2K (-44%), Code Red Dec 3 $54.6K (Hotcoin price)",
+  "score": 11,
+  "score_note": "Hook 3, Relevance 3, Freshness 3, Visual 2 (Armstrong face, no competitor logo). Runner-ups: Nov CPI 3.7% y/y / BTC under $48K (already the Dec 10 19:00 CPI Academy angle, and Hotcoin PT X posted it), Bitcoin Core dev Matt Corallo may sell 2011 coins by March (one source only), Ethereum shelves upgrades for quantum-safe consensus, EU digital euro deal",
+  "status": "scheduled",
+  "layouts": [
+   "nhero",
+   "nrows",
+   "nchart",
+   "nphoto"
+  ],
+  "platforms": [
+   "ig 10:00",
+   "fb 10:00",
+   "tiktok 10:02 (tt/ 1080x1350, slides 01-04)",
+   "ig_story 10:05",
+   "x_research 11:00 (slides 01-04)"
+  ],
+  "publer_ids": {
+   "ig": "6b1b39c2d3f048765e2a4140",
+   "fb": "6b1b3a02d3f048765e2a419d",
+   "tiktok": "6b1b3a4cd3f048765e2a42a1",
+   "ig_story": "6b1b3a4226d549101227be18",
+   "x_research": "6b1b3a8fd3f048765e2a4304"
+  },
+  "sources": [
+   "Coinbase blog Dec 10 via Decrypt (decrypt.co/384980) and Cointelegraph (coinbase-targets-january-deadline...) Dec 10: dates, single-use wallets, no full PQC, no immediate threat, large on-chain transfers expected",
+   "Code Red Dec 3 (Decrypt/Cointelegraph Dec 3; Cointelegraph Dec 10 'a week after')",
+   "$BTC Hotcoin btc_usdt 1d closes (Oct 1 84,135.80; Dec 3 54,641.33; Dec 10 47,236.70); live 47,117 Dec 11 07:41. Context: Decrypt 'Bitcoin falls below $48,000 as sticky US inflation', Cointelegraph 'Bitcoin sinks to $47K' Dec 10"
+  ],
+  "media_commit": "f162a2895cd77648ca1cc8e559867e08ee1e2bf5",
+  "note": "07:40 run Dec 11. Coinbase named only as the news subject (lint WARN), no Coinbase logo (BTC badge only); slide source lines name media only. All submits by commit-pinned media_urls; IG/FB/TikTok/X submits timed out but each created exactly one post (checked by listing). Senate stopgap: no passage found (Bloomberg Gov Dec 7-8 unresolved; review Dec 11 06:50: Senate votes Friday), shutdown Academy captions left as they are."
+ },
+ {
+  "id": "2026-12-11-dotmatrix-friday",
+  "type": "dotmatrix",
+  "slot": "2026-12-11T16:00:00+08:00",
+  "title": "DOT MATRIX #8: Every candle, as it prints / XRP at midnight? Still trading / Dogecoin, just one tap away / Big swings? Set a stop-loss / end card Trade crypto on Hotcoin + Download Hotcoin (13.0 s)",
+  "status": "scheduled",
+  "scenes": [
+   "candle chart seed 77",
+   "XRP logo (assets/logos/XRP.svg rendered + padded)",
+   "DOGE logo (assets/logos/DOGE.png, padded)",
+   "bull cutout (assets/dotmotion/bull.png)",
+   "Hotcoin symbol end card"
+  ],
+  "platforms": [
+   "ig_reel 16:00 (v916)",
+   "tiktok 16:00 (v916_tiktok)",
+   "fb video 16:00 (v169)",
+   "x Hotcoin 16:00 (v169)",
+   "telegram 16:00 (v169)"
+  ],
+  "publer_ids": {
+   "ig": "6b1b3ca96461ba5b7ff617cc",
+   "tiktok": "6b1b3ce326d549101227c2da",
+   "fb": "6b1b3d2226d549101227c340",
+   "x": "6b1b3d5826d549101227c3ad",
+   "telegram": "6b1b3d94d3f048765e2a4708"
+  },
+  "music": "Mixkit 744 'House 02' by Lily J, from 0.0 s, -14 LUFS (Mixkit free licence; first use)",
+  "media_commit": "12e945667665cab1ed99c8fce459ea789834cfaa",
+  "note": "07:40 run Dec 11 (due: last Dec 9, every 2 days). No subject repeated from Dec 9 (man/SOL/NVDA/USDT). Cover (lit candle chart + copy at frame 0), contact sheets, safezones and TikTok last frame (symbol + Hotcoin, no CTA) checked. DOGE logo reads busy in dots but recognisable as a coin. Lint PASS. Videos by SHA-pinned media_url; 5 submits timed out, each created exactly one post (checked by listing)."
+ },
+ {
+  "id": "2026-12-11-chartlesson-btc-drawdown",
+  "type": "reel-chartlesson",
+  "slot": "2026-12-11T17:30:00+08:00",
+  "title": "CHART LESSON #4: How deep Bitcoin falls from its top ($BTC weekly since Aug 2017, drawdown panel = weekly close vs highest high so far): 2018 -84% (top Dec 2017 $19.8K, week of Dec 10 2018 close $3.2K), 2022 -76% (top Nov 2021 $69K, week of Nov 14 2022 close $16.3K), now -63% (top Oct 2025 $126.2K, this week so far $47.0K, Dec 11)",
+  "status": "scheduled",
+  "platforms": [
+   "ig_reel 17:30 (v916)",
+   "tiktok 17:32 (v916_tiktok)",
+   "x_research 17:30 (v45_tiktok)",
+   "telegram 17:30 (v45)"
+  ],
+  "publer_ids": {
+   "ig": "6b1b3de226d549101227c427",
+   "tiktok": "6b1b3e22d3f048765e2a47b9",
+   "x_research": "6b1b3e5fd3f048765e2a47f4",
+   "telegram": "6b1b3ea8d3f048765e2a4841"
+  },
+  "sources": [
+   "Binance BTCUSDT 1w via fetch_data fallback (Hotcoin 1w history starts 2019-04-06): INTERNAL ONLY, no source named in public text",
+   "Second-source check (build): week of Nov 30 close Binance 46,428.74 / Yahoo 46,408.95 / CoinGecko 46,403.46, no flags; Hotcoin 1d Dec 10 close 47,236.70, live 47,117 (Dec 11 07:41)"
+  ],
+  "music": "Mixkit #234 'Thinking About You' by Arulo, -22.5 LUFS bed",
+  "media_commit": "12e945667665cab1ed99c8fce459ea789834cfaa",
+  "note": "07:40 run Dec 11. Topic = first queue item (new, not in done). Titles written as plain percentages (token output was '-63%' which read 'is -63% under'); panel ring labels dropped on the 2018/2022 steps (they collided with the 'bottom' ring label). Cover, contact sheet, safezones, v45/v45_tiktok first+last frames checked. Note: the drawdown panel keeps a small default 'DRAWDOWN' label top-left over the line (template). Lint PASS. 4 submits (3 timed out) each created exactly one post."
+ },
+ {
+  "id": "2026-12-11-memereact-skip",
+  "type": "reel-memereact",
+  "slot": "2026-12-11T12:30:00+08:00",
+  "title": "MEME REACT not made",
+  "status": "skipped",
+  "note": "Last one Dec 10 (Fed shrug). Today's big stories (Coinbase quantum timetable, CPI 3.7%) have no single clear mood beyond the ongoing slide; skip."
  }
 ]

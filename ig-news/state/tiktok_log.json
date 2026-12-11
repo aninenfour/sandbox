@@ -1048,10 +1048,11 @@
   "format": "photo",
   "topic": "Academy: CPI lands tonight, why Bitcoin cares",
   "hook": "CPI lands tonight at 21:30 (UTC+8). Here's why $BTC cares",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b190bf9e3dd752aafa9bcbf",
   "doc_row": true,
-  "media_commit": "6f884d6c5a9a807376199385e94d9cb69ee05054"
+  "media_commit": "6f884d6c5a9a807376199385e94d9cb69ee05054",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7717629734951177492"
  },
  {
   "id": "2026-12-10-fed-hikes-again",
@@ -1075,5 +1076,38 @@
   "publer_id": "6b1a59a4dd55126c35451c4a",
   "doc_row": true,
   "media_commit": "9a2e2cc41fd5a4f3dd3e66f51a0fae0b298bdf96"
+ },
+ {
+  "id": "2026-12-11-coinbase-quantum-deadline",
+  "slot": "2026-12-11T10:02:00+08:00",
+  "format": "photo",
+  "topic": "News: Coinbase sets a Jan 19 quantum deadline for its Bitcoin",
+  "hook": "Coinbase wants all its stored $BTC quantum-proof by Jan 19",
+  "status": "scheduled",
+  "publer_id": "6b1b3a4cd3f048765e2a42a1",
+  "doc_row": false,
+  "media_commit": "f162a2895cd77648ca1cc8e559867e08ee1e2bf5"
+ },
+ {
+  "id": "2026-12-11-dotmatrix-friday",
+  "slot": "2026-12-11T16:00:00+08:00",
+  "format": "video",
+  "topic": "DOT MATRIX #8: every candle, XRP at midnight",
+  "hook": "$XRP at midnight? Still trading",
+  "status": "scheduled",
+  "publer_id": "6b1b3ce326d549101227c2da",
+  "doc_row": false,
+  "media_commit": "12e945667665cab1ed99c8fce459ea789834cfaa"
+ },
+ {
+  "id": "2026-12-11-chartlesson-btc-drawdown",
+  "slot": "2026-12-11T17:32:00+08:00",
+  "format": "video",
+  "topic": "CHART LESSON #4: how deep Bitcoin falls from its top",
+  "hook": "$BTC sits 63% under its record top",
+  "status": "scheduled",
+  "publer_id": "6b1b3e22d3f048765e2a47b9",
+  "doc_row": false,
+  "media_commit": "12e945667665cab1ed99c8fce459ea789834cfaa"
  }
 ]
