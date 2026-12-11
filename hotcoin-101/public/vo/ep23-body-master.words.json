@@ -1,0 +1,1357 @@
+{
+ "placeholder": true,
+ "duration": 82.24,
+ "words": [
+  {
+   "word": "Here's",
+   "start": 0.0,
+   "end": 0.39,
+   "at": 0.0,
+   "until": 11.7
+  },
+  {
+   "word": "what",
+   "start": 0.45,
+   "end": 0.75,
+   "at": 13.5,
+   "until": 22.5
+  },
+  {
+   "word": "really",
+   "start": 0.81,
+   "end": 1.2,
+   "at": 24.3,
+   "until": 36.0
+  },
+  {
+   "word": "happens.",
+   "start": 1.26,
+   "end": 1.695,
+   "at": 37.8,
+   "until": 50.9
+  },
+  {
+   "word": "Your",
+   "start": 2.205,
+   "end": 2.505,
+   "at": 66.2,
+   "until": 75.1
+  },
+  {
+   "word": "order",
+   "start": 2.565,
+   "end": 2.91,
+   "at": 77.0,
+   "until": 87.3
+  },
+  {
+   "word": "goes",
+   "start": 2.97,
+   "end": 3.27,
+   "at": 89.1,
+   "until": 98.1
+  },
+  {
+   "word": "to",
+   "start": 3.33,
+   "end": 3.54,
+   "at": 99.9,
+   "until": 106.2
+  },
+  {
+   "word": "your",
+   "start": 3.6,
+   "end": 3.9,
+   "at": 108.0,
+   "until": 117.0
+  },
+  {
+   "word": "broker,",
+   "start": 3.96,
+   "end": 4.35,
+   "at": 118.8,
+   "until": 130.5
+  },
+  {
+   "word": "and",
+   "start": 4.63,
+   "end": 4.885,
+   "at": 138.9,
+   "until": 146.5
+  },
+  {
+   "word": "the",
+   "start": 4.945,
+   "end": 5.2,
+   "at": 148.4,
+   "until": 156.0
+  },
+  {
+   "word": "broker",
+   "start": 5.26,
+   "end": 5.65,
+   "at": 157.8,
+   "until": 169.5
+  },
+  {
+   "word": "decides",
+   "start": 5.71,
+   "end": 6.145,
+   "at": 171.3,
+   "until": 184.3
+  },
+  {
+   "word": "where",
+   "start": 6.205,
+   "end": 6.55,
+   "at": 186.2,
+   "until": 196.5
+  },
+  {
+   "word": "it",
+   "start": 6.61,
+   "end": 6.82,
+   "at": 198.3,
+   "until": 204.6
+  },
+  {
+   "word": "goes",
+   "start": 6.88,
+   "end": 7.18,
+   "at": 206.4,
+   "until": 215.4
+  },
+  {
+   "word": "next...",
+   "start": 7.24,
+   "end": 7.54,
+   "at": 217.2,
+   "until": 226.2
+  },
+  {
+   "word": "and",
+   "start": 8.15,
+   "end": 8.405,
+   "at": 244.5,
+   "until": 252.1
+  },
+  {
+   "word": "usually,",
+   "start": 8.465,
+   "end": 8.9,
+   "at": 253.9,
+   "until": 267.0
+  },
+  {
+   "word": "that's",
+   "start": 9.18,
+   "end": 9.57,
+   "at": 275.4,
+   "until": 287.1
+  },
+  {
+   "word": "not",
+   "start": 9.63,
+   "end": 9.885,
+   "at": 288.9,
+   "until": 296.6
+  },
+  {
+   "word": "the",
+   "start": 9.945,
+   "end": 10.2,
+   "at": 298.4,
+   "until": 306.0
+  },
+  {
+   "word": "exchange.",
+   "start": 10.26,
+   "end": 10.74,
+   "at": 307.8,
+   "until": 322.2
+  },
+  {
+   "word": "The",
+   "start": 11.25,
+   "end": 11.505,
+   "at": 337.5,
+   "until": 345.2
+  },
+  {
+   "word": "SEC",
+   "start": 11.565,
+   "end": 11.82,
+   "at": 346.9,
+   "until": 354.6
+  },
+  {
+   "word": "found",
+   "start": 11.88,
+   "end": 12.225,
+   "at": 356.4,
+   "until": 366.8
+  },
+  {
+   "word": "that",
+   "start": 12.285,
+   "end": 12.585,
+   "at": 368.6,
+   "until": 377.6
+  },
+  {
+   "word": "over",
+   "start": 12.645,
+   "end": 12.945,
+   "at": 379.3,
+   "until": 388.4
+  },
+  {
+   "word": "ninety",
+   "start": 13.005,
+   "end": 13.395,
+   "at": 390.2,
+   "until": 401.8
+  },
+  {
+   "word": "percent",
+   "start": 13.455,
+   "end": 13.89,
+   "at": 403.6,
+   "until": 416.7
+  },
+  {
+   "word": "of",
+   "start": 13.95,
+   "end": 14.16,
+   "at": 418.5,
+   "until": 424.8
+  },
+  {
+   "word": "everyday",
+   "start": 14.22,
+   "end": 14.7,
+   "at": 426.6,
+   "until": 441.0
+  },
+  {
+   "word": "investors'",
+   "start": 14.76,
+   "end": 15.33,
+   "at": 442.8,
+   "until": 459.9
+  },
+  {
+   "word": "market",
+   "start": 15.39,
+   "end": 15.78,
+   "at": 461.7,
+   "until": 473.4
+  },
+  {
+   "word": "orders",
+   "start": 15.84,
+   "end": 16.23,
+   "at": 475.2,
+   "until": 486.9
+  },
+  {
+   "word": "in",
+   "start": 16.29,
+   "end": 16.5,
+   "at": 488.7,
+   "until": 495.0
+  },
+  {
+   "word": "the",
+   "start": 16.56,
+   "end": 16.815,
+   "at": 496.8,
+   "until": 504.5
+  },
+  {
+   "word": "US",
+   "start": 16.875,
+   "end": 17.085,
+   "at": 506.2,
+   "until": 512.6
+  },
+  {
+   "word": "go",
+   "start": 17.145,
+   "end": 17.355,
+   "at": 514.4,
+   "until": 520.6
+  },
+  {
+   "word": "to",
+   "start": 17.415,
+   "end": 17.625,
+   "at": 522.4,
+   "until": 528.8
+  },
+  {
+   "word": "a",
+   "start": 17.685,
+   "end": 17.85,
+   "at": 530.5,
+   "until": 535.5
+  },
+  {
+   "word": "handful",
+   "start": 17.91,
+   "end": 18.345,
+   "at": 537.3,
+   "until": 550.3
+  },
+  {
+   "word": "of",
+   "start": 18.405,
+   "end": 18.615,
+   "at": 552.2,
+   "until": 558.4
+  },
+  {
+   "word": "trading",
+   "start": 18.675,
+   "end": 19.11,
+   "at": 560.2,
+   "until": 573.3
+  },
+  {
+   "word": "firms",
+   "start": 19.17,
+   "end": 19.515,
+   "at": 575.1,
+   "until": 585.5
+  },
+  {
+   "word": "called",
+   "start": 19.575,
+   "end": 19.965,
+   "at": 587.2,
+   "until": 599.0
+  },
+  {
+   "word": "wholesalers.",
+   "start": 20.025,
+   "end": 20.64,
+   "at": 600.8,
+   "until": 619.2
+  },
+  {
+   "word": "They",
+   "start": 21.15,
+   "end": 21.45,
+   "at": 634.5,
+   "until": 643.5
+  },
+  {
+   "word": "fill",
+   "start": 21.51,
+   "end": 21.81,
+   "at": 645.3,
+   "until": 654.3
+  },
+  {
+   "word": "your",
+   "start": 21.87,
+   "end": 22.17,
+   "at": 656.1,
+   "until": 665.1
+  },
+  {
+   "word": "order",
+   "start": 22.23,
+   "end": 22.575,
+   "at": 666.9,
+   "until": 677.2
+  },
+  {
+   "word": "themselves,",
+   "start": 22.635,
+   "end": 23.205,
+   "at": 679.1,
+   "until": 696.1
+  },
+  {
+   "word": "often",
+   "start": 23.485,
+   "end": 23.83,
+   "at": 704.5,
+   "until": 714.9
+  },
+  {
+   "word": "a",
+   "start": 23.89,
+   "end": 24.055,
+   "at": 716.7,
+   "until": 721.6
+  },
+  {
+   "word": "hair",
+   "start": 24.115,
+   "end": 24.415,
+   "at": 723.4,
+   "until": 732.4
+  },
+  {
+   "word": "better",
+   "start": 24.475,
+   "end": 24.865,
+   "at": 734.2,
+   "until": 745.9
+  },
+  {
+   "word": "than",
+   "start": 24.925,
+   "end": 25.225,
+   "at": 747.8,
+   "until": 756.8
+  },
+  {
+   "word": "the",
+   "start": 25.285,
+   "end": 25.54,
+   "at": 758.5,
+   "until": 766.2
+  },
+  {
+   "word": "exchange",
+   "start": 25.6,
+   "end": 26.08,
+   "at": 768.0,
+   "until": 782.4
+  },
+  {
+   "word": "price,",
+   "start": 26.14,
+   "end": 26.485,
+   "at": 784.2,
+   "until": 794.5
+  },
+  {
+   "word": "and",
+   "start": 26.765,
+   "end": 27.02,
+   "at": 803.0,
+   "until": 810.6
+  },
+  {
+   "word": "then",
+   "start": 27.08,
+   "end": 27.38,
+   "at": 812.4,
+   "until": 821.4
+  },
+  {
+   "word": "they",
+   "start": 27.44,
+   "end": 27.74,
+   "at": 823.2,
+   "until": 832.2
+  },
+  {
+   "word": "pay",
+   "start": 27.8,
+   "end": 28.055,
+   "at": 834.0,
+   "until": 841.6
+  },
+  {
+   "word": "your",
+   "start": 28.115,
+   "end": 28.415,
+   "at": 843.4,
+   "until": 852.4
+  },
+  {
+   "word": "broker",
+   "start": 28.475,
+   "end": 28.865,
+   "at": 854.2,
+   "until": 865.9
+  },
+  {
+   "word": "for",
+   "start": 28.925,
+   "end": 29.18,
+   "at": 867.8,
+   "until": 875.4
+  },
+  {
+   "word": "sending",
+   "start": 29.24,
+   "end": 29.675,
+   "at": 877.2,
+   "until": 890.2
+  },
+  {
+   "word": "it.",
+   "start": 29.735,
+   "end": 29.945,
+   "at": 892.0,
+   "until": 898.4
+  },
+  {
+   "word": "That's",
+   "start": 30.455,
+   "end": 30.845,
+   "at": 913.6,
+   "until": 925.3
+  },
+  {
+   "word": "payment",
+   "start": 30.905,
+   "end": 31.34,
+   "at": 927.2,
+   "until": 940.2
+  },
+  {
+   "word": "for",
+   "start": 31.4,
+   "end": 31.655,
+   "at": 942.0,
+   "until": 949.7
+  },
+  {
+   "word": "order",
+   "start": 31.715,
+   "end": 32.06,
+   "at": 951.5,
+   "until": 961.8
+  },
+  {
+   "word": "flow.",
+   "start": 32.12,
+   "end": 32.42,
+   "at": 963.6,
+   "until": 972.6
+  },
+  {
+   "word": "And",
+   "start": 32.93,
+   "end": 33.185,
+   "at": 987.9,
+   "until": 995.6
+  },
+  {
+   "word": "it's",
+   "start": 33.245,
+   "end": 33.545,
+   "at": 997.3,
+   "until": 1006.4
+  },
+  {
+   "word": "big",
+   "start": 33.605,
+   "end": 33.86,
+   "at": 1008.1,
+   "until": 1015.8
+  },
+  {
+   "word": "money.",
+   "start": 33.92,
+   "end": 34.265,
+   "at": 1017.6,
+   "until": 1028.0
+  },
+  {
+   "word": "In",
+   "start": 34.775,
+   "end": 34.985,
+   "at": 1043.2,
+   "until": 1049.5
+  },
+  {
+   "word": "2020",
+   "start": 35.045,
+   "end": 35.345,
+   "at": 1051.4,
+   "until": 1060.3
+  },
+  {
+   "word": "it",
+   "start": 35.405,
+   "end": 35.615,
+   "at": 1062.2,
+   "until": 1068.5
+  },
+  {
+   "word": "made",
+   "start": 35.675,
+   "end": 35.975,
+   "at": 1070.2,
+   "until": 1079.2
+  },
+  {
+   "word": "up",
+   "start": 36.035,
+   "end": 36.245,
+   "at": 1081.0,
+   "until": 1087.3
+  },
+  {
+   "word": "about",
+   "start": 36.305,
+   "end": 36.65,
+   "at": 1089.2,
+   "until": 1099.5
+  },
+  {
+   "word": "three",
+   "start": 36.71,
+   "end": 37.055,
+   "at": 1101.3,
+   "until": 1111.7
+  },
+  {
+   "word": "quarters",
+   "start": 37.115,
+   "end": 37.595,
+   "at": 1113.5,
+   "until": 1127.8
+  },
+  {
+   "word": "of",
+   "start": 37.655,
+   "end": 37.865,
+   "at": 1129.7,
+   "until": 1136.0
+  },
+  {
+   "word": "Robinhood's",
+   "start": 37.925,
+   "end": 38.54,
+   "at": 1137.8,
+   "until": 1156.2
+  },
+  {
+   "word": "revenue,",
+   "start": 38.6,
+   "end": 39.035,
+   "at": 1158.0,
+   "until": 1171.0
+  },
+  {
+   "word": "and",
+   "start": 39.315,
+   "end": 39.57,
+   "at": 1179.4,
+   "until": 1187.1
+  },
+  {
+   "word": "the",
+   "start": 39.63,
+   "end": 39.885,
+   "at": 1188.9,
+   "until": 1196.5
+  },
+  {
+   "word": "biggest",
+   "start": 39.945,
+   "end": 40.38,
+   "at": 1198.3,
+   "until": 1211.4
+  },
+  {
+   "word": "payer",
+   "start": 40.44,
+   "end": 40.785,
+   "at": 1213.2,
+   "until": 1223.5
+  },
+  {
+   "word": "was",
+   "start": 40.845,
+   "end": 41.1,
+   "at": 1225.3,
+   "until": 1233.0
+  },
+  {
+   "word": "Citadel",
+   "start": 41.16,
+   "end": 41.595,
+   "at": 1234.8,
+   "until": 1247.8
+  },
+  {
+   "word": "Securities.",
+   "start": 41.655,
+   "end": 42.225,
+   "at": 1249.7,
+   "until": 1266.8
+  },
+  {
+   "word": "The",
+   "start": 42.735,
+   "end": 42.99,
+   "at": 1282.0,
+   "until": 1289.7
+  },
+  {
+   "word": "catch",
+   "start": 43.05,
+   "end": 43.395,
+   "at": 1291.5,
+   "until": 1301.9
+  },
+  {
+   "word": "is",
+   "start": 43.455,
+   "end": 43.665,
+   "at": 1303.6,
+   "until": 1310.0
+  },
+  {
+   "word": "the",
+   "start": 43.725,
+   "end": 43.98,
+   "at": 1311.8,
+   "until": 1319.4
+  },
+  {
+   "word": "conflict:",
+   "start": 44.04,
+   "end": 44.52,
+   "at": 1321.2,
+   "until": 1335.6
+  },
+  {
+   "word": "your",
+   "start": 44.8,
+   "end": 45.1,
+   "at": 1344.0,
+   "until": 1353.0
+  },
+  {
+   "word": "broker's",
+   "start": 45.16,
+   "end": 45.64,
+   "at": 1354.8,
+   "until": 1369.2
+  },
+  {
+   "word": "meant",
+   "start": 45.7,
+   "end": 46.045,
+   "at": 1371.0,
+   "until": 1381.4
+  },
+  {
+   "word": "to",
+   "start": 46.105,
+   "end": 46.315,
+   "at": 1383.1,
+   "until": 1389.4
+  },
+  {
+   "word": "get",
+   "start": 46.375,
+   "end": 46.63,
+   "at": 1391.2,
+   "until": 1398.9
+  },
+  {
+   "word": "you",
+   "start": 46.69,
+   "end": 46.945,
+   "at": 1400.7,
+   "until": 1408.3
+  },
+  {
+   "word": "the",
+   "start": 47.005,
+   "end": 47.26,
+   "at": 1410.2,
+   "until": 1417.8
+  },
+  {
+   "word": "best",
+   "start": 47.32,
+   "end": 47.62,
+   "at": 1419.6,
+   "until": 1428.6
+  },
+  {
+   "word": "price,",
+   "start": 47.68,
+   "end": 48.025,
+   "at": 1430.4,
+   "until": 1440.8
+  },
+  {
+   "word": "while",
+   "start": 48.305,
+   "end": 48.65,
+   "at": 1449.2,
+   "until": 1459.5
+  },
+  {
+   "word": "the",
+   "start": 48.71,
+   "end": 48.965,
+   "at": 1461.3,
+   "until": 1469.0
+  },
+  {
+   "word": "other",
+   "start": 49.025,
+   "end": 49.37,
+   "at": 1470.8,
+   "until": 1481.1
+  },
+  {
+   "word": "side",
+   "start": 49.43,
+   "end": 49.73,
+   "at": 1482.9,
+   "until": 1491.9
+  },
+  {
+   "word": "is",
+   "start": 49.79,
+   "end": 50.0,
+   "at": 1493.7,
+   "until": 1500.0
+  },
+  {
+   "word": "paying",
+   "start": 50.06,
+   "end": 50.45,
+   "at": 1501.8,
+   "until": 1513.5
+  },
+  {
+   "word": "it.",
+   "start": 50.51,
+   "end": 50.72,
+   "at": 1515.3,
+   "until": 1521.6
+  },
+  {
+   "word": "In",
+   "start": 51.23,
+   "end": 51.44,
+   "at": 1536.9,
+   "until": 1543.2
+  },
+  {
+   "word": "2020",
+   "start": 51.5,
+   "end": 51.8,
+   "at": 1545.0,
+   "until": 1554.0
+  },
+  {
+   "word": "the",
+   "start": 51.86,
+   "end": 52.115,
+   "at": 1555.8,
+   "until": 1563.5
+  },
+  {
+   "word": "SEC",
+   "start": 52.175,
+   "end": 52.43,
+   "at": 1565.2,
+   "until": 1572.9
+  },
+  {
+   "word": "fined",
+   "start": 52.49,
+   "end": 52.835,
+   "at": 1574.7,
+   "until": 1585.0
+  },
+  {
+   "word": "Robinhood",
+   "start": 52.895,
+   "end": 53.42,
+   "at": 1586.9,
+   "until": 1602.6
+  },
+  {
+   "word": "sixty-five",
+   "start": 53.48,
+   "end": 54.05,
+   "at": 1604.4,
+   "until": 1621.5
+  },
+  {
+   "word": "million",
+   "start": 54.11,
+   "end": 54.545,
+   "at": 1623.3,
+   "until": 1636.4
+  },
+  {
+   "word": "dollars",
+   "start": 54.605,
+   "end": 55.04,
+   "at": 1638.1,
+   "until": 1651.2
+  },
+  {
+   "word": "and",
+   "start": 55.1,
+   "end": 55.355,
+   "at": 1653.0,
+   "until": 1660.6
+  },
+  {
+   "word": "said",
+   "start": 55.415,
+   "end": 55.715,
+   "at": 1662.5,
+   "until": 1671.5
+  },
+  {
+   "word": "customers",
+   "start": 55.775,
+   "end": 56.3,
+   "at": 1673.2,
+   "until": 1689.0
+  },
+  {
+   "word": "lost",
+   "start": 56.36,
+   "end": 56.66,
+   "at": 1690.8,
+   "until": 1699.8
+  },
+  {
+   "word": "thirty-four",
+   "start": 56.72,
+   "end": 57.335,
+   "at": 1701.6,
+   "until": 1720.0
+  },
+  {
+   "word": "million",
+   "start": 57.395,
+   "end": 57.83,
+   "at": 1721.9,
+   "until": 1734.9
+  },
+  {
+   "word": "to",
+   "start": 57.89,
+   "end": 58.1,
+   "at": 1736.7,
+   "until": 1743.0
+  },
+  {
+   "word": "worse",
+   "start": 58.16,
+   "end": 58.505,
+   "at": 1744.8,
+   "until": 1755.2
+  },
+  {
+   "word": "prices,",
+   "start": 58.565,
+   "end": 58.955,
+   "at": 1756.9,
+   "until": 1768.6
+  },
+  {
+   "word": "even",
+   "start": 59.235,
+   "end": 59.535,
+   "at": 1777.0,
+   "until": 1786.0
+  },
+  {
+   "word": "after",
+   "start": 59.595,
+   "end": 59.94,
+   "at": 1787.8,
+   "until": 1798.2
+  },
+  {
+   "word": "the",
+   "start": 60.0,
+   "end": 60.255,
+   "at": 1800.0,
+   "until": 1807.7
+  },
+  {
+   "word": "free",
+   "start": 60.315,
+   "end": 60.615,
+   "at": 1809.4,
+   "until": 1818.5
+  },
+  {
+   "word": "commissions.",
+   "start": 60.675,
+   "end": 61.29,
+   "at": 1820.2,
+   "until": 1838.7
+  },
+  {
+   "word": "So",
+   "start": 61.8,
+   "end": 62.01,
+   "at": 1854.0,
+   "until": 1860.3
+  },
+  {
+   "word": "the",
+   "start": 62.07,
+   "end": 62.325,
+   "at": 1862.1,
+   "until": 1869.8
+  },
+  {
+   "word": "rules",
+   "start": 62.385,
+   "end": 62.73,
+   "at": 1871.5,
+   "until": 1881.9
+  },
+  {
+   "word": "depend",
+   "start": 62.79,
+   "end": 63.18,
+   "at": 1883.7,
+   "until": 1895.4
+  },
+  {
+   "word": "on",
+   "start": 63.24,
+   "end": 63.45,
+   "at": 1897.2,
+   "until": 1903.5
+  },
+  {
+   "word": "where",
+   "start": 63.51,
+   "end": 63.855,
+   "at": 1905.3,
+   "until": 1915.6
+  },
+  {
+   "word": "you",
+   "start": 63.915,
+   "end": 64.17,
+   "at": 1917.5,
+   "until": 1925.1
+  },
+  {
+   "word": "live.",
+   "start": 64.23,
+   "end": 64.53,
+   "at": 1926.9,
+   "until": 1935.9
+  },
+  {
+   "word": "The",
+   "start": 65.04,
+   "end": 65.295,
+   "at": 1951.2,
+   "until": 1958.9
+  },
+  {
+   "word": "UK",
+   "start": 65.355,
+   "end": 65.565,
+   "at": 1960.7,
+   "until": 1966.9
+  },
+  {
+   "word": "shut",
+   "start": 65.625,
+   "end": 65.925,
+   "at": 1968.8,
+   "until": 1977.8
+  },
+  {
+   "word": "it",
+   "start": 65.985,
+   "end": 66.195,
+   "at": 1979.5,
+   "until": 1985.8
+  },
+  {
+   "word": "down",
+   "start": 66.255,
+   "end": 66.555,
+   "at": 1987.6,
+   "until": 1996.7
+  },
+  {
+   "word": "in",
+   "start": 66.615,
+   "end": 66.825,
+   "at": 1998.4,
+   "until": 2004.8
+  },
+  {
+   "word": "2012,",
+   "start": 66.885,
+   "end": 67.185,
+   "at": 2006.6,
+   "until": 2015.6
+  },
+  {
+   "word": "the",
+   "start": 67.465,
+   "end": 67.72,
+   "at": 2024.0,
+   "until": 2031.6
+  },
+  {
+   "word": "EU's",
+   "start": 67.78,
+   "end": 68.08,
+   "at": 2033.4,
+   "until": 2042.4
+  },
+  {
+   "word": "ban",
+   "start": 68.14,
+   "end": 68.395,
+   "at": 2044.2,
+   "until": 2051.8
+  },
+  {
+   "word": "fully",
+   "start": 68.455,
+   "end": 68.8,
+   "at": 2053.7,
+   "until": 2064.0
+  },
+  {
+   "word": "kicked",
+   "start": 68.86,
+   "end": 69.25,
+   "at": 2065.8,
+   "until": 2077.5
+  },
+  {
+   "word": "in",
+   "start": 69.31,
+   "end": 69.52,
+   "at": 2079.3,
+   "until": 2085.6
+  },
+  {
+   "word": "this",
+   "start": 69.58,
+   "end": 69.88,
+   "at": 2087.4,
+   "until": 2096.4
+  },
+  {
+   "word": "July,",
+   "start": 69.94,
+   "end": 70.24,
+   "at": 2098.2,
+   "until": 2107.2
+  },
+  {
+   "word": "and",
+   "start": 70.52,
+   "end": 70.775,
+   "at": 2115.6,
+   "until": 2123.2
+  },
+  {
+   "word": "in",
+   "start": 70.835,
+   "end": 71.045,
+   "at": 2125.0,
+   "until": 2131.3
+  },
+  {
+   "word": "the",
+   "start": 71.105,
+   "end": 71.36,
+   "at": 2133.2,
+   "until": 2140.8
+  },
+  {
+   "word": "US",
+   "start": 71.42,
+   "end": 71.63,
+   "at": 2142.6,
+   "until": 2148.9
+  },
+  {
+   "word": "it's",
+   "start": 71.69,
+   "end": 71.99,
+   "at": 2150.7,
+   "until": 2159.7
+  },
+  {
+   "word": "legal,",
+   "start": 72.05,
+   "end": 72.395,
+   "at": 2161.5,
+   "until": 2171.8
+  },
+  {
+   "word": "as",
+   "start": 72.675,
+   "end": 72.885,
+   "at": 2180.2,
+   "until": 2186.6
+  },
+  {
+   "word": "long",
+   "start": 72.945,
+   "end": 73.245,
+   "at": 2188.3,
+   "until": 2197.4
+  },
+  {
+   "word": "as",
+   "start": 73.305,
+   "end": 73.515,
+   "at": 2199.2,
+   "until": 2205.4
+  },
+  {
+   "word": "it's",
+   "start": 73.575,
+   "end": 73.875,
+   "at": 2207.2,
+   "until": 2216.2
+  },
+  {
+   "word": "disclosed.",
+   "start": 73.935,
+   "end": 74.46,
+   "at": 2218.1,
+   "until": 2233.8
+  },
+  {
+   "word": "Most",
+   "start": 74.97,
+   "end": 75.27,
+   "at": 2249.1,
+   "until": 2258.1
+  },
+  {
+   "word": "crypto",
+   "start": 75.33,
+   "end": 75.72,
+   "at": 2259.9,
+   "until": 2271.6
+  },
+  {
+   "word": "exchanges",
+   "start": 75.78,
+   "end": 76.305,
+   "at": 2273.4,
+   "until": 2289.2
+  },
+  {
+   "word": "skip",
+   "start": 76.365,
+   "end": 76.665,
+   "at": 2290.9,
+   "until": 2300.0
+  },
+  {
+   "word": "the",
+   "start": 76.725,
+   "end": 76.98,
+   "at": 2301.8,
+   "until": 2309.4
+  },
+  {
+   "word": "middleman:",
+   "start": 77.04,
+   "end": 77.565,
+   "at": 2311.2,
+   "until": 2326.9
+  },
+  {
+   "word": "your",
+   "start": 77.845,
+   "end": 78.145,
+   "at": 2335.3,
+   "until": 2344.3
+  },
+  {
+   "word": "order",
+   "start": 78.205,
+   "end": 78.55,
+   "at": 2346.2,
+   "until": 2356.5
+  },
+  {
+   "word": "goes",
+   "start": 78.61,
+   "end": 78.91,
+   "at": 2358.3,
+   "until": 2367.3
+  },
+  {
+   "word": "straight",
+   "start": 78.97,
+   "end": 79.45,
+   "at": 2369.1,
+   "until": 2383.5
+  },
+  {
+   "word": "into",
+   "start": 79.51,
+   "end": 79.81,
+   "at": 2385.3,
+   "until": 2394.3
+  },
+  {
+   "word": "an",
+   "start": 79.87,
+   "end": 80.08,
+   "at": 2396.1,
+   "until": 2402.4
+  },
+  {
+   "word": "order",
+   "start": 80.14,
+   "end": 80.485,
+   "at": 2404.2,
+   "until": 2414.6
+  },
+  {
+   "word": "book",
+   "start": 80.545,
+   "end": 80.845,
+   "at": 2416.3,
+   "until": 2425.3
+  },
+  {
+   "word": "you",
+   "start": 80.905,
+   "end": 81.16,
+   "at": 2427.2,
+   "until": 2434.8
+  },
+  {
+   "word": "can",
+   "start": 81.22,
+   "end": 81.475,
+   "at": 2436.6,
+   "until": 2444.2
+  },
+  {
+   "word": "watch",
+   "start": 81.535,
+   "end": 81.88,
+   "at": 2446.0,
+   "until": 2456.4
+  },
+  {
+   "word": "live.",
+   "start": 81.94,
+   "end": 82.24,
+   "at": 2458.2,
+   "until": 2467.2
+  }
+ ]
+}

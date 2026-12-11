@@ -1,0 +1,125 @@
+{
+ "placeholder": true,
+ "duration": 7.505,
+ "words": [
+  {
+   "word": "You",
+   "start": 0.0,
+   "end": 0.255,
+   "at": 0.0,
+   "until": 7.7
+  },
+  {
+   "word": "tap",
+   "start": 0.315,
+   "end": 0.57,
+   "at": 9.4,
+   "until": 17.1
+  },
+  {
+   "word": "buy",
+   "start": 0.63,
+   "end": 0.885,
+   "at": 18.9,
+   "until": 26.6
+  },
+  {
+   "word": "on",
+   "start": 0.945,
+   "end": 1.155,
+   "at": 28.3,
+   "until": 34.6
+  },
+  {
+   "word": "a",
+   "start": 1.215,
+   "end": 1.38,
+   "at": 36.5,
+   "until": 41.4
+  },
+  {
+   "word": "zero-commission",
+   "start": 1.44,
+   "end": 2.235,
+   "at": 43.2,
+   "until": 67.0
+  },
+  {
+   "word": "app,",
+   "start": 2.295,
+   "end": 2.55,
+   "at": 68.8,
+   "until": 76.5
+  },
+  {
+   "word": "and",
+   "start": 2.83,
+   "end": 3.085,
+   "at": 84.9,
+   "until": 92.5
+  },
+  {
+   "word": "the",
+   "start": 3.145,
+   "end": 3.4,
+   "at": 94.3,
+   "until": 102.0
+  },
+  {
+   "word": "trade's",
+   "start": 3.46,
+   "end": 3.895,
+   "at": 103.8,
+   "until": 116.8
+  },
+  {
+   "word": "free.",
+   "start": 3.955,
+   "end": 4.255,
+   "at": 118.7,
+   "until": 127.6
+  },
+  {
+   "word": "So...",
+   "start": 4.765,
+   "end": 4.975,
+   "at": 142.9,
+   "until": 149.2
+  },
+  {
+   "word": "who's",
+   "start": 5.585,
+   "end": 5.93,
+   "at": 167.6,
+   "until": 177.9
+  },
+  {
+   "word": "actually",
+   "start": 5.99,
+   "end": 6.47,
+   "at": 179.7,
+   "until": 194.1
+  },
+  {
+   "word": "paying",
+   "start": 6.53,
+   "end": 6.92,
+   "at": 195.9,
+   "until": 207.6
+  },
+  {
+   "word": "for",
+   "start": 6.98,
+   "end": 7.235,
+   "at": 209.4,
+   "until": 217.1
+  },
+  {
+   "word": "it?",
+   "start": 7.295,
+   "end": 7.505,
+   "at": 218.8,
+   "until": 225.2
+  }
+ ]
+}
