@@ -137,7 +137,7 @@ export const buildBeats = (g: Geo): Beat[] => {
   const P = g.sec;
   const imgH = (P.w - 40) * (180 / 1330);
   const cardTop = P.y - (imgH + 120) / 2;
-  const land = {x: g.v ? P.x + P.w / 2 - 110 : P.x + P.w / 2 - 90, y: cardTop - r + 4};
+  const land = {x: g.v ? P.x - P.w / 2 + 110 : P.x + P.w / 2 - 90, y: cardTop - r + 4};
   b.push({at: w('fined') + 4, x: land.x, y: land.y, r, path: 'hop', hop: g.v ? 260 : 320, dur: 22, mood: 'surprised', look: 'camera'});
   hold(w('lost') + 2, {mood: 'worried', look: {x: P.x - P.w * 0.2, y: P.y}});
   hold(w('even') + 2, {mood: 'skeptical', look: 'camera'});
@@ -146,7 +146,7 @@ export const buildBeats = (g: Geo): Beat[] => {
   RULES.forEach((rule, i) => {
     const sp = stampPt(g, i);
     const at = rule.hit() + 4;
-    if (i === 0) b.push({at: S.rules + 10, x: sp.x, y: sp.y - 48 - r - 120, r, mood: 'curious', dur: 20, look: 'camera'});
+    if (i === 0) b.push({at: S.rules + 10, x: sp.x, y: sp.y - 48 - r - (g.v ? 0 : 120), r, mood: 'curious', dur: 20, look: 'camera'});
     b.push({at, x: sp.x + (g.v ? 0 : 60), y: sp.y - 48 - r, r, path: 'hop', hop: 120, dur: 14, mood: i === 2 ? 'skeptical' : 'surprised', look: 'camera'});
   });
   hold(w('disclosed') + 4, {mood: 'focused', look: 'camera'});
