@@ -864,5 +864,12 @@
   "twitter": "ASI_Alliance",
   "image": "https://coin-images.coingecko.com/coins/images/5681/large/ASI.png?1719827289",
   "logo": "fet"
+ },
+ "LTC": {
+  "id": "litecoin",
+  "name": "Litecoin",
+  "twitter": "LTCFoundation",
+  "image": "https://coin-images.coingecko.com/coins/images/2/large/litecoin.png?1696501400",
+  "logo": "ltc"
  }
 }

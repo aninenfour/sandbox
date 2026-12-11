@@ -119,7 +119,9 @@ def colours(path):
     r, g, b, a = px[32, 4]
     # a glyph on a transparent canvas (not a filled disc) gets a white plate, else a black mark vanishes on dark templates
     edge = all(px[x, y][3] > 200 for x, y in ((32, 4), (4, 32), (59, 32), (32, 59)))
-    bg = '#%02x%02x%02x' % (r, g, b) if edge else '#ffffff'
+    # a disc with a knocked-out (transparent) glyph, e.g. Litecoin's Ł, also needs a white plate, or the glyph vanishes (Dec 11 2026)
+    holes = sum(1 for x in range(64) for y in range(64) if (x - 32) ** 2 + (y - 32) ** 2 < 24 ** 2 and px[x, y][3] < 60)
+    bg = '#%02x%02x%02x' % (r, g, b) if edge and holes < 20 else '#ffffff'
     best, score = None, 0
     for (cnt, (r, g, b, a)) in im.getcolors(64 * 64):
         if a < 200:

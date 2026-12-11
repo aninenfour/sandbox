@@ -1,0 +1,9 @@
+{
+ "items": [
+  {"sym": "BTC", "kind": "crypto", "handle": "", "why": "Down about 5% in 24h after Wall Street's Dec 10 selloff"},
+  {"sym": "LTC", "kind": "crypto", "why": "Up about 3% on Hotcoin while most majors fell"},
+  {"sym": "NVDAB", "kind": "tradfi", "why": "Fell 5.5% Dec 10: 10-Q flags a possible export fine"},
+  {"sym": "QQQB", "kind": "tradfi", "why": "Nasdaq 100 fell 3.25% Dec 10 on sticky CPI, AI worries"},
+  {"sym": "XAUT", "kind": "tradfi", "why": "November US CPI 3.7% a year, down from 4.1% in October"}
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "date": "DEC 11",
+ "dow": "FRI",
+ "template": "gallery",
+ "window": "Prices at Dec 11 11:42 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Down about 5% in 24h after Wall Street's Dec 10 selloff",
+   "last": 46735.76,
+   "ch": -4.62,
+   "vol": 481051723.72,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "LTC",
+   "name": "Litecoin",
+   "kind": "crypto",
+   "handle": "@LTCFoundation",
+   "why": "Up about 3% on Hotcoin while most majors fell",
+   "last": 36.59,
+   "ch": 2.86,
+   "vol": 2541766.92,
+   "logo": "ltc",
+   "bg": "#ffffff",
+   "glow": "#9AA3B5"
+  },
+  {
+   "sym": "NVDAB",
+   "name": "NVIDIA",
+   "kind": "tradfi",
+   "handle": "@nvidia",
+   "why": "Fell 5.5% Dec 10: 10-Q flags a possible export fine",
+   "last": 124.27,
+   "ch": -6.52,
+   "vol": 720574.76,
+   "logo": "nvdab",
+   "bg": "#82bd05",
+   "glow": "#457608"
+  },
+  {
+   "sym": "QQQB",
+   "name": "Nasdaq 100 ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "Nasdaq 100 fell 3.25% Dec 10 on sticky CPI, AI worries",
+   "last": 629.72,
+   "ch": -2.72,
+   "vol": 690533.19,
+   "logo": "qqqb",
+   "bg": "#000ad2",
+   "glow": "#000ad2"
+  },
+  {
+   "sym": "XAUT",
+   "name": "Tether Gold",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "November US CPI 3.7% a year, down from 4.1% in October",
+   "last": 3637.76,
+   "ch": -3.52,
+   "vol": 8644453.42,
+   "logo": "xaut",
+   "bg": "#ffffff",
+   "glow": "#d3b25b"
+  }
+ ],
+ "bg": {
+  "id": "05",
+  "side": "l",
+  "x": 0,
+  "layout": "hero"
+ }
+}
