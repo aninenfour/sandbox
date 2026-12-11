@@ -809,5 +809,42 @@
   "changes": [],
   "owner_decision": "Team posts still miss cashtags (12) and the anniversary pair (7): should the desk lint team captions before they are scheduled? Also: evening 19:00 carousels underperform morning ones on IG; try Academy at a morning slot next week?",
   "skipped": true
+ },
+ {
+  "date": "2026-12-12",
+  "time_utc": "2026-12-11T22:50Z",
+  "looked_at": "Publer IG + FB post insights Dec 4-12 (both synced only to Dec 11 ~12:16 UTC+8: Coinbase news has ~2 h of data, DOT MATRIX #8, CHART LESSON #4 and shutdown Academy not synced yet); every published post Dec 11 06:50 to Dec 12 06:50 UTC+8 on all channels (60: IG, FB, Story, TikTok, X main, Research X, Hotcoin Portugues X, TG, LinkedIn), no failed posts; everything scheduled to Dec 13 18:50 (6: Portugues X weekend joke Dec 12 08:23, funding Academy IG/FB 19:00, TikTok 19:02, Story 19:05, Research X 20:30). Renders of the last 24 h: Coinbase quantum news 5 slides + Story, DOT MATRIX #8 9:16 contact sheet, CHART LESSON #4 contact sheet, funding Academy 4 slides + Story. lint_public_text.py: funding Academy post.json, Coinbase news post.json (Coinbase WARN = news subject only), DOT MATRIX #8 spec.json, chart lesson lessons/2026-12-11-btc-drawdown.json all PASS.",
+  "metrics_summary": "IG desk carousel average stays ~41 reach (Dec 5-9). Newest synced: Fed news Dec 10 10:00 IG 26 / FB 7, CPI Academy Dec 10 19:00 IG 22 (1 like, 1 comment) / FB 12, Madoff Reel 40, Buffett WHAT IF 126, DOT MATRIX #7 23, team Vitalik Reel 118 IG / 134 FB in ~10 h. Evening 19:00 Academy still trails morning news on IG (22 vs 26 on Dec 10, 13 vs 52 on Dec 9) but the gap narrowed; on FB the CPI Academy beat the Fed news.",
+  "dec11_vs_desk": {
+   "coinbase_quantum_news": "IG 15 / FB 5 after ~2 h of synced data vs ~41 desk carousel average: too early, judge Dec 13.",
+   "dotmatrix_8": "Not synced yet (DOT MATRIX runs 23-32 on IG).",
+   "chartlesson_4": "Not synced yet (lessons #2/#3: 119 / 96 on IG).",
+   "shutdown_academy": "Not synced yet (evening Academy 12-27 on IG)."
+  },
+  "shutdown_check": "Senate passed cloture 85-14 on the House stopgap (funding to Mar 19, 2027; VA, military construction, legislative branch to Sep 30, 2027) on Fri Dec 11 (GovExec 1:24 pm ET: 'final vote expected later today'; Yahoo/The Hill live updates 3:39 pm ET: 'one more vote', The Hill headline: Rick Scott lifted his objection, easing the path). Final passage and Trump's signature NOT confirmed by two sources as of 22:50 UTC (5:50 pm ET); Express Gazette says 'approved' 85-14 but quotes the cloture count. Deadline 11:59 pm ET = 12:59 UTC+8 Dec 12. For the 07:40 run: re-check (two sources). If passed and signed: shutdown averted, low-stakes story, not a 10:00 lead unless nothing better. If funding lapsed: strong 10:00 candidate (link to the Dec 11 Academy: 43-day record, $BTC -9.6%). Nothing scheduled in the next 36 h mentions the shutdown; the published Dec 11 shutdown posts said 'deadline is Dec 11', true when posted. Nothing to fix.",
+  "funding_academy_check": "IG/FB/TikTok/Story/Research X (Dec 12 19:00-20:30): $BTC cashtag on every copy, no em dash, no competitor (Binance/OKX/Deribit/CoinGlass internal only), Research X has a question but no CTA, natural sentences, no live price (no date stamp needed). Math 10,000 x 0.01% = $1; x 1,095 = $1,095 (~11%); 1x ~$110, 5x ~$548, 10x $1,095, 20x $2,190 matches slides. Slides clean (table, nmath tags, bars), Story fine. Hook 'Holding a $BTC long? At 0.01% funding it costs about 11% a year' is 66 chars with a number and a question; keep. Nothing to fix.",
+  "public_text": {
+   "checked": 66,
+   "competitor_hits": 0,
+   "missing_cashtags": 16,
+   "fixed": 0,
+   "detail": "60 published (window) + 6 scheduled. No competitor exchange as source, price label, chart label or logo: Coinbase only as the news subject; PFOF Hotcoin 101 names Robinhood/Citadel Securities (brokers, news subject); BTC/USDT volume post names no venue; LinkedIn slippage uses Hotcoin order books. Desk posts all cashtagged. Team posts (published, logged, not fixed): Vitalik Reel 'Ethereum/ether' without $ETH on IG https://www.instagram.com/reel/Dgy2UooR0NH/, FB https://www.facebook.com/reel/1882050629585480, TikTok https://www.tiktok.com/@hotcoin.com/video/7717895321635851540 (3 real assets); USDT reward/unit without $USDT on Spot Challenge #25 X https://x.com/1065817584396713984/status/2131269660574114151 and TG https://t.me/c/2399913285/6210, AMA X https://x.com/1065817584396713984/status/2131199727358431405, TradFi Carnival LinkedIn https://www.linkedin.com/feed/update/urn:li:share:7537048676368760832, FB https://www.facebook.com/107965200554050_1695778012340966, X https://x.com/1065817584396713984/status/2131282953271398496, TG https://t.me/c/2399913285/6212, LinkedIn copy trading https://www.linkedin.com/feed/update/urn:li:share:7537018534019678208, Portugues P2P https://x.com/1895401255163576320/status/2131400521638453733, prediction-market FB https://www.facebook.com/107965200554050_1696422912276476, Research X https://x.com/1505774883288068098/status/2131473498941870129, Portugues X https://x.com/1895401255163576320/status/2131469976691188137, Portugues Stardrop https://x.com/1895401255163576320/status/2131440786591944968 (13 USDT units). Scheduled Portugues X Dec 12 08:23 names no asset."
+  },
+  "anniversary_hashtags": "7 team posts (published, logged) about Ronaldinho / the 9th anniversary do not end with #Hotcoin9Years #Hotcoin9thAnniversary: TradFi 0 Fee Carnival Round 2 with Ronaldinho on LinkedIn, FB, X, TG (15:00, end 'Trading involves risk.'), Spot Challenge #25 X (14:07) and TG (14:09, ends '#Hotcoin #Ronaldinho #SpotTrading'), Anniversary AMA X (09:29, #Hotcoin9thAnniversary mid-text only). Portugues X P2P with Ronaldinho (22:47) complies.",
+  "dated_price_rule": "Chart lesson #4 caption 'This week $BTC trades near $47K' + 'this week so far (Dec 11)'; Coinbase news 'closed Thursday at $47.2K' and chart 'DEC 10 CLOSE'; funding Academy has no live price. Team What to Watch and Vitalik Reel carry their timestamp/date. Complies.",
+  "video_layout_rule": "DOT MATRIX #8 (published): hero big, copy baseline ~y1590-1620, no empty footer, end card clean. CHART LESSON #4 keeps the Dec 7 owner layout (chart hero, note low, 280 px caption reserve). No 9:16 video scheduled in the next 36 h.",
+  "normal_sentences_rule": "Desk posts use sentences; no Me:/Him:, no repeated badge. Team posts (PFOF, copy trading, BTC volume, TradFi, slippage) use arrow lists, logged before.",
+  "findings": [
+   "CHART LESSON #4 (published): the template drew the drawdown panel label 'DRAWDOWN' at a fixed top-left spot, where the drawdown line sits at 0 right after each top (2017 high), so the label overlapped the line. Fixed in the template (change 1).",
+   "Coinbase news (published): clean; the nchart end tag is a designed right-edge tab (.n2-cpt), not clipped. Hook fine; catchier: 'Coinbase is hiding its $BTC from quantum computers by Jan 19'.",
+   "DOT MATRIX #8 (published): clean; DOGE logo reads busy in dots but recognisable. Hook '$XRP at midnight? Still trading' is strong.",
+   "CHART LESSON #4 hook '$BTC sits 63% under its record top' is the best desk hook this week (number + tension); reuse the pattern.",
+   "Funding Academy (tonight): compliant, no change."
+  ],
+  "changes": [
+   "ig-news/chartlesson/src/ChartLesson.tsx: the lower-panel label now picks the corner (top-left, top-right, bottom-left, bottom-right, in that preference) that this step's line, the level lines and the panel rings stay out of, computed on the step's final view so it never flickers during a zoom; it also gets a 6 px white halo. Tested by re-rendering CHART LESSON #4 stills (2, 7, 15, 24, 33 s; --skip-fetch, internal out/ only, media and posts untouched): label moves to top-right and is clear of the line in all four steps and the takeaway. Regression still of CHART LESSON #2 (RSI): 'RSI 14' stays top-right, clear. Published posts not touched."
+  ],
+  "owner_decision": "Team posts keep missing cashtags (16 today, mostly USDT reward units) and the anniversary pair (7): lint team captions before scheduling? Evening 19:00 Academy still trails morning news on IG (gap narrowing): test an Academy in a morning slot next week (Monday best-times review)?",
+  "skipped": false
  }
 ]

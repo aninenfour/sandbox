@@ -233,6 +233,43 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
   if (pan && pan.type === 'volume') { qHi = 0; for (let i = Math.floor(d0); i <= Math.ceil(d1); i++) qHi = Math.max(qHi, pVals[i] ?? 0); qHi *= 1.1; }
   if (pan && pan.type === 'drawdown') { qLo = Math.min(...(pVals.filter((v) => v != null) as number[])) * 1.08; qHi = 0; }
   const qy = (v: number) => QY1 - (v - qLo) / (qHi - qLo) * (QY1 - QY0);
+  // panel label: pick the corner the line (this step's final view), the level lines and the panel rings stay out of
+  // (Dec 12 review: the drawdown line hugs 0 at the top-left, so a fixed top-left label sat on it). Stable per step.
+  const panLabel = pan ? (pan.label || pan.type.toUpperCase()) : '';
+  const panCorner = (() => {
+    if (!pan) return {x: X0 + 10, y: QY0 + 28, anchor: 'start' as const};
+    const H = QY1 - QY0, fy = (v: number) => 1 - (v - qLo) / (qHi - qLo);        // 0 = panel top, 1 = bottom
+    const sc = (X1 - X0 - 12) / (dCur[1] - dCur[0] + 1), cx = (i: number) => X0 + 6 + sc * (i - dCur[0] + 0.5);
+    const lw = panLabel.length * 13.6 + 6, pad = 8;
+    const boxes = [                                                                  // [x0, x1, top frac, bottom frac], preference order
+      {x: X0 + 10, y: QY0 + 28, anchor: 'start' as const, b: [X0 + 10 - pad, X0 + 10 + lw + pad, 0, (34 + pad) / H]},
+      {x: X1 - 10, y: QY0 + 28, anchor: 'end' as const, b: [X1 - 10 - lw - pad, X1, 0, (34 + pad) / H]},
+      {x: X0 + 10, y: QY1 - 10, anchor: 'start' as const, b: [X0 + 10 - pad, X0 + 10 + lw + pad, 1 - (34 + pad) / H, 1]},
+      {x: X1 - 10, y: QY1 - 10, anchor: 'end' as const, b: [X1 - 10 - lw - pad, X1, 1 - (34 + pad) / H, 1]},
+    ];
+    const pts: [number, number][] = [];
+    if (pan.type !== 'volume') {
+      let prev: [number, number] | null = null;
+      for (let i = Math.max(0, Math.floor(dCur[0]) - 1); i <= Math.min(LF, Math.ceil(dCur[1]) + 1); i++) {
+        const v = pVals[i]; if (v == null) { prev = null; continue; }
+        const q: [number, number] = [cx(i), fy(v)];
+        if (prev) for (let s = 1; s <= 6; s++) pts.push([prev[0] + (q[0] - prev[0]) * s / 6, prev[1] + (q[1] - prev[1]) * s / 6]);
+        else pts.push(q);
+        prev = q;
+      }
+    } else for (let i = Math.max(0, Math.floor(dCur[0])); i <= Math.min(N - 1, Math.ceil(dCur[1])); i++) {
+      const v = pVals[i]; if (v != null) for (let s = 0; s <= 6; s++) pts.push([cx(i), fy(v) + (1 - fy(v)) * s / 6]);   // bars fill down
+    }
+    const rings = (spec.steps[kNow]?.marks || []).filter((m) => m.type === 'panel_ring' && m.t).map((m) => {
+      const i = idx(m.t), v = pVals[i]; return v == null ? null : [cx(i), fy(v)] as [number, number];
+    }).filter(Boolean) as [number, number][];
+    const score = (b: number[]) => pts.filter(([x, y]) => x >= b[0] && x <= b[1] && y >= b[2] && y <= b[3]).length
+      + (pan.levels || []).filter((lv) => fy(lv) >= b[2] && fy(lv) <= b[3]).length * 50
+      + rings.filter(([x, y]) => x + 40 >= b[0] && x - 40 <= b[1] && (y + 30 / H) >= b[2] && (y - 30 / H) <= b[3]).length * 100;
+    let best = boxes[0], bs = Infinity;
+    boxes.forEach((bx, k) => { const s = score(bx.b) + k * 0.01; if (s < bs) { bs = s; best = bx; } });
+    return best;
+  })();
 
   // ---------- marks ----------
   const markVis = (k: number, m: Mark) => {          // current step = 1, previous step = dimmed, older = gone (unless keep)
@@ -402,7 +439,8 @@ export const ChartLesson: React.FC<Props> = ({spec, data, timeline, cta}) => {
               : <polyline points={pVals.map((v, i) => (v != null && inView(i) && i <= LF ? `${xAt(i).toFixed(1)},${qy(v).toFixed(1)}` : null)).filter(Boolean).join(' ')} fill="none" stroke={SERIES_COL[pan.color || 'purple'] || SERIES_COL.purple} strokeWidth={3.5} strokeLinejoin="round" />}
           </g>
           {panelMarks}
-          <text x={X0 + 10} y={QY0 + 28} style={{font: `700 22px ${MONO}`, fill: GREY}}>{pan.label || pan.type.toUpperCase()}</text>
+          <text x={panCorner.x} y={panCorner.y} textAnchor={panCorner.anchor} stroke="#fff" strokeWidth={6} strokeLinejoin="round" paintOrder="stroke"
+            style={{font: `700 22px ${MONO}`, fill: GREY}}>{panLabel}</text>
         </g>}
       </svg>
       {<div style={{position: 'absolute', inset: 0, clipPath: `inset(${PY0 - 110}px ${1080 - X1 - 70}px ${1920 - (hasPanel ? QY1 : PY1) - 8}px ${X0 - 70}px)`}}>{htmlMarks}</div>}
