@@ -1119,7 +1119,7 @@
   "hook": "Holding a $BTC long? At 0.01% funding it costs about 11% a year",
   "status": "scheduled",
   "publer_id": "6b1bab5a26d549101228959d",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "368e8704f6f103dd2ac3752905613e0cc881300e"
  }
 ]
