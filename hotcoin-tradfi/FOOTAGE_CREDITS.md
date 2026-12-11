@@ -411,3 +411,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - PT meme 09/12 (single chair in front of a window): Aleksandr Zaitsev, Unsplash ecq46sG0o80, Unsplash License. Mono, no people.
 - PT GM 10/12 (Alagoas coast, palm-lined beach): Maicon Teixeira, Unsplash xXyuji8-te4 ("Litoral Alagoano"), Unsplash License. Colour postcard (gm_postcard.mjs), labelled "litoral de Alagoas" (exact beach not given by the photographer).
 - PT GM 11/12/2026 (Bonito, MS): "Flutuação Rio Sucuri - Bonito MS" by Paulo Freitas on Unsplash (https://unsplash.com/photos/uTf1O4sDQ2Y), Unsplash License. File: social/pt/art/bonito.jpg
+- PT meme 11/12/2026: empty outdoor restaurant table, black and white, by Anna Mould on Unsplash (https://unsplash.com/photos/GnVZVH97H3c), Unsplash License. Files: social/pt/art/meme/table.jpg, table-m.jpg
