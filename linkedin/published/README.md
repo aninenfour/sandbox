@@ -12,3 +12,4 @@ Public copies of images already posted on the Hotcoin LinkedIn page, used as a p
 - 2026-12-10/thennow-ep5.mp4: Hiring, then and now ep 5 "Salesman, 1953. Count the green flags." (Selling as a Career, Coronet 1953, Prelinger, PD mark), LinkedIn Dec 10 21:00.
 - 2026-12-11/copy.jpg: "90% win rate. Still lost money." copy trading worked example (illustrative math), LinkedIn Dec 11 13:00.
 - 2026-12-11/slip-01..05.jpg: Hotcoin 101 "Market vs limit orders: $1M of Bitcoin, $1.12 of slippage" (Hotcoin public order books Dec 11 08:35 UTC+8, CoinGecko logos), LinkedIn Dec 11 21:00.
+- 2026-12-12/thennow-ep6.mp4: Hiring, then and now ep 6 "Job search, 1941. Count the green flags." (I Want to Be a Secretary, Coronet 1941, Prelinger, PD mark), LinkedIn Dec 12 21:00.
