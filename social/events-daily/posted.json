@@ -308,5 +308,20 @@
       "Telegram"
     ],
     "note": "first use of pose 07; defringed cut (white halo on dark without it)"
+  },
+  {
+    "date": "2026-12-12",
+    "time": "13:53 UTC+8 (scheduled), Telegram 13:55",
+    "slugs": [
+      "spot-all-round-challenge-25"
+    ],
+    "layout": "kv-lime-win",
+    "pose": "08",
+    "channels": [
+      "X main",
+      "Facebook",
+      "Telegram"
+    ],
+    "note": "pose 10 rejected on lime (elbow clipped by the studio photo edge, defringe hole in sleeve badge); defringe.py now feathers figure contact with the photo's left/right/top border"
   }
 ]

@@ -25,5 +25,11 @@ for nn in sys.argv[1:]:
     w = (a2 / 255.0)[..., None]
     edge = (a < 250)[..., None]
     out_rgb = np.where(edge, inner, rgb)
+    # where the figure touches the studio photo's left/right/top border (a fist, the hat), fade it out over ~14 px
+    # so no straight crop line shows on the poster (cut-edge rule). The bottom stays: kv.mjs dissolves it into the base.
+    hh, ww = a2.shape; F = 14.0
+    ramp_x = np.clip(np.minimum(np.arange(ww), ww - 1 - np.arange(ww)) / F, 0, 1)
+    ramp_y = np.clip(np.arange(hh) / F, 0, 1)
+    a2 = (a2.astype(np.float32) * ramp_x[None, :] * ramp_y[:, None])
     out = np.dstack([out_rgb, a2]).clip(0, 255).astype(np.uint8)
     Image.fromarray(out, 'RGBA').save(f'art/r10/cut-{nn}-df.png'); print(nn, 'ok')
