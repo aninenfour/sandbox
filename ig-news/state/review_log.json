@@ -846,5 +846,42 @@
   ],
   "owner_decision": "Team posts keep missing cashtags (16 today, mostly USDT reward units) and the anniversary pair (7): lint team captions before scheduling? Evening 19:00 Academy still trails morning news on IG (gap narrowing): test an Academy in a morning slot next week (Monday best-times review)?",
   "skipped": false
+ },
+ {
+  "date": "2026-12-13",
+  "time_utc": "2026-12-12T22:50Z",
+  "looked_at": "Publer IG + FB post insights Dec 6-13 (IG synced to Dec 12 ~12:05 UTC+8, FB to ~14:00: Ledger news has ~2-4 h of data, funding Academy and tier list Reel not synced); every desk post published Dec 12 06:50 to Dec 13 06:50 UTC+8 (15: Ledger news IG/FB/Story/TikTok/Research X, funding Academy IG/FB/Story/TikTok/Research X, tier list Reel IG/FB/X main/TikTok/Story), no failed posts; everything scheduled to Dec 14 18:50 (desk: weekly preview IG/FB 19:00, TikTok 19:02, Story 19:05, Research X 20:30; team posts out of scope). Renders of the last 24 h: Ledger news 5 slides + Story, tier list v2 contact sheet + safezones + square cover, weekly 4 slides + Story. lint_public_text.py PASS on weekly post.json, tier2.json, Ledger post.json, funding Academy post.json.",
+  "metrics_summary": "IG desk carousel average stays ~41 reach. Newest synced: Coinbase quantum news (Dec 11 10:00) IG 40 / FB n/a (on the average), CHART LESSON #4 IG 131 (4 shares), shutdown Academy IG 31 / FB 13, DOT MATRIX #8 IG 15, team Vitalik Reel IG 130, team meme Reel Dec 12 IG 114.",
+  "dec12_vs_desk": "Ledger news IG 16 / FB 6 after ~2-4 h of synced data vs the ~41 desk carousel average (too early); funding Academy (evening Academy runs 12-31 on IG) and the tier list Reel (tier lists ~130 on IG) not synced yet: judge Dec 14.",
+  "weekly_dec14_check": "All event dates re-verified with two sources, nothing moved: Oracle Q2 FY27 Mon Dec 14 after the close, call 4 pm CT = Tue 06:00 UTC+8 (Oracle IR Dec 7 release, Webull/FMP previews); Glamsterdam on Hoodi Dec 15 19:12 UTC = Wed Dec 16 03:12 UTC+8 (Grafa, KuCoin flash/CoinStats citing the EF epoch 143,616); US Nov retail sales Wed Dec 16 8:30 ET = 21:30 UTC+8 (forexfundamentals calendar, financecalendar, Finviz week ahead); BoE + ECB Thu Dec 17 (thriveinmarkets + spec's Morningstar/fxnx); Nike Thu Dec 17 1:15 pm PT = Fri 05:15 UTC+8 (Nike release via Finviz, Defense World/Webull); Micron Thu Dec 17 call 2:30 pm MT = Fri 05:30 UTC+8 (Micron IR Nov 19 release, Finviz); BoJ Dec 17-18 decision Fri Dec 18 midday JST (Admiral Markets, financecalendar, thriveinmarkets). Hook '$NKE is down 79% since Christmas 2021' uses the Fri Dec 11 close, which is still the latest US close when the post goes out Sun 19:00 UTC+8, so no date stamp is needed. Cashtags $NKE $ORCL $MU $ETH on IG/FB, $NKE $ORCL $MU on TikTok/X, no em dash, no CTA on Research X. No caption change.",
+  "academy_0830_check": "Nothing scheduled on Mon Dec 14 conflicts with the 08:30 Academy test: no leftover 19:00 Academy (Dec 14 has only team posts: Portugues X 04:49, LinkedIn 21:00). The Dec 14 08:30 Academy is not scheduled yet; PLAYBOOK §1 has the 15:40 run of Dec 13 build it. Calendar Academy cells Dec 14-20 now say 08:30 (owner test).",
+  "tier_list_dec12": "Published 21:31 IG https://www.instagram.com/reel/Dg2aqxVPDpd/ , FB https://www.facebook.com/reel/4423600197953173 , X https://x.com/1065817584396713984/status/2131743706038354405 , TikTok https://www.tiktok.com/@hotcoin.com/video/7718409616131919112 , Story 21:36. Clean: real logos, board big, title low (last baseline on the 1620 line), nothing in the red reserves, square cut keeps the title; cashtags $NVDA $AAPL $PTON $BTC (gold has no ticker, as before), no CTA on X. Logged only.",
+  "dec19_tier_topic": "Calendar cell was still flagged (repeat of Dec 12 Christmas gifts). New topic written to plan/hotcoin-content-calendar.xlsx (Calendar G57): Fast food vs Bitcoin, 10-year return ranked (Dec 2016 to Dec 18, 2026): McDonald's $MCD, Starbucks $SBUX, KFC + Taco Bell $YUM, Burger King $QSR, Domino's $DPZ, Chipotle $CMG (split-adjusted), Wendy's $WEN, Papa John's $PZZA, Shake Shack $SHAK, Bitcoin $BTC; closes from two sources at build. No numbers written yet.",
+  "public_text": {
+   "checked": 20,
+   "competitor_hits": 0,
+   "missing_cashtags": 0,
+   "fixed": 0,
+   "detail": "15 desk posts published in the window + 5 desk posts scheduled. Ledger (wallet maker) and Galaxy (research firm) are the news subject / named research, not exchanges; prices say 'Hotcoin price' or have no source; no exchange name, logo or app screen on any slide (Ledger CTA phone is the Hotcoin app). No em dash in captions. Team posts out of scope (owner Dec 12), not counted."
+  },
+  "dated_price_rule": "Ledger '$56.8M at today's Hotcoin price' fetched Dec 12 07:42, posted 10:00 the same day: complies. Funding Academy and tier list have no live price. Weekly uses the latest US close (see above).",
+  "video_layout_rule": "Tier list v2 9:16 follows the Dec 7 layout (safezones.jpg checked). No 9:16 video scheduled in the next 36 h.",
+  "normal_sentences_rule": "All desk captions are full sentences; no Me:/Him:, no repeated badges (weekly badges are one per event).",
+  "findings": [
+   "Weekly preview slide 3 (scheduled Dec 13 19:00): 'Ethereum's next upgrade goes live on a test' left 'network' alone on line 2 (awkward break). Fixed in the template for future weeklies (change 1); the queued post keeps its media (cosmetic, not an error).",
+   "Weekly cover range 'Dec 14 – 20' uses an en dash (not an em dash, lint passes); future weeklies could write 'Dec 14 to 20' like the CLAUDE.md example. Not changed.",
+   "Ledger news (published): clean slides, Story fine. Hook 'Ledger tells some $BTC users to move their coins today' (56 chars) has no number; catchier: 'Ledger: 1,211 $BTC sits in wallets that can leak their key'.",
+   "Tier list hook 'The $NVDA stock behind a 2021 graphics card is up 330%' is strong (thing people know + number); keep the pattern for Dec 19.",
+   "Calendar Dec 23 Academy 'Money History: Christmas gifts then vs now' is close to the Dec 12 gifts tier list; the Dec 22 15:40 run should check it does not repeat the angle."
+  ],
+  "changes": [
+   "ig-news/extra_templates.py: weekly wday event lines (.wev .e) get text-wrap:balance. Tested by re-rendering the Dec 13 weekly into scratch: only slide 3 changes ('Ethereum's next upgrade / goes live on a test network'), slides 1/2/4 and Story pixel-identical. Before/after: research/2026-W51/weekly_wrap_before_after.jpg. Published and queued posts not touched.",
+   "ig-news/plan/hotcoin-content-calendar.xlsx: Dec 19 tier list topic replaced (fast food vs Bitcoin, 10-year return) and the Dec 14-20 Academy cells marked 08:30 (owner test). Plan data, not a template change."
+  ],
+  "installs": [
+   "pip install --quiet playwright==1.49.1 (worked; chromium from /opt/pw-browsers/chromium, no playwright install)"
+  ],
+  "owner_decision": "Dec 19 tier list topic proposed: fast food vs Bitcoin over 10 years (ok, or prefer another?). Team posts still out of scope per Dec 12; no new owner decision needed.",
+  "skipped": false
  }
 ]

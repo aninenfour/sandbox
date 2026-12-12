@@ -58,7 +58,7 @@ CSS = """
 .wday{position:absolute;left:62px;top:56px;font-family:'Inter Display';font-weight:700;font-size:80px;line-height:1;letter-spacing:.01em;color:#fff;transform:scaleX(1.12);transform-origin:left}
 .wcard{position:absolute;left:150px;right:150px;top:300px;height:600px;border-radius:40px;background-size:cover;background-position:center;box-shadow:0 30px 80px rgba(0,0,0,.3)}
 .wev{position:absolute;left:62px;right:62px;bottom:150px;display:flex;flex-direction:column;gap:20px}
-.wev .e{display:flex;align-items:center;gap:18px;font-size:42px;text-shadow:0 2px 12px rgba(0,0,0,.35);font-weight:500;color:#fff;flex-wrap:wrap}
+.wev .e{display:flex;align-items:center;gap:18px;font-size:42px;text-shadow:0 2px 12px rgba(0,0,0,.35);font-weight:500;color:#fff;flex-wrap:wrap;text-wrap:balance}
 .wev .t{font-size:30px;color:#ffffffcc}
 .wev .b{font-size:23px;font-weight:700;letter-spacing:.06em;border:2px solid #fff;border-radius:8px;padding:6px 14px;background:#0006}
 .wev .b.hi{background:#E5322D;border-color:#E5322D}.wev .b.gr{background:#7EC25A;border-color:#7EC25A;color:#111}
