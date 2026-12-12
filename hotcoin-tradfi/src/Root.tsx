@@ -46,6 +46,7 @@ import {Anniv9Flow, ANNIV9_DURATION} from './anniv9/Anniv9Flow';
 import {Anniv9Stack, ANNIV9S_DURATION} from './anniv9/Anniv9Stack';
 import {Anniv9Dots, ANNIV9D_DURATION} from './anniv9/Anniv9Dots';
 import {LuckyShot, LUCKY_DURATION} from './luckyshot/LuckyShot';
+import {BottomMeme, BOTTOM_DURATION} from './bottom/BottomMeme';
 import {EarnPS2, EARN_DURATION} from './earn/EarnPS2';
 import {EarnWide, EARNW_DURATION} from './earn/EarnWide';
 import {ScaryStories, ScaryStoriesTall, ScaryThumb, ScaryThumbTall, SCARY_DURATION} from './halloween/ScaryStories';
@@ -162,6 +163,7 @@ export const Root: React.FC = () => (
     <Composition id="Anniv9D-en-4x5" component={Anniv9Dots} defaultProps={{lang: "en" as const}} durationInFrames={ANNIV9D_DURATION} fps={30} width={1080} height={1350} />
     <Composition id="Anniv9D-zh-4x5" component={Anniv9Dots} defaultProps={{lang: "zh" as const}} durationInFrames={ANNIV9D_DURATION} fps={30} width={1080} height={1350} />
     <Composition id="LuckyShot-4x5" component={LuckyShot} durationInFrames={LUCKY_DURATION} fps={30} width={1080} height={1350} />
+    <Composition id="BottomMeme-9x16" component={BottomMeme} durationInFrames={BOTTOM_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="LuckyShot-pt-4x5" component={LuckyShot} defaultProps={{lang: "pt" as const}} durationInFrames={LUCKY_DURATION} fps={30} width={1080} height={1350} />
     <Composition id="LuckyShot-vi-4x5" component={LuckyShot} defaultProps={{lang: "vi" as const}} durationInFrames={LUCKY_DURATION} fps={30} width={1080} height={1350} />
     <Composition id="LuckyShot-zh-4x5" component={LuckyShot} defaultProps={{lang: "zh" as const}} durationInFrames={LUCKY_DURATION} fps={30} width={1080} height={1350} />
