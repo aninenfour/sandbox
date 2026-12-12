@@ -55,7 +55,7 @@ const LEVELS = [
 
 // cats: subject boxes measured from the keyed clips (x0, x1, y0, y1 in 1080x1920 source px)
 const CATS = [
-  {src: 'c1-vibe.webm', from: 0, to: T.b1, box: [84, 1076, 308, 1820], h: 800, bottom: 1905, cx: 380, line: '$126K. We\'re so back.'},
+  {src: 'c1-vibe.webm', from: 0, to: T.b1, box: [84, 1076, 308, 1820], h: 800, bottom: 1905, cx: 380, line: 'LFG!'},
   {src: 'c2-phone.webm', from: T.b1, to: T.b2, box: [232, 900, 604, 1560], h: 760, bottom: 1920, cx: 360, line: 'It\'s just a dip.'},
   {src: 'c3-stare.webm', from: T.b2, to: T.b3, box: [4, 1064, 376, 1916], h: 820, bottom: 1920, cx: 380, line: 'Healthy correction...'},
   {src: 'c4-shock.webm', from: T.b3, to: T.b4, box: [156, 872, 532, 1504], h: 760, bottom: 1920, cx: 360, line: 'WAIT. WHAT?'},
