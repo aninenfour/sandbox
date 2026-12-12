@@ -1,0 +1,55 @@
+{
+ "pulled": "2026-12-12 08:10 UTC",
+ "two": [
+  {
+   "name": "Tether",
+   "v": 509912085.0
+  },
+  {
+   "name": "Circle",
+   "v": 211190011.0
+  }
+ ],
+ "next": [
+  {
+   "name": "Polymarket",
+   "v": 133783603.0
+  },
+  {
+   "name": "Hyperliquid",
+   "v": 129700267.0
+  },
+  {
+   "name": "Pump.fun",
+   "v": 84450724.7
+  },
+  {
+   "name": "Aave",
+   "v": 83615225.0
+  },
+  {
+   "name": "Uniswap",
+   "v": 57178671.12
+  },
+  {
+   "name": "Morpho",
+   "v": 50984816.62
+  },
+  {
+   "name": "Lido",
+   "v": 37139950.68
+  },
+  {
+   "name": "Fragment",
+   "v": 33719527.0
+  },
+  {
+   "name": "Titan Builder",
+   "v": 32480610.0
+  },
+  {
+   "name": "Sky",
+   "v": 27167856.0
+  }
+ ]
+}

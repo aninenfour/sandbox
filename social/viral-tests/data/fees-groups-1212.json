@@ -1,0 +1,742 @@
+{
+ "pulled": "2026-12-12 08:10 UTC",
+ "api_total30d": 2057207018.8399584,
+ "groups": [
+  {
+   "key": "Tether",
+   "v": 509912085.0,
+   "cat": "Stablecoin Issuer",
+   "members": [
+    [
+     "Tether",
+     509.9
+    ]
+   ]
+  },
+  {
+   "key": "parent#circle",
+   "v": 211190011.0,
+   "cat": "RWA",
+   "members": [
+    [
+     "Circle USYC",
+     7.1
+    ],
+    [
+     "Circle USDC",
+     203.9
+    ],
+    [
+     "Circle CCTP",
+     0.2
+    ],
+    [
+     "Circle Gateway",
+     0.0
+    ]
+   ]
+  },
+  {
+   "key": "parent#polymarket",
+   "v": 133783603.0,
+   "cat": "Prediction Market",
+   "members": [
+    [
+     "Polymarket International",
+     33.1
+    ],
+    [
+     "Polymarket US",
+     99.7
+    ],
+    [
+     "Polymarket Combos",
+     1.0
+    ]
+   ]
+  },
+  {
+   "key": "parent#hyperliquid",
+   "v": 129700267.0,
+   "cat": "Derivatives",
+   "members": [
+    [
+     "Hyperliquid HLP",
+     0.8
+    ],
+    [
+     "Hyperliquid Perps",
+     124.9
+    ],
+    [
+     "Hyperliquid Spot Orderbook",
+     3.8
+    ],
+    [
+     "Hyperliquid Outcomes",
+     0.2
+    ]
+   ]
+  },
+  {
+   "key": "parent#pump",
+   "v": 84450724.7,
+   "cat": "Launchpad",
+   "members": [
+    [
+     "pump.fun",
+     35.0
+    ],
+    [
+     "PumpSwap",
+     45.1
+    ],
+    [
+     "Terminal",
+     2.5
+    ],
+    [
+     "pump.fun Mobile App",
+     1.8
+    ],
+    [
+     "pump.fun Perps",
+     0.0
+    ]
+   ]
+  },
+  {
+   "key": "parent#aave",
+   "v": 83615225.0,
+   "cat": "Lending",
+   "members": [
+    [
+     "Aave V2",
+     0.1
+    ],
+    [
+     "Aave V3",
+     79.7
+    ],
+    [
+     "Aave Arc",
+     0.0
+    ],
+    [
+     "Aave V4",
+     3.8
+    ]
+   ]
+  },
+  {
+   "key": "parent#uniswap",
+   "v": 57178671.12,
+   "cat": "Dexs",
+   "members": [
+    [
+     "Uniswap V1",
+     0.0
+    ],
+    [
+     "Uniswap V2",
+     1.5
+    ],
+    [
+     "Uniswap V3",
+     32.8
+    ],
+    [
+     "Uniswap V4",
+     22.9
+    ]
+   ]
+  },
+  {
+   "key": "parent#morpho",
+   "v": 50984816.62,
+   "cat": "Lending",
+   "members": [
+    [
+     "Morpho Blue",
+     50.7
+    ],
+    [
+     "Morpho Midnight",
+     0.2
+    ]
+   ]
+  },
+  {
+   "key": "parent#lido",
+   "v": 37139950.68,
+   "cat": "Liquid Staking",
+   "members": [
+    [
+     "Lido Liquid Staking",
+     37.1
+    ],
+    [
+     "Lido Lend",
+     0.0
+    ]
+   ]
+  },
+  {
+   "key": "Fragment",
+   "v": 33719527.0,
+   "cat": "NFT Marketplace",
+   "members": [
+    [
+     "Fragment",
+     33.7
+    ]
+   ]
+  },
+  {
+   "key": "Titan Builder",
+   "v": 32480610.0,
+   "cat": "Block Builders",
+   "members": [
+    [
+     "Titan Builder",
+     32.5
+    ]
+   ]
+  },
+  {
+   "key": "parent#maker",
+   "v": 27167856.0,
+   "cat": "CDP",
+   "members": [
+    [
+     "Sky Lending",
+     26.9
+    ],
+    [
+     "Sky Money",
+     0.2
+    ]
+   ]
+  },
+  {
+   "key": "Hyper Foundation HYPE Staking",
+   "v": 24478146.0,
+   "cat": "Staking Pool",
+   "members": [
+    [
+     "Hyper Foundation HYPE Staking",
+     24.5
+    ]
+   ]
+  },
+  {
+   "key": "parent#ethena",
+   "v": 24353553.0,
+   "cat": "Basis Trading",
+   "members": [
+    [
+     "Ethena USDe",
+     24.4
+    ]
+   ]
+  },
+  {
+   "key": "parent#jupiter",
+   "v": 23818700.64,
+   "cat": "DEX Aggregator",
+   "members": [
+    [
+     "Jupiter Aggregator",
+     1.3
+    ],
+    [
+     "Jupiter Perpetual Exchange",
+     15.1
+    ],
+    [
+     "Ape Jupiter",
+     0.0
+    ],
+    [
+     "Jupiter Staked SOL",
+     1.5
+    ],
+    [
+     "Jupiter DCA",
+     0.1
+    ],
+    [
+     "Jupiter Studio",
+     0.0
+    ],
+    [
+     "Jupiter Lend",
+     3.4
+    ],
+    [
+     "Jupiter Prediction",
+     0.2
+    ],
+    [
+     "JupUSD",
+     0.1
+    ],
+    [
+     "Jupiter Limit",
+     0.0
+    ],
+    [
+     "Jupiterz",
+     0.2
+    ],
+    [
+     "Jupiter Offerbook",
+     0.0
+    ],
+    [
+     "Jupiter Gacha",
+     0.5
+    ],
+    [
+     "Jupiter Lend DEX",
+     0.0
+    ],
+    [
+     "Jupiter YOLO",
+     1.2
+    ],
+    [
+     "Jupiter Native Staking",
+     0.2
+    ],
+    [
+     "Jupiter VRFD",
+     0.0
+    ],
+    [
+     "Jupiter Developer Platform",
+     0.1
+    ],
+    [
+     "Jupiter Rent Reclaim",
+     0.0
+    ],
+    [
+     "Jupiter Vaults",
+     0.0
+    ]
+   ]
+  },
+  {
+   "key": "Tron",
+   "v": 20793317.0,
+   "cat": "Chain",
+   "members": [
+    [
+     "Tron",
+     20.8
+    ]
+   ]
+  },
+  {
+   "key": "parent#paxos",
+   "v": 17344456.0,
+   "cat": "RWA",
+   "members": [
+    [
+     "Paxos Gold",
+     0.0
+    ],
+    [
+     "Paxos Stablecoin Issuer",
+     17.3
+    ]
+   ]
+  },
+  {
+   "key": "Ethereum",
+   "v": 16949141.0,
+   "cat": "Chain",
+   "members": [
+    [
+     "Ethereum",
+     16.9
+    ]
+   ]
+  },
+  {
+   "key": "parent#spark",
+   "v": 16815660.0,
+   "cat": "Lending",
+   "members": [
+    [
+     "SparkLend",
+     7.1
+    ],
+    [
+     "Spark Liquidity Layer",
+     9.7
+    ]
+   ]
+  },
+  {
+   "key": "parent#justlend",
+   "v": 15327979.0,
+   "cat": "Lending",
+   "members": [
+    [
+     "JustLend V1",
+     3.0
+    ],
+    [
+     "JustLend sTRX",
+     12.4
+    ]
+   ]
+  },
+  {
+   "key": "Binance staked ETH",
+   "v": 13762357.0,
+   "cat": "Liquid Staking",
+   "members": [
+    [
+     "Binance staked ETH",
+     13.8
+    ]
+   ]
+  },
+  {
+   "key": "Flap sh",
+   "v": 13759013.0,
+   "cat": "Launchpad",
+   "members": [
+    [
+     "Flap sh",
+     13.8
+    ]
+   ]
+  },
+  {
+   "key": "parent#meteora",
+   "v": 13417496.0,
+   "cat": "Dexs",
+   "members": [
+    [
+     "Meteora DAMM V1",
+     0.1
+    ],
+    [
+     "Meteora DLMM",
+     10.8
+    ],
+    [
+     "Meteora DAMM V2",
+     1.9
+    ],
+    [
+     "Meteora Dynamic Bonding Curve",
+     0.6
+    ]
+   ]
+  },
+  {
+   "key": "trade[XYZ]",
+   "v": 12580148.0,
+   "cat": "Interface",
+   "members": [
+    [
+     "trade[XYZ]",
+     12.6
+    ]
+   ]
+  },
+  {
+   "key": "parent#ether-fi",
+   "v": 12244943.0,
+   "cat": "Liquid Staking",
+   "members": [
+    [
+     "ether.fi Stake",
+     7.5
+    ],
+    [
+     "ether.fi Liquid",
+     0.6
+    ],
+    [
+     "EtherFi Borrowing Market",
+     0.2
+    ],
+    [
+     "EtherFi Cash Liquid",
+     4.0
+    ]
+   ]
+  },
+  {
+   "key": "Grayscale",
+   "v": 12041250.0,
+   "cat": "RWA",
+   "members": [
+    [
+     "Grayscale",
+     12.0
+    ]
+   ]
+  },
+  {
+   "key": "parent#near-protocol",
+   "v": 11865986.0,
+   "cat": "Bridge",
+   "members": [
+    [
+     "NEAR Intents",
+     11.8
+    ],
+    [
+     "Near Perps",
+     0.1
+    ]
+   ]
+  },
+  {
+   "key": "parent#axiom",
+   "v": 11413539.0,
+   "cat": "Trading App",
+   "members": [
+    [
+     "Axiom",
+     11.3
+    ],
+    [
+     "Axiom Perps",
+     0.2
+    ]
+   ]
+  },
+  {
+   "key": "parent#aero-protocol",
+   "v": 11229009.84,
+   "cat": "Dexs",
+   "members": [
+    [
+     "Velodrome V1",
+     0.0
+    ],
+    [
+     "Velodrome V2",
+     0.0
+    ],
+    [
+     "Aerodrome V1",
+     0.3
+    ],
+    [
+     "Velodrome V3",
+     0.0
+    ],
+    [
+     "Aerodrome Slipstream",
+     0.7
+    ],
+    [
+     "Aero Slipstream",
+     9.7
+    ],
+    [
+     "Aero Basic",
+     0.5
+    ]
+   ]
+  },
+  {
+   "key": "Solana",
+   "v": 11209680.0,
+   "cat": "Chain",
+   "members": [
+    [
+     "Solana",
+     11.2
+    ]
+   ]
+  },
+  {
+   "key": "BSC",
+   "v": 10745435.0,
+   "cat": "Chain",
+   "members": [
+    [
+     "BSC",
+     10.7
+    ]
+   ]
+  },
+  {
+   "key": "parent#lighter",
+   "v": 10265457.0,
+   "cat": "Derivatives",
+   "members": [
+    [
+     "Lighter Perps",
+     6.1
+    ],
+    [
+     "Lighter Spot",
+     0.0
+    ],
+    [
+     "Lighter Robinhood Perps",
+     2.2
+    ],
+    [
+     "Lighter LLP",
+     1.9
+    ]
+   ]
+  },
+  {
+   "key": "parent#pancakeswap",
+   "v": 9680615.73,
+   "cat": "Dexs",
+   "members": [
+    [
+     "PancakeSwap AMM",
+     2.5
+    ],
+    [
+     "PancakeSwap StableSwap",
+     0.0
+    ],
+    [
+     "PancakeSwap AMM V3",
+     6.1
+    ],
+    [
+     "PancakeSwap Infinity",
+     0.8
+    ],
+    [
+     "PancakeSwap Prediction",
+     0.3
+    ],
+    [
+     "PancakeSwap Lottery",
+     0.0
+    ]
+   ]
+  },
+  {
+   "key": "parent#maple-finance",
+   "v": 9600845.0,
+   "cat": "Lending",
+   "members": [
+    [
+     "Maple",
+     9.6
+    ]
+   ]
+  },
+  {
+   "key": "Papertrade",
+   "v": 9330678.0,
+   "cat": "Derivatives",
+   "members": [
+    [
+     "Papertrade",
+     9.3
+    ]
+   ]
+  },
+  {
+   "key": "parent#securitize",
+   "v": 9194946.0,
+   "cat": "RWA",
+   "members": [
+    [
+     "BlackRock BUIDL",
+     5.8
+    ],
+    [
+     "Apollo Diversified Credit Securitize Fund",
+     -0.0
+    ],
+    [
+     "VanEck Treasury Fund",
+     0.2
+    ],
+    [
+     "Blockchain Capital",
+     1.9
+    ],
+    [
+     "Hamilton Lane Senior Credit Opportunities Securitize Fund",
+     0.0
+    ],
+    [
+     "Mantle Index Four Fund",
+     0.1
+    ],
+    [
+     "Securitize Tokenized AAA CLO Fund",
+     1.2
+    ]
+   ]
+  },
+  {
+   "key": "parent#raydium",
+   "v": 8789935.0,
+   "cat": "Dexs",
+   "members": [
+    [
+     "Raydium AMM",
+     7.2
+    ],
+    [
+     "LaunchLab",
+     1.6
+    ],
+    [
+     "Raydium Pool Creation",
+     0.0
+    ]
+   ]
+  },
+  {
+   "key": "Spiko",
+   "v": 8691785.0,
+   "cat": "RWA",
+   "members": [
+    [
+     "Spiko",
+     8.7
+    ]
+   ]
+  },
+  {
+   "key": "Ripple USD",
+   "v": 8687817.0,
+   "cat": "Stablecoin Issuer",
+   "members": [
+    [
+     "Ripple USD",
+     8.7
+    ]
+   ]
+  },
+  {
+   "key": "parent#ondo-finance",
+   "v": 8640362.0,
+   "cat": "RWA",
+   "members": [
+    [
+     "Ondo Yield Assets",
+     8.6
+    ],
+    [
+     "Ondo Global Markets",
+     0.0
+    ]
+   ]
+  }
+ ]
+}
