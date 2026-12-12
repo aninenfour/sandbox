@@ -1,0 +1,107 @@
+{
+ "type": "news",
+ "style": "v2",
+ "date": "DEC 13",
+ "sources": [
+  "Anthropic + OpenAI joint statement, Dec 5 2026 (anthropic.com/news/joint-statement-cryptography): researchers at both labs separately found weaknesses in some of the cryptography that protects the internet, while testing unreleased models; 'not an immediate threat to the public'; NIST post-quantum standards not affected; both moving their own systems to post-quantum cryptography in the first half of 2027; methods not published; reported to the US government (referenced in its Dec 2 announcement).",
+  "The Block Dec 12 2026 (Zack Abrams, 'Bitcoin cryptographer says moving to new signature cryptography has to be Bitcoin's top priority'): Tim Ruffing, co-author of BIP-340 (Schnorr); NYT (Dec 9) reported the weakness involves elliptic curves and Anthropic estimated cracking cost 'hundreds of millions to billions of dollars'; labs have not said whether Bitcoin (secp256k1) is affected.",
+  "Delving Bitcoin forum, Dec 12 2026, 'Why Bitcoin needs to move off secp256k1 quickly' by real-or-random (Tim Ruffing): 'moving off secp256k1 quickly has to be Bitcoin's top priority right now'; worst case 'We see breaks of real keys as early as 2027' (plausible, not the most likely); secp256k1 'likely' in the suspected class of 256-bit prime-field curves.",
+  "The Block Dec 7 2026 + Bitcoin Magazine: Bitcoin Security Consortium (BlackRock, Strategy, others) backs developers' post-quantum signature push; draft proposals committed by end of January. Cointelegraph Dec 12 (Scaramucci piece) also cites the post-quantum/post-AI soft fork effort, formal plan due January."
+ ],
+ "photo_credits": [
+  "Golden bitcoin: Vitaly Mazur / Unsplash (z0gszFk1tYk)",
+  "Dario Amodei at TechCrunch Disrupt 2023: TechCrunch via Wikimedia Commons (CC BY 2.0)",
+  "Sam Altman at TechCrunch SF 2019: TechCrunch via Wikimedia Commons (CC BY 2.0)"
+ ],
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "btc_gold.jpg",
+   "photo_pos": "50% 40%",
+   "tag": "TRENDING",
+   "headline": "Top Bitcoin cryptographer wants [new key math] {fast}"
+  },
+  {
+   "kind": "nrows",
+   "tag": "WHAT HAPPENED",
+   "title": "Two AI labs, one warning",
+   "rows": [
+    {
+     "emoji": "🤖",
+     "l": "AI labs find weak spots",
+     "sub": "in encryption that guards the internet",
+     "v": "Dec 5"
+    },
+    {
+     "emoji": "🛡️",
+     "l": "Bitcoin devs pledge fixes",
+     "sub": "draft plans due by end of January",
+     "v": "Dec 7"
+    },
+    {
+     "emoji": "📰",
+     "l": "Elliptic curves named",
+     "sub": "the family Bitcoin's keys use",
+     "v": "Dec 9"
+    },
+    {
+     "logo": "logos/BTC.svg",
+     "l": "Ruffing: move off it fast",
+     "sub": "he co-wrote Bitcoin's Schnorr signatures",
+     "v": "Dec 12",
+     "pos": true
+    }
+   ],
+   "text": [
+    "The labs have [not said] whether Bitcoin's own curve is affected."
+   ],
+   "source": "Anthropic and OpenAI statement, The Block, The New York Times"
+  },
+  {
+   "kind": "ngrid",
+   "title": "Both labs switch to [new encryption]",
+   "cells": [
+    {
+     "photo": "amodei.jpg",
+     "photo_pos": "35% 0%",
+     "place": "bottom",
+     "label": "Anthropic",
+     "value": "H1 2027",
+     "size": 120
+    },
+    {
+     "photo": "altman_wide.jpg",
+     "photo_pos": "50% 5%",
+     "place": "bottom",
+     "label": "OpenAI",
+     "value": "H1 2027",
+     "size": 120
+    }
+   ]
+  },
+  {
+   "kind": "nbig",
+   "tag": "THE CATCH",
+   "title": "Ruffing's worst case",
+   "kicker": "REAL KEYS COULD BREAK IN",
+   "big": "2027",
+   "neg": true,
+   "label": "His worst case, not his most likely one. The labs see no immediate threat.",
+   "text": [
+    "Bitcoin developers promise draft upgrade plans by the [end of January]."
+   ],
+   "source": "Delving Bitcoin (Dec 12), The Block"
+  },
+  {
+   "kind": "end"
+  }
+ ],
+ "captions": {
+  "ig": "A top $BTC cryptographer wants Bitcoin off its key math, fast 👇\n\n🤖 Anthropic and OpenAI say their AI found weak spots in the encryption that guards the internet. Reports say elliptic curves are involved, the same family Bitcoin uses.\n⏳ Tim Ruffing, who co-wrote Bitcoin's Schnorr signatures, says the worst case could see real keys broken as early as 2027. The labs say there is no immediate threat.\n\nShould Bitcoin upgrade its keys now? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #Cryptography #AI #CryptoNews #Hotcoin",
+  "fb": "A top $BTC cryptographer wants Bitcoin off its key math, fast 👇\n\n🤖 Anthropic and OpenAI say their AI found weak spots in the encryption that guards the internet. Reports say elliptic curves are involved, the same family Bitcoin uses.\n⏳ Tim Ruffing, who co-wrote Bitcoin's Schnorr signatures, says the worst case could see real keys broken as early as 2027. The labs say there is no immediate threat.\n\nShould Bitcoin upgrade its keys now? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Bitcoin #Cryptography #AI #CryptoNews #Hotcoin",
+  "story": "New post: A top $BTC cryptographer wants new key math, fast",
+  "tiktok": "A top $BTC cryptographer wants Bitcoin off its key math, fast 👇 AI labs found weak spots in internet encryption, and he says the worst case could break real keys as early as 2027. Should Bitcoin upgrade now? Yes/No Not financial advice. #bitcoin #crypto #ai #cybersecurity #fintok",
+  "x_research": "A top $BTC cryptographer wants Bitcoin off its key math. Fast.\n\nAI labs found weak spots in internet encryption.\nHis worst case: real keys broken as early as 2027.\n\nUpgrade now or wait for proof? 👇\n\n#Bitcoin #AI",
+  "first_comment": "Sources: Anthropic and OpenAI joint statement (Dec 5); Tim Ruffing on the Delving Bitcoin forum (Dec 12); The Block (Dec 7 and Dec 12); The New York Times (Dec 9) as reported by The Block.\nPhotos: golden bitcoin by Vitaly Mazur / Unsplash; Dario Amodei and Sam Altman by TechCrunch via Wikimedia Commons (CC BY 2.0).\nNot financial advice."
+ }
+}
