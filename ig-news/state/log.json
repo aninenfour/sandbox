@@ -4464,7 +4464,7 @@
   "type": "academy",
   "slot": "2026-12-12T19:00:00+08:00",
   "title": "Crypto 101: Holding a long? Funding can eat 11% a year. tslide table who pays who (above zero longs pay shorts, below zero shorts pay longs; perpetual futures, usually every 8 h). nmath: $10,000 x 0.01% = $1 per payment; $1 x 1,095 (3 a day x 365) = $1,095 a year (~11%). tslide bars one year at 0.01% on $1,000 margin: 1x ~$110, 5x ~$548, 10x $1,095, 20x $2,190 (10x costs more than the whole $1,000)",
-  "status": "scheduled",
+  "status": "published",
   "variant": "b",
   "layouts": [
    "nhero",
@@ -4492,7 +4492,8 @@
    "Math checked: 10,000 x 0.0001 = 1; 3 x 365 = 1,095; 1,095/10,000 = 10.95%; 1x 109.5, 5x 547.5, 10x 1,095, 20x 2,190"
   ],
   "media_commit": "368e8704f6f103dd2ac3752905613e0cc881300e",
-  "note": "15:40 run Dec 11. Calendar topic for Dec 12 kept (Crypto 101: what a funding rate costs you); no overlap with Fed hike, CPI, shutdown, quantum, drawdowns, 1% rule or chart lesson topics. Variant b (Dec 11 was a). No live price in the post, so no date stamp needed. Photos Unsplash: Amirali Parsa (cover), Chris Lynch, Jakub Zerdzicki, Adam Nowakowski. Every submit timed out at 60 s but each created exactly one post (checked with list_publer_posts before the next call). An upload_publer_media_from_url call also timed out (media library only, unused); posts used media_urls."
+  "note": "15:40 run Dec 11. Calendar topic for Dec 12 kept (Crypto 101: what a funding rate costs you); no overlap with Fed hike, CPI, shutdown, quantum, drawdowns, 1% rule or chart lesson topics. Variant b (Dec 11 was a). No live price in the post, so no date stamp needed. Photos Unsplash: Amirali Parsa (cover), Chris Lynch, Jakub Zerdzicki, Adam Nowakowski. Every submit timed out at 60 s but each created exactly one post (checked with list_publer_posts before the next call). An upload_publer_media_from_url call also timed out (media library only, unused); posts used media_urls.",
+  "ig_url": "https://www.instagram.com/p/Dg2JgA9iC59/"
  },
  {
   "id": "2026-12-12-ledger-taproot-move-funds",
@@ -4566,7 +4567,7 @@
   "slot": "2026-12-12T21:30:00+08:00",
   "title": "Tier list v2: 10 Christmas gifts ranked by the stock behind them (Christmas 2021 to this week): S Nvidia GPU +330%, Gold +107%, iPhone/Apple +92%; A Amazon +48%, Monopoly/Hasbro +21%; B Netflix +1%, Bitcoin -7%; C Barbie/Mattel -30%; D Nike -79%, Peloton -86%",
   "hook": "The $NVDA stock behind a 2021 graphics card is up 330%",
-  "status": "scheduled",
+  "status": "published",
   "music": "See Line Funk (Alejandro Magaña, Mixkit) #105",
   "tier_bands": "S +90% or more, A +10 to +90%, B -10 to +10%, C -10 to -50%, D below -50%",
   "platforms": [
@@ -4590,7 +4591,8 @@
    "Gold: Yahoo GC=F Dec 23 2021 1,811.70 -> Dec 11 2026 3,743.70 (+106.6%); cross-check GLD Yahoo + Nasdaq 168.97 -> 340.79 (+101.7%); Hotcoin XAUT live 3,711.68 (internal only). Both S tier.",
    "Dropped: Sony/PlayStation (Yahoo 24.77 vs Nasdaq 24.16 split-adjusted Dec 23 2021 base disagree) and Nintendo/NTDOY (OTC, no second source)."
   ],
-  "note": "Calendar topic (gift vs the company stock). Format review Dec 12: things people own/know, no token logo for non-crypto assets: Gold uses a real gold-bar photo disc (Unsplash, Jingming Pan), not XAUt. New real logo files from financialmodelingprep image-stock: PTON, NKE (white swoosh recoloured black), MAT, NFLX, HAS. Checked cover, contact sheet, safezones.jpg, last frames of tiktok + square, Publer thumbnails (IG + TikTok = cover)."
+  "note": "Calendar topic (gift vs the company stock). Format review Dec 12: things people own/know, no token logo for non-crypto assets: Gold uses a real gold-bar photo disc (Unsplash, Jingming Pan), not XAUt. New real logo files from financialmodelingprep image-stock: PTON, NKE (white swoosh recoloured black), MAT, NFLX, HAS. Checked cover, contact sheet, safezones.jpg, last frames of tiktok + square, Publer thumbnails (IG + TikTok = cover).",
+  "ig_url": "https://www.instagram.com/reel/Dg2aqxVPDpd/"
  },
  {
   "id": "2026-12-13-weekly-dec14",
@@ -4635,5 +4637,61 @@
   ],
   "note": "Built by the Dec 12 15:40 run. Sunday preview stays at 19:00 (the 08:30 test starts Mon Dec 14). 4 slides, no CTA. No live price on slides or captions (NKE -79% is from dated closes). wday layout has no a/b variant; next Academy (Mon Dec 14 08:30, built by the Dec 13 15:40 run) should be variant a (Dec 12 was b). Oracle 3D-render logo photo rejected (reads as a drawn logo); server-rack photo used instead.",
   "commit": "613691e23b22d59e5e03348bca6504512172a3d0"
+ },
+ {
+  "id": "2026-12-13-bitcoin-key-math-priority",
+  "type": "news",
+  "slot": "2026-12-13T10:00:00+08:00",
+  "title": "Top Bitcoin cryptographer wants new key math, fast: Tim Ruffing (BIP-340 co-author) on Delving Bitcoin Dec 12: 'moving off secp256k1 quickly has to be Bitcoin's top priority right now', worst case real key breaks as early as 2027 (plausible, not most likely). Context: Anthropic + OpenAI joint statement Dec 5 (weak spots in some internet cryptography, no immediate threat, own systems to PQC in H1 2027); NYT Dec 9 elliptic curves; devs' draft PQ proposals due end of January (Bitcoin Security Consortium, Dec 7). Labs have not said whether secp256k1 is affected.",
+  "score": 11,
+  "score_note": "Hook 3, Relevance 3, Freshness 3 (Ruffing post Dec 12 12:30, The Block Dec 12 21:12 UTC), Visual 2 (no Ruffing photo on Commons; cover = golden bitcoin photo, faces of Amodei + Altman on the ngrid). Risk noted: 4th key-security story in 7 days (EF BN254 Dec 7, Coinbase quantum Dec 11, Ledger Dec 12), but this one is new (Bitcoin's own curve, AI not quantum) and the strongest of the last 24 h. Runner-ups: US spot BTC ETFs +$570.9M week, ending a 6-week $7.78B outflow streak (The Block/SoSoValue only, second source not found; also overlaps the Dec 14 08:30 'what a Bitcoin ETF holds' Academy), Scaramucci 'low 30s' BTC call to Bloomberg (forecast), Hylo $5.2M Solana exploit (small), Armstrong 'crypto = AI's currency' (opinion).",
+  "status": "scheduled",
+  "layouts": [
+   "nhero",
+   "nrows",
+   "ngrid",
+   "nbig"
+  ],
+  "platforms": [
+   "ig 10:00",
+   "fb 10:00",
+   "tiktok 10:02 (tt/ 1080x1350, slides 01-04)",
+   "ig_story 10:05",
+   "x_research 11:00 (slides 01-04)"
+  ],
+  "publer_ids": {
+   "ig": "6b1ddd6f15dbf8a1d10b2f67",
+   "fb": "6b1dddc4a9707cfc32134f70",
+   "tiktok": "6b1dde07a9707cfc32134f9a",
+   "ig_story": "6b1dde48c02012e845583a45",
+   "x_research": "6b1dde5815dbf8a1d10b32b5"
+  },
+  "sources": [
+   "Anthropic + OpenAI joint statement, Dec 5 2026 (anthropic.com/news/joint-statement-cryptography): researchers at both labs separately found weaknesses in some of the cryptography that protects the internet, while testing unreleased models; 'not an immediate threat to the public'; NIST post-quantum standards not affected; both moving their own systems to post-quantum cryptography in the first half of 2027; methods not published; reported to the US government (referenced in its Dec 2 announcement).",
+   "The Block Dec 12 2026 (Zack Abrams, 'Bitcoin cryptographer says moving to new signature cryptography has to be Bitcoin's top priority'): Tim Ruffing, co-author of BIP-340 (Schnorr); NYT (Dec 9) reported the weakness involves elliptic curves and Anthropic estimated cracking cost 'hundreds of millions to billions of dollars'; labs have not said whether Bitcoin (secp256k1) is affected.",
+   "Delving Bitcoin forum, Dec 12 2026, 'Why Bitcoin needs to move off secp256k1 quickly' by real-or-random (Tim Ruffing): 'moving off secp256k1 quickly has to be Bitcoin's top priority right now'; worst case 'We see breaks of real keys as early as 2027' (plausible, not the most likely); secp256k1 'likely' in the suspected class of 256-bit prime-field curves.",
+   "The Block Dec 7 2026 + Bitcoin Magazine: Bitcoin Security Consortium (BlackRock, Strategy, others) backs developers' post-quantum signature push; draft proposals committed by end of January. Cointelegraph Dec 12 (Scaramucci piece) also cites the post-quantum/post-AI soft fork effort, formal plan due January."
+  ],
+  "photo_credits": [
+   "Golden bitcoin: Vitaly Mazur / Unsplash (z0gszFk1tYk)",
+   "Dario Amodei at TechCrunch Disrupt 2023: TechCrunch via Wikimedia Commons (CC BY 2.0)",
+   "Sam Altman at TechCrunch SF 2019: TechCrunch via Wikimedia Commons (CC BY 2.0)"
+  ],
+  "media_commit": "adc7db556b84fd2da6cdaa87d8acaf5d73deeaab",
+  "note": "07:40 run Dec 13. No Hotcoin price used (no price in public text). Cover: BTC badge dropped (it covered the coin photo); nrows dates in order; ngrid Altman photo cropped + blurred side extension so the label/number clear his mouth (eyes and mouth visible on both cells). IG, FB, TikTok and X submits timed out (FB once 'fetch failed' and created nothing; retried after checking) and each created exactly one post (checked by listing). Story submit returned at once. Publer IG/TikTok thumbnails = cover. Lint PASS, render no warnings."
+ },
+ {
+  "id": "2026-12-13-memereact-skip",
+  "type": "reel-memereact",
+  "slot": "2026-12-13T12:30:00+08:00",
+  "status": "skipped",
+  "note": "Last one Dec 10 (Fed shrug). No market mood today: $BTC +1.5% at $47.6K (Hotcoin price Dec 13 07:41); the top story is a cryptography warning, not a crash or a record."
+ },
+ {
+  "id": "2026-12-13-academy-note",
+  "type": "weekly",
+  "slot": "2026-12-13T19:00:00+08:00",
+  "status": "skipped",
+  "note": "19:00 slot already filled by the weekly preview 'What's on this week Dec 14-20' (scheduled by the Dec 12 15:40 run). DOT MATRIX not due (next Fri Dec 18), CHART LESSON not due (next Dec 14)."
  }
 ]

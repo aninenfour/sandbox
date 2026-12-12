@@ -1120,10 +1120,11 @@
   "format": "photo",
   "topic": "Academy: what funding costs a $BTC long in a year",
   "hook": "Holding a $BTC long? At 0.01% funding it costs about 11% a year",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1bab5a26d549101228959d",
   "doc_row": true,
-  "media_commit": "368e8704f6f103dd2ac3752905613e0cc881300e"
+  "media_commit": "368e8704f6f103dd2ac3752905613e0cc881300e",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7718371907069824276"
  },
  {
   "id": "2026-12-12-ledger-taproot-move-funds",
@@ -1143,10 +1144,11 @@
   "format": "video",
   "topic": "Tier list: 10 Christmas gifts ranked by the stock behind them",
   "hook": "The $NVDA stock behind a 2021 graphics card is up 330%",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1cfd8fa9707cfc3210bad3",
   "doc_row": true,
-  "media_commit": "48c63e45b8426661ee61ebe26b5d705f864b4a40"
+  "media_commit": "48c63e45b8426661ee61ebe26b5d705f864b4a40",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7718409616131919112"
  },
  {
   "id": "2026-12-13-weekly-dec14",
@@ -1158,5 +1160,16 @@
   "publer_id": "6b1cffdaa9707cfc3210c130",
   "doc_row": true,
   "media_commit": "613691e23b22d59e5e03348bca6504512172a3d0"
+ },
+ {
+  "id": "2026-12-13-bitcoin-key-math-priority",
+  "slot": "2026-12-13T10:02:00+08:00",
+  "format": "photo",
+  "topic": "Top Bitcoin cryptographer wants new key math, fast (AI labs' cryptography finding)",
+  "hook": "A top $BTC cryptographer wants Bitcoin off its key math, fast",
+  "status": "scheduled",
+  "publer_id": "6b1dde07a9707cfc32134f9a",
+  "doc_row": false,
+  "media_commit": "adc7db556b84fd2da6cdaa87d8acaf5d73deeaab"
  }
 ]
