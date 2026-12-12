@@ -1,0 +1,79 @@
+{
+ "date": "DEC 12",
+ "dow": "SAT",
+ "template": "gallery",
+ "window": "Prices at Dec 12 12:55 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "About 35% below its Nov 11 price of $73.4K",
+   "last": 47665.99,
+   "ch": 2.01,
+   "vol": 776013841.65,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "ETH",
+   "name": "Ethereum",
+   "kind": "crypto",
+   "handle": "@ethereum",
+   "why": "Glamsterdam forks Hoodi testnet Dec 16, 03:12 UTC+8",
+   "last": 1461.85,
+   "ch": 0.64,
+   "vol": 188595234.24,
+   "logo": "eth",
+   "bg": "#ffffff",
+   "glow": "#62688f"
+  },
+  {
+   "sym": "XPL",
+   "name": "Plasma",
+   "kind": "crypto",
+   "handle": "@Plasma",
+   "why": "Top crypto mover on Hotcoin, up about 15% in 24h",
+   "last": 0.02608,
+   "ch": 14.99,
+   "vol": 1996723.44,
+   "logo": "xpl",
+   "bg": "#162f29",
+   "glow": "#1b332d"
+  },
+  {
+   "sym": "ORCLB",
+   "name": "Oracle",
+   "kind": "tradfi",
+   "handle": "@Oracle",
+   "why": "Week ahead: Q2 results Mon Dec 14 after the US close",
+   "last": 98.46,
+   "ch": 3.48,
+   "vol": 821249.91,
+   "logo": "orclb",
+   "bg": "#e32124",
+   "glow": "#e32124"
+  },
+  {
+   "sym": "MUB",
+   "name": "Micron",
+   "kind": "tradfi",
+   "handle": "@MicronTech",
+   "why": "Week ahead: Q1 results Thu Dec 17 after the US close",
+   "last": 764.85,
+   "ch": 9.03,
+   "vol": 660746.23,
+   "logo": "mub",
+   "bg": "#63027b",
+   "glow": "#6d0288"
+  }
+ ],
+ "bg": {
+  "id": "16",
+  "side": "r",
+  "x": 0,
+  "layout": "panel"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "items": [
+  {"sym": "BTC", "kind": "crypto", "handle": "", "why": "About 35% below its Nov 11 price of $73.4K"},
+  {"sym": "ETH", "kind": "crypto", "why": "Glamsterdam forks Hoodi testnet Dec 16, 03:12 UTC+8"},
+  {"sym": "XPL", "kind": "crypto", "why": "Top crypto mover on Hotcoin, up about 15% in 24h"},
+  {"sym": "ORCLB", "kind": "tradfi", "why": "Week ahead: Q2 results Mon Dec 14 after the US close"},
+  {"sym": "MUB", "kind": "tradfi", "why": "Week ahead: Q1 results Thu Dec 17 after the US close"}
+ ]
+}
