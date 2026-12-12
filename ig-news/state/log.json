@@ -4558,5 +4558,37 @@
   "title": "CHART LESSON not due",
   "status": "skipped",
   "note": "Lesson days Dec 2, 5, 8, 11, 14: next Dec 14 17:30."
+ },
+ {
+  "id": "2026-12-12-reel-tier-gifts",
+  "type": "reel-tier-v2",
+  "slot": "2026-12-12T21:30:00+08:00",
+  "title": "Tier list v2: 10 Christmas gifts ranked by the stock behind them (Christmas 2021 to this week): S Nvidia GPU +330%, Gold +107%, iPhone/Apple +92%; A Amazon +48%, Monopoly/Hasbro +21%; B Netflix +1%, Bitcoin -7%; C Barbie/Mattel -30%; D Nike -79%, Peloton -86%",
+  "hook": "The $NVDA stock behind a 2021 graphics card is up 330%",
+  "status": "scheduled",
+  "music": "See Line Funk (Alejandro Magaña, Mixkit) #105",
+  "tier_bands": "S +90% or more, A +10 to +90%, B -10 to +10%, C -10 to -50%, D below -50%",
+  "platforms": [
+   "ig_reel 21:30 (reel.mp4, 23.0 s)",
+   "fb_reel 21:30",
+   "ig_story 21:35 (reel.mp4)",
+   "tiktok 21:30 (tiktok.mp4, no promo card)",
+   "x_main 21:30 (reel_square.mp4, no CTA; PLAYBOOK 7b tier-list X cut is the 1:1 square)"
+  ],
+  "publer_ids": {
+   "ig": "6b1cfd0215dbf8a1d1088022",
+   "fb": "6b1cfd5015dbf8a1d10880c9",
+   "tiktok": "6b1cfd8fa9707cfc3210bad3",
+   "ig_story": "6b1cfdcca9707cfc3210bb72",
+   "x_main": "6b1cfe0ea9707cfc3210bc14"
+  },
+  "media_commit": "48c63e45b8426661ee61ebe26b5d705f864b4a40",
+  "sources": [
+   "Stocks Dec 23 2021 close -> Dec 11 2026 close, Yahoo Finance chart API and Nasdaq.com chart API identical: PTON 38.59 -> 5.465 (-85.8%); NKE 165.67 -> 34.16 (-79.4%); MAT 20.69 -> 14.54 (-29.7%); NFLX 61.409 -> 61.89 (+0.8%, split-adj); HAS 97.92 -> 118.85 (+21.4%); AMZN 171.0685 -> 252.39 (+47.5%, split-adj); AAPL 176.28 -> 338.65 (+92.1%); NVDA 29.64 -> 127.53 (+330.3%, split-adj)",
+   "BTC: Hotcoin 1w kline, bar opening Dec 25 2021 00:00 UTC+8 open 50,953.39 (= Dec 24 close); live Hotcoin ticker Dec 12 2026 15:42 UTC+8 47,606.46 (-6.6%). INTERNAL cross-check Yahoo BTC-USD Dec 25 2021 50,429.86 -> Dec 12 2026 47,574.93 (-5.7%).",
+   "Gold: Yahoo GC=F Dec 23 2021 1,811.70 -> Dec 11 2026 3,743.70 (+106.6%); cross-check GLD Yahoo + Nasdaq 168.97 -> 340.79 (+101.7%); Hotcoin XAUT live 3,711.68 (internal only). Both S tier.",
+   "Dropped: Sony/PlayStation (Yahoo 24.77 vs Nasdaq 24.16 split-adjusted Dec 23 2021 base disagree) and Nintendo/NTDOY (OTC, no second source)."
+  ],
+  "note": "Calendar topic (gift vs the company stock). Format review Dec 12: things people own/know, no token logo for non-crypto assets: Gold uses a real gold-bar photo disc (Unsplash, Jingming Pan), not XAUt. New real logo files from financialmodelingprep image-stock: PTON, NKE (white swoosh recoloured black), MAT, NFLX, HAS. Checked cover, contact sheet, safezones.jpg, last frames of tiktok + square, Publer thumbnails (IG + TikTok = cover)."
  }
 ]

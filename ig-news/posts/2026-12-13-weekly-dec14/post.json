@@ -1,0 +1,38 @@
+{
+ "type": "weekly",
+ "slides": [
+  {"kind": "wcover", "photo": "cover.jpg", "photo_pos": "50% 30%", "title": ["What's on", "this week"], "range": "Dec 14 – 20 · Oracle, Nike + Micron"},
+  {"kind": "wday", "day": ["Tuesday", "15 December"], "bg": "linear-gradient(160deg,#3a0d0d,#b3261e 50%,#f08a5d)", "photo": "servers.jpg", "photo_pos": "50% 50%",
+   "events": [{"t": "Oracle results, a big test for AI cloud spending", "time": "06:00 UTC+8", "badges": [{"t": "EARNINGS"}]}]},
+  {"kind": "wday", "day": ["Wednesday", "16 December"], "bg": "linear-gradient(160deg,#14213d,#3d5a98 50%,#9fb6e8)", "photo": "shopping.jpg", "photo_pos": "50% 45%",
+   "events": [{"t": "Ethereum's next upgrade goes live on a test network", "time": "03:12 UTC+8", "badges": [{"t": "UPGRADE"}]},
+              {"t": "US retail sales for November", "time": "21:30 UTC+8", "badges": [{"t": "HIGH IMPACT", "c": "hi"}]}]},
+  {"kind": "wday", "last": true, "day": ["Friday", "18 December"], "bg": "linear-gradient(160deg,#0f3b2e,#1f8a5b 50%,#a8e6c1)", "photo": "nike.jpg", "photo_pos": "60% 50%",
+   "events": [{"t": "Nike results", "time": "05:15 UTC+8", "badges": [{"t": "EARNINGS"}]},
+              {"t": "Micron results", "time": "05:30 UTC+8", "badges": [{"t": "EARNINGS"}]},
+              {"t": "Bank of Japan rate decision", "time": "midday UTC+8", "badges": [{"t": "HIGH IMPACT", "c": "hi"}]}]}
+ ],
+ "captions": {
+  "ig": "$NKE is down 79% since Christmas 2021. It reports this week 👇\n\n🧠 Tuesday 06:00: $ORCL opens the week with its results.\n👟 Friday 05:15: $NKE reports, and $MU follows at 05:30.\n\nAlso: US retail sales on Wednesday night, an $ETH upgrade test, and rate decisions in the UK, Europe and Japan.\n\nWill Nike beat? Yes/No\n\nTimes UTC+8. Not financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#WeekAhead #Earnings #Nike #Stocks #Hotcoin",
+  "fb": "$NKE is down 79% since Christmas 2021. It reports this week 👇\n\n🧠 Tuesday 06:00: $ORCL opens the week with its results.\n👟 Friday 05:15: $NKE reports, and $MU follows at 05:30.\n\nAlso: US retail sales on Wednesday night, an $ETH upgrade test, and rate decisions in the UK, Europe and Japan.\n\nWill Nike beat? Yes/No\n\nTimes UTC+8. Not financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#WeekAhead #Earnings #Nike #Stocks #Hotcoin",
+  "tiktok": "$NKE is down 79% since Christmas 2021. It reports this week 👇 $ORCL goes first on Tuesday and $MU reports right after Nike on Friday (UTC+8). Will Nike beat? Yes/No Not financial advice. #nike #earnings #stocks #weekahead #fintok",
+  "story": "New post: $ORCL, $NKE and $MU report this week",
+  "x_research": "$NKE is down 79% since Christmas 2021.\nIts results land this week.\n\n$ORCL goes first on Tuesday.\n$MU reports right after Nike on Friday.\n\nWill Nike beat? 👇\n\n#Earnings #WeekAhead",
+  "first_comment": "Sources: Oracle, Nike and Micron investor relations; Finviz week ahead; US retail sales calendar (Thrive in Markets, Forex Fundamentals); Grafa (Ethereum Hoodi testnet date); Bank of England, ECB and Bank of Japan meeting calendars (Morningstar). $NKE change: Dec 23, 2021 to Dec 11, 2026 closes, Yahoo Finance and Nasdaq.com.\nPhotos: Larry Ellison by Oracle PR / Hartmann Studios (CC BY 2.0, Wikimedia Commons); Taylor Vick, Vitaly Gariev and Craig Lovelidge on Unsplash.\nTimes UTC+8. Not financial advice."
+ },
+ "sources": [
+  "Oracle Q2 FY27: Oracle IR 'Oracle Sets the Date for its Second Quarter Fiscal Year 2027 Earnings Announcement' (Dec 7): Mon Dec 14 after the close, call 4:00 pm CT (= Tue 06:00 UTC+8); stockti earnings calendar Dec 14-18 (ORCL Mon AMC); Hotcoin What to Watch Dec 12 (Q2 results Mon Dec 14 after the US close)",
+  "Nike Q2 FY27: company release via Finviz 'NIKE, Inc. Announces Second Quarter Fiscal 2027 Earnings and Conference Call': Thu Dec 17 ~1:15 pm PT (= Fri 05:15 UTC+8), call 2:00 pm PT; ifyouspent December 2026 earnings guide (Thu Dec 17 after the close, call 14:00). stockti listed Wed Dec 16 (wrong vs company)",
+  "Micron Q1 FY27: Micron release via Finviz 'Micron Technology to Report Fiscal First Quarter Results on December 17, 2026', call 2:30 pm MT (= Fri 05:30 UTC+8); Motley Fool Dec 4 'Micron Reports Dec. 17' (after the close); stockti (Thu AMC); Hotcoin What to Watch Dec 12",
+  "US retail sales (Nov): Wed Dec 16 8:30 am ET = 21:30 UTC+8: thriveinmarkets indicator page (13:30 UTC), forexfundamentals calendar Dec 16, Finviz week ahead (Wednesday)",
+  "Ethereum Glamsterdam on Hoodi testnet: Grafa (Nov 27) Dec 15 19:12 UTC, epoch 143,616 (= Dec 16 03:12 UTC+8); Hotcoin What to Watch Dec 12 (Dec 16, 03:12 UTC+8). Mainnet date not set.",
+  "BoE + ECB Thu Dec 17 (12:00 / 13:15 UTC = 20:00 / 21:15 UTC+8): thriveinmarkets calendar, Morningstar 2026 decision dates, fxnx December 2026 central bank preview. BoJ Fri Dec 18 midday Tokyo: fxnx preview + thriveinmarkets ('BoJ follows Dec 18'); centralbank.watch lists Dec 17 (meeting start). Not on slides: BoE/ECB (caption only), triple witching Fri Dec 18 (Finviz), PPI (no confirmed date)",
+  "NKE -79%: Yahoo + Nasdaq.com closes Dec 23 2021 165.67 -> Dec 11 2026 34.16 (-79.4%)"
+ ],
+ "photo_credits": [
+  "Larry Ellison 2016 by Oracle PR / Hartmann Studios, CC BY 2.0, Wikimedia Commons",
+  "Taylor Vick / Unsplash (M5tzZtFCOfs, server racks)",
+  "Vitaly Gariev / Unsplash (VZK7zlnUVwI, shopping bags)",
+  "Craig Lovelidge / Unsplash (Mw9JbxuQPjI, Nike store wall)"
+ ]
+}
