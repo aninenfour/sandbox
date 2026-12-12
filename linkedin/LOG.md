@@ -116,10 +116,20 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   linkedin/carousels/data/hotcoin-depth-2026-12-11.json. Smaller pairs have thin books (a $10K buy can cost 1% to 29%),
   so the deck only names majors and teaches "limit orders for thin books". Tracker rows 28 to 29 (rev 59).
 
+- Dec 11 results (as of Dec 12 08:45): copy trading single live 13:00, reach 17, no reactions. Order book 101 live
+  21:01, not synced yet. Ep 5 now reach 25, 23 views, 2 likes; Fed hike carousel reach 17, 5 clicks.
+
+- Dec 12 (Sat): 13:00 native poll "Market or limit: which order do you use most?" (3 days; options Market, Limit,
+  Depends on the coin, A bot places them), follows the Dec 11 101. 21:00 Hiring, then and now ep 6 "Job search, 1941"
+  (I Want to Be a Secretary, Coronet 1941, PD; 55 s, green-flags format: asks what other jobs exist, asks to meet
+  someone doing the job, asks for honest feedback). Skipped the film's 1941 lines about "girls preferred". End card on
+  a medium shot (2:35): the close-ups upscale too soft at full height. Tracker rows 30 to 31.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
-- "Hiring, then and now" episodes (every 3 days, always 21:00): ep 6 Sat Dec 12. Last PD candidate left:
-  I Want to Be a Secretary 1941 (positive film, so green-flags format again), or find a new Prelinger film with
-  real red flags for variety. Transcripts in linkedin/videos/src/pd/*.txt.
-- Week 3 plan (Beijing): Sat Dec 12 13:00 poll (idea: "Market or limit: which do you use most?", follows the 101), 21:00 ep 6.
-  Sun Dec 13 rest. Mon Dec 14: weekly review, Moledao rescan, hiring carousel if roles changed.
+- "Hiring, then and now" episodes (every 3 days, always 21:00): ep 7 Tue Dec 15. All six PD films on hand are used.
+  Find a new Prelinger workplace film (check licenseurl = publicdomain), download, transcribe with
+  news-clip/transcribe.py. Ideas: a 1940s/50s film on interviews, teamwork or meetings with clear red flags, so ep 7
+  can switch back to the red-flags scorecard for variety.
+- Sun Dec 13: rest day. Mon Dec 14: weekly review (week 3 numbers, Moledao rescan, new hiring carousel if roles
+  changed), 13:00 slot for the review post, 21:00 Data Desk or 101. Read the Dec 12 poll result on the page.
   No promo posts of our own unless a new campaign launches (week 3 rule).
