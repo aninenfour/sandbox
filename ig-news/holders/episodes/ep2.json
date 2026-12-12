@@ -1,0 +1,503 @@
+{
+  "id": "2026-12-12-holders-ep2",
+  "title": "How I see ___ holders",
+  "notes": [
+    "INTERNAL (not shown). Episode 2, TikTok only (owner approved Dec 12). DRAFT FOR OWNER REVIEW: not submitted to Publer. Built on every ep1 owner rule: header = full name only (no logo, no ticker); 1-2 natural sentences per slide at one font size, no list/stat fragments, no Me:/Him: dialogue, no em dashes; no badge/stamp; 3 sincere respect slides (Apple, Berkshire Hathaway, Microsoft at 2/5/8) carry it in the copy and a proud face that varies (content smile / glasses + content / calm content smile); the other 7 are friendly satire.",
+    "Assets: XRP, Apple, Cardano, Amazon, Berkshire Hathaway, Chainlink, Oil, Microsoft, Bitcoin miners, Silver (4 crypto incl. miners, 6 TradFi). None repeats ep1 (Solana, Bitcoin, Nvidia, Ethereum, S&P 500, Tesla, Dogecoin, Gold, Treasury bills, Tether). No memecoins slide.",
+    "Fact checks / claims: every line is a character, no price, return or date claim about the asset. XRP 'defended it online since 2017' = the widely known 'XRP Army' online community (character). Apple 'one share with every new iPhone, now the shares pay for the phones' = character; AAPL split-adjusted was ~$3-7 in 2007-2010 and is in the hundreds now, so the line is directionally true and makes no number claim. Cardano 'peer reviewed' = Cardano's well-known peer-reviewed research approach (IOG). Chainlink 'oracles' = Chainlink is a decentralized oracle network. Microsoft 'called it boring' = the widely known 2000s-2013 'dead money' years; no number. Berkshire 'reads the annual letter' = the yearly shareholder letter (published each February); no claim about any person. Oil 'OPEC' = public organisation, a dinner-table opinion joke. Bitcoin miners 'electricity more than rent' = character. Silver 'catch up with gold since 2011' = a character's running prediction, no price stated.",
+    "Logos: only real files from ig-news/assets/logos, only on laptop lids (XRP.svg, AAPL.png, AMZN.png, MSFT.png, BTC.svg on the Bitcoin miners lid). Cardano, Berkshire Hathaway, Chainlink, Oil and Silver have no logo file: their lids carry text stickers (no drawn logo). Every prop is generic: phones have no brand mark, parcels have no brand print (plain tape + white label), the oil drum says OIL, the bars say SILVER, the rig says MINER. No characters, no game art.",
+    "New art (holders.py 5th pass, additive, ep1 unchanged): outfit 'turtleneck', suit 'flower' (wedding boutonniere), extra 'glasses', phone 'comments' (alternating chat bubbles) + wide '99+' badge, gold_bars colour params (silver), props boxes, barrel, crystal_ball, cake, rig, paper, phones.",
+    "Feed readability: text on the art >= 22 px at 1080, max 2 props + lid per figure. TikTok photo format = ep1's 1080x1350 JPGs (ep1 went to TikTok as a photo post with these sizes).",
+    "Fonts: Manrope/Archivo (repo), Permanent Marker (Apache 2.0, google/fonts)."
+  ],
+  "slides": [
+    {
+      "header": {
+        "name": "XRP"
+      },
+      "caption": [
+        "Has defended it online since 2017.",
+        "He says he's never lost an argument."
+      ],
+      "outfit": {
+        "kind": "tee",
+        "color": "#2B3A55",
+        "text": "SINCE 2017",
+        "size": 30,
+        "text_color": "#FFFFFF"
+      },
+      "hair": "fade",
+      "face": {
+        "eyes": "dot",
+        "brows": "angry",
+        "mouth": "smirk",
+        "extras": []
+      },
+      "lid": {
+        "logo": "XRP.svg",
+        "r": 42
+      },
+      "stickers": [],
+      "props": [
+        {
+          "kind": "phone",
+          "x": 846,
+          "y": 860,
+          "rot": 8,
+          "w": 190,
+          "h": 300,
+          "comments": 4,
+          "badge": "99+"
+        }
+      ]
+    },
+    {
+      "header": {
+        "name": "Apple"
+      },
+      "caption": [
+        "Bought one share with every new iPhone.",
+        "Now the shares pay for the phones."
+      ],
+      "outfit": {
+        "kind": "turtleneck",
+        "color": "#1B1D20"
+      },
+      "hair": "curl",
+      "face": {
+        "eyes": "content",
+        "brows": "normal",
+        "mouth": "smile",
+        "extras": []
+      },
+      "lid": {
+        "logo": "AAPL.png",
+        "r": 40
+      },
+      "stickers": [
+        {
+          "text": [
+            "1 PHONE",
+            "= 1 SHARE"
+          ],
+          "x": 852,
+          "y": 876,
+          "rot": 6,
+          "style": "green",
+          "size": 30
+        }
+      ],
+      "props": [
+        {
+          "kind": "phones",
+          "x": 226,
+          "y": 990
+        }
+      ]
+    },
+    {
+      "header": {
+        "name": "Cardano"
+      },
+      "caption": [
+        "Won't try a new coffee place",
+        "until it's been peer reviewed."
+      ],
+      "outfit": {
+        "kind": "cardigan",
+        "color": "#5D7FB0"
+      },
+      "hair": "curl",
+      "face": {
+        "eyes": "dot",
+        "brows": "raised",
+        "mouth": "hmm",
+        "extras": [
+          "glasses"
+        ]
+      },
+      "lid": {
+        "text": [
+          "RESEARCH",
+          "FIRST"
+        ],
+        "style": "white",
+        "size": 30,
+        "rot": -3
+      },
+      "stickers": [],
+      "props": [
+        {
+          "kind": "paper",
+          "x": 226,
+          "y": 870,
+          "rot": -7,
+          "w": 200,
+          "h": 250,
+          "title": [
+            "COFFEE",
+            "STUDY"
+          ],
+          "size": 28,
+          "lines": 4,
+          "ticks": true,
+          "stack": 2
+        },
+        {
+          "kind": "mug",
+          "text": [
+            ""
+          ],
+          "side": "right",
+          "x": 832,
+          "y": 880,
+          "scale": 1.2,
+          "ay": 990
+        },
+        {
+          "kind": "note",
+          "x": 850,
+          "y": 944,
+          "rot": -8,
+          "w": 200,
+          "text": [
+            "PENDING",
+            "REVIEW"
+          ],
+          "size": 30
+        }
+      ]
+    },
+    {
+      "header": {
+        "name": "Amazon"
+      },
+      "caption": [
+        "Owns the stock, so every package he orders",
+        "is technically an investment."
+      ],
+      "outfit": {
+        "kind": "hoodie",
+        "color": "#5B6670",
+        "line": "#7D8791"
+      },
+      "hair": "messy",
+      "face": {
+        "eyes": "closed",
+        "brows": "raised",
+        "mouth": "big_smile",
+        "extras": []
+      },
+      "lid": {
+        "logo": "AMZN.png",
+        "r": 50
+      },
+      "stickers": [],
+      "props": [
+        {
+          "kind": "boxes",
+          "x": 222,
+          "y": 990
+        },
+        {
+          "kind": "phone",
+          "x": 848,
+          "y": 866,
+          "rot": 8,
+          "w": 176,
+          "h": 268,
+          "badge": "3",
+          "lines": [
+            [
+              "Arriving",
+              28
+            ],
+            [
+              "today",
+              28,
+              "#4E9A2A"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "header": {
+        "name": "Berkshire Hathaway"
+      },
+      "caption": [
+        "Reads the annual letter like a good novel.",
+        "Has never panic sold in his life."
+      ],
+      "outfit": {
+        "kind": "suit",
+        "color": "#4A4F57",
+        "tie": "#B23A3A"
+      },
+      "hair": "curl",
+      "face": {
+        "eyes": "content",
+        "brows": "normal",
+        "mouth": "smile",
+        "extras": [
+          "glasses"
+        ]
+      },
+      "lid": {
+        "text": "PATIENCE",
+        "style": "white",
+        "size": 32,
+        "rot": -3
+      },
+      "stickers": [],
+      "props": [
+        {
+          "kind": "paper",
+          "x": 232,
+          "y": 866,
+          "rot": -7,
+          "w": 214,
+          "h": 266,
+          "title": [
+            "ANNUAL",
+            "LETTER"
+          ],
+          "size": 32,
+          "lines": 4
+        },
+        {
+          "kind": "mug",
+          "text": [
+            "OMAHA"
+          ],
+          "w": 150,
+          "size": 30,
+          "x": 838,
+          "y": 880,
+          "scale": 1.15,
+          "ax": 838,
+          "ay": 990
+        }
+      ]
+    },
+    {
+      "header": {
+        "name": "Chainlink"
+      },
+      "caption": [
+        "Brings up oracles in every conversation.",
+        "His cousin's wedding was no exception."
+      ],
+      "outfit": {
+        "kind": "suit",
+        "color": "#1F2A44",
+        "tie": "#5A8BF0",
+        "flower": "#FFFFFF"
+      },
+      "hair": "fade",
+      "face": {
+        "eyes": "dot",
+        "brows": "raised",
+        "mouth": "big_smile",
+        "extras": []
+      },
+      "lid": {
+        "text": [
+          "ASK ME ABOUT",
+          "ORACLES"
+        ],
+        "style": "white",
+        "size": 28,
+        "rot": -3
+      },
+      "stickers": [],
+      "props": [
+        {
+          "kind": "crystal_ball",
+          "x": 222,
+          "y": 990
+        },
+        {
+          "kind": "cake",
+          "x": 852,
+          "y": 990
+        }
+      ]
+    },
+    {
+      "header": {
+        "name": "Oil"
+      },
+      "caption": [
+        "Checks the oil price before the weather.",
+        "Brings up OPEC at every family dinner."
+      ],
+      "outfit": {
+        "kind": "shirt",
+        "color": "#6E8FB5"
+      },
+      "hair": "curl",
+      "face": {
+        "eyes": "side",
+        "brows": "flat",
+        "mouth": "hmm",
+        "extras": []
+      },
+      "lid": {
+        "text": [
+          "CRUDE",
+          "OPINIONS"
+        ],
+        "style": "dark",
+        "size": 30,
+        "rot": -3
+      },
+      "stickers": [],
+      "props": [
+        {
+          "kind": "barrel",
+          "x": 846,
+          "y": 990
+        }
+      ]
+    },
+    {
+      "header": {
+        "name": "Microsoft"
+      },
+      "caption": [
+        "Bought it when everyone called it boring.",
+        "Boring has been very good to him."
+      ],
+      "outfit": {
+        "kind": "cardigan",
+        "color": "#7E9A76"
+      },
+      "hair": "fade",
+      "face": {
+        "eyes": "content",
+        "brows": "raised",
+        "mouth": "grin",
+        "extras": []
+      },
+      "lid": {
+        "logo": "MSFT.png",
+        "r": 38
+      },
+      "stickers": [],
+      "props": [
+        {
+          "kind": "mug",
+          "text": [
+            "BORING"
+          ],
+          "w": 160,
+          "size": 30,
+          "x": 830,
+          "y": 872,
+          "scale": 1.2,
+          "ax": 830,
+          "ay": 990
+        }
+      ]
+    },
+    {
+      "header": {
+        "name": "Bitcoin miners"
+      },
+      "caption": [
+        "Pays more for electricity than for rent.",
+        "Says the garage noise helps him sleep."
+      ],
+      "outfit": {
+        "kind": "tee",
+        "color": "#3A4048"
+      },
+      "hair": "messy",
+      "face": {
+        "eyes": "tired",
+        "brows": "flat",
+        "mouth": "smile",
+        "extras": []
+      },
+      "lid": {
+        "logo": "BTC.svg",
+        "r": 44
+      },
+      "stickers": [],
+      "props": [
+        {
+          "kind": "rig",
+          "x": 214,
+          "y": 990
+        },
+        {
+          "kind": "paper",
+          "x": 856,
+          "y": 872,
+          "rot": 7,
+          "w": 196,
+          "h": 236,
+          "title": [
+            "POWER",
+            "BILL"
+          ],
+          "size": 30,
+          "big": [
+            "$$$",
+            52,
+            "#E5484D"
+          ]
+        }
+      ]
+    },
+    {
+      "header": {
+        "name": "Silver"
+      },
+      "caption": [
+        "Says silver is about to catch up with gold.",
+        "He's been saying it since 2011."
+      ],
+      "outfit": {
+        "kind": "tee",
+        "color": "#D7DCE1"
+      },
+      "hair": "curl",
+      "face": {
+        "eyes": "dot",
+        "brows": "raised",
+        "mouth": "big_smile",
+        "extras": []
+      },
+      "lid": {
+        "text": [
+          "ANY DAY",
+          "NOW"
+        ],
+        "style": "white",
+        "size": 32,
+        "rot": -3
+      },
+      "stickers": [],
+      "props": [
+        {
+          "kind": "gold_bars",
+          "x": 830,
+          "y": 990,
+          "text": "SILVER",
+          "size": 22,
+          "scale": 1.6,
+          "ax": 830,
+          "ay": 990,
+          "color": "#C9D0D7",
+          "edge": "#6F7882",
+          "text_color": "#2B3036"
+        }
+      ]
+    }
+  ],
+  "captions": {
+    "tiktok": "How I see holders of every asset, part 2 👀\nSome get roasted, some get respect.\n$XRP $AAPL $ADA $AMZN $BRK.B $LINK $MSFT, $BTC miners, oil and silver.\nWhich one are you? Be honest 👇\nNot financial advice.\n#crypto #investing #stocks #memes #fintok"
+  }
+}
