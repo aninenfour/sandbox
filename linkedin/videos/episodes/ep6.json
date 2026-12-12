@@ -1,0 +1,27 @@
+{
+  "name": "thennow-ep6-jobsearch-1941",
+  "src": "IWanttoB1941.mp4",
+  "source_note": "I Want to Be a Secretary (Coronet Instructional Films, 1941), Prelinger Archives, archive.org/details/IWanttoB1941, CC public domain mark",
+  "transcript": "IWanttoB1941.txt.json",
+  "segments": [[148.3, 157.9], [161.6, 171.1], [252.8, 258.2], [285.5, 290.8], [567.4, 578.0], [635.9, 639.7], [728.6, 733.2]],
+  "flags": [[257.7, "Asks what other jobs exist"], [290.1, "Asks to meet someone doing the job"], [639.3, "Asks for honest feedback"]],
+  "endDur": 6.5,
+  "card": {
+    "kicker": "HIRING, THEN AND NOW · EP 6",
+    "head1": "Job search, 1941.",
+    "head2": "Count the green flags.",
+    "year": "1941",
+    "green": true,
+    "end": {
+      "h1": "Same search in 2026.",
+      "h2": "Still works:",
+      "tips": ["Ask what else the job could lead to", "Talk to someone already doing it", "Ask for honest feedback early"],
+      "bgAt": 155,
+      "bgX": 0.3,
+      "bgY": 70
+    },
+    "scoreLabel": "CAREER SCORECARD"
+  },
+  "sub_fix": {},
+  "sub_fix_at": {}
+}
