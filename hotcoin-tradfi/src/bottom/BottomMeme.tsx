@@ -166,6 +166,8 @@ export const BottomMeme: React.FC = () => {
             {f < T.start ? 'ALL-TIME HIGH' : `${chg.toFixed(1)}% from top`}
           </div>
         </div>
+        {/* faint Hotcoin watermark behind the candles, like the app chart */}
+        <Img src={staticFile('brand/logo-official-white.png')} style={{position: 'absolute', left: (CH.x0 + CH.x1) / 2 - 230, top: (CH.y0 + CH.y1) / 2 - 38, width: 460, opacity: 0.08}} />
         <Chart f={f} />
         <div style={{position: 'absolute', inset: 0, background: '#E5484D', opacity: flash, mixBlendMode: 'screen', pointerEvents: 'none'}} />
       </AbsoluteFill>
