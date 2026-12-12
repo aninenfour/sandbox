@@ -1169,7 +1169,7 @@
   "hook": "A top $BTC cryptographer wants Bitcoin off its key math, fast",
   "status": "scheduled",
   "publer_id": "6b1dde07a9707cfc32134f9a",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "adc7db556b84fd2da6cdaa87d8acaf5d73deeaab"
  }
 ]
