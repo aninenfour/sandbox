@@ -871,5 +871,19 @@
   "twitter": "LTCFoundation",
   "image": "https://coin-images.coingecko.com/coins/images/2/large/litecoin.png?1696501400",
   "logo": "ltc"
+ },
+ "GIGGLE": {
+  "id": "giggle-fund",
+  "name": "Giggle Fund",
+  "twitter": "GiggleFundBSC",
+  "image": "https://coin-images.coingecko.com/coins/images/69414/large/giggle-fund.jpg?1758541887",
+  "logo": "giggle"
+ },
+ "PREDICT": {
+  "id": "predict-fun",
+  "name": "Predict.fun",
+  "twitter": "predictdotfun",
+  "image": "https://coin-images.coingecko.com/coins/images/102179849/large/predict_fun.png?1793241166",
+  "logo": "predict"
  }
 }

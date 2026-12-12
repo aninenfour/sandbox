@@ -1,0 +1,59 @@
+{
+ "window": "24H to Dec 12 22:04 (UTC+8)",
+ "date": "DEC 12",
+ "day": "2026-12-12",
+ "template": "race",
+ "gainers": [
+  {
+   "sym": "RIVER",
+   "name": "River",
+   "ch": 36.08,
+   "vol": 187891.04,
+   "handle": "@RiverdotInc",
+   "logo": "river",
+   "bg": "#000000",
+   "glow": "#248afe"
+  },
+  {
+   "sym": "GIGGLE",
+   "name": "Giggle Fund",
+   "ch": 21.76,
+   "vol": 367423.92,
+   "handle": "@GiggleFundBSC",
+   "logo": "giggle",
+   "bg": "#60c8ff",
+   "glow": "#60c8ff"
+  },
+  {
+   "sym": "PREDICT",
+   "name": "Predict.fun",
+   "ch": 13.84,
+   "vol": 439004.61,
+   "handle": "@predictdotfun",
+   "logo": "predict",
+   "bg": "#6e57f9",
+   "glow": "#6e57f9"
+  },
+  {
+   "sym": "SAIT",
+   "name": "",
+   "ch": 12.1,
+   "vol": 87768.14,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "MUUB",
+   "name": "Direxion MU Bull 2X ETF (bStocks Tokenized ETF)",
+   "ch": 10.48,
+   "vol": 670907.59,
+   "handle": "",
+   "logo": "muub",
+   "bg": "#0063a6",
+   "glow": "#0063a6"
+  }
+ ],
+ "link": "📊 $RIVER live price and chart: https://www.hotcoin.com/en_US/price/river/"
+}
