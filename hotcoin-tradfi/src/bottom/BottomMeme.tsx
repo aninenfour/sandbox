@@ -20,7 +20,7 @@ const inq = (x: number) => c01(x) ** 2.2;
 const out = (x: number) => 1 - Math.pow(1 - c01(x), 4);
 
 // timeline (frames)
-export const T = {start: 45, b1: 105, b2: 195, b3: 285, b4: 375, end: 400, card: 405, total: 510};
+export const T = {start: 45, b1: 105, b2: 195, b3: 285, b4: 375, end: 400, card: 99999, total: 470};
 export const BOTTOM_DURATION = T.total;
 const W_END = DATA.daily.length / 7; // weeks drawn at the end
 const WK = {b1: 38 / 7, b2: 121 / 7, b3: 262 / 7, b4: 424 / 7};
@@ -151,7 +151,7 @@ export const BottomMeme: React.FC = () => {
     <AbsoluteFill style={{background: INK, overflow: 'hidden', fontFamily: SANS, color: WHITE}}>
       <AbsoluteFill style={{transform: `translate(${shake}px, ${shake * 0.4}px)`}}>
         {/* meme caption */}
-        <div style={{position: 'absolute', left: 56, right: 56, top: 92, font: `900 66px/1.02 ${SANS}`, letterSpacing: '-2px'}}>
+        <div style={{position: 'absolute', left: 56, right: 56, top: 92, font: `900 66px/1.02 ${SANS}`, letterSpacing: '-2px', textAlign: 'center'}}>
           Me holding <span style={{color: '#F7931A'}}>$BTC</span><br />since the top
         </div>
         {/* trading screen */}
@@ -196,8 +196,7 @@ export const BottomMeme: React.FC = () => {
       <Sequence from={T.b1 - 3}><Audio src={S('sfx/607040.mp3')} volume={1} /></Sequence>
       {[T.b1, T.b2, T.b3, T.b4].map((b) => <Sequence key={b} from={b}><Audio src={S('sfx/816082.mp3')} volume={0.9} /></Sequence>)}
       <Sequence from={T.b1 + 6} durationInFrames={T.b4 - T.b1}><Audio src={S('sfx/621177.mp3')} volume={(fr) => 0.45 * c01(fr / 15) * (1 - c01((fr - (T.b4 - T.b1 - 12)) / 12))} /></Sequence>
-      <Sequence from={T.b4}><Audio src={S('sfx/518568.mp3')} volume={(fr) => 0.9 * c01(fr / 6) * (1 - c01((fr - 120) / 15))} /></Sequence>
-      <Sequence from={T.card}><Audio src={S('sfx/175409.mp3')} volume={0.55} /></Sequence>
+      <Sequence from={T.b4}><Audio src={S('sfx/518568.mp3')} volume={(fr) => 0.9 * c01(fr / 6) * (1 - c01((fr - (T.total - T.b4 - 18)) / 18))} /></Sequence>
     </AbsoluteFill>
   );
 };

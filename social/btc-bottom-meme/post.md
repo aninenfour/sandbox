@@ -1,4 +1,4 @@
-# "Bro, where's the bottom?" meme Reel (9:16, 17 s)
+# "Bro, where's the bottom?" meme Reel (9:16, 16 s, no end card)
 
 Files: hotcoin-btc-wheres-the-bottom.mp4 (with sound), hotcoin-btc-wheres-the-bottom-nomusic.mp4 (add IG/TikTok music by hand).
 Built in hotcoin-tradfi/src/bottom/BottomMeme.tsx. Data: Binance BTCUSDT daily, Oct 6, 2025 to Dec 12, 2026.
