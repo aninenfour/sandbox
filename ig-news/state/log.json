@@ -4501,7 +4501,7 @@
   "title": "Ledger tells some Bitcoin users to move coins today: Taproot (bc1p) addresses that sent BTC with Ledger Bitcoin app < 2.6.0 can leak the private key (nonce bias); Galaxy Research ~52,000 addresses holding 1,211 BTC exposed (= ~$56.8M at Hotcoin price $46.9K, Dec 12 07:42), 22 addresses emptied Dec 1-10 (1.1 BTC); app 2.6.0 shipped Nov 12, warning Dec 11 = 29 days; 7 more apps (Kaspa, Qtum...) added Dec 11. nmath 1,211 x $46.9K = ~$56.8M, nbig 29, nphoto what to do",
   "score": 11,
   "score_note": "Hook 3, Relevance 3, Freshness 3 (Dec 11 08:14 ET), Visual 2 (real Ledger Nano X photos, no Commons photo of CEO Pascal Gauthier; Commons API rate-limited). Runner-ups: US shutdown (Senate cloture 85-14 Dec 11, final vote still pending at 07:40 UTC+8 = 18:40 ET Fri; Reuters/NBC/GovExec 'advances' headlines; not reported before it happens, low stakes if it passes), Goldman drops Bitcoin income ETF (The Block, Cointelegraph), miner hashprice 63% under 2022 lows (one source), TD Cowen cuts 2027 BTC target to $104K (forecast)",
-  "status": "scheduled",
+  "status": "published",
   "layouts": [
    "nhero",
    "nmath",
@@ -4533,7 +4533,8 @@
    "Adrian Swancar / Unsplash (JXXdS4gbCTI)"
   ],
   "media_commit": "afd578f49d5760fc160d3877cf18a39f16152f60",
-  "note": "07:40 run Dec 12. Ledger is a wallet maker (not an exchange); no Ledger logo drawn (BTC badge only, real photos of the device). Slide 4 overlay shortened once to avoid an orphan word. IG/FB/TikTok/X submits timed out but each created exactly one post (checked by listing); Publer thumbnails = cover. Lint PASS, render no warnings."
+  "note": "07:40 run Dec 12. Ledger is a wallet maker (not an exchange); no Ledger logo drawn (BTC badge only, real photos of the device). Slide 4 overlay shortened once to avoid an orphan word. IG/FB/TikTok/X submits timed out but each created exactly one post (checked by listing); Publer thumbnails = cover. Lint PASS, render no warnings.",
+  "ig_url": "https://www.instagram.com/p/Dg1Ls2zirz3/"
  },
  {
   "id": "2026-12-12-memereact-skip",
@@ -4590,5 +4591,49 @@
    "Dropped: Sony/PlayStation (Yahoo 24.77 vs Nasdaq 24.16 split-adjusted Dec 23 2021 base disagree) and Nintendo/NTDOY (OTC, no second source)."
   ],
   "note": "Calendar topic (gift vs the company stock). Format review Dec 12: things people own/know, no token logo for non-crypto assets: Gold uses a real gold-bar photo disc (Unsplash, Jingming Pan), not XAUt. New real logo files from financialmodelingprep image-stock: PTON, NKE (white swoosh recoloured black), MAT, NFLX, HAS. Checked cover, contact sheet, safezones.jpg, last frames of tiktok + square, Publer thumbnails (IG + TikTok = cover)."
+ },
+ {
+  "id": "2026-12-13-weekly-dec14",
+  "type": "weekly",
+  "slot": "2026-12-13T19:00:00+08:00",
+  "title": "What's on this week Dec 14-20: Oracle results Tue 06:00; Ethereum Glamsterdam on Hoodi testnet Wed 03:12 + US retail sales Wed 21:30; Nike 05:15 + Micron 05:30 + Bank of Japan midday (Fri). Caption also: BoE/ECB Thu night. Hook: $NKE -79% since Christmas 2021",
+  "status": "scheduled",
+  "layouts": [
+   "wcover",
+   "wday",
+   "wday",
+   "wday"
+  ],
+  "platforms": [
+   "ig 19:00 (01-04, no CTA)",
+   "fb 19:00",
+   "tiktok_photo(19:02, tt/01-04)",
+   "ig_story(19:05)",
+   "x_research(20:30, 01-04)"
+  ],
+  "publer_ids": {
+   "ig": "6b1cff4c15dbf8a1d1088430",
+   "fb": "6b1cffa4a9707cfc3210c0a7",
+   "tiktok": "6b1cffdaa9707cfc3210c130",
+   "ig_story": "6b1d0011a9707cfc3210c265",
+   "x_research": "6b1d0055c02012e845559700"
+  },
+  "sources": [
+   "Oracle Q2 FY27: Oracle IR 'Oracle Sets the Date for its Second Quarter Fiscal Year 2027 Earnings Announcement' (Dec 7): Mon Dec 14 after the close, call 4:00 pm CT (= Tue 06:00 UTC+8); stockti earnings calendar Dec 14-18 (ORCL Mon AMC); Hotcoin What to Watch Dec 12 (Q2 results Mon Dec 14 after the US close)",
+   "Nike Q2 FY27: company release via Finviz 'NIKE, Inc. Announces Second Quarter Fiscal 2027 Earnings and Conference Call': Thu Dec 17 ~1:15 pm PT (= Fri 05:15 UTC+8), call 2:00 pm PT; ifyouspent December 2026 earnings guide (Thu Dec 17 after the close, call 14:00). stockti listed Wed Dec 16 (wrong vs company)",
+   "Micron Q1 FY27: Micron release via Finviz 'Micron Technology to Report Fiscal First Quarter Results on December 17, 2026', call 2:30 pm MT (= Fri 05:30 UTC+8); Motley Fool Dec 4 'Micron Reports Dec. 17' (after the close); stockti (Thu AMC); Hotcoin What to Watch Dec 12",
+   "US retail sales (Nov): Wed Dec 16 8:30 am ET = 21:30 UTC+8: thriveinmarkets indicator page (13:30 UTC), forexfundamentals calendar Dec 16, Finviz week ahead (Wednesday)",
+   "Ethereum Glamsterdam on Hoodi testnet: Grafa (Nov 27) Dec 15 19:12 UTC, epoch 143,616 (= Dec 16 03:12 UTC+8); Hotcoin What to Watch Dec 12 (Dec 16, 03:12 UTC+8). Mainnet date not set.",
+   "BoE + ECB Thu Dec 17 (12:00 / 13:15 UTC = 20:00 / 21:15 UTC+8): thriveinmarkets calendar, Morningstar 2026 decision dates, fxnx December 2026 central bank preview. BoJ Fri Dec 18 midday Tokyo: fxnx preview + thriveinmarkets ('BoJ follows Dec 18'); centralbank.watch lists Dec 17 (meeting start). Not on slides: BoE/ECB (caption only), triple witching Fri Dec 18 (Finviz), PPI (no confirmed date)",
+   "NKE -79%: Yahoo + Nasdaq.com closes Dec 23 2021 165.67 -> Dec 11 2026 34.16 (-79.4%)"
+  ],
+  "photo_credits": [
+   "Larry Ellison 2016 by Oracle PR / Hartmann Studios, CC BY 2.0, Wikimedia Commons",
+   "Taylor Vick / Unsplash (M5tzZtFCOfs, server racks)",
+   "Vitaly Gariev / Unsplash (VZK7zlnUVwI, shopping bags)",
+   "Craig Lovelidge / Unsplash (Mw9JbxuQPjI, Nike store wall)"
+  ],
+  "note": "Built by the Dec 12 15:40 run. Sunday preview stays at 19:00 (the 08:30 test starts Mon Dec 14). 4 slides, no CTA. No live price on slides or captions (NKE -79% is from dated closes). wday layout has no a/b variant; next Academy (Mon Dec 14 08:30, built by the Dec 13 15:40 run) should be variant a (Dec 12 was b). Oracle 3D-render logo photo rejected (reads as a drawn logo); server-rack photo used instead.",
+  "commit": "613691e23b22d59e5e03348bca6504512172a3d0"
  }
 ]

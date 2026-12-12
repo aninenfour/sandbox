@@ -1131,10 +1131,11 @@
   "format": "photo",
   "topic": "News: Ledger tells some $BTC users to move coins today",
   "hook": "Ledger tells some $BTC users to move their coins today",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1c8bb415dbf8a1d107aab4",
   "doc_row": true,
-  "media_commit": "afd578f49d5760fc160d3877cf18a39f16152f60"
+  "media_commit": "afd578f49d5760fc160d3877cf18a39f16152f60",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7718232470021311745"
  },
  {
   "id": "2026-12-12-reel-tier-gifts",
@@ -1146,5 +1147,16 @@
   "publer_id": "6b1cfd8fa9707cfc3210bad3",
   "doc_row": false,
   "media_commit": "48c63e45b8426661ee61ebe26b5d705f864b4a40"
+ },
+ {
+  "id": "2026-12-13-weekly-dec14",
+  "slot": "2026-12-13T19:02:00+08:00",
+  "format": "photo",
+  "topic": "What's on this week Dec 14-20",
+  "hook": "$NKE is down 79% since Christmas 2021. It reports this week",
+  "status": "scheduled",
+  "publer_id": "6b1cffdaa9707cfc3210c130",
+  "doc_row": false,
+  "media_commit": "613691e23b22d59e5e03348bca6504512172a3d0"
  }
 ]
