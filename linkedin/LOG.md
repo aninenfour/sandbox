@@ -125,11 +125,16 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   someone doing the job, asks for honest feedback). Skipped the film's 1941 lines about "girls preferred". End card on
   a medium shot (2:35): the close-ups upscale too soft at full height. Tracker rows 30 to 31.
 
+- Dec 12 (owner): "Show small pairs". Built order book 101 part 2, white single "Same 10,000 USDT. Up to $65 extra."
+  (linkedin/singles/slip-pairs.mjs): cost of a 10,000 USDT market buy above the mid price on 12 pairs, BTC under $0.01
+  to CHZ $65.42 (book snapshot Dec 12 11:10 UTC+8, linkedin/carousels/data/hotcoin-depth-2026-12-12.json). Scheduled
+  Mon Dec 14 21:00 (the Data Desk slot). Tracker row 32.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - "Hiring, then and now" episodes (every 3 days, always 21:00): ep 7 Tue Dec 15. All six PD films on hand are used.
   Find a new Prelinger workplace film (check licenseurl = publicdomain), download, transcribe with
   news-clip/transcribe.py. Ideas: a 1940s/50s film on interviews, teamwork or meetings with clear red flags, so ep 7
   can switch back to the red-flags scorecard for variety.
 - Sun Dec 13: rest day. Mon Dec 14: weekly review (week 3 numbers, Moledao rescan, new hiring carousel if roles
-  changed), 13:00 slot for the review post, 21:00 Data Desk or 101. Read the Dec 12 poll result on the page.
+  changed), 13:00 slot for the review post. 21:00 is already booked: order book 101 part 2 (small pairs). Read the Dec 12 poll result on the page.
   No promo posts of our own unless a new campaign launches (week 3 rule).
