@@ -1,0 +1,34 @@
+{
+ "title": ["10 Christmas gifts ranked", "by the stock behind them"],
+ "sub": "Christmas 2021 to this week",
+ "hint": "Which gift made S tier?",
+ "music": "105",
+ "tiers": ["S", "A", "B", "C", "D"],
+ "tier_bands": "S +90% or more, A +10 to +90%, B -10 to +10%, C -10 to -50%, D below -50%",
+ "items": [
+  {"name": "Peloton", "tier": "D", "logo": "PTON.png", "mult": "-86%", "detail": "Peloton stock: $38.59 to $5.47"},
+  {"name": "Nike", "tier": "D", "logo": "NKE.png", "mult": "-79%", "detail": "Nike stock: $166 to $34"},
+  {"name": "Barbie", "tier": "C", "logo": "MAT.png", "mult": "-30%", "detail": "Mattel stock: $20.69 to $14.54"},
+  {"name": "Bitcoin", "tier": "B", "logo": "BTC.svg", "mult": "-7%", "detail": "$51.0K to $47.6K"},
+  {"name": "Netflix", "tier": "B", "logo": "NFLX.png", "mult": "+1%", "detail": "Netflix stock: $61.41 to $61.89"},
+  {"name": "Monopoly", "tier": "A", "logo": "HAS.png", "mult": "+21%", "detail": "Hasbro stock: $97.92 to $119"},
+  {"name": "Amazon", "tier": "A", "logo": "AMZN.png", "mult": "+48%", "detail": "Amazon stock: $171 to $252"},
+  {"name": "iPhone", "tier": "S", "logo": "AAPL.png", "mult": "+92%", "detail": "Apple stock: $176 to $339"},
+  {"name": "Gold", "tier": "S", "logo": "gold_photo.png", "mult": "+107%", "detail": "$1,812 to $3,744 an ounce"},
+  {"name": "Nvidia GPU", "tier": "S", "logo": "NVDA.png", "mult": "+330%", "detail": "Nvidia stock: $29.64 to $127.53"}
+ ],
+ "captions": {
+  "ig": "The $NVDA stock behind a 2021 graphics card is up 330% 👇\n\n📈 Gold more than doubled since Christmas 2021, and $AAPL is up 92%.\n📉 The Peloton gift aged badly: $PTON is down 86%. Even a $BTC gift is down 7%.\n\nWould you rather get the stock than the gift? Yes/No\n\nPrice change only, Christmas 2021 to this week. Not financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#TierList #ChristmasGifts #Stocks #Bitcoin #Hotcoin",
+  "fb": "The $NVDA stock behind a 2021 graphics card is up 330% 👇\n\n📈 Gold more than doubled since Christmas 2021, and $AAPL is up 92%.\n📉 The Peloton gift aged badly: $PTON is down 86%. Even a $BTC gift is down 7%.\n\nWould you rather get the stock than the gift? Yes/No\n\nPrice change only, Christmas 2021 to this week. Not financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#TierList #ChristmasGifts #Stocks #Bitcoin #Hotcoin",
+  "tiktok": "The $NVDA stock behind a 2021 graphics card is up 330% 👇 A Peloton gift? $PTON is down 86%, and even $BTC is down 7% since that Christmas. Would you rather get the stock than the gift? Yes/No Not financial advice. #tierlist #christmasgifts #stocks #bitcoin #fintok",
+  "story": "New Reel: 10 Christmas gifts ranked by the stock behind them. Did $BTC make S tier?",
+  "x": "The $NVDA stock behind a 2021 graphics card is up 330%.\n\nA Peloton gift? $PTON is down 86%.\nEven $BTC is down 7% since that Christmas.\n\nWhich gift would you swap for the stock? 👇\n\n#TierList #Stocks",
+  "first_comment": "Tiers: S +90% or more, A +10 to +90%, B -10 to +10%, C -10 to -50%, D below -50%.\nSources: stock closes Dec 23, 2021 (the last trading day before Christmas) to Dec 11, 2026, Yahoo Finance and Nasdaq.com: $PTON, $NKE, $MAT (Barbie), $NFLX, $HAS (Monopoly), $AMZN, $AAPL (iPhone), $NVDA (graphics cards). $BTC: Hotcoin price, Christmas 2021 to Dec 12, 2026. Gold: gold futures, Yahoo Finance.\nPhoto: gold bars by Jingming Pan (Unsplash).\nMusic: \"See Line Funk\" by Alejandro Magaña (Mixkit).\nPrice change only. Not financial advice."
+ },
+ "sources": [
+  "Stocks Dec 23 2021 close -> Dec 11 2026 close, Yahoo Finance chart API and Nasdaq.com chart API identical: PTON 38.59 -> 5.465 (-85.8%); NKE 165.67 -> 34.16 (-79.4%); MAT 20.69 -> 14.54 (-29.7%); NFLX 61.409 -> 61.89 (+0.8%, split-adj); HAS 97.92 -> 118.85 (+21.4%); AMZN 171.0685 -> 252.39 (+47.5%, split-adj); AAPL 176.28 -> 338.65 (+92.1%); NVDA 29.64 -> 127.53 (+330.3%, split-adj)",
+  "BTC: Hotcoin 1w kline, bar opening Dec 25 2021 00:00 UTC+8 open 50,953.39 (= Dec 24 close); live Hotcoin ticker Dec 12 2026 15:42 UTC+8 47,606.46 (-6.6%). INTERNAL cross-check Yahoo BTC-USD Dec 25 2021 50,429.86 -> Dec 12 2026 47,574.93 (-5.7%).",
+  "Gold: Yahoo GC=F Dec 23 2021 1,811.70 -> Dec 11 2026 3,743.70 (+106.6%); cross-check GLD Yahoo + Nasdaq 168.97 -> 340.79 (+101.7%); Hotcoin XAUT live 3,711.68 (internal only). Both S tier.",
+  "Dropped: Sony/PlayStation (Yahoo 24.77 vs Nasdaq 24.16 split-adjusted Dec 23 2021 base disagree) and Nintendo/NTDOY (OTC, no second source)."
+ ]
+}
