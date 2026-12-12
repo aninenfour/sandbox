@@ -38,7 +38,6 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 body{margin:0;width:1080px;height:1350px;position:relative;overflow:hidden;background:${INK}}.m{font-family:'JetBrains Mono'}</style></head><body>
 <img src="${b64(SRC)}" style="position:absolute;inset:0;width:1080px;height:1350px">
 ${svg}
-<div class="m" style="position:absolute;left:${BX + BW - 2}px;top:${BY - 2}px;transform:translateX(-100%) translateY(-100%);background:${LIME};color:${INK};font-size:24px;font-weight:700;letter-spacing:3px;padding:8px 14px 6px">YOU</div>
 <div style="position:absolute;left:706px;top:356px;font-family:'Instrument Serif';font-style:italic;font-size:76px;line-height:1;color:${LIME};text-shadow:0 2px 18px rgba(0,0,0,.55)">gm</div>
 ${tag(120, 500, 'FOMO', -4)}
 ${tag(820, 550, 'PANIC SELL', 3)}
