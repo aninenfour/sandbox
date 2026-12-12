@@ -48,3 +48,5 @@ Limits: at most 2 changes a day (so their effect can be seen); never touch facts
 - If rules changed: add a dated line to STYLE_NOTES "Changelog".
 - Commit and push to `claude/ig-news-automation`.
 - End with at most 3 lines: what you looked at, what you changed (or "no change needed"), and any idea that needs the owner's decision (e.g. new format, budget, new channel). Don't make those decisions yourself.
+
+**Team posts (owner, Dec 12):** posts made by the Hotcoin team (not by this desk) are out of scope. Don't count, log or report their missing cashtags or hashtags; review only the desk's own posts against the rules.
