@@ -1,0 +1,195 @@
+{
+ "slug": "thodex-exit",
+ "thumb": {
+  "text": "He got 11,196 years in prison",
+  "hi": [
+   "11,196",
+   "years"
+  ],
+  "kicker": "True story",
+  "img": "s02",
+  "zoom": 1.5,
+  "fx": 50,
+  "fy": 24
+ },
+ "highlight": [
+  "eleven",
+  "thousand",
+  "Thodex",
+  "ninety",
+  "Dogecoin",
+  "Albania",
+  "freeze",
+  "never",
+  "billion",
+  "ninety-six",
+  "withdraw"
+ ],
+ "scenes": [
+  {
+   "at": "One crypto",
+   "img": "s02",
+   "mode": "wide"
+  },
+  {
+   "at": "prison sentence",
+   "img": "s02",
+   "mode": "close",
+   "fx": 50,
+   "fy": 25
+  },
+  {
+   "at": "of over eleven",
+   "img": "s03",
+   "mode": "wide"
+  },
+  {
+   "at": "His name",
+   "img": "s01",
+   "mode": "wide"
+  },
+  {
+   "at": "He ran Thodex",
+   "img": "s04",
+   "mode": "wide"
+  },
+  {
+   "at": "one of Turkey's",
+   "img": "s01",
+   "mode": "close",
+   "fx": 50,
+   "fy": 35
+  },
+  {
+   "at": "About three",
+   "img": "s05",
+   "mode": "wide"
+  },
+  {
+   "at": "kept money",
+   "img": "s05",
+   "mode": "close",
+   "fx": 50,
+   "fy": 60
+  },
+  {
+   "at": "So how does",
+   "img": "s06",
+   "mode": "wide"
+  },
+  {
+   "at": "vanish",
+   "img": "s06",
+   "mode": "close",
+   "fx": 50,
+   "fy": 30
+  },
+  {
+   "at": "Four steps",
+   "img": "s03",
+   "mode": "close",
+   "fx": 50,
+   "fy": 55
+  },
+  {
+   "at": "Step one",
+   "step": 1
+  },
+  {
+   "at": "Thodex handed",
+   "img": "s07",
+   "mode": "wide"
+  },
+  {
+   "at": "free Dogecoin",
+   "img": "s07",
+   "mode": "close",
+   "fx": 45,
+   "fy": 28
+  },
+  {
+   "at": "to new users",
+   "img": "s08",
+   "mode": "wide"
+  },
+  {
+   "at": "Step two",
+   "step": 2
+  },
+  {
+   "at": "On April",
+   "img": "s09",
+   "mode": "wide"
+  },
+  {
+   "at": "flew to",
+   "img": "s10",
+   "mode": "wide"
+  },
+  {
+   "at": "Step three",
+   "step": 3
+  },
+  {
+   "at": "Next day",
+   "img": "s12",
+   "mode": "wide"
+  },
+  {
+   "at": "saying back",
+   "img": "s11",
+   "mode": "wide"
+  },
+  {
+   "at": "It never",
+   "img": "s14",
+   "mode": "wide"
+  },
+  {
+   "at": "Authorities",
+   "img": "s13",
+   "mode": "wide"
+  },
+  {
+   "at": "near two",
+   "img": "s15",
+   "mode": "wide"
+  },
+  {
+   "at": "Step four",
+   "step": 4
+  },
+  {
+   "at": "He was caught",
+   "img": "s16",
+   "mode": "wide"
+  },
+  {
+   "at": "and sent home",
+   "img": "s17",
+   "mode": "wide"
+  },
+  {
+   "at": "a court",
+   "img": "s18",
+   "mode": "wide"
+  },
+  {
+   "at": "ninety-six years",
+   "img": "s19",
+   "mode": "wide"
+  },
+  {
+   "at": "Free coins",
+   "img": "s20",
+   "mode": "wide"
+  },
+  {
+   "at": "What counts",
+   "img": "s20",
+   "mode": "close",
+   "fx": 50,
+   "fy": 35
+  }
+ ]
+}
