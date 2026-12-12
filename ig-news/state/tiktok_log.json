@@ -1145,7 +1145,7 @@
   "hook": "The $NVDA stock behind a 2021 graphics card is up 330%",
   "status": "scheduled",
   "publer_id": "6b1cfd8fa9707cfc3210bad3",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "48c63e45b8426661ee61ebe26b5d705f864b4a40"
  },
  {
@@ -1156,7 +1156,7 @@
   "hook": "$NKE is down 79% since Christmas 2021. It reports this week",
   "status": "scheduled",
   "publer_id": "6b1cffdaa9707cfc3210c130",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "613691e23b22d59e5e03348bca6504512172a3d0"
  }
 ]
