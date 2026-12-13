@@ -885,5 +885,12 @@
   "twitter": "predictdotfun",
   "image": "https://coin-images.coingecko.com/coins/images/102179849/large/predict_fun.png?1793241166",
   "logo": "predict"
+ },
+ "DATA": {
+  "id": "story-2",
+  "name": "Data Network",
+  "twitter": "datafdn",
+  "image": "https://coin-images.coingecko.com/coins/images/54035/large/CMC_%281%29.png?1782401376",
+  "logo": "data"
  }
 }

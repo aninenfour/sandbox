@@ -1,0 +1,79 @@
+{
+ "date": "DEC 13",
+ "dow": "SUN",
+ "template": "gallery",
+ "window": "Prices at Dec 13 12:48 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Back near $48K after its Dec 5 low of about $40.8K",
+   "last": 48035.8,
+   "ch": 0.87,
+   "vol": 449982757.7,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "ETH",
+   "name": "Ethereum",
+   "kind": "crypto",
+   "handle": "@ethereum",
+   "why": "Glamsterdam hits Hoodi testnet Dec 16, 03:12 UTC+8",
+   "last": 1474.88,
+   "ch": 0.87,
+   "vol": 116639694.25,
+   "logo": "eth",
+   "bg": "#ffffff",
+   "glow": "#62688f"
+  },
+  {
+   "sym": "DATA",
+   "name": "Data Network",
+   "kind": "crypto",
+   "handle": "@datafdn",
+   "why": "Up about 11% on Hotcoin in 24h, $370K traded",
+   "last": 0.06225,
+   "ch": 10.92,
+   "vol": 372675.27,
+   "logo": "data",
+   "bg": "#1a1a1a",
+   "glow": "#ebebe9"
+  },
+  {
+   "sym": "ORCLB",
+   "name": "Oracle",
+   "kind": "tradfi",
+   "handle": "@Oracle",
+   "why": "Week ahead: fiscal Q2 results Mon Dec 14 after the US close",
+   "last": 98.78,
+   "ch": 0.38,
+   "vol": 702416.47,
+   "logo": "orclb",
+   "bg": "#e32124",
+   "glow": "#e32124"
+  },
+  {
+   "sym": "SPYB",
+   "name": "S&P 500 ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "Week ahead: US PPI Tue Dec 15, 21:30 UTC+8",
+   "last": 710.04,
+   "ch": 0.12,
+   "vol": 593074.37,
+   "logo": "spyb",
+   "bg": "#fcfcfc",
+   "glow": "#f8ab25"
+  }
+ ],
+ "bg": {
+  "id": "09",
+  "side": "r",
+  "x": 0,
+  "layout": "split"
+ }
+}

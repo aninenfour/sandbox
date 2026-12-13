@@ -1,0 +1,9 @@
+{
+ "items": [
+  {"sym": "BTC", "kind": "crypto", "handle": "", "why": "Back near $48K after its Dec 5 low of about $40.8K"},
+  {"sym": "ETH", "kind": "crypto", "why": "Glamsterdam hits Hoodi testnet Dec 16, 03:12 UTC+8"},
+  {"sym": "DATA", "kind": "crypto", "why": "Up about 11% on Hotcoin in 24h, $370K traded"},
+  {"sym": "ORCLB", "kind": "tradfi", "why": "Week ahead: fiscal Q2 results Mon Dec 14 after the US close"},
+  {"sym": "SPYB", "kind": "tradfi", "why": "Week ahead: US PPI Tue Dec 15, 21:30 UTC+8"}
+ ]
+}
