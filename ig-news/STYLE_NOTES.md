@@ -288,3 +288,5 @@ Examples (before → better):
 - 2026-10-16: initial rules from the first two days (hook simplification, no background graphics behind text, 2x render, CTA end card with live app UI, follow line, Story + Facebook).
 
 - Oct 20 (owner): Reels were too fast to read. Shots now 4–4.5 s with 0.8 s soft fades and the promo card slides up at the end, same length as other shots. Keep text short enough to read twice in one shot. One news post per day only.
+
+- Dec 13 (main session): 4 key-security news stories in 7 days (EF BN254 Dec 7, Coinbase quantum Dec 11, Ledger Dec 12, Ruffing key math Dec 13). Until Dec 20, pick a different theme for the 10:00 news unless a security story is clearly the biggest crypto news of the day (hack/loss over $50M or a confirmed break).
