@@ -408,3 +408,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - Button press: freesound.org/s/546078 (StavSounds)
 - Music: freesound.org/s/625518 Taiko Body Vocal Beat 120BPM (szegvari)
 - Spare music candidates downloaded: 659748 Groovy Beat (Seth_Makes_Sounds), 608667 House loops 103 (josefpres), 268766 Hip-Hop Loop Moving On (PaynesBeats)
+- Santa side-eye meme (Dec 13, 2026): Unsplash photo duJvseqfcPQ by Jamie Street (dog in Santa hat), Unsplash License, cropped 4:5 with caption.
