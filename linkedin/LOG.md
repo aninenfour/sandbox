@@ -143,7 +143,7 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
 
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - "Hiring, then and now" episodes (every 3 days, always 21:00): ep 7 ready and scheduled Tue Dec 15. Ep 8 Fri Dec 18:
-  find a new PD film (Finding Your Life's Work 1940 is downloaded-ready on archive.org; green-flags format next for variety).
+  find a new PD film (candidate: Finding Your Life's Work 1940, PD on archive.org; green-flags format next for variety).
   If the Monday Moledao rescan changes the role count, update the "15 roles" line in the ep 7 caption in Publer.
 - Mon Dec 14: weekly review (week 3 numbers, Moledao rescan, new hiring carousel if roles
   changed), 13:00 slot for the review post. 21:00 is already booked: order book 101 part 2 (small pairs). Read the Dec 12 poll result on the page.
