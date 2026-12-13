@@ -130,11 +130,21 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   to CHZ $65.42 (book snapshot Dec 12 11:10 UTC+8, linkedin/carousels/data/hotcoin-depth-2026-12-12.json). Scheduled
   Mon Dec 14 21:00 (the Data Desk slot). Tracker row 32.
 
+- Dec 12 results (as of Dec 13 08:40): poll reach 11, no votes shown yet; ep 6 not synced yet. Dec 11: copy trading 33,
+  order book 101 15 (2 likes, 4 clicks), ep 5 30 (26 views).
+- Dec 13 (Sun, rest day, nothing posted): prepared ep 7 "Burnout, 1957. Count the red flags." from Ulcer at Work
+  (Oklahoma State Department of Health 1957, PD, archive.org/details/ulcer_at_work; transcript in src/pd). Flags: snaps at
+  people who try to help, checks everything himself, works every evening; closes on the film's fix "No more night work
+  either. No more taking the office home." 51 s. Scheduled Tue Dec 15 21:00, tracker row 33.
+  Note: the one-pass ffmpeg cut of 6 segments from a 28-min source ran out of memory; cut each segment with -ss into
+  out/<name>/parts, concat to clip.mkv and extract src frames, then run thennow.mjs (it skips the cut when clip.mkv exists).
+  thennow.mjs now drops empty subtitle words (sub_fix "" no longer leaves a double space).
+  Spare PD candidates: New Girl in the Office (1960, hiring bias, heavy topic), Finding Your Life's Work (1940, careers).
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
-- "Hiring, then and now" episodes (every 3 days, always 21:00): ep 7 Tue Dec 15. All six PD films on hand are used.
-  Find a new Prelinger workplace film (check licenseurl = publicdomain), download, transcribe with
-  news-clip/transcribe.py. Ideas: a 1940s/50s film on interviews, teamwork or meetings with clear red flags, so ep 7
-  can switch back to the red-flags scorecard for variety.
-- Sun Dec 13: rest day. Mon Dec 14: weekly review (week 3 numbers, Moledao rescan, new hiring carousel if roles
+- "Hiring, then and now" episodes (every 3 days, always 21:00): ep 7 ready and scheduled Tue Dec 15. Ep 8 Fri Dec 18:
+  find a new PD film (Finding Your Life's Work 1940 is downloaded-ready on archive.org; green-flags format next for variety).
+  If the Monday Moledao rescan changes the role count, update the "15 roles" line in the ep 7 caption in Publer.
+- Mon Dec 14: weekly review (week 3 numbers, Moledao rescan, new hiring carousel if roles
   changed), 13:00 slot for the review post. 21:00 is already booked: order book 101 part 2 (small pairs). Read the Dec 12 poll result on the page.
   No promo posts of our own unless a new campaign launches (week 3 rule).
