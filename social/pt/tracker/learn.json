@@ -2,6 +2,13 @@
  "_note": "Hotcoin Learn articles mapped 17/11/2026 from hotcoin.com/en_US/learn/ (date = cover image upload date in img.hotbtech.cn/cms/support/<date>/). pt_PT pages exist but the article body is English (only site UI is Portuguese). One Learn post per day max, newest OK first; skip days when nothing is left. PT X: pt-BR hook + pt_PT link in first reply. FB + Hotcoin Research X: English copy + en_US link. Queue empty after 26/11 (rainbow chart on hold): skip Learn days until new articles appear. 29/11: 6 new articles mapped (dates ~27-28/11 from image folders).",
  "queue": [
   {
+   "slug": "ledger-setup-and-transfer-guide",
+   "title": "How to Use Ledger: Unboxing, Setup, and Sending/Receiving Crypto",
+   "added": "2026-12-13",
+   "status": "queued",
+   "note": "evergreen self-custody how-to; Ledger is a hardware wallet brand (not a competitor exchange); body images on img.hotbtech.cn"
+  },
+  {
    "slug": "hotcoin-tp-sl-guide",
    "date": "2026-12-09",
    "title": "How to Set Take Profit and Stop Loss on Hotcoin Futures: App and Web Steps",
@@ -21,7 +28,8 @@
    "date": "2026-12-09",
    "title": "Hotcoin Grid Trading Bot Tutorial: Futures and Neutral Grids",
    "pt_hook": "Robô de grid: long, short e neutro, alavancagem de 2x a 5x pra começar",
-   "status": "queued"
+   "status": "posted",
+   "posted": "2026-12-13"
   },
   {
    "slug": "hotcoin-startup-guide",
