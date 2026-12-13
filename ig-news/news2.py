@@ -144,7 +144,7 @@ CSS = """
 .v2 .n2-gl.neg{background:#FF5A52;color:#fff}
 .v2 .n2-gv{width:100%%;text-align:center;white-space:nowrap;font-family:'Archivo';font-weight:900;font-stretch:115%%;letter-spacing:-.035em;line-height:1;color:#fff;margin-top:18px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
 .v2 .n2-gv.neg{color:#FF6A62}
-.v2 .n2-gsub{font-family:'Archivo';font-weight:800;font-stretch:110%%;font-size:26px;letter-spacing:.1em;color:rgba(255,255,255,.88);margin-top:12px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.v2 .n2-gsub{font-family:'Archivo';font-weight:800;font-stretch:110%%;font-size:26px;letter-spacing:.1em;color:rgba(255,255,255,.88);margin-top:12px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6);text-wrap:balance}
 .v2 .n2-gp{position:absolute;left:50%%;transform:translate(-50%%,-50%%);z-index:6;background:%(green)s;color:#0B0E11;font-family:'Archivo';font-weight:900;font-stretch:112%%;font-size:54px;letter-spacing:-.02em;padding:12px 34px;border-radius:999px;border:6px solid #0B0E11;box-shadow:0 12px 40px rgba(0,0,0,.5);white-space:nowrap}
 .v2 .n2-gp.neg{background:#FF5A52;color:#fff}
 .v2 .n2-gh{position:absolute;left:40px;right:40px;top:104px;z-index:6;text-align:center;font-family:'Archivo';font-weight:900;font-stretch:100%%;font-size:54px;line-height:1.04;letter-spacing:-.02em;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.7);text-wrap:balance}

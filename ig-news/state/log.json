@@ -4759,6 +4759,7 @@
    "Fees: NerdWallet table (data as of Nov 23 2026) GBTC 1.50%, FBTC 0.25%, IBIT 0.25%, ARKB 0.21%; Grayscale Mini 0.15% (Motley Fool Dec 2025, NerdWallet); iShares 0.25%"
   ],
   "note": "Built by the Dec 13 15:40 run for the owner's 08:30 morning test (Dec 14-20). Calendar topic kept (what a Bitcoin ETF holds); no overlap with Fed hike, CPI, shutdown, funding fees, key-security/quantum, drawdowns, 1% rule or the week-ahead preview; Dec 14 chart lesson queue item is golden/death cross (different). Exactly 4 slides, no CTA. Variant a (Dec 12 was b); photo in the free space of the tslide (Wall Street sign). All prices dated Dec 11. Custodian not named (it is a competitor exchange). Cover: Larry Fink (Kena Betancur / European Commission, CC BY 4.0). Every submit except the Story timed out at 60 s but created exactly one post (checked by listing).",
-  "media_commit": "b654ccee5307970caadb4b6da6bc16097b69d1cc"
+  "media_commit": "b654ccee5307970caadb4b6da6bc16097b69d1cc",
+  "review_dec14": "Daily review Dec 14 06:50: TikTok and Research X captions dated (TikTok + 'Numbers as of Dec 11.', X line 1 'BlackRock's $IBIT held about 712,000 $BTC on Dec 11.') via update_publer_post, text only; IG/FB/Story unchanged. Custodian not named on any slide, caption or first comment; fees re-checked (NerdWallet table + Bloomberg/CNBC/The Block); holdings cross-check: cryptonews.net 711,065 BTC on Dec 9 from the iShares holdings file."
  }
 ]

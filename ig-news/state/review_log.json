@@ -883,5 +883,152 @@
   ],
   "owner_decision": "Dec 19 tier list topic proposed: fast food vs Bitcoin over 10 years (ok, or prefer another?). Team posts still out of scope per Dec 12; no new owner decision needed.",
   "skipped": false
+ },
+ {
+  "date": "2026-12-14",
+  "time_utc": "2026-12-13T22:50Z",
+  "looked_at": "Publer IG/FB/TikTok post insights Nov 30-Dec 13 (key-math news ~21 h of data, tier list Reel ~33 h, Musk WHAT IF not synced yet); every desk post published Dec 13 06:50 to Dec 14 06:50 UTC+8 (17: key-math news IG/FB/TikTok/Story/Research X, tier list repost Research X + Telegram 16:00, weekly preview IG/FB/TikTok/Story/Research X, Musk WHAT IF IG/FB/Story/TikTok/X main), failed list Dec 12-15 empty; everything scheduled to Dec 15 18:50 (desk: Dec 14 08:30 ETF Academy IG/FB, TikTok 08:32, Story 08:35, Research X 10:00; team: Portugues X, LinkedIn Dec 14 + Dec 15 21:00, out of scope). Renders: ETF Academy 4 slides + Story (+ zoom on coin and ticker photos), key-math 5 slides + Story, WHAT IF contact sheet, cover, safezones. lint_public_text.py PASS on ETF post.json (before and after the caption sync), whatif.json, key-math post.json. Monday best times (IG 30 d): Mon 16:00 tops, the rest are night hours driven by single posts; no slot move (owner's 08:30 Academy test runs Dec 14-20).",
+  "metrics_summary": "IG desk carousel average still ~41; evening Academy runs under it (baseline below). TikTok photo posts: morning news 10:0x averages ~519 reach (Nov 30-Dec 12, 13 posts) vs evening Academy ~236, so the 08:30 test has room on TikTok. Reels: tier list IG 105 / FB 59 / TikTok 280.",
+  "dec13_key_math_vs_desk": "Below desk average on every channel after ~21 h: IG 23 vs ~41, FB 8 vs ~15, TikTok 130 vs ~519 (4th key-security story in 7 days; the Dec 13 theme rule already covers it).",
+  "dec12_tier_list_vs_desk": "Just under the tier-list norm: IG 105 vs ~134 (Dec 5 tier 135), FB 59, TikTok 280; 0 shares, 0 saves.",
+  "academy_evening_baseline": {
+   "note": "Evening Academy (19:00 IG/FB, 19:02-19:10 TikTok), Nov 30-Dec 12 (no Academy Dec 6 and Dec 13: weekly preview in the slot). Reach as synced at Dec 14 06:50 UTC+8 (Dec 12 post ~36 h old). For the Dec 21 review of the 08:30 test week (Dec 14-20).",
+   "posts": [
+    {
+     "date": "2026-11-30",
+     "id": "academy-ai-coins",
+     "ig": 61,
+     "fb": 18,
+     "tiktok": 67
+    },
+    {
+     "date": "2026-12-01",
+     "id": "academy-earnings-day",
+     "ig": 30,
+     "fb": 14,
+     "tiktok": 339
+    },
+    {
+     "date": "2026-12-02",
+     "id": "academy-btc-2017-top",
+     "ig": 46,
+     "fb": 16,
+     "tiktok": 284
+    },
+    {
+     "date": "2026-12-03",
+     "id": "academy-2026-scoreboard",
+     "ig": 56,
+     "fb": 14,
+     "tiktok": 189
+    },
+    {
+     "date": "2026-12-04",
+     "id": "academy-december-myth",
+     "ig": 39,
+     "fb": 16,
+     "tiktok": 182
+    },
+    {
+     "date": "2026-12-05",
+     "id": "academy-stop-loss",
+     "ig": 51,
+     "fb": 14,
+     "tiktok": 170
+    },
+    {
+     "date": "2026-12-07",
+     "id": "academy-stablecoins",
+     "ig": 45,
+     "fb": 26,
+     "tiktok": 340
+    },
+    {
+     "date": "2026-12-08",
+     "id": "academy-index-vs-stocks",
+     "ig": 31,
+     "fb": 25,
+     "tiktok": 358
+    },
+    {
+     "date": "2026-12-09",
+     "id": "academy-one-percent-rule",
+     "ig": 16,
+     "fb": 13,
+     "tiktok": 171
+    },
+    {
+     "date": "2026-12-10",
+     "id": "academy-cpi-bitcoin",
+     "ig": 26,
+     "fb": 12,
+     "tiktok": 314
+    },
+    {
+     "date": "2026-12-11",
+     "id": "academy-shutdown-history",
+     "ig": 33,
+     "fb": 15,
+     "tiktok": 224
+    },
+    {
+     "date": "2026-12-12",
+     "id": "academy-funding-rate",
+     "ig": 18,
+     "fb": 16,
+     "tiktok": 194
+    }
+   ],
+   "summary": {
+    "ig": {
+     "mean": 37.7,
+     "median": 36,
+     "week_nov30_dec5_mean": 47.2,
+     "week_dec7_12_mean": 28.2
+    },
+    "fb": {
+     "mean": 16.6,
+     "median": 15.5,
+     "week_nov30_dec5_mean": 15.3,
+     "week_dec7_12_mean": 17.8
+    },
+    "tiktok": {
+     "mean": 236,
+     "median": 209,
+     "week_nov30_dec5_mean": 205,
+     "week_dec7_12_mean": 267
+    }
+   },
+   "reference_morning_news_tiktok_mean": 519,
+   "compare_tip": "Compare each 08:30 Academy at a similar age (~36 h or more) and use medians; IG fell week over week before the test, so compare against week Dec 7-12 as well."
+  },
+  "academy_0830_check": "Dec 14 08:30 'BlackRock's Bitcoin fund holds 712K real coins', all 5 copies checked before they go out. Custodian not named anywhere (slides say 'a custodian'; captions and first comment name only iShares/NerdWallet and photo credits). Numbers dated Dec 11 on slides 2-3 and in the IG/FB caption; TikTok and Research X captions had an undated '712,000' and were fixed text-only with update_publer_post (TikTok + 'Numbers as of Dec 11.', X line 1 now 'BlackRock's $IBIT held about 712,000 $BTC on Dec 11.'); spec captions synced, lint PASS. Fees GBTC 1.5%, IBIT 0.25%, FBTC 0.25%, Grayscale Bitcoin Mini Trust 0.15% match NerdWallet's spot Bitcoin ETF table plus Bloomberg/CNBC (GBTC 1.5% vs 0.25%) and The Block/Yahoo (Mini 0.15%). Holdings: 711,872 BTC from the iShares Dec 11 figures; second source cryptonews.net 711,065 BTC on Dec 9 (iShares holdings file). Cashtags $IBIT $BTC $GBTC on IG/FB/TikTok/X, $BTC on the Story; no em dash; no CTA on Research X; 4 slides, no CTA card. Ticker photo is a generic market-data screen, not an exchange app.",
+  "whatif_dec13": "Published 21:31 IG https://www.instagram.com/reel/Dg4_dLRxHEe/ , FB https://www.facebook.com/reel/1857289588849554 , X main https://x.com/1065817584396713984/status/2132106099885031835 , TikTok https://www.tiktok.com/@hotcoin.com/video/7718780665562500359 , Story https://www.instagram.com/stories/hotcoinex/4051269827745465879 . Nothing failed. Cover: face big, 3-line hook low, clear of the reserves on safezones.jpg; Apple logo on a white circle; $1.12B card dated to the Dec 11 close. Cashtag $AAPL on every copy, no CTA on X, no em dash. Not synced yet: judge Dec 15.",
+  "tier_list_repost_dec13": "Research X 16:01 https://x.com/1505774883288068098/status/2132023168541823441 and Telegram 16:01 both published (no failure). Publer's Telegram link reads https://t.me/c/2399913285/0 (message id 0; other TG posts get real ids), so Publer may not have read the message id back; owner can confirm the video is in the channel. Cashtags $NVDA $PTON $BTC on both, no CTA on X.",
+  "public_text": {
+   "checked": 22,
+   "competitor_hits": 0,
+   "missing_cashtags": 0,
+   "fixed": 0,
+   "detail": "17 desk posts published in the window + 5 desk posts scheduled (ETF Academy). Anthropic/OpenAI (key-math) and BlackRock/iShares/Grayscale/Fidelity (funds as the subject) are not exchanges; no exchange name, logo or app screen on any slide. The 2 ETF caption edits added the Dec 11 date (owner's dating ask); they were not competitor or cashtag errors, so 'fixed' stays 0. Team posts out of scope."
+  },
+  "dated_price_rule": "WHAT IF says 'at the Dec 11 close'; ETF Academy price and holdings dated Dec 11 on slides and now in every caption with numbers; key-math has no price.",
+  "video_layout_rule": "Musk WHAT IF follows the Dec 7 layout (safezones.jpg). No 9:16 video scheduled in the next 36 h.",
+  "normal_sentences_rule": "All desk captions are full sentences; no Me:/Him:, no repeated badges.",
+  "findings": [
+   "ETF Academy slide 2 (ngrid): the uppercase subs broke as 'TRADES ON NASDAQ LIKE A / STOCK' and 'KEPT IN COLD STORAGE BY / A CUSTODIAN' (one word alone on line 2). Fixed in the template for future ngrid slides (change 1); the queued post keeps its media (cosmetic).",
+   "ETF Academy TikTok and Research X captions carried the 712,000 holdings without a date (IG/FB said 'Numbers as of Dec 11'). Dated text-only (change 2, a post fix, not a template change).",
+   "Key-math news underperformed on every channel (IG 23, FB 8, TikTok 130). Hook 'Top Bitcoin cryptographer wants new key math, fast' has no number; catchier: 'Bitcoin's own code expert: real keys could break by 2027'. Theme fatigue is already covered by the Dec 13 STYLE_NOTES rule.",
+   "Musk WHAT IF hook 'Musk paid $1M for a McLaren in 1999. In Apple, it'd be $1B.' fits the W51 rule (famous face + absurd number); keep.",
+   "ETF Academy hook '712K real coins' is a good number hook; alternative for the next fund explainer: 'Wall Street's biggest Bitcoin fund holds 712K coins. Here's the catch'.",
+   "TikTok morning photo posts reach ~2.2x the evening Academy (519 vs 236): the 08:30 test week is the right experiment; baseline saved above."
+  ],
+  "changes": [
+   "ig-news/news2.py: ngrid cell sub line (.n2-gsub) gets text-wrap:balance. Tested by re-rendering the Dec 14 ETF Academy under a scratch name: only slide 2 changes ('KEPT IN COLD STORAGE / BY A CUSTODIAN', 'TRADES ON NASDAQ / LIKE A STOCK'), slides 1/3/4 and the Story pixel-identical. Before/after: research/2026-W51/ngrid_sub_wrap_before_after.jpg. Scratch render deleted; queued media not touched.",
+   "Publer: Dec 14 ETF Academy TikTok (6b1e5431c02012e8455905d4) and Research X (6b1e5473c02012e84559063e) captions dated Dec 11 via update_publer_post (text only, still scheduled 08:32 / 10:00); posts/2026-12-14-academy-bitcoin-etf-inside/post.json synced."
+  ],
+  "installs": [],
+  "owner_decision": "Telegram tier-list repost shows message id 0 in Publer: please confirm it is in the channel. Otherwise none.",
+  "skipped": false
  }
 ]
