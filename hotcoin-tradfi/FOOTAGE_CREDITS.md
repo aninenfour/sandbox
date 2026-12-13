@@ -404,6 +404,9 @@ Public-domain educational films from the Prelinger Archives on archive.org (Crea
 - LinkedIn "Hiring, then and now" ep 6 (Dec 12, 2026): "I Want to Be a Secretary" (Coronet Instructional Films, 1941),
   Prelinger Archives, archive.org/details/IWanttoB1941, Public Domain mark (licenseurl checked Dec 12, 2026). Clips 2:28 to 2:38,
   2:42 to 2:51, 4:13 to 4:18, 4:46 to 4:51, 9:27 to 9:38, 10:36 to 10:40, 12:09 to 12:13; end card frame 2:35.
+- LinkedIn "Hiring, then and now" ep 7 (Dec 15, 2026): "Ulcer at Work" (Oklahoma State Department of Health, Mental Hygiene
+  Division, 1957), Prelinger Archives, archive.org/details/ulcer_at_work, Public Domain mark (checked Dec 13, 2026). Clips 2:21 to 2:31,
+  5:37 to 5:44, 5:56 to 6:05, 6:48 to 6:57, 7:20 to 7:27, 19:25 to 19:29; end card frame 19:17.
 - LinkedIn archive clip "archive-fake-money-1945" (Dec 8, 2026): "Doubtful Dollars" (1945, produced with the US Secret Service,
   Prelinger Archives), archive.org/details/doubtful_dollars, Public Domain mark. Clips 7:22 to 7:39, 7:49 to 8:02,
   12:28 to 12:52 (Secret Service chief Frank J. Wilson on camera, genuine vs counterfeit portrait). News clip, no endorsement implied.

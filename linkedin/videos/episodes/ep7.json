@@ -1,0 +1,80 @@
+{
+  "name": "thennow-ep7-burnout-1957",
+  "src": "ulcer_at_work.mp4",
+  "source_note": "Ulcer at Work (Oklahoma State Department of Health, Mental Hygiene Division, 1957), Prelinger Archives, archive.org/details/ulcer_at_work, CC public domain mark",
+  "transcript": "ulcer_at_work.txt.json",
+  "segments": [
+    [
+      141.5,
+      151.0
+    ],
+    [
+      337.5,
+      343.6
+    ],
+    [
+      356.4,
+      365.2
+    ],
+    [
+      407.8,
+      416.9
+    ],
+    [
+      440.0,
+      447.0
+    ],
+    [
+      1164.8,
+      1169.0
+    ]
+  ],
+  "flags": [
+    [
+      146.0,
+      "Snaps at people who try to help"
+    ],
+    [
+      361.3,
+      "Checks everything himself"
+    ],
+    [
+      413.0,
+      "Works every evening"
+    ]
+  ],
+  "endDur": 6.5,
+  "card": {
+    "kicker": "HIRING, THEN AND NOW · EP 7",
+    "head1": "Burnout, 1957.",
+    "head2": "Count the red flags.",
+    "year": "1957",
+    "end": {
+      "h1": "Same desk in 2026.",
+      "h2": "Do this instead:",
+      "tips": [
+        "Ask for help before you snap",
+        "Delegate, then trust the work",
+        "Log off and come back sharp"
+      ],
+      "bgAt": 1157.0,
+      "bgX": 0.6,
+      "bgY": 40
+    },
+    "scoreLabel": "WORK HABITS SCORECARD"
+  },
+  "sub_fix_at": {
+    "143.8": "Are you",
+    "1165.5": "No more",
+    "409.1": "it",
+    "409.2": "up?",
+    "409.4": "",
+    "410.5": "Nobody,",
+    "1166.3": "either.",
+    "1166.7": "No",
+    "1168.7": "home."
+  },
+  "sub_fix": {
+    "Hulls": "Hull's"
+  }
+}

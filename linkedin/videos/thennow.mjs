@@ -31,7 +31,7 @@ const fix = EP.sub_fix || {}, fixAt = EP.sub_fix_at || {}; const subs = []; // s
 for (const seg of tr) { const ws = []; for (const [a, b, w] of seg.words) { const oa = toOut(a); if (oa === null) continue; ws.push([oa, toOut(b) ?? oa + 0.3, fixAt[a.toFixed(1)] ?? fix[w.trim()] ?? w.trim()]); }
   if (!ws.length) continue; const text = ws.map(w => w[2]).join(' ');
   const parts = text.length > 76 ? [ws.slice(0, Math.ceil(ws.length / 2)), ws.slice(Math.ceil(ws.length / 2))] : [ws];
-  for (const pw of parts) subs.push([pw[0][0], pw[pw.length - 1][1], pw.map(w => w[2]).join(' ')]); }
+  for (const pw of parts) subs.push([pw[0][0], pw[pw.length - 1][1], pw.map(w => w[2]).filter(Boolean).join(' ')]); }
 subs.sort((a, b) => a[0] - b[0]);
 for (let i = 0; i < subs.length; i++) { subs[i][1] = Math.min(subs[i][1] + 0.4, subs[i + 1] ? subs[i + 1][0] - 0.02 : clipLen); }
 const flags = EP.flags.map(([s, txt]) => [toOut(s), txt]);
