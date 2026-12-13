@@ -1,0 +1,59 @@
+{
+ "window": "24H to Dec 13 22:04 (UTC+8)",
+ "date": "DEC 13",
+ "day": "2026-12-13",
+ "template": "orbit",
+ "gainers": [
+  {
+   "sym": "DATA",
+   "name": "Data Network",
+   "ch": 14.83,
+   "vol": 402224.55,
+   "handle": "@datafdn",
+   "logo": "data",
+   "bg": "#1a1a1a",
+   "glow": "#ebebe9"
+  },
+  {
+   "sym": "PI",
+   "name": "Pi Network",
+   "ch": 10.92,
+   "vol": 170523.4,
+   "handle": "@PiCoreTeam",
+   "logo": "pi",
+   "bg": "#412967",
+   "glow": "#3d2765"
+  },
+  {
+   "sym": "LIT",
+   "name": "Lighter",
+   "ch": 9.74,
+   "vol": 362048.28,
+   "handle": "@Lighter_xyz",
+   "logo": "lit",
+   "bg": "#080808",
+   "glow": "#9AA3B5"
+  },
+  {
+   "sym": "KAIA",
+   "name": "Kaia",
+   "ch": 8.89,
+   "vol": 206597.0,
+   "handle": "@kaiachain",
+   "logo": "kaia",
+   "bg": "#040404",
+   "glow": "#bff009"
+  },
+  {
+   "sym": "ALLO",
+   "name": "Allora",
+   "ch": 8.0,
+   "vol": 511234.55,
+   "handle": "@AlloraNetwork",
+   "logo": "allo",
+   "bg": "#171717",
+   "glow": "#9AA3B5"
+  }
+ ],
+ "link": "📊 $DATA live price and chart: https://www.hotcoin.com/en_US/price/data-network-data/"
+}

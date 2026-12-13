@@ -892,5 +892,19 @@
   "twitter": "datafdn",
   "image": "https://coin-images.coingecko.com/coins/images/54035/large/CMC_%281%29.png?1782401376",
   "logo": "data"
+ },
+ "PI": {
+  "id": "pi-network",
+  "name": "Pi Network",
+  "twitter": "PiCoreTeam",
+  "image": "https://coin-images.coingecko.com/coins/images/54342/large/pi_network.jpg?1739347576",
+  "logo": "pi"
+ },
+ "KAIA": {
+  "id": "kaia",
+  "name": "Kaia",
+  "twitter": "kaiachain",
+  "image": "https://coin-images.coingecko.com/coins/images/39901/large/KAIA.png?1724734368",
+  "logo": "kaia"
  }
 }
