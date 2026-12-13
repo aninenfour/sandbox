@@ -4647,7 +4647,7 @@
   "title": "Top Bitcoin cryptographer wants new key math, fast: Tim Ruffing (BIP-340 co-author) on Delving Bitcoin Dec 12: 'moving off secp256k1 quickly has to be Bitcoin's top priority right now', worst case real key breaks as early as 2027 (plausible, not most likely). Context: Anthropic + OpenAI joint statement Dec 5 (weak spots in some internet cryptography, no immediate threat, own systems to PQC in H1 2027); NYT Dec 9 elliptic curves; devs' draft PQ proposals due end of January (Bitcoin Security Consortium, Dec 7). Labs have not said whether secp256k1 is affected.",
   "score": 11,
   "score_note": "Hook 3, Relevance 3, Freshness 3 (Ruffing post Dec 12 12:30, The Block Dec 12 21:12 UTC), Visual 2 (no Ruffing photo on Commons; cover = golden bitcoin photo, faces of Amodei + Altman on the ngrid). Risk noted: 4th key-security story in 7 days (EF BN254 Dec 7, Coinbase quantum Dec 11, Ledger Dec 12), but this one is new (Bitcoin's own curve, AI not quantum) and the strongest of the last 24 h. Runner-ups: US spot BTC ETFs +$570.9M week, ending a 6-week $7.78B outflow streak (The Block/SoSoValue only, second source not found; also overlaps the Dec 14 08:30 'what a Bitcoin ETF holds' Academy), Scaramucci 'low 30s' BTC call to Bloomberg (forecast), Hylo $5.2M Solana exploit (small), Armstrong 'crypto = AI's currency' (opinion).",
-  "status": "scheduled",
+  "status": "published",
   "layouts": [
    "nhero",
    "nrows",
@@ -4680,7 +4680,8 @@
    "Sam Altman at TechCrunch SF 2019: TechCrunch via Wikimedia Commons (CC BY 2.0)"
   ],
   "media_commit": "adc7db556b84fd2da6cdaa87d8acaf5d73deeaab",
-  "note": "07:40 run Dec 13. No Hotcoin price used (no price in public text). Cover: BTC badge dropped (it covered the coin photo); nrows dates in order; ngrid Altman photo cropped + blurred side extension so the label/number clear his mouth (eyes and mouth visible on both cells). IG, FB, TikTok and X submits timed out (FB once 'fetch failed' and created nothing; retried after checking) and each created exactly one post (checked by listing). Story submit returned at once. Publer IG/TikTok thumbnails = cover. Lint PASS, render no warnings."
+  "note": "07:40 run Dec 13. No Hotcoin price used (no price in public text). Cover: BTC badge dropped (it covered the coin photo); nrows dates in order; ngrid Altman photo cropped + blurred side extension so the label/number clear his mouth (eyes and mouth visible on both cells). IG, FB, TikTok and X submits timed out (FB once 'fetch failed' and created nothing; retried after checking) and each created exactly one post (checked by listing). Story submit returned at once. Publer IG/TikTok thumbnails = cover. Lint PASS, render no warnings.",
+  "ig_url": "https://www.instagram.com/p/Dg3wfNgCpBe/"
  },
  {
   "id": "2026-12-13-memereact-skip",
@@ -4695,5 +4696,69 @@
   "slot": "2026-12-13T19:00:00+08:00",
   "status": "skipped",
   "note": "19:00 slot already filled by the weekly preview 'What's on this week Dec 14-20' (scheduled by the Dec 12 15:40 run). DOT MATRIX not due (next Fri Dec 18), CHART LESSON not due (next Dec 14)."
+ },
+ {
+  "id": "2026-12-13-whatif-musk-mclaren-aapl",
+  "type": "reel-whatif-b2",
+  "slot": "2026-12-13T21:30:00+08:00",
+  "title": "WHAT IF B2: Elon Musk paid about $1M for a McLaren F1 in early 1999 (crashed it uninsured in 2000). Same $1M in Apple from Mar 1 1999 (0.3013, split-adjusted) to the Dec 11 2026 close (338.65): $1.12B, 1,124x, price only. Hook/captions say 'about $1B' (early-1999 range $0.88-1.12B)",
+  "status": "scheduled",
+  "music": "Party (Arulo, Mixkit) #303",
+  "platforms": [
+   "ig_reel",
+   "fb_reel",
+   "ig_story(21:35, story.mp4 17.2 s)",
+   "tiktok(tiktok.mp4, no CTA)",
+   "x_main(story_x45.mp4, no CTA)"
+  ],
+  "publer_ids": {
+   "ig_reel": "6b1e504ac02012e845590086",
+   "fb_reel": "6b1e509ba9707cfc32141a40",
+   "ig_story": "6b1e50eca9707cfc32141ab2",
+   "tiktok": "6b1e5121a9707cfc32141ae9",
+   "x_main": "6b1e515aa9707cfc32141b51"
+  },
+  "sources": [
+   "McLaren F1 chassis 067, early 1999, ~$1M from the Zip2 sale: The Drive (CNN 1999 delivery footage), Business Insider (same clip), supercarnostalgia chassis 067 ('sold to Elon Musk in Palo Alto in early 1999')",
+   "2000 crash with Peter Thiel, uninsured: Musk to PandoDaily via The Drive, Moneywise, Yahoo Autos",
+   "AAPL Yahoo daily closes Mar 1 1999 0.30134 -> Dec 11 2026 338.65 = 1,124x ($1.124B). Cross-check: StatMuse Mar 1 1999 adj close $0.25 (dividend-adjusted, same series) and Dec 11 $338.65; Hotcoin aaplb_usdt $340.73 Dec 13 15:42 UTC+8. Jan 4 1999 start -> $0.92B, Apr 29 -> $0.88B, so 'about $1B' holds"
+  ],
+  "note": "Calendar topic (Musk McLaren); asset Apple chosen (Nvidia used 3x, Hotcoin has aaplb so the CTA works). Famous face on the cover (Commons Elon_Musk_Royal_Society.jpg, Duncan Hull, CC BY-SA 4.0; rembg u2net_human_seg cut-out, lower body shaded so the white shirt does not wash out the low hook). Dec 7 layout: hero big, 3-line hook last baseline ~1600; safezones.jpg drawn with tools/safezones.py. Apple logo on a white circle (black logo vanished on the dark VS circle in the first render). Card count-up lands on the real $1.12B / 1,124x. Checked cover, contact, safezones, VS frame, card, TikTok end card, X 4:5 frame 0, Publer thumbnails IG/TikTok/X = cover. Every submit timed out at 60 s but created exactly one post (checked by listing).",
+  "media_commit": "fdde6b927ed8f92f220bf29b018d4cad9a0688aa"
+ },
+ {
+  "id": "2026-12-14-academy-bitcoin-etf-inside",
+  "type": "academy",
+  "slot": "2026-12-14T08:30:00+08:00",
+  "title": "Crypto 101: BlackRock's Bitcoin fund holds 712K real coins. ngrid coins (712K BTC held for IBIT Dec 11) / vault (offline, cold storage, custodian) / ticker (IBIT on Nasdaq). nmath $46,534 / 1,768 shares per coin = $26.32 (close $26.28, Dec 11). tslide bars yearly fee on $10,000: GBTC 1.5% $150, IBIT 0.25% $25, FBTC 0.25% $25, BTC Mini 0.15% $15",
+  "status": "scheduled",
+  "variant": "a",
+  "layouts": [
+   "nhero",
+   "ngrid-3",
+   "nmath",
+   "tslide-bars"
+  ],
+  "platforms": [
+   "ig 08:30",
+   "fb 08:30",
+   "tiktok 08:32 (tt/ 1080x1350, slides 01-04)",
+   "ig_story 08:35",
+   "x_research 10:00 (slides 01-04)"
+  ],
+  "publer_ids": {
+   "ig": "6b1e539dc02012e845590515",
+   "fb": "6b1e53f9c02012e84559056e",
+   "tiktok": "6b1e5431c02012e8455905d4",
+   "ig_story": "6b1e546815dbf8a1d10c15db",
+   "x_research": "6b1e5473c02012e84559063e"
+  },
+  "sources": [
+   "iShares IBIT page as of Dec 11 2026: shares outstanding 1,258,280,000; net assets $33,126,384,704; basket 22.63 BTC per 40,000 shares (0.00056575 BTC/share, 1,767.6 shares/BTC); basket amount $1,053,068.80 (-> $46,534/BTC); NAV $26.33; close $26.28; sponsor fee 0.25%. Holdings 711,872 BTC (shares x BTC/share) = 711,876 (net assets / price)",
+   "Hotcoin btc_usdt Dec 11 bar 45,671-47,747, close 46,728 (consistent)",
+   "Fees: NerdWallet table (data as of Nov 23 2026) GBTC 1.50%, FBTC 0.25%, IBIT 0.25%, ARKB 0.21%; Grayscale Mini 0.15% (Motley Fool Dec 2025, NerdWallet); iShares 0.25%"
+  ],
+  "note": "Built by the Dec 13 15:40 run for the owner's 08:30 morning test (Dec 14-20). Calendar topic kept (what a Bitcoin ETF holds); no overlap with Fed hike, CPI, shutdown, funding fees, key-security/quantum, drawdowns, 1% rule or the week-ahead preview; Dec 14 chart lesson queue item is golden/death cross (different). Exactly 4 slides, no CTA. Variant a (Dec 12 was b); photo in the free space of the tslide (Wall Street sign). All prices dated Dec 11. Custodian not named (it is a competitor exchange). Cover: Larry Fink (Kena Betancur / European Commission, CC BY 4.0). Every submit except the Story timed out at 60 s but created exactly one post (checked by listing).",
+  "media_commit": "b654ccee5307970caadb4b6da6bc16097b69d1cc"
  }
 ]

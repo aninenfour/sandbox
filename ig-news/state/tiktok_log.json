@@ -1167,9 +1167,32 @@
   "format": "photo",
   "topic": "Top Bitcoin cryptographer wants new key math, fast (AI labs' cryptography finding)",
   "hook": "A top $BTC cryptographer wants Bitcoin off its key math, fast",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1dde07a9707cfc32134f9a",
   "doc_row": true,
-  "media_commit": "adc7db556b84fd2da6cdaa87d8acaf5d73deeaab"
+  "media_commit": "adc7db556b84fd2da6cdaa87d8acaf5d73deeaab",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7718603388690107654"
+ },
+ {
+  "id": "2026-12-13-whatif-musk-mclaren-aapl",
+  "slot": "2026-12-13T21:30:00+08:00",
+  "format": "video",
+  "topic": "WHAT IF: Musk's $1M McLaren F1 (1999) vs Apple stock",
+  "hook": "Musk's $1M McLaren would be about $1B in $AAPL",
+  "status": "scheduled",
+  "publer_id": "6b1e5121a9707cfc32141ae9",
+  "doc_row": false,
+  "media_commit": "fdde6b927ed8f92f220bf29b018d4cad9a0688aa"
+ },
+ {
+  "id": "2026-12-14-academy-bitcoin-etf-inside",
+  "slot": "2026-12-14T08:32:00+08:00",
+  "format": "photo",
+  "topic": "Crypto 101: what a Bitcoin ETF really holds (IBIT)",
+  "hook": "BlackRock's $IBIT holds about 712,000 real $BTC",
+  "status": "scheduled",
+  "publer_id": "6b1e5431c02012e8455905d4",
+  "doc_row": false,
+  "media_commit": "b654ccee5307970caadb4b6da6bc16097b69d1cc"
  }
 ]
