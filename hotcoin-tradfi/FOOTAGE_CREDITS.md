@@ -413,3 +413,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - PT GM 11/12/2026 (Bonito, MS): "Flutuação Rio Sucuri - Bonito MS" by Paulo Freitas on Unsplash (https://unsplash.com/photos/uTf1O4sDQ2Y), Unsplash License. File: social/pt/art/bonito.jpg
 - PT meme 11/12/2026: empty outdoor restaurant table, black and white, by Anna Mould on Unsplash (https://unsplash.com/photos/GnVZVH97H3c), Unsplash License. Files: social/pt/art/meme/table.jpg, table-m.jpg
 - PT GM 12/12/2026 (Fernando de Noronha, PE): "Morro Dois Irmãos por um ângulo privilegiado" by Allan Rodrigues on Unsplash (https://unsplash.com/photos/20HcuRSRK14), Unsplash License. File: social/pt/art/noronha.jpg
+- PT GM 13/12/2026 (Pantanal, MT/MS): "Pantanal, Brazil" by Nathalia Segato on Unsplash (https://unsplash.com/photos/Z7qNoZ-nsJc), Unsplash License. File: social/pt/art/pantanal.jpg
