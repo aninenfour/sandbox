@@ -1181,7 +1181,7 @@
   "hook": "Musk's $1M McLaren would be about $1B in $AAPL",
   "status": "scheduled",
   "publer_id": "6b1e5121a9707cfc32141ae9",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "fdde6b927ed8f92f220bf29b018d4cad9a0688aa"
  },
  {
@@ -1192,7 +1192,7 @@
   "hook": "BlackRock's $IBIT holds about 712,000 real $BTC",
   "status": "scheduled",
   "publer_id": "6b1e5431c02012e8455905d4",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "b654ccee5307970caadb4b6da6bc16097b69d1cc"
  }
 ]
