@@ -1,0 +1,135 @@
+{
+ "type": "news",
+ "style": "v2",
+ "date": "DEC 14",
+ "sources": [
+  "The Block, Dec 13 2026 ('Sanctioned Russian firm A7 swapped Moscow cash for Tether's USDT in $10 billion scheme: FT'): FT matched leaked A7 files to 169 wallets; $10.8B USDT in total, $10.4B over six months in 2025; peak July 2025 > $2.8B; cash brought to two skyscrapers in Moscow's financial district, traded for USDT with Grinex; one chat logged 361B rubles (~$4.3B) over ~10 weeks, moved to a PSB account; largest courier load 5B rubles (~$49M); an associate received $1.2B in US banknotes in Aug 2025; 48 purchases of bags, rucksacks and suitcases Mar 2024-Aug 2025; Tether froze 6 of 169 wallets (Aug and Nov 2025), says it follows OFAC, has frozen > $7.2B tied to illicit activity; files run to late Aug 2025, FT says A7 still runs a USDT business; Oct 1 Treasury designated the A7 Network a significant transnational criminal organization; A7 co-owned by Promsvyazbank.",
+  "Blockonomi, Dec 13 2026 ('Leaked files trace $10.4B in USDT to Russian payments firm A7'): same FT figures ($10.4B over six months, $10.8B total, 169 wallets, 6 frozen, July 2025 peak > $2.8B, 361B rubles ~ $4.3B in ~10 weeks, $1.2B US banknotes Aug 2025); Oct 1 2026 TCO designation.",
+  "US Treasury press release sb0225 + OFAC recent actions 2025-08-14: A7 LLC, A71, A7 Agent (owned by Ilan Shor and PSB) and Old Vector (A7A5 issuer) designated Aug 14, 2025.",
+  "Not named in public text: the two exchange-linked source wallets in the FT story (competitor exchanges, owner rule Dec 5)."
+ ],
+ "photo_credits": [
+  "Moscow City at night: Alexander Markov / Wikimedia Commons (CC BY-SA 3.0)",
+  "Moscow City tower at dusk: Igor Gorshkov / Wikimedia Commons (CC BY 3.0)",
+  "US dollar bills: Nathan Dumlao / Unsplash (mZZ0ls7X9tc)"
+ ],
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "mc2.jpg",
+   "photo_pos": "78% 40%",
+   "tag": "BREAKING",
+   "badge": {
+    "src": "logos/USDT.svg",
+    "pos": "tr",
+    "fit": "62%",
+    "bg": "#fff"
+   },
+   "headline": "Kremlin-backed firm moved [$10.8B] of USDT: {cash by the bag}"
+  },
+  {
+   "kind": "ntrack",
+   "tag": "WHAT HAPPENED",
+   "title": "How the A7 story came out",
+   "photo": "mc1.jpg",
+   "photo_pos": "62% 40%",
+   "now": "2026-12-14",
+   "events": [
+    {
+     "d": "2025-07-15",
+     "date": "JUL ’25",
+     "l": "A record $2.8B comes in"
+    },
+    {
+     "d": "2025-08-14",
+     "date": "AUG ’25",
+     "l": "US sanctions A7",
+     "v": "Sanctioned",
+     "neg": true
+    },
+    {
+     "d": "2026-10-01",
+     "date": "OCT 1",
+     "l": "US calls it a crime network"
+    },
+    {
+     "d": "2026-12-13",
+     "date": "DEC 13",
+     "l": "FT traces $10.8B in USDT",
+     "logo": "logos/USDT.svg",
+     "hi": true
+    }
+   ],
+   "text": "The leaked files run to [August 2025].",
+   "source": "Financial Times via The Block and Blockonomi; US Treasury"
+  },
+  {
+   "kind": "nmath",
+   "tag": "BY THE NUMBERS",
+   "title": "Cash came in [by the bag]",
+   "photo": "cash.jpg",
+   "photo_pos": "50% 40%",
+   "tags": [
+    {
+     "x": 300,
+     "y": 300,
+     "l": "US CASH, AUG 2025",
+     "v": "$1.2B",
+     "rot": -6
+    },
+    {
+     "x": 800,
+     "y": 300,
+     "l": "BAG AND SUITCASE BUYS",
+     "v": "48",
+     "rot": 5,
+     "dark": true
+    }
+   ],
+   "eq": [
+    [
+     {
+      "v": "~$4.3B",
+      "l": "RUBLES LOGGED"
+     },
+     "/",
+     {
+      "v": "10",
+      "l": "WEEKS"
+     },
+     "=",
+     {
+      "v": "~$430M",
+      "l": "A WEEK"
+     }
+    ]
+   ],
+   "text": "Couriers brought rubles to [two towers] in Moscow's business district.",
+   "source": "Financial Times via The Block and Blockonomi"
+  },
+  {
+   "kind": "nbig",
+   "tag": "THE CATCH",
+   "title": "Most wallets [kept running]",
+   "kicker": "WALLETS TETHER FROZE",
+   "big": "6 of 169",
+   "neg": true,
+   "label": "Tether says it follows the US sanctions list and has frozen over $7B tied to crime.",
+   "text": [
+    "The FT says A7 [still runs] a USDT business."
+   ],
+   "source": "Financial Times via The Block; Tether statement"
+  },
+  {
+   "kind": "end"
+  }
+ ],
+ "captions": {
+  "ig": "A Kremlin-backed firm moved $10.8B of $USDT, cash by the bag 👇\n\n💼 The FT says couriers carried rubles to two Moscow towers, about $4.3B in just 10 weeks, and A7 swapped it for Tether's stablecoin.\n🧊 Tether froze only 6 of A7's 169 wallets. It says it follows the US sanctions list.\n\nShould Tether freeze faster? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Tether #USDT #Stablecoins #CryptoNews #Hotcoin",
+  "fb": "A Kremlin-backed firm moved $10.8B of $USDT, cash by the bag 👇\n\n💼 The FT says couriers carried rubles to two Moscow towers, about $4.3B in just 10 weeks, and A7 swapped it for Tether's stablecoin.\n🧊 Tether froze only 6 of A7's 169 wallets. It says it follows the US sanctions list.\n\nShould Tether freeze faster? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Tether #USDT #Stablecoins #CryptoNews #Hotcoin",
+  "story": "New post: Moscow cash turned into $10.8B of $USDT",
+  "tiktok": "A Kremlin-backed firm moved $10.8B of $USDT, cash by the bag 👇 The FT says couriers carried rubles to Moscow towers, and Tether froze only 6 of 169 wallets. Should Tether freeze faster? Yes/No Not financial advice. #tether #usdt #crypto #stablecoins #fintok",
+  "x_research": "A Kremlin-backed firm moved $10.8B of $USDT.\n\nThe cash came in by the bag, about $4.3B in 10 weeks.\nTether froze only 6 of its 169 wallets.\n\nShould Tether freeze faster? 👇\n\n#USDT #Stablecoins",
+  "first_comment": "Sources: Financial Times investigation (Dec 13) as reported by The Block and Blockonomi; US Treasury sanctions on A7 (Aug 14, 2025); Tether's statement to the FT.\nPhotos: Moscow City by Alexander Markov (CC BY-SA 3.0) and Igor Gorshkov (CC BY 3.0) via Wikimedia Commons; cash by Nathan Dumlao / Unsplash.\nNot financial advice."
+ }
+}
