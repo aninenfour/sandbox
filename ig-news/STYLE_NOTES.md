@@ -201,6 +201,38 @@ holders/holders.py stop on its ERRORs. Save every caption you schedule in the sp
   white at the bottom; the face carries it, the words don't. Top Shorts put 2-4 huge words on the cover (CoinBureau red block,
   Tilbury tags). Next WHAT IF build: hook in 2 big lines (hook 1 above), not one small caption line.
 
+## WEEKLY LEARNING W51 (Dec 14): a face + an absurd number travels, a repeated theme fades, data drawn on the scene wins
+- **Our numbers, Dec 6-13 (Publer reach).** Top post on IG was the team's Thodex story Reel (IG 859, 22 likes, 2 saves:
+  "a prison sentence of over 11,000 years"); top on TikTok was WHAT IF Buffett house (TikTok 884, X 1,748; IG 128). Faces led
+  the TikTok photo posts: Nvidia/Jensen 765, EF/Vitalik 627. The key-security theme faded each time we repeated it: EF 627 ->
+  Coinbase 499 -> Ledger 478 -> key math 130 (<24 h) on TikTok, IG 68 -> 41 -> 41 -> 23. nmath posts beat the same week's
+  news without it on TikTok (607 vs 432); the Holders carousel did TikTok 594 / X 1,411 vs IG 21; the stat-free joke meme did
+  TikTok 218 / IG 11. DOT MATRIX: IG 17-35, TikTok 18-158.
+- **New slide kind `ntrack` (style review W51).** Before: the white `nrows` card with emoji icons and a date per row on 3 of 7
+  news (Nvidia "Four rough weeks", Coinbase "quantum timetable", key math "Two AI labs, one warning"), a spreadsheet look with a
+  quarter of the slide empty under it. After: the photo stays full-bleed and the dates run as a time track across the lower
+  third: each event at its real date, big date above the node, a real face or logo inside it, green track up to a NOW needle,
+  dashed after it, and a countdown hang-tag ("UNTIL JAN 19 / 39 DAYS") computed from the dates. render.py now warns when an
+  nrows slide has 3+ dated rows. Before/after: research/2026-W51/before_after.jpg. PLAYBOOK §4 has the spec and rotation.
+- **Hooks for next week (W51 viral check, Dec 6-13: YouTube Shorts search "this week" across 18 money/crypto queries + the
+  14-creator scan; lengths not available from this server):**
+  1. **The famous face + the question everyone is typing, in 2 huge lines on top (Academy cover).** "WILL AI BREAK BITCOIN?"
+     over Elon Musk (62K in 3 days), "Is Nvidia stock going to $30?" over Jensen Huang (89K), CoinBureau "who actually dumped
+     bitcoin" (146K, 18.6x). The answer still goes on the cover in plain words (owner Oct 28: no riddles), from past data only.
+     Before: "HOW DEEP BITCOIN FALLS FROM ITS TOP" After: "IS $BTC DONE AT -63%? IN 2018 IT FELL 84%"
+  2. **A person + an absurd number in line 1 (WHAT IF, story Reels).** Team Thodex Reel "a prison sentence of over 11,000
+     years" (IG 859, our best of the week), TJR "$101 Million can buy anything?" (80K), Graham "Spending $500k/MO On Pokemon
+     Cards" (114K), our Buffett house (TikTok 884). Line 1 = who + the one number that sounds wrong, line 2 = the same money in
+     the stock. Short words, both numbers on the cover.
+     Before: "SINA ESTAVI BOUGHT JACK DORSEY'S FIRST TWEET" After: "HE PAID $2.9M / FOR ONE TWEET." / "SAME $2.9M IN $BTC?"
+  3. **Two things, same money, the race drawn on screen (WHAT IF / Academy chart chapter).** "Bitcoin vs Gold, $100/month
+     for 10 years" (counters $10,208 vs $5,489 over a drawing line), "You Need Only 0.21 Bitcoin" (3D bars + a face inset),
+     Andrei Jikh "The Worst Time to Buy Bitcoin" (91K, cycle chart). Keep it lump-sum (DCA WHAT IFs stay retired, W46): one
+     date, one amount, two lines racing, both end values on the last frame.
+     Before: "Musk paid $1M for a McLaren in 1999. In Apple, it'd be $1B." (one line) After: line 1 "MUSK'S $1M McLAREN (1999)",
+     line 2 "VS THE SAME $1M IN $AAPL", the two values counting side by side to the end.
+  All three: spoken, no slogans, no em dashes, cashtags, prices = Hotcoin price or unsourced, numbers checked twice.
+
 ## Hooks (cover headline + caption first line)
 - **CLEAR FIRST (owner, Oct 28).** A stranger must understand the cover with no other slide: name the thing + the result/number in plain words. Riddles and teasers that hide the answer are banned.
   - Bad: "$1,000 since 2020. Who won?" · "Is this the end?" · "Robinhood just did something wild"
@@ -248,6 +280,7 @@ Examples (before → better):
   Before: "Microsoft: +50% since June". After: "+50% since June. Can Microsoft keep it?", with the slides answering from history (past earnings-week moves, distance to the record).
 
 ## Changelog
+- 2026-12-14 (weekly learning W51): `ntrack` 'timeline on the scene' slide (news2.py; render.py counts it as an Academy chapter and warns `WARNING slide N nrows: K dated rows` when a white rows card is used as a timeline): full-bleed photo + dated time track + NOW needle + countdown hang-tag, replaces the nrows timeline (3 of 7 news Dec 7-13). W51 hooks (face + the question on top; person + absurd number in line 1; same money, two things racing). tools/trend_scan.py reads views from the Shorts tab HTML when yt-dlp returns none. Before/after: research/2026-W51/before_after.jpg; existing layouts re-render pixel-identical.
 - 2026-12-13 (daily review): weekly `wday` event lines (`.wev .e`, extra_templates.py) now use `text-wrap:balance`, so a two-line event no longer leaves one word alone on line 2 (Dec 13 slide 3 'Ethereum's next upgrade goes live on a test / network' now 'Ethereum's next upgrade / goes live on a test network'). Re-render of the Dec 13 weekly in scratch: only slide 3 changes, slides 1/2/4 and the Story are pixel-identical. Before/after: research/2026-W51/weekly_wrap_before_after.jpg. The queued post was not touched (cosmetic, not an error).
 - 2026-12-10 (daily review): Academy v2 tslide titles (`.ttl`, news2.py) now use `text-wrap:balance` like the news titles, so a two-line title no longer leaves one word alone on line 2 (Dec 10 CPI slide 2 'CPI is the price of everyday / life' now 'CPI is the price / of everyday life'). Re-render of the CPI post: only slide 2 changes, slides 1/3/4 and the Story are pixel-identical. The queued post was not touched (cosmetic, not an error).
 - 2026-12-09 (daily review): holders/holders.py now runs the public-text lint before rendering (it was the only renderer without it) and episodes keep every scheduled caption in `"captions"` (ig, fb, tiktok, x). ep1 had only the X line, so its IG/FB/TikTok captions were never linted at build (they pass; added to ep1.json). Re-render of ep1 is pixel-identical.

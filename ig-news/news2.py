@@ -28,6 +28,13 @@ Slide kinds (pick a different graphic for slides 2 and 3, and don't repeat yeste
           bottom: glass chips joined by green operator circles, the last chip is the result (solid green/red, bigger),
           optionally with the old number crossed out above it ("was"). 1-2 sum rows. Replaces the two-number ngrid stack
           (label pill, big number, multiple pill, big number) that ran on 8 of 14 carousels Nov 30-Dec 6 (ngrid on 13 of 14).
+  ntrack  THE TIMELINE ON THE SCENE (weekly style review W51, owner: "too minimal"): full-bleed photo, and a time track
+          across the bottom where every event sits at its real date (proportional spacing, nudged apart only when two
+          dates are too close to read): big date above the node, plain label (+ optional status word) under it, a real
+          photo or logo inside the node when there is one. The part of the track before "now" is filled green, the rest
+          is dashed; a NOW needle with the date pill marks where we are, and an optional hang-tag countdown ("39 DAYS /
+          UNTIL JAN 19") is computed from the dates. Replaces the white nrows timeline card (emoji + label + date rows),
+          which ran on 3 of 7 news posts Dec 7-13 (Nvidia, Coinbase, key math) and left a quarter of the slide empty.
 """
 import base64, html as H, pathlib, re
 
@@ -171,7 +178,7 @@ CSS = """
 
 def css(green=GREEN):
     return CSS % {'arch': _font('Archivo.ttf'), 'man': _font('Manrope.ttf'), 'paper': PAPER, 'ink': INK,
-                  'green': GREEN, 'green_d': GREEN_D, 'red': RED} + NCHART_CSS + NMATH_CSS
+                  'green': GREEN, 'green_d': GREEN_D, 'red': RED} + NCHART_CSS + NMATH_CSS + NTRACK_CSS
 
 
 # nmath (weekly style review W50): photo + pinned hang-tags + a sum strip. Pattern from the week's top Shorts: the number
@@ -209,6 +216,43 @@ NMATH_CSS = '''
 .v2 .n2-eq .n2-was s{text-decoration-thickness:3px;text-decoration-color:#E5322D}
 .v2 .n2-mt{color:#fff;font-size:34px;font-weight:700;line-height:1.3;text-align:center;padding:0 14px}
 .v2 .n2-mt .n2-hl{color:#0B0E11}.v2 .n2-mt .n2-g{color:#9BE07A}.v2 .n2-mt .n2-r{color:#FF6A62}
+'''
+
+
+# ntrack (weekly style review W51): photo + a dated time track with a NOW needle. Pattern from the week's top Shorts:
+# the scene stays the hero and the data is drawn on it (Tilbury tags, CoinBureau numbers over the head); the white
+# emoji rows card read as a spreadsheet and left ~25% of the slide empty on Nvidia, Coinbase and key math (Dec 8-13).
+NTRACK_CSS = '''
+.v2.n2-ts{background:#0B0E11}
+.v2.n2-ts:before{display:none}
+.v2 .n2-tph{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.v2 .n2-tsh{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,10,12,.86) 0%,rgba(8,10,12,.42) 22%,rgba(8,10,12,0) 36%,rgba(8,10,12,0) 46%,rgba(8,10,12,.80) 62%,rgba(8,10,12,.96) 78%,#080A0C 100%)}
+.v2 .n2-th{position:absolute;left:56px;right:56px;top:118px;z-index:4}
+.v2 .n2-th .n2-ttl{color:#fff;margin-top:16px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.v2 .n2-th .n2-ttl .n2-hl{color:#0B0E11;text-shadow:none}
+.v2 .n2-th .n2-ttl .n2-hr{color:#FF6A62}
+.v2 .n2-tkr{position:absolute;height:12px;border-radius:6px;z-index:2}
+.v2 .n2-tkr.done{background:linear-gradient(90deg,#3F8A27,#7EC25A);box-shadow:0 0 24px rgba(126,194,90,.55)}
+.v2 .n2-tkr.todo{background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 22px,transparent 22px 38px)}
+.v2 .n2-tkx{position:absolute;z-index:3;transform:translate(-50%,-50%);border-radius:50%;background:#0B0E11 center/cover no-repeat}
+.v2 .n2-tkx.dot{width:34px;height:34px;border:8px solid #7EC25A}
+.v2 .n2-tkx.dot.fut{border-color:#fff;background:#0B0E11}
+.v2 .n2-tkx.img{width:112px;height:112px;border:6px solid #7EC25A;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.v2 .n2-tkx.img.fut{border-color:#fff}
+.v2 .n2-tkx.img.logo{background-color:#fff;background-size:64%}
+.v2 .n2-tkx.hi{box-shadow:0 0 0 10px rgba(126,194,90,.28),0 0 0 22px rgba(126,194,90,.12),0 12px 30px rgba(0,0,0,.55)}
+.v2 .n2-tkx.hi.neg{border-color:#FF5A52;box-shadow:0 0 0 10px rgba(255,90,82,.28),0 0 0 22px rgba(255,90,82,.12),0 12px 30px rgba(0,0,0,.55)}
+.v2 .n2-tkx.dot.hi{width:46px;height:46px}
+.v2 .n2-tkd{position:absolute;z-index:4;font-family:'Archivo';font-weight:900;font-stretch:110%;font-size:52px;letter-spacing:-.03em;line-height:1;color:#fff;white-space:nowrap;text-align:center;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.v2 .n2-tkd.fut{color:rgba(255,255,255,.78)}
+.v2 .n2-tkd.hi{color:#9BE07A}.v2 .n2-tkd.hi.neg{color:#FF6A62}
+.v2 .n2-tkl{position:absolute;z-index:4;text-align:center;font-size:27px;font-weight:700;line-height:1.18;color:rgba(255,255,255,.9);text-wrap:balance}
+.v2 .n2-tkl b{display:inline-block;margin-top:10px;font-family:'Archivo';font-weight:900;font-stretch:110%;font-size:25px;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff}
+.v2 .n2-tkl b.neg{background:#E5322D}.v2 .n2-tkl b.pos{background:#7EC25A;color:#0B0E11}
+.v2 .n2-tkn{position:absolute;z-index:5;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#fff;color:#0B0E11;border-radius:999px;padding:10px 22px 10px 16px;font-family:'Archivo';font-weight:900;font-stretch:110%;font-size:26px;letter-spacing:.06em;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.v2 .n2-tkn i{width:16px;height:16px;border-radius:50%;background:#7EC25A;box-shadow:0 0 0 5px rgba(126,194,90,.35)}
+.v2 .n2-tkv{position:absolute;z-index:3;width:4px;margin-left:-2px;background:linear-gradient(180deg,#fff,rgba(155,224,122,.9));box-shadow:0 0 14px rgba(155,224,122,.8)}
+.v2 .n2-tkb{position:absolute;left:44px;right:44px;bottom:100px;z-index:4}
 '''
 
 
@@ -541,7 +585,89 @@ def kinds(G):
                 f'<div class="n2-msh"></div><div class="n2-hlogo" style="font-size:32px;top:34px;left:40px"><img src="{G["SYM"]}" style="width:44px;height:44px">Hotcoin</div>'
                 f'{ttl}{tags}<div class="n2-mb">{rows}{txt}</div><div class="n2-hft"><div>@hotcoinex</div>{sw}</div></div>')
 
-    return {'nhero': nhero, 'ncover': ncover, 'nbars': nbars, 'nbig': nbig, 'nrows': nrows, 'nphoto': nphoto, 'ngrid': ngrid, 'nquote': nquote, 'nchart': nchart, 'nmath': nmath}
+    def ntrack(s, base):  # the timeline on the scene (weekly style review W51)
+        # spec: photo, photo_pos, tag?, title, now ("YYYY-MM-DD", required: the date the post goes out, not the render
+        # date), now_l? (default "NOW"), events [{d: "YYYY-MM-DD", date? (display, default "DEC 4"), l, v? (status word),
+        # neg?|pos?, hi? (the key date), photo?|logo? (real file, shown inside the node)}] (3-5, in date order),
+        # count? {x, y, rot?, drop?} = hang-tag countdown to the hi event (or {"to": i}), y? (track line, default 1000),
+        # text (one line under the track).
+        import datetime as DT
+        ev = s['events']
+        assert 2 <= len(ev) <= 5, 'ntrack needs 2-5 events'
+        dd = [DT.date.fromisoformat(e['d']) for e in ev]
+        assert dd == sorted(dd), 'ntrack: events must be in date order'
+        now = DT.date.fromisoformat(s['now'])
+        fmt = lambda d: d.strftime('%b ') + str(d.day)
+        n = len(ev)
+        out = now < dd[0] or now > dd[-1]  # NOW outside the events needs its own 120 px on the track
+        lw = 240  # label width: widest that fits; labels stay 40 px inside the slide edges
+        while lw > 150 and (n - 1) * (lw + 10) + (120 if out else 0) > 1000 - 40 - lw:
+            lw -= 4
+        gap, L, R = lw + 10, 40 + lw / 2, 1040 - lw / 2
+        # proportional positions over [min(first, now), max(last, now)], then nudged apart so labels never touch
+        pts = sorted([(d, 'e', i) for i, d in enumerate(dd)] + [(now, 'n', -1)], key=lambda p: (p[0], p[1] == 'e'))
+        t0, t1 = pts[0][0], pts[-1][0]
+        span = max((t1 - t0).days, 1)
+        xs = [L + (R - L) * (p[0] - t0).days / span for p in pts]
+        def need(a, b):  # min distance between neighbours: event-event = label width, now-event = 120 (0 if same day; keeps the needle clear of the date)
+            if 'n' in (a[1], b[1]):
+                return 0 if a[0] == b[0] else 120
+            return gap
+        for _ in range(3):
+            for k in range(1, len(pts)):
+                xs[k] = max(xs[k], xs[k - 1] + need(pts[k - 1], pts[k]))
+            xs[-1] = min(xs[-1], R)
+            for k in range(len(pts) - 2, -1, -1):
+                xs[k] = min(xs[k], xs[k + 1] - need(pts[k], pts[k + 1]))
+            xs[0] = max(xs[0], L)
+        ex = {p[2]: x for p, x in zip(pts, xs) if p[1] == 'e'}
+        nx = next(x for p, x in zip(pts, xs) if p[1] == 'n')
+        Y = s.get('y', 960)
+        rmax = max(56 if (e.get('photo') or e.get('logo')) else (23 if e.get('hi') else 17) for e in ev)  # one date row, one label row
+        html = (f'<div class="n2-tkr done" style="left:{min(xs) - 40:.0f}px;width:{nx - min(xs) + 40:.0f}px;top:{Y - 6}px"></div>'
+                f'<div class="n2-tkr todo" style="left:{nx:.0f}px;width:{max(max(xs) + 40 - nx, 0):.0f}px;top:{Y - 6}px"></div>')
+        for i, e in enumerate(ev):
+            x = ex[i]; fut = dd[i] > now
+            cl = (' fut' if fut else '') + (' hi' if e.get('hi') else '') + (' neg' if e.get('neg') and e.get('hi') else '')
+            img = e.get('photo') or e.get('logo')
+            r = rmax
+            if img:
+                html += (f'<div class="n2-tkx img{" logo" if e.get("logo") else ""}{cl}" style="left:{x:.0f}px;top:{Y}px;'
+                         f'background-image:url({uri(img, base)});background-position:{e.get("photo_pos", "center")}"></div>')
+            else:
+                html += f'<div class="n2-tkx dot{cl}" style="left:{x:.0f}px;top:{Y}px"></div>'
+            lft = max(40, min(1040 - lw, x - lw / 2))
+            html += (f'<div class="n2-tkd{cl}" style="left:{lft:.0f}px;width:{lw}px;bottom:{1350 - Y + r + 16}px;font-size:{min(52, int(lw * .22))}px">'
+                     f'{H.escape(e.get("date") or fmt(dd[i]).upper())}</div>')
+            st = ''
+            if e.get('v'):
+                st = f'<br><b class="{"neg" if e.get("neg") else ("pos" if e.get("pos") else "")}">{H.escape(e["v"])}</b>'
+            html += f'<div class="n2-tkl" style="left:{lft:.0f}px;width:{lw}px;top:{Y + r + 18}px">{mark(e["l"])}{st}</div>'
+        # NOW needle + date pill (sits above the date row; the needle runs down to the track behind the labels)
+        top = Y - 196
+        html += (f'<div class="n2-tkv" style="left:{nx:.0f}px;top:{top + 40}px;height:{Y - top - 40}px"></div>'
+                 f'<div class="n2-tkn" style="left:{max(175, min(905, nx)):.0f}px;top:{top - 10}px"><i></i>{H.escape(s.get("now_l", "NOW"))} · {fmt(now).upper()}</div>')
+        tags = ''
+        if s.get('count'):
+            c = s['count']
+            k = c.get('to', next((i for i, e in enumerate(ev) if e.get('hi')), n - 1))
+            days = (dd[k] - now).days
+            v = f'{abs(days)} DAY{"S" if abs(days) != 1 else ""}'
+            lab = f'UNTIL {fmt(dd[k]).upper()}' if days >= 0 else f'SINCE {fmt(dd[k]).upper()}'
+            drop, rot = c.get('drop', 60), c.get('rot', -6)
+            tags = (f'<div class="n2-pin" style="left:{c["x"]}px;top:{c["y"]}px"><div class="n2-str" style="height:{drop}px;transform:rotate({rot}deg)"></div>'
+                    f'<div class="n2-tag{" dark" if c.get("dark") else ""}" style="top:{drop - 4}px;transform:translateX(-50%) rotate({rot}deg)">'
+                    f'<div class="n2-tl">{lab}</div><div class="n2-tv">{v}</div></div></div>')
+        txt = f'<div class="n2-tkb"><div class="n2-mt">{mark(s["text"])}</div></div>' if s.get('text') else ''
+        tg = f'<div class="n2-tagc">{H.escape(s["tag"])}</div>' if s.get('tag') else ''
+        ttl = (f'<div class="n2-th">{tg}<div class="n2-ttl" style="font-size:{s.get("size", 62)}px">{mark(s["title"])}</div></div>'
+               if s.get('title') else '')
+        sw = '' if s.get('_last') else '<div>Swipe<span class="n2-ar"></span></div>'
+        return (f'<div class="slide v2 n2-ts"><div class="n2-tph" style="background-image:url({uri(s["photo"], base)});background-position:{s.get("photo_pos", "center")}"></div>'
+                f'<div class="n2-tsh"></div><div class="n2-hlogo" style="font-size:32px;top:34px;left:40px"><img src="{G["SYM"]}" style="width:44px;height:44px">Hotcoin</div>'
+                f'{ttl}{tags}{html}{txt}<div class="n2-hft"><div>@hotcoinex</div>{sw}</div></div>')
+
+    return {'nhero': nhero, 'ncover': ncover, 'nbars': nbars, 'nbig': nbig, 'nrows': nrows, 'nphoto': nphoto, 'ngrid': ngrid, 'nquote': nquote, 'nchart': nchart, 'nmath': nmath, 'ntrack': ntrack}
 
 
 # Academy / weekly slides keep their layouts but get the v2 fonts when post.json has "style": "v2".
@@ -597,7 +723,7 @@ ACADEMY_JS = """
 }
 """
 
-KINDS_V2 = {"nhero", "ncover", "nbars", "nbig", "nrows", "nphoto", "ngrid", "nquote", "nchart", "nmath"}
+KINDS_V2 = {"nhero", "ncover", "nbars", "nbig", "nrows", "nphoto", "ngrid", "nquote", "nchart", "nmath", "ntrack"}
 
 FIT_JS = """
 () => {
@@ -635,6 +761,7 @@ CHECK_JS = """
     '.n2-gl','.n2-gv','.n2-gp','.n2-gh','.n2-gt','.n2-glg','.n2-qb','.n2-qn','.n2-qk',
     '.n2-ch','.n2-clg','.n2-cm','.n2-cpt','.n2-cbk','.n2-cleg','.n2-ct','.n2-cx',
     '.n2-mh','.n2-tag','.n2-mb',
+    '.n2-th','.n2-tkd','.n2-tkl','.n2-tkn','.n2-tkb',
     '.tch','.thl','.tsub','.thero','.tnum','.ttl','.tbody','.vis','.foot'].join(',');
   const ok = [['n2-sc','n2-cph'],['n2-ins','n2-cph'],['n2-sc','n2-ins']];  // meant to sit on top of each other
   const els = [...document.querySelectorAll(sel)].filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e);
@@ -649,7 +776,7 @@ CHECK_JS = """
     const w = Math.min(r.right, q.right) - Math.max(r.left, q.left), h = Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top);
     if (w > 4 && h > 4) out.push(`${name(a)} overlaps ${name(b)} (${Math.round(w)}x${Math.round(h)}px)`);
   }
-  for (const e of document.querySelectorAll('.n2-ev,.n2-tv,.n2-cmv,.n2-qv,.n2-gv,.n2-k,.n2-n,.n2-bv,.n2-rv,.n2-v,.n2-dp,.n2-chip,.n2-tagc'))
+  for (const e of document.querySelectorAll('.n2-tkd,.n2-ev,.n2-tv,.n2-cmv,.n2-qv,.n2-gv,.n2-k,.n2-n,.n2-bv,.n2-rv,.n2-v,.n2-dp,.n2-chip,.n2-tagc'))
     if (e.scrollWidth > e.clientWidth + 2) out.push(`${name(e)} text is cut off ("${e.textContent.trim().slice(0, 30)}")`);
   for (const e of els.filter(e => !['thero', 'n2-ins', 'n2-badge'].includes(name(e)))) {
     const r = e.getBoundingClientRect(); if (r.right > 1082 || r.left < -2) out.push(`${name(e)} runs off the slide edge`); }

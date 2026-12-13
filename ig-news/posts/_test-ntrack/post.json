@@ -1,0 +1,28 @@
+{
+  "type": "news",
+  "style": "v2",
+  "date": "DEC 11",
+  "notes": "W51 style review test of the ntrack slide. Same facts as the published Dec 11 Coinbase slide 2 and Dec 13 key-math slide 2 (nrows), rebuilt as ntrack. Not for scheduling.",
+  "photo_credits": ["Hand holding a bitcoin: Pierre Borthiry - Peiobty / Unsplash (8cPvVJw5AU0)", "Brian Armstrong at TechCrunch Disrupt SF 2018: TechCrunch / Wikimedia Commons, CC BY 2.0", "Golden bitcoin: Vitaly Mazur / Unsplash (z0gszFk1tYk)", "Dario Amodei at TechCrunch Disrupt 2023: TechCrunch via Wikimedia Commons (CC BY 2.0)"],
+  "slides": [
+    {"kind": "ntrack", "tag": "WHAT HAPPENED", "title": "Coinbase's quantum timetable", "photo": "btc_hand.jpg", "photo_pos": "50% 30%",
+     "now": "2026-12-11",
+     "events": [
+       {"d": "2026-12-04", "l": "First Bitcoin wallets moved", "photo": "armstrong2.jpg", "photo_pos": "36% 20%"},
+       {"d": "2027-01-06", "l": "Ether and USDC", "logo": "logos/ETH.svg"},
+       {"d": "2027-01-19", "l": "All stored Bitcoin", "logo": "logos/BTC.svg", "hi": true},
+       {"d": "2027-02-28", "l": "85% of all assets"}
+     ],
+     "count": {"x": 790, "y": 330},
+     "text": "Customers don't need to do anything, but [big on-chain transfers] are expected."},
+    {"kind": "ntrack", "tag": "WHAT HAPPENED", "title": "Two AI labs, one warning", "photo": "btc_gold.jpg", "photo_pos": "50% 30%",
+     "now": "2026-12-13",
+     "events": [
+       {"d": "2026-12-05", "l": "AI labs find weak spots", "photo": "amodei.jpg", "photo_pos": "35% 10%"},
+       {"d": "2026-12-07", "l": "Bitcoin devs pledge fixes"},
+       {"d": "2026-12-09", "l": "Elliptic curves named"},
+       {"d": "2026-12-12", "l": "Ruffing: move off it fast", "logo": "logos/BTC.svg", "hi": true, "neg": true}
+     ],
+     "text": "The labs have [not said] whether Bitcoin's own curve is affected."}
+  ]
+}

@@ -148,6 +148,22 @@ Crypto prices: Hotcoin first (`tools/hotcoin_price.py`), other sources only as a
   when a row is not true as written, sign included (daily review Dec 7): a % change is "$1,000 − 5% = $950" (`"-"` + `"5%"`;
   +/− with a % term changes the left value by that %), never "× −5%" (= −$50); a loss is worth − paid = −$28.8B, not paid − worth. Real photos only, no drawn objects or logos on
   the tags; cashtags in tag text are fine ($BTC).
+- **`ntrack` = the timeline on the scene (weekly style review W51, owner: style fixes "too minimal").** Full-bleed photo,
+  title on top, and a **time track** across the lower third: each event is a node at its real date (proportional spacing,
+  nudged apart only when two dates would touch), big date above the node, a plain 2-line label under it (+ optional status
+  chip `v`: "Out", "Late", red with `neg`, green with `pos`), a real photo or real logo file inside the node when there is one.
+  The track is solid green up to NOW and dashed after it; a **NOW needle** with a date pill marks where we are (`now` = the day
+  the post goes out, never the render day), and an optional **countdown hang-tag** (`count`) is computed from the dates
+  ("39 DAYS / UNTIL JAN 19", or "SINCE ..." for a past key date). The key event (`hi`) gets a glow ring (red with `neg`).
+  Spec: `{kind:"ntrack", photo, photo_pos, tag?, title, now:"YYYY-MM-DD", now_l? ("NOW"), events:[{d:"YYYY-MM-DD", date?,
+  l, v?, neg?|pos?, hi?, photo?|logo?, photo_pos?}] (2-5, date order), count?:{x, y, rot?, drop?, to?}, y? (track, 960), text}`.
+  Labels max ~28 characters (2 lines); one spoken line under the track. Example + before/after: `posts/_test-ntrack/post.json`,
+  `research/2026-W51/before_after.jpg`.
+  **Rotation (W51):** use it whenever a slide is a run of 3-5 dated events (a roadmap, a deadline, "four rough weeks") instead
+  of the white `nrows` card, which carried emoji icons, read as a spreadsheet and left ~25% of the slide empty on 3 of 7 news
+  Dec 7-13 (Nvidia, Coinbase, key math). Every event needs a verified date: an undated fact ("shareholders sue") goes in the
+  text line or another slide, never on the track with a guessed date. `nrows` stays for undated status rows only ("who must act").
+  Max ONE ntrack per post, next to nchart / nmath / nquote / ngrid, so 3 layouts rotate.
 - **No source line on the slides (owner, Oct 29).** Keep `source` in post.json for the log, and put sources in the first comment / caption. Slide `source` is copied to the first comment, so it names no exchange (owner, Dec 5; the lint checks it): internal price checks go in the top-level `sources` list only.
 - **Collision check (owner, Oct 29):** render.py prints `WARNING slide N collision: ...` for overlapping boxes, cut-off text and anything off the slide edge. A post with any warning is not finished: shorten the text or change the layout, re-render, and only schedule when render.py prints no WARNING lines. Still look at the contact sheet yourself.
 Voice: confident, plain English, slightly provocative hook, no hype words ("moon", "huge"), no price predictions, no trading advice.
@@ -173,7 +189,7 @@ Covers: one strong photo of a face (crop to eyes in the top third) plus 1–2 ci
 
 ## 6. Tutorial: Hotcoin Academy (light paper style, 6–8 slides)
 **v2 (Oct 29): add `"style": "v2"` to post.json.** Same slide kinds, new fonts, and on every chapter slide the chart/visual sits **on top** (right under the title) and grows to fill the slide; 1–2 short paragraphs go under it (≤ 40 words). Cover title = the result in plain words (see STYLE_NOTES hooks), e.g. "Bitcoin turned $1,000 into <hl2>$8,648.</hl2>", never a riddle like "$1,000 since 2020. Who won?".
-Visual-first chapter (W46): one of the 3 chapters can be an `ngrid` slide (it counts toward the 4 slides and gets the page number). W49: a chart chapter should be an `nchart` (full-bleed price chart, §4) instead of the white-card `line` tslide; keep one tslide so 2+ layouts rotate. W50: a math chapter (what $1,000 became, a stop, a fee, a breakeven) is an `nmath` (§4) instead of a 2-cell ngrid; an Academy post may use nchart + nmath, but then its third chapter is a tslide or a 3-4 cell ngrid. Topics rotate across: coin/stock deep dive (what it is, tokenomics, chart, holders), on-chain data (stablecoin supply, ETF flows, exchange reserves, fees), how-to (read a funding rate, what an unlock does, how ETFs work), history (a famous cycle, hack or launch), investment explainer (DCA vs lump sum, with real historical numbers). Tie to the week's news where possible.
+Visual-first chapter (W46): one of the 3 chapters can be an `ngrid` slide (it counts toward the 4 slides and gets the page number). W49: a chart chapter should be an `nchart` (full-bleed price chart, §4) instead of the white-card `line` tslide; keep one tslide so 2+ layouts rotate. W50: a math chapter (what $1,000 became, a stop, a fee, a breakeven) is an `nmath` (§4) instead of a 2-cell ngrid; W51: a chapter that walks through dates (a roadmap, a history in 3-5 steps, a deadline) can be an `ntrack` (§4); an Academy post may use nchart + nmath, but then its third chapter is a tslide or a 3-4 cell ngrid. Topics rotate across: coin/stock deep dive (what it is, tokenomics, chart, holders), on-chain data (stablecoin supply, ETF flows, exchange reserves, fees), how-to (read a funding rate, what an unlock does, how ETFs work), history (a famous cycle, hack or launch), investment explainer (DCA vs lump sum, with real historical numbers). Tie to the week's news where possible.
 Slide kinds: `tcover` (title with `<span class='hl2'>word</span>` highlight, `sub`, `hero` image, `chapters` list) → `tslide` ×4–6 (`num`, `of`, `title`, `paras`, one `visual`) → `end`.
 Visuals: `line` (series + labels + marks), `bars` (+/− values), `donut`, `table`, `timeline`, `stats`, `image`. **At least 3 slides with a data visual, all from real data.** Free sources (no key):
 - Prices/history: `https://api.coingecko.com/api/v3/coins/<id>/market_chart?vs_currency=usd&days=365&interval=daily`

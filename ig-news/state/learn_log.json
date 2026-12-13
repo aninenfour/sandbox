@@ -117,5 +117,20 @@
   ],
   "experiment": "nmath for the math slide on 3 of 7 news + 3 of 6 Academy (only real sums); judge Dec 14 on TikTok photo reach + IG saves of nmath vs non-nmath posts the same week (base: non-nchart news TT 322, Academy TT 124, saves 0-1); keep at +25% TikTok or 3+ saves",
   "last_experiment_result": "KEEP nchart as the standard chart chapter (no target) + result-number covers. Academy 4/6, news 3/7. Academy IG avg 40.2 vs 19.5 (+106%), TikTok 202 vs ~160 (+26%), saves 0 (missed). IG gain same with/without nchart (40 vs 40.5) = covers; TikTok nchart 240 vs 124 (Academy), 699 vs 322 (news)"
+ },
+ {
+  "week": "2026-W51",
+  "patterns": [
+   "a face + one number that sounds wrong travels: Thodex '11,000 years' story Reel IG 859, Buffett house WHAT IF TikTok 884 / X 1,748, Nvidia/Jensen news TikTok 765; theirs: Elon 'WILL AI BREAK BITCOIN?' 62K, Jensen '$30?' 89K, TJR '$101 Million' 80K, CoinBureau '$1.91B' over the head 18.6x",
+   "the same theme fades each repeat, the live move holds: key-security news 4x in 7 days TikTok 627 -> 499 -> 478 -> 130, IG 68 -> 41 -> 41 -> 23; Fed day 365; theirs: CoinBureau crash Shorts still top 2 weeks on, repeat-theme safety interviews 2.6-3.6x",
+   "data drawn on the scene beats a separate card: nmath news TikTok 607 vs 432 same week; white rows timelines trailed (Coinbase 499, key math 130); theirs: Tilbury tags, Bitcoin vs Gold racing counters, 0.21 BTC bars + face inset; Hotcoin X dark giant-number cards"
+  ],
+  "shipped": [
+   "ntrack 'timeline on the scene' slide (news2.py, render.py Academy chapter + nrows dated-rows lint): full-bleed photo + dated time track + NOW needle + countdown hang-tag; PLAYBOOK §4/§6; before/after research/2026-W51/before_after.jpg; spec posts/_test-ntrack/post.json",
+   "W51 hooks in STYLE_NOTES: face + the question everyone types on top (Academy), person + absurd number in line 1 (WHAT IF), same money two things racing (lump sum)",
+   "trend_scan.py reads Shorts views from the tab HTML (yt-dlp 2026.12 returns none); calendar to Jan 10 with results Dec 6-13, DOT MATRIX weekly Fri, Academy 08:30 test note, no key-security news until Dec 20, Formats rows"
+  ],
+  "experiment": "ntrack for every slide that is a run of 3-5 verified dates, target 2 of 7 news; judge Dec 21 on TikTok photo reach + IG reach/saves vs same-week news without it (and vs Dec 8-13 nrows timelines TikTok avg 465, IG 36); keep at +25% TikTok or 3+ saves; Academy excluded (08:30 time test same week)",
+  "last_experiment_result": "KEEP nmath (no adoption target, max 1 per post, real sums only). News 4/7, Academy 5/6. News TikTok 607 vs 432 same-week without it (+40%, +88% vs base 322), IG 52 vs 38; Academy 252 vs base 124 but stablecoins without it did 340 (slot-wide rise); saves 2 (missed 3). Now on 9 of 13 carousels: repetition risk"
  }
 ]

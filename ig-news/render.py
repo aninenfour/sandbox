@@ -3,7 +3,7 @@
 
 Usage: python3 ig-news/render.py posts/2026-10-16-usdc-eba
 Also writes media/<id>/story.jpg (1080x1920 Instagram Story announcing the post).
-Slide kinds: ncover, nbars, nbig, nrows, nphoto, ngrid (news v2, see news2.py) · cover, text, end (old news) · tcover, tslide (tutorial) · wcover, wday (weekly).
+Slide kinds: ncover, nbars, nbig, nrows, nphoto, ngrid, nquote, nchart, nmath, ntrack (news v2, see news2.py) · cover, text, end (old news) · tcover, tslide (tutorial) · wcover, wday (weekly).
 Inline markup in "html" fields: <g>green</g> <r>red</r> <u>underlined</u> <b>bold</b> <q>quote</q>.
 """
 import json, re, sys, pathlib, base64, mimetypes, html as H
@@ -220,7 +220,7 @@ def main():
                 if x['kind'] == 'tslide': x.setdefault('layout', spec['variant'])
         N = len(spec['slides'])  # counter + number follow the real position; no 'Swipe' on the last slide
         for k, x in enumerate(spec['slides'], 1):
-            if x['kind'] in ('tslide', 'ngrid', 'nchart', 'nmath'):  # ngrid (W46), nchart (W49), nmath (W50) are usable as Academy chapters
+            if x['kind'] in ('tslide', 'ngrid', 'nchart', 'nmath', 'ntrack'):  # ngrid (W46), nchart (W49), nmath (W50), ntrack (W51) are usable as Academy chapters
                 x['of'] = f'{k}/{N}'; x['num'] = f'{k:02d}'; x['_last'] = (k == N)
     # Hook lint (daily review Nov 26): STYLE_NOTES "if it needs a comma, it's too long" + PLAYBOOK §4 "<= 10 words".
     # The Nov 24 dividends and Nov 26 holiday Academy covers both shipped "How to X, in 3 numbers".
@@ -259,6 +259,16 @@ def main():
                       f'({ser[-1]:g}); the "since" date is missing or the series mixes closes with an intraday low/high. '
                       'Use one price basis (closes with the close, intraday lows with the low) and mark that point '
                       '(PLAYBOOK §4 nchart)', file=sys.stderr)
+    # ntrack lint (weekly style review W51): a run of dated events goes on the ntrack time track, not the white nrows card
+    # (Nvidia Dec 8, Coinbase Dec 11, key math Dec 13: emoji rows + dates, a quarter of the slide empty).
+    _mon = r'(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}\b'
+    for n, x in enumerate(spec.get('slides', []), 1):
+        if x.get('kind') == 'nrows':
+            dated = sum(1 for r in x.get('rows', []) if re.search(_mon, f"{r.get('v', '')} {r.get('l', '')}"))
+            if dated >= 3:
+                print(f'WARNING slide {n} nrows: {dated} dated rows; a timeline is an ntrack slide (PLAYBOOK §4 ntrack, W51)', file=sys.stderr)
+        if x.get('kind') == 'ntrack' and not x.get('now'):
+            print(f'WARNING slide {n} ntrack: no "now" date (the day the post goes out)', file=sys.stderr)
     # nmath sum lint (daily review Dec 7): every sum strip must be true as written, sign included. The W50 example showed
     # "$1,000 x -5% = $950" ($1,000 x -5% is -$50) and "$64.3B - $35.5B = -$28.8B" (that's +$28.8B). Say a % change as
     # "$1,000 - 5% = $950" (+/- with a % term = change the left value by that %), and put a loss as worth - paid.

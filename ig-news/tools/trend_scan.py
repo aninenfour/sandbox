@@ -27,7 +27,29 @@ def shorts(handle):
         vid, views, title = (line.split('\t', 2) + ['', ''])[:3]
         if views.isdigit():
             rows.append({'id': vid, 'views': int(views), 'title': title, 'channel': handle})
-    return rows
+    return rows or shorts_from_page(handle)
+
+
+def shorts_from_page(handle):
+    """Fallback (W51): yt-dlp >= 2026.12 no longer returns view_count for the Shorts tab in --flat-playlist mode,
+    so read title + views from the tab's own HTML (accessibilityText "Title, 6.5 thousand views - play Short")."""
+    import re, html as H
+    try:
+        req = urllib.request.Request(f'https://www.youtube.com/{handle}/shorts', headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'en-US'})
+        page = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
+    except Exception:
+        return []
+    mult = {'thousand': 1e3, 'million': 1e6, 'billion': 1e9, 'K': 1e3, 'M': 1e6, 'B': 1e9}
+    rows, seen = [], set()
+    for m in re.finditer(r'"entityId":"shorts-shelf-item-([\w-]{11})","accessibilityText":"((?:[^"\\]|\\.)*)"', page):
+        vid, acc = m.group(1), json.loads('"' + m.group(2) + '"')
+        v = re.search(r',\s*([\d.,]+)\s*(thousand|million|billion|K|M|B)?\s*views?\b', acc)
+        if not v or vid in seen:
+            continue
+        seen.add(vid)
+        views = int(float(v.group(1).replace(',', '')) * mult.get(v.group(2) or '', 1))
+        rows.append({'id': vid, 'views': views, 'title': H.unescape(acc[:v.start()]), 'channel': handle})
+    return rows[:N]
 
 
 def frame(vid, name):
