@@ -1,0 +1,80 @@
+{
+ "look": "b2",
+ "person": "Musk",
+ "pronoun": "he",
+ "verb": "paid",
+ "amount": 1000000,
+ "amount_label": "$1M",
+ "hook": [
+  "Musk paid $1M",
+  "for a McLaren in 1999.",
+  "In Apple, it'd be $1B."
+ ],
+ "hook_badge": false,
+ "object": "for a McLaren",
+ "question": [
+  "What if he just bought",
+  "{Apple} instead?"
+ ],
+ "object_logo": "mclaren_round.jpg",
+ "object_label": "McLaren F1",
+ "object_amount_label": "$1M in 1999",
+ "asset": {
+  "name": "Apple",
+  "ticker": "AAPL",
+  "logo": "aapl_round.jpg",
+  "logo_round": true
+ },
+ "asset_label": "Apple stock",
+ "asset_amount_label": "$1M",
+ "date": "1999-03-01",
+ "end": "2026-12-11",
+ "fetch": true,
+ "log": true,
+ "since_label": "bought in early 1999",
+ "worth_label": "The same $1M in Apple is worth",
+ "result": {
+  "mult": "1,124x",
+  "chip_text": "more than he paid"
+ },
+ "source": "Car: CNN (1999), The Drive. AAPL closes, Mar 1999 to Dec 11, 2026 (Yahoo Finance). Price only. Not financial advice.",
+ "cta": [
+  "Trade Apple",
+  "on Hotcoin"
+ ],
+ "bg": [
+  {
+   "src": "mclaren2.jpg",
+   "fx": 0.5
+  },
+  "bg_screens.jpg",
+  "bg_bokeh.jpg"
+ ],
+ "cutout": "musk_cut_shade.png",
+ "cutout_box": {
+  "x": 20,
+  "y": 290,
+  "w": 1040
+ },
+ "captions": {
+  "ig": "Musk's $1M McLaren would be about $1B in $AAPL 👇\n\n🏎️ In 1999 Elon Musk sold his first company and spent about $1M on a McLaren F1, the fastest car you could buy back then. A year later he crashed it, and it wasn't insured.\n📈 The same $1M in Apple stock in early 1999 was worth about $1B at the Dec 11 close, roughly 1,000 times more.\n\nWould you have bought the car? Yes/No\n\nPrice only, before dividends. Not financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#ElonMusk #Apple #WhatIf #Investing #Hotcoin",
+  "fb": "Musk's $1M McLaren would be about $1B in $AAPL 👇\n\n🏎️ In 1999 Elon Musk sold his first company and spent about $1M on a McLaren F1, the fastest car you could buy back then. A year later he crashed it, and it wasn't insured.\n📈 The same $1M in Apple stock in early 1999 was worth about $1B at the Dec 11 close, roughly 1,000 times more.\n\nWould you have bought the car? Yes/No\n\nPrice only, before dividends. Not financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#ElonMusk #Apple #WhatIf #Investing #Hotcoin",
+  "tiktok": "Musk's $1M McLaren would be about $1B in $AAPL 👇 He bought the car in 1999 and crashed it a year later with no insurance. The same money in Apple stock grew about 1,000 times. Would you have bought the car? Yes/No Not financial advice. #elonmusk #apple #stocks #investing #fintok",
+  "story": "New Reel: Musk's $1M McLaren vs $AAPL",
+  "x": "Musk paid $1M for a McLaren F1 in 1999.\n\nThe same money in $AAPL was worth about $1B at the Dec 11 close.\nA year later he crashed the car, with no insurance.\n\nCar or Apple? 👇\n\n#ElonMusk #Apple",
+  "first_comment": "Sources: The Drive and Business Insider (Elon Musk's McLaren F1, early 1999, about $1M; CNN filmed the delivery); Musk to PandoDaily (the 2000 crash, no insurance). $AAPL daily closes from Yahoo Finance, Mar 1, 1999 to Dec 11, 2026, cross-checked with StatMuse. Price only, before dividends.\nPhotos: Elon Musk (Duncan Hull, Wikimedia Commons, CC BY-SA 4.0); McLaren F1 (Joe Cheng, CC BY 2.0, and Wikimedia Commons); trading desk (Jakub Zerdzicki / Unsplash); green bokeh (Niconor Brown / Unsplash).\nMusic: {music}\nNot financial advice."
+ },
+ "sources": [
+  "Purchase: McLaren F1 chassis 067, early 1999, about $1M, paid from the Zip2 sale (Compaq, announced Feb 1999). The Drive ('Watch Elon Musk take delivery of his new McLaren F1 in 1999', CNN 1999 footage), Business Insider (same CNN clip), supercarnostalgia chassis 067 ('sold to Elon Musk in Palo Alto in early 1999').",
+  "Crash 2000 with Peter Thiel in the car, uninsured: Musk to PandoDaily (2012) via The Drive, Moneywise, Yahoo Autos.",
+  "AAPL Yahoo daily closes (split-adjusted, price only): Mar 1 1999 0.30134, Dec 11 2026 338.65 -> $1M = $1.124B (1,124x). Purchase month unknown ('early 1999'): Jan 4 1999 0.3683 -> $0.92B, Apr 29 0.3839 -> $0.88B, so 'about $1B / ~1,000x' holds. StatMuse Mar 1 1999 adj close $0.25 (dividend-adjusted, same series) and Dec 11 $338.65. Hotcoin aaplb_usdt $340.73 (Dec 13 15:42 UTC+8) matches."
+ ],
+ "photo_credits": [
+  "Elon Musk: Commons Elon_Musk_Royal_Society.jpg (Duncan Hull / The Royal Society, CC BY-SA 4.0), rembg u2net_human_seg cut-out",
+  "McLaren F1 round: Commons A_Silver_McLaren_F1.jpg",
+  "McLaren F1 bg: Commons Silver_McLaren_F1_with_prototype_mirrors.jpg (Joe Cheng, CC BY 2.0)",
+  "Trading desk: Jakub Zerdzicki / Unsplash (tFecc1boKYc)",
+  "Green bokeh: Niconor Brown / Unsplash (qsSy-nro2rc)",
+  "Apple logo: ig-news/assets/logos/AAPL.png on a white circle"
+ ]
+}
