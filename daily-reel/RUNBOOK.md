@@ -56,7 +56,7 @@ Before posting, check Publer for scheduled posts (`list_publer_posts` with state
 ```bash
 PUBLER_API_KEY=<from the task prompt> python3 scripts/publish.py out/<slug>.mp4 episodes/<dir>/caption.md out/<slug>-thumb.jpg
 ```
-The third argument sets the cover on all three networks (if the cover upload fails it posts with the default frame and says so). Posts Instagram Reel (also on grid), TikTok (public) and Facebook Reel, spaced a minute apart, retrying on Publer's "one minute gap" clash. Writes `published.json` with the links.
+publish.py first checks Publer and stops if any post on the three accounts is within 6 h of the posting time (it prints all times in Beijing time; the container clock is UTC, so never read `date` as Beijing time). If it stops, pick a later `--at` time. Use `--force` only if the owner asked for it. The third argument sets the cover on all three networks (if the cover upload fails it posts with the default frame and says so). Posts Instagram Reel (also on grid), TikTok (public) and Facebook Reel, spaced a minute apart, retrying on Publer's "one minute gap" clash. Writes `published.json` with the links.
 
 ## 7. Log and save
 - Add a row to the PLAYBOOK results log (date, topic, hook type, links; leave views blank for the weekly review). In Notes always write the music track `finish.sh` printed (`music: ...`), the final length in seconds, and the posting time in Beijing time, so the weekly review can compare them.
