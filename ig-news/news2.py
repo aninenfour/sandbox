@@ -111,6 +111,11 @@ CSS = """
 .v2 .n2-hhl{font-family:'Archivo';font-weight:900;font-stretch:72%%;text-transform:uppercase;color:#fff;text-align:center;line-height:.94;letter-spacing:-.01em;text-wrap:balance}
 .v2 .n2-hhl .n2-hl{background:none;color:%(green)s;padding:0}
 .v2 .n2-hhl .n2-hr{color:#FF5A52}
+/* W51 hook (Dec 14): the question everyone types in 2 huge lines on top of the face; the answer stays in the bottom box */
+.v2 .n2-hero.hq:after{background:linear-gradient(180deg,rgba(6,10,18,.92) 0%%,rgba(6,10,18,.62) 24%%,rgba(6,10,18,0) 40%%,rgba(6,10,18,0) 54%%,rgba(6,10,18,.88) 72%%,#060A12 86%%)}
+.v2 .n2-hq{position:absolute;left:36px;right:36px;top:124px;z-index:4;font-family:'Archivo';font-weight:900;font-stretch:72%%;text-transform:uppercase;color:#fff;text-align:center;line-height:.9;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.v2 .n2-hq .n2-hl{background:none;color:%(green)s;padding:0}
+.v2 .n2-hbox.hq{height:300px}
 .v2 .n2-hft{position:absolute;left:52px;right:52px;bottom:40px;display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:700;color:rgba(255,255,255,.8);z-index:5}
 .v2 .n2-hft .n2-ar{width:74px;height:30px;border-radius:16px;background:%(green)s;position:relative;display:inline-block;vertical-align:middle;margin-left:14px}
 .v2 .n2-hft .n2-ar:after{content:'';position:absolute;right:16px;top:50%%;width:12px;height:12px;border-top:3px solid %(ink)s;border-right:3px solid %(ink)s;transform:translateY(-50%%) rotate(45deg)}
@@ -389,14 +394,20 @@ def kinds(G):
     def nhero(s, base):  # default first slide (owner, Oct 29)
         badge = ''
         if s.get('badge'):
-            b = s['badge']; pos = {'tr': 'right:-30px;top:170px', 'tl': 'left:-30px;top:170px', 'r': 'right:-60px;top:330px'}[b.get('pos', 'tr')]
+            b = s['badge']; pos = {'tr': 'right:-30px;top:170px', 'tl': 'left:-30px;top:170px', 'r': 'right:-60px;top:330px',
+                                   'rm': 'right:-40px;top:500px'}[b.get('pos', 'tr')]  # rm: under a top question (q)
             size = b.get('size', 440)
             badge = (f'<div class="n2-badge" style="{pos};width:{size}px;height:{size}px;background-image:url({uri(b["src"], base)});'
                      f'background-color:{b.get("bg", "#fff")};background-size:{b.get("fit", "66%")}"></div>')
         tag = f'<div class="n2-htag">{H.escape(s.get("tag", "BREAKING"))}</div>' if s.get('tag', 'BREAKING') else ''
-        return (f'<div class="slide v2"><div class="n2-hero" style="background-image:url({uri(s["photo"], base)});background-position:{s.get("photo_pos", "center")}"></div>'
-                f'<div class="n2-hlogo"><img src="{G["SYM"]}">Hotcoin</div>{badge}'
-                f'<div class="n2-hbox">{tag}<div class="n2-hhl fithero" data-max="{s.get("max", 118)}" style="font-size:{s.get("max", 118)}px">{mark(s["headline"])}</div></div>'
+        # W51 hook: optional `q` = the question people type, 2 huge lines on top; `headline` = the answer, bottom box
+        hq = ' hq' if s.get('q') else ''
+        qd = (f'<div class="n2-hq fitq2" data-max="{s.get("q_max", 150)}" data-h="{s.get("q_h", 290)}" style="font-size:{s.get("q_max", 150)}px">{mark(s["q"])}</div>'
+              if s.get('q') else '')
+        mx = s.get('max', 96 if hq else 118)
+        return (f'<div class="slide v2"><div class="n2-hero{hq}" style="background-image:url({uri(s["photo"], base)});background-position:{s.get("photo_pos", "center")}"></div>'
+                f'<div class="n2-hlogo"><img src="{G["SYM"]}">Hotcoin</div>{badge}{qd}'
+                f'<div class="n2-hbox{hq}">{tag}<div class="n2-hhl fithero" data-max="{mx}" style="font-size:{mx}px">{mark(s["headline"])}</div></div>'
                 f'<div class="n2-hft"><div>@hotcoinex</div><div>Swipe<span class="n2-ar"></span></div></div></div>')
 
     def ngrid(s, base):  # visual-first photo grid (weekly style review W46): photo first, number second
@@ -729,6 +740,8 @@ FIT_JS = """
 () => {
   for (const T of document.querySelectorAll('.fithero')) { let fs = +T.dataset.max;
     while ((T.offsetHeight > 330 || T.scrollWidth > T.clientWidth) && fs > 56) { fs -= 2; T.style.fontSize = fs + 'px'; } }
+  for (const T of document.querySelectorAll('.fitq2')) { let fs = +T.dataset.max;
+    while ((T.offsetHeight > +T.dataset.h || T.scrollWidth > T.clientWidth) && fs > 60) { fs -= 2; T.style.fontSize = fs + 'px'; } }
   const T = document.querySelector('.fitttl');
   if (T) { let fs = +T.dataset.max; const box = T.parentElement;
     while ((T.scrollHeight > box.clientHeight || T.scrollWidth > box.clientWidth) && fs > 40) { fs -= 2; T.style.fontSize = fs + 'px'; } }
@@ -756,7 +769,7 @@ FIT_JS = """
 # text/graphic boxes, cut-off text and elements off the edge are printed as WARNING lines. Fix them all before publishing.
 CHECK_JS = """
 () => {
-  const sel = ['.n2-hlogo','.n2-badge','.n2-htag','.n2-hhl','.n2-hft','.n2-brand','.n2-chip','.n2-tagc','.n2-ttl','.n2-lines','.n2-sc','.n2-ins','.n2-k','.n2-dp','.n2-n','.n2-lb',
+  const sel = ['.n2-hlogo','.n2-badge','.n2-htag','.n2-hhl','.n2-hq','.n2-hft','.n2-brand','.n2-chip','.n2-tagc','.n2-ttl','.n2-lines','.n2-sc','.n2-ins','.n2-k','.n2-dp','.n2-n','.n2-lb',
     '.n2-card','.n2-bigc','.n2-pf','.n2-ov','.n2-ft','.n2-bv','.n2-bl','.n2-rl','.n2-rv',
     '.n2-gl','.n2-gv','.n2-gp','.n2-gh','.n2-gt','.n2-glg','.n2-qb','.n2-qn','.n2-qk',
     '.n2-ch','.n2-clg','.n2-cm','.n2-cpt','.n2-cbk','.n2-cleg','.n2-ct','.n2-cx',

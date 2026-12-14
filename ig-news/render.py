@@ -298,9 +298,9 @@ def main():
                 v, pct = term
                 if pct:
                     v /= 100
-                    acc = {'-': acc * (1 - v), '−': acc * (1 - v), '+': acc * (1 + v), 'x': acc * v, '*': acc * v}.get(op, acc / v if v else 0)
+                    acc = {'-': acc * (1 - v), '−': acc * (1 - v), '+': acc * (1 + v), 'x': acc * v, '×': acc * v, '*': acc * v}.get(op, acc / v if v else 0)
                 else:
-                    acc = {'-': acc - v, '−': acc - v, '+': acc + v, 'x': acc * v, '*': acc * v}.get(op, acc / v if v else 0)
+                    acc = {'-': acc - v, '−': acc - v, '+': acc + v, 'x': acc * v, '×': acc * v, '*': acc * v}.get(op, acc / v if v else 0)
             want = _num(res['v'])[0]
             tol = 0.05 if '~' in str(res['v']) else 0.015
             if ok and abs(acc - want) > tol * max(abs(want), 1e-9):
