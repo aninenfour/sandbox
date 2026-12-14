@@ -1241,7 +1241,7 @@
   "hook": "$ORCL sales jumped 38%. Its stock is still 70% below the top",
   "status": "scheduled",
   "publer_id": "6b2080508444c65792489daf",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "74a4f9c76f315026fd72c786e8c9d6021b4de0c1"
  }
 ]
