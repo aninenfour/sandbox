@@ -190,6 +190,24 @@
    "hook": "Estreia global NZERO/USDT: depósitos 15/12 04:00, trading 15/12 05:00, saques 16/12 05:00 (Brasília)",
    "reward_type": "none (no listing campaign in the announcement)",
    "note": "Announcement 2026-12-14 18:01 UTC+8. Times UTC: deposits 12-15 07:00, trading 12-15 08:00, withdrawals 12-16 08:00. Polygon PoS ERC-20, supply 1B. Project: low-carbon action / voluntary carbon credit services platform; NZERO is not a carbon credit."
+  },
+  {
+   "id": "delist-futures-1216",
+   "pt": "Deslistagem de futuros (DFDVX, GOMINING, VELO, WCT, TWT)",
+   "start": "2026-12-12T15:05:00+08:00",
+   "end": "2026-12-16T15:00:00+08:00",
+   "url": "https://www.hotcoin.com/en_US/announcement/HotcoinWillDelistSelectedPerpetualFutureson2026-12-16/",
+   "hook": "novas posições param 16/12 06:30 UTC, fechamento e deslistagem 07:00 UTC",
+   "reward_type": "none"
+  },
+  {
+   "id": "delist-spot-1218",
+   "pt": "Deslistagem spot (0G, SKR, TURBO, CFG, WAL)",
+   "start": "2026-12-12T15:15:00+08:00",
+   "end": "2026-12-18T16:00:00+08:00",
+   "url": "https://www.hotcoin.com/en_US/announcement/HotcoinWillDelistSelectedTradingPairson2026-12-18/",
+   "hook": "depósitos param 17/12 08:00 UTC, trading 18/12 08:00 UTC, saques até 2027-01-17 08:00 UTC",
+   "reward_type": "none"
   }
  ]
 }
