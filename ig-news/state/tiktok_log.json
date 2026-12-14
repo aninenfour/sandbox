@@ -1230,7 +1230,7 @@
   "hook": "Why does $AAPL buy back its own stock? $85.8B in one year",
   "status": "scheduled",
   "publer_id": "6b1fde65a9707cfc32189152",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "cfa63f693b2bf3c57fe6aadf209e3c351df59ef0"
  }
 ]
