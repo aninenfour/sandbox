@@ -1,0 +1,28 @@
+{
+  "src": "src/sn287.mp4",
+  "segments": [
+    [
+      915.45,
+      933.45
+    ],
+    [
+      2218.5,
+      2231.0
+    ],
+    [
+      1037.6,
+      1046.6
+    ]
+  ],
+  "transcript": "src/sn287.txt.json",
+  "crop": "344:376:238:2",
+  "kicker": "FEB 9, 2011 · SECURITY NOW",
+  "headline": "Bitcoin mined in 2009 moved this month for the first time. Watch what he said about mining it in 2011",
+  "hi": [
+    "2009",
+    "mining"
+  ],
+  "sub_fix": {
+    "Bitcoin .org": "Bitcoin.org"
+  }
+}
