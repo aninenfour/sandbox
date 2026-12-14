@@ -1,0 +1,22 @@
+{
+ "twitter": {
+  "state": "published",
+  "link": "https://x.com/1065817584396713984/status/2132477003286581417",
+  "id": "6b1ff79515dbf8a1d110cd5a",
+  "error": null,
+  "verified_full_text": true
+ },
+ "facebook": {
+  "state": "published",
+  "link": "https://www.facebook.com/107965200554050_1699495005302600",
+  "id": "6b1ff7bbc02012e8455e2dd0",
+  "error": null
+ },
+ "telegram": {
+  "state": "published",
+  "link": "https://t.me/c/2399913285/6239",
+  "id": "6b1ff840c02012e8455e3073",
+  "error": null,
+  "via": "Publer MCP, media_url of the Facebook post image (call timed out but post confirmed published)"
+ }
+}

@@ -906,5 +906,12 @@
   "twitter": "kaiachain",
   "image": "https://coin-images.coingecko.com/coins/images/39901/large/KAIA.png?1724734368",
   "logo": "kaia"
+ },
+ "AIA": {
+  "id": "aia",
+  "name": "DeAgentAI",
+  "twitter": "DeAgentAI",
+  "image": "https://coin-images.coingecko.com/coins/images/69053/large/DA-AIA.png?1757348456",
+  "logo": "aia"
  }
 }

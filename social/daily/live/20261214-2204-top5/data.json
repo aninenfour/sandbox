@@ -1,0 +1,59 @@
+{
+ "window": "24H to Dec 14 22:04 (UTC+8)",
+ "date": "DEC 14",
+ "day": "2026-12-14",
+ "template": "race",
+ "gainers": [
+  {
+   "sym": "O",
+   "name": "",
+   "ch": 45.2,
+   "vol": 413168.29,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "AIA",
+   "name": "DeAgentAI",
+   "ch": 41.6,
+   "vol": 208203.73,
+   "handle": "@DeAgentAI",
+   "logo": "aia",
+   "bg": "#03001b",
+   "glow": "#00c7d2"
+  },
+  {
+   "sym": "ACT",
+   "name": "Act I The AI Prophecy",
+   "ch": 20.35,
+   "vol": 346687.94,
+   "handle": "@ACTICOMMUNITY",
+   "logo": "act",
+   "bg": "#221828",
+   "glow": "#fdd0e2"
+  },
+  {
+   "sym": "LINYO",
+   "name": "",
+   "ch": 10.31,
+   "vol": 2345119.32,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "USELESS",
+   "name": "Useless Coin",
+   "ch": 9.68,
+   "vol": 127204.49,
+   "handle": "",
+   "logo": "useless",
+   "bg": "#fbefd0",
+   "glow": "#f7b521"
+  }
+ ],
+ "link": "📊 $O live price and chart: https://www.hotcoin.com/en_US/price/o1-exchange-o/"
+}
