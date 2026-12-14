@@ -8,8 +8,8 @@ export const EXPRESSIONS = {
   sideeye:   { lid: 0.48, tilt: -6,  low: 0.1,  look: [0.9, 0.05] },
   shocked:   { lid: 0,    tilt: 0,   low: 0,    look: [0, 0], pupil: 0.6, eye: 1.06 },
   happy:     { lid: 0.04, tilt: 0,   low: 0.3,  look: [0, -0.35] },
-  sad:       { lid: 0.42, tilt: 14,  low: 0,    look: [-0.1, 0.55] },
-  angry:     { lid: 0.44, tilt: -16, low: 0.1,  look: [0, 0.15] },
+  sad:       { lid: 0.36, tilt: 0,   low: 0,    look: [-0.1, 0.55], curve: 46 },
+  angry:     { lid: 0.46, tilt: 0,   low: 0.14, look: [0, 0.15], curve: -62 },
   sleepy:    { lid: 0.58,  tilt: 0,   low: 0.14, look: [0, 0.4] },
   smug:      { lid: 0.36, tilt: -8,  low: 0.22, look: [-0.75, -0.1] },
   up:        { lid: 0.05, tilt: 0,   low: 0,    look: [0.1, -0.95] },
@@ -21,7 +21,7 @@ export const POSES = {
   wave:  { l: 25, r: 140, legs: 'stand' },
   shrug: { l: 95, r: 95, legs: 'stand' },
   point: { l: 25, r: 95, legs: 'stand' },
-  hips:  { l: -30, r: -30, legs: 'stand' },
+  hips:  { l: 60, r: 60, legs: 'stand' },
   sit:   { l: 35, r: 35, legs: 'sit' },
 };
 export function mascot({ expr = 'neutral', pose = 'stand', size = 400, sticker = true, look, lid, low, tilt, shadow = true } = {}) {
@@ -37,7 +37,7 @@ export function mascot({ expr = 'neutral', pose = 'stand', size = 400, sticker =
   const arm = (side, deg) => {
     const sx = side < 0 ? cx - R + 14 : cx + R - 14, sy = cy + 34;
     const rot = side < 0 ? deg : -deg;
-    return `<g transform="translate(${sx} ${sy}) rotate(${rot})"><rect x="-17" y="-8" width="34" height="74" rx="17" fill="url(#${id}b)" ${sticker ? 'stroke="#fff" stroke-width="10" paint-order="stroke"' : ''}/></g>`;
+    return `<g transform="translate(${sx} ${sy}) rotate(${rot})"><rect x="-18" y="-8" width="36" height="92" rx="18" fill="url(#${id}b)" ${sticker ? 'stroke="#fff" stroke-width="10" paint-order="stroke"' : ''}/></g>`;
   };
   const legs = p.legs === 'sit'
     ? `<rect x="${cx - 92}" y="${cy + 92}" width="70" height="34" rx="17" fill="#5FA83C"/><rect x="${cx + 22}" y="${cy + 92}" width="70" height="34" rx="17" fill="#5FA83C"/>`
@@ -53,7 +53,7 @@ export function mascot({ expr = 'neutral', pose = 'stand', size = 400, sticker =
 ${shadow ? `<ellipse cx="${cx}" cy="${cy + 172}" rx="${p.legs === 'jump' ? 80 : 110}" ry="14" fill="#000" opacity="${p.legs === 'jump' ? .14 : .22}"/>` : ''}
 <g transform="translate(0 ${lift})">
 ${legs}
-${arm(-1, p.l)}${arm(1, p.r)}
+${p.l <= 100 ? arm(-1, p.l) : ''}${p.r <= 100 ? arm(1, p.r) : ''}
 <path d="M${cx - 38} ${cy - R + 8} C ${cx - 40} ${cy - R - 52}, ${cx + 40} ${cy - R - 52}, ${cx + 38} ${cy - R + 8}" fill="none" stroke="${sticker ? '#fff' : 'none'}" stroke-width="30" stroke-linecap="round"/>
 <path d="M${cx - 38} ${cy - R + 8} C ${cx - 40} ${cy - R - 52}, ${cx + 40} ${cy - R - 52}, ${cx + 38} ${cy - R + 8}" fill="none" stroke="#5FA83C" stroke-width="16" stroke-linecap="round"/>
 <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#${id}b)" ${sticker ? 'stroke="#fff" stroke-width="12"' : ''}/>
@@ -64,12 +64,13 @@ ${arm(-1, p.l)}${arm(1, p.r)}
   <circle cx="${ix}" cy="${iy}" r="${ir}" fill="#2F7A35"/><circle cx="${ix}" cy="${iy}" r="${ir - 8}" fill="#1D5525"/>
   <circle cx="${ix}" cy="${iy}" r="${pr}" fill="#07090A"/><circle cx="${ix - 13}" cy="${iy - 14}" r="8" fill="#fff"/><circle cx="${ix + 10}" cy="${iy + 11}" r="3.5" fill="#fff" opacity=".8"/>
   <g transform="rotate(${e.tilt} ${ex} ${lidY})">
-    <rect x="${ex - erx - 40}" y="${ey - ery - 120}" width="${erx * 2 + 80}" height="${lidY - (ey - ery) + 120}" fill="url(#${id}b)"/>
-    ${e.lid > 0.02 ? `<rect x="${ex - erx - 40}" y="${lidY - 5}" width="${erx * 2 + 80}" height="10" rx="5" fill="#2F6E22"/>` : ''}
+    <path d="M${ex - erx - 40} ${ey - ery - 120} L${ex - erx - 40} ${lidY + (e.curve || 0) * 0.5} Q ${ex} ${lidY - (e.curve || 0)} ${ex + erx + 40} ${lidY + (e.curve || 0) * 0.5} L${ex + erx + 40} ${ey - ery - 120} Z" fill="url(#${id}b)"/>
+    ${e.lid > 0.02 ? `<path d="M${ex - erx - 40} ${lidY + (e.curve || 0) * 0.5} Q ${ex} ${lidY - (e.curve || 0)} ${ex + erx + 40} ${lidY + (e.curve || 0) * 0.5}" fill="none" stroke="#2F6E22" stroke-width="10" stroke-linecap="round"/>` : ''}
   </g>
   ${e.low > 0.02 ? `<path d="M${ex - erx - 20} ${ey + ery + 40} L${ex - erx - 20} ${lowY + 18} Q ${ex} ${lowY - 26} ${ex + erx + 20} ${lowY + 18} L${ex + erx + 20} ${ey + ery + 40} Z" fill="url(#${id}b)"/>
   <path d="M${ex - erx - 20} ${lowY + 18} Q ${ex} ${lowY - 26} ${ex + erx + 20} ${lowY + 18}" fill="none" stroke="#2F6E22" stroke-width="8"/>` : ''}
 </g>
 <ellipse cx="${ex}" cy="${ey}" rx="${erx}" ry="${ery}" fill="none" stroke="#3E7F27" stroke-width="5"/>
+${p.l > 100 ? arm(-1, p.l) : ''}${p.r > 100 ? arm(1, p.r) : ''}
 </g></svg>`;
 }

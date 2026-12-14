@@ -15,6 +15,7 @@ import carousel from '../templates/carousel.mjs';
 import announcement from '../templates/announcement.mjs';
 import meme from '../templates/meme.mjs';
 import reelCover from '../templates/reel-cover.mjs';
+import wide from '../templates/wide.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const btc = JSON.parse(readFileSync(join(HERE, '../assets/btc-daily.json'), 'utf8'));
 const S = btc.summary;
@@ -30,7 +31,7 @@ jobs.push({ name: '01-data-btc-from-top', ...dataPost({
   hero: fmt.pct(S.fromAth, 1).replace('−', '−'),
   line1: `$126,199 on Oct 6, 2025.`, line2: `${fmt.usd(S.close)} at the Dec 13 close.`,
   series: closes, markers: [{ i: wAth, color: '#0B0E11' }, { i: closes.length - 1, color: '#E5484D' }],
-  notes: [{ i: wAth, text: 'ATH', dx: -20, dy: -62 }, { i: closes.length - 1, text: 'DEC 13', dx: -30, dy: -64, align: 'right', color: '#E5484D' }],
+  notes: [{ i: wAth, text: 'ATH', dx: -20, dy: -62 }, { i: closes.length - 1, text: 'DEC 13', dx: -30, dy: 16, align: 'right', color: '#E5484D' }],
   stats: [{ l: '2026 open', v: fmt.usd(S.open2026) }, { l: '2026 low', v: fmt.usd(S.low2026.l) }, { l: 'YTD', v: fmt.pct(S.ytd), tone: 'down' }],
 }) });
 
@@ -99,6 +100,12 @@ jobs.push({ name: '07-reel-cover-thodex', ...reelCover({
   series: 'Money stories', kicker: 'Turkey · 2021', hero: '11,196', tone: 'down', heroSize: 290,
   title: 'years in prison for one crypto boss', sub: 'The Thodex story and the 3 red flags everyone missed.',
   ep: 'Watch to the end', tape: 'FREE DOGE · WITHDRAWALS PAUSED · BACK IN 4 DAYS · 390,000 USERS ·',
+}) });
+
+jobs.push({ name: '09-wide-banner', ...wide({
+  kicker: 'Trading since 2017', title: `Crypto, stocks, gold.<br>One account<span class="sq"></span>`,
+  sub: 'Spot, futures and TradFi in one app.', cta: 'hotcoin.com',
+  mascot: { expr: 'smug', pose: 'point' }, flip: true,
 }) });
 
 const only = process.argv[2];
