@@ -1030,5 +1030,37 @@
   "installs": [],
   "owner_decision": "Telegram tier-list repost shows message id 0 in Publer: please confirm it is in the channel. Otherwise none.",
   "skipped": false
+ },
+ {
+  "date": "2026-12-15",
+  "time_utc": "2026-12-14T22:50Z",
+  "looked_at": "Publer IG/FB/TikTok post insights Dec 8-15 (chart lesson #5 Reel not synced yet); every desk post published Dec 14 06:50 to Dec 15 06:50 UTC+8 (14: ETF Academy IG/FB/TikTok/Story/Research X, USDT Moscow news IG/FB/TikTok/Story/Research X, chart lesson #5 IG Reel/TikTok/Research X/Telegram); everything scheduled to Dec 16 18:50 (desk: Dec 15 08:30 Apple buyback Academy IG/FB, TikTok 08:32, Story 08:35, Research X 10:00; team: X main, Portugues X, LinkedIn Dec 15 21:00, out of scope). Renders: Apple 4 slides + Story + TikTok cut (+ zoom on the iPhone photo: stock iOS apps only), USDT 5 slides + Story (+ zoom on the ntrack timeline), chart lesson contact sheet + last frame. lint_public_text.py PASS on the Apple and USDT post.json and the chart lesson spec.",
+  "metrics_summary": "Desk morning news is weak two days running (key math, USDT); the 08:30 Academy test starts at or above the evening TikTok baseline but below it on IG. WHAT IF Musk (Dec 13) is the week's desk leader: IG 123, FB 186, TikTok 867.",
+  "academy_0830_test_dec14": "ETF Academy at ~22 h: IG 16, FB 12, TikTok 259 vs the evening Academy means IG 37.7 / FB 16.6 / TikTok 236 (at ~36 h): TikTok already above, IG and FB below; judge at 36 h+ in the Dec 21 review.",
+  "dec14_usdt_moscow_vs_desk": "Below desk average on every channel at ~21 h: IG 12 vs ~41, FB 6 vs ~15, TikTok 119 vs ~519 (but 8 TikTok comments, the one-tap question worked).",
+  "dec14_chartlesson5_vs_desk": "Not synced yet at ~13 h (no IG/TikTok insights row); judge Dec 16 against the chart lesson norm.",
+  "academy_0830_check": "Dec 15 08:30 'Why does Apple buy its own stock? $85.8B in one year so every share owns more', all 5 copies checked before they go out. No text anywhere calls Tim Cook CEO (cover shows his face with the Apple logo badge, no title; captions and first comment do not name a role; credit line only names the photo). Figures match the FY2026 10-K values in the spec on every slide and caption: 297M shares, $85.8B, profit +18%, per share +20%, $132.2B / 14.72B = $8.98, ~44% fewer shares than 2013, ~$289 average price. The only price ($339) is dated 'Dec 11' on slide 4 and IG/FB say 'the Dec 11 close'; TikTok and Research X carry no price. $AAPL on IG/FB/TikTok/Story/X; Research X has no CTA; no em dash; no competitor; Yahoo Finance (not an exchange) is the close source in the first comment. No change needed.",
+  "oracle_earnings_candidate": "Oracle fiscal Q2 2027 (reported Dec 14 after the US close, ~05:05-06:00 UTC+8 Dec 15): revenue $22.1B, +38% (est. ~$21.3B); adjusted EPS $2.04 vs $1.89 expected; cloud infrastructure revenue ~$10B, +146%; RPO $638B (+$115B y/y but down from $664B last quarter); capex ~$30.8B in the quarter; shares up about 3-5% after hours from a $98.65 close, still down nearly 50% this year. Sources: Oracle IR release 'Oracle announces Strong Q2 Results, beating revenue guidance by nearly $1 billion' (investor.oracle.com) and Yahoo Finance/Reuters 'Oracle beats quarterly forecasts as cloud infrastructure revenue surges'. Candidate for the 10:00 news (07:40 run): not a security story, so it passes the Dec 13 theme rule; hook idea with a number and a tension: 'Oracle's cloud sales jumped 146%, but its $638B backlog shrank'. Use the Hotcoin price for $ORCLB (team watch list showed $99.19 on Dec 14 11:42) and recheck the numbers against the release before use.",
+  "public_text": {
+   "checked": 19,
+   "competitor_hits": 0,
+   "missing_cashtags": 0,
+   "fixed": 0,
+   "detail": "14 desk posts published in the window + 5 desk posts scheduled (Apple Academy). FT/Tether (USDT news subject), BlackRock/Grayscale (ETF subject) and Apple are not exchanges. Chart lesson #5 uses exchange candles internally only; the video chip says 'BTC/USDT 1D' and the captions name no source. Team posts out of scope."
+  },
+  "dated_price_rule": "Apple Academy price dated Dec 11 on slide 4 and in IG/FB; chart lesson price tied to Dec 4; USDT news has no live price.",
+  "video_layout_rule": "Chart lesson #5 follows the Dec 7 chart lesson layout (last text line about y1590, bottom 280 px kept as the caption reserve). No 9:16 desk video scheduled in the next 36 h.",
+  "normal_sentences_rule": "All desk captions are full sentences; no Me:/Him:, no repeated badges.",
+  "findings": [
+   "USDT news slide 2 (first ntrack in the wild): 'JUL ’25' and 'AUG ’25' sit close but do not touch; 'OCT 1' has no year next to two dated-'25 labels, so a reader may take it for 2025. Cosmetic; published, not touched. If a track mixes years, write the year on every label.",
+   "USDT hook 'Kremlin-backed firm moved $10.8B of USDT: cash by the bag' has a number but no face and no scene a stranger pictures. Catchier: 'Couriers carried $4.3B in cash bags into 2 Moscow towers'. Same pattern as key math: news covers without a face are the two weakest desk posts of the week, already covered by the Oct 29 faces rule and W51 hook #2.",
+   "Apple Academy cover is the first W51 'q' hook (face + the typed question on top, the answer below). Good; watch it against the ETF Academy on Dec 16-17.",
+   "Telegram chart lesson #5 (Dec 14 17:31) again shows Publer link https://t.me/c/2399913285/0 (message id 0), the second desk video in a row on Telegram (tier list Dec 13 too); photo posts to the same channel get real ids (6234, 6235, 6239).",
+   "Decision: no template or rule change. The only patterns (faceless news covers, Telegram video id 0) are covered by existing rules or need the owner; the 08:30 test runs to Dec 20."
+  ],
+  "changes": [],
+  "installs": [],
+  "owner_decision": "Telegram video posts (tier list Dec 13, chart lesson Dec 14) both show message id 0 in Publer: please confirm both videos are in the channel.",
+  "skipped": true
  }
 ]
