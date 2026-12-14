@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotcoin social audit</title>
+<meta name="claude:search" content="A competitor and creator audit of crypto exchange social media, with a blunt review of Hotcoin's own output, platform algorithm notes, an anti-slop writing guide, a visual identity v2 with template mock-ups, a mascot v2 plan, a three-week content calendar and a test plan. Dark ink page with lime accents, like a brand strategy deck or agency audit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B0E11;--bg2:#07090A;--panel:#12161B;--line:#232a31;--ink:#F2F0E8;--dim:#9aa3ab;--lime:#B8F26A;--green:#7EC25A;--up:#2DBD85;--down:#F6465D;--red:#E5484D;--gain:#17A86B}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Inter Tight",Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--lime)}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,60px)}
+h2{font-size:clamp(28px,3.6vw,44px)}
+h3{font-size:21px;letter-spacing:-.01em;line-height:1.2}
+p{margin:0 0 1em;max-width:70ch}
+.lede{font-size:clamp(17px,1.6vw,20px);color:#d9dcd6;max-width:62ch}
+.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.mono,.n{font-family:"JetBrains Mono",ui-monospace,monospace}
+.n{font-variant-numeric:tabular-nums}
+.dim{color:var(--dim)}
+.small{font-size:14px;color:var(--dim)}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,9,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--dim);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel);outline:none}
+header.band{background:radial-gradient(1200px 500px at 85% 0%,rgba(184,242,106,.10),transparent 60%),var(--bg2);border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(28px,4vw,48px)}
+.top svg{height:26px;width:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:700 clamp(26px,3vw,34px)/1 "JetBrains Mono",monospace;color:var(--lime);margin-bottom:6px}
+.kpi span{font-size:14px;color:var(--dim);line-height:1.35;display:block}
+@media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.chart h3{margin-bottom:4px}
+.bars{display:grid;gap:10px;margin-top:18px}
+.bar{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:center}
+.bar .l{font-size:15px;font-weight:600}
+.bar .t{position:relative;height:34px;background:#0c0f12;border-radius:8px;overflow:hidden}
+.bar .f{position:absolute;inset:0 auto 0 0;background:#3a434c;border-radius:8px}
+.bar .v{position:absolute;left:10px;top:50%;transform:translateY(-50%);font:600 14px "JetBrains Mono",monospace;color:var(--ink);white-space:nowrap}
+.bar.us .f{background:var(--down)}
+.bar.okx .f{background:var(--lime)}
+.bar.okx .v{color:#0B0E11}
+.bar.cr .f{background:#56606a}
+.note{font-size:14px;color:var(--dim);margin-top:14px;line-height:1.45}
+.white{background:#fff;color:#0B0E11}
+.white .dim,.white .small{color:#5b636b}
+.white a{color:#0d7a4a}
+.white .card{background:#f5f6f4;border-color:#e3e6e2}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h3{margin-bottom:8px}
+.card p{font-size:15.5px}
+.card ul{margin:0;padding-left:18px;font-size:15.5px}
+.card li{margin-bottom:6px}
+.do{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;counter-reset:d}
+.do li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.do li::before{counter-increment:d;content:counter(d);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lime);color:#0B0E11;font:700 18px "JetBrains Mono",monospace}
+.do b{display:block;font-size:17px;margin-bottom:2px}
+.do span{color:#cfd3cc;font-size:15.5px}
+.habit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.habit>div{padding:16px 18px}
+.habit .bad{background:#170f11;border-right:1px solid var(--line)}
+.habit .fix{background:#0f1510}
+.habit h3{font-size:18px;margin-bottom:6px}
+.habit .tag{font:600 13px "JetBrains Mono",monospace;margin-bottom:6px;display:block}
+.habit .bad .tag{color:var(--down)}
+.habit .fix .tag{color:var(--lime)}
+.habit p{font-size:15.5px;margin:0}
+@media(max-width:700px){.habit{grid-template-columns:minmax(0,1fr)}.habit .bad{border-right:0;border-bottom:1px solid var(--line)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--dim);font-size:14px}
+.white th,.white td{border-color:#e3e6e2}
+td.n{white-space:nowrap}
+.comp{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.co{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.co>div{padding:16px 18px}
+.co .who{background:#0c0f12;border-right:1px solid var(--line)}
+.co .who b{font-size:22px;display:block;letter-spacing:-.02em}
+.co .who .n{color:var(--lime);font-size:14px;display:block;margin-top:6px;line-height:1.5}
+.co h4{margin:0 0 6px;font-size:14px;color:var(--dim);font-weight:600}
+.co p,.co li{font-size:15px}
+.co ul{margin:0;padding-left:18px}
+.co .steal{border-left:1px solid var(--line)}
+@media(max-width:860px){.co{grid-template-columns:minmax(0,1fr)}.co .who{border-right:0;border-bottom:1px solid var(--line)}.co .steal{border-left:0;border-top:1px solid var(--line)}}
+.algo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.algo .card h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.algo .card h3 span{font:600 13px "JetBrains Mono",monospace;color:var(--lime)}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+.rw>div{border-radius:14px;padding:14px 16px;font-size:15px;white-space:pre-line}
+.rw .b{background:#170f11;border:1px solid #3a1d22}
+.rw .g{background:#0f1510;border:1px solid #23361a}
+.rw small{display:block;font:600 13px "JetBrains Mono",monospace;margin-bottom:6px}
+.rw .b small{color:var(--down)}.rw .g small{color:var(--lime)}
+@media(max-width:700px){.rw{grid-template-columns:minmax(0,1fr)}}
+.ban{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.ban span{background:#1a1013;border:1px solid #3a1d22;color:#ffb3bd;border-radius:999px;padding:6px 12px;font-size:14px}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.fr figure{margin:0;container-type:inline-size}
+.fr figcaption{margin-top:10px}
+.fr figcaption b{display:block;font-size:17px}
+.fr figcaption span{font-size:14.5px;color:var(--dim);display:block;line-height:1.45}
+.f45{aspect-ratio:4/5;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.f45 .lg{position:absolute;right:6cqw;bottom:5cqw;height:4.2cqw;width:auto}
+.fa{background:#fff;color:#0B0E11;padding:8cqw 7cqw}
+.fa .k{font:600 3.6cqw "JetBrains Mono",monospace;color:#17A86B}
+.fa .big{font:800 21cqw/0.9 "Inter Tight",sans-serif;letter-spacing:-.05em;color:#E5484D;margin:3cqw 0 2cqw}
+.fa .l1{font:700 5.4cqw/1.15 "Inter Tight",sans-serif}
+.fa .l2{font:500 4.4cqw/1.25 "Inter Tight",sans-serif;color:#6b737a;margin-top:1.5cqw}
+.fa svg{position:absolute;left:7cqw;right:7cqw;bottom:13cqw;width:86cqw;height:30cqw}
+.fa .d{position:absolute;left:7cqw;bottom:5cqw;font:600 3.2cqw "JetBrains Mono",monospace;color:#8b9298}
+.fb{background:#07090A;color:#F2F0E8}
+.fb .ph{position:absolute;inset:0 0 38% 0;background:radial-gradient(60% 70% at 50% 35%,#3b3f44,#15181b 70%);overflow:hidden}
+.fb .ph::before{content:"";position:absolute;left:50%;top:22%;width:30cqw;height:30cqw;border-radius:50%;background:#53585e;transform:translateX(-50%)}
+.fb .ph::after{content:"";position:absolute;left:50%;top:52%;width:62cqw;height:60cqw;border-radius:45% 45% 0 0;background:#44494f;transform:translateX(-50%)}
+.fb .stamp{position:absolute;right:6cqw;top:7cqw;border:.7cqw solid #E5484D;color:#E5484D;font:700 4.4cqw "JetBrains Mono",monospace;padding:1.2cqw 2.4cqw;transform:rotate(-8deg);border-radius:1cqw}
+.fb .file{position:absolute;left:6cqw;top:6cqw;font:600 3.4cqw "JetBrains Mono",monospace;color:#B8F26A;background:rgba(7,9,10,.7);padding:1.2cqw 2.2cqw;border-radius:1cqw}
+.fb .tx{position:absolute;left:6cqw;right:6cqw;bottom:10cqw}
+.fb .tx b{display:block;font:800 8.4cqw/1.02 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.fb .tx b em{font:400 9.6cqw/1 "Instrument Serif",serif;font-style:italic;color:#B8F26A;letter-spacing:0}
+.fc{background:#0B0E11;color:#F2F0E8;display:grid;grid-template-rows:1fr 1fr}
+.fc>div{position:relative;padding:6cqw 7cqw;display:flex;flex-direction:column;justify-content:flex-end}
+.fc .a{background:linear-gradient(160deg,#20252b,#0f1215)}
+.fc .b2{background:linear-gradient(160deg,#16301a,#0b130c)}
+.fc .yr{font:600 3.8cqw "JetBrains Mono",monospace;color:#9aa3ab}
+.fc .b2 .yr{color:#B8F26A}
+.fc .p{font:800 12cqw/1 "JetBrains Mono",monospace;letter-spacing:-.04em}
+.fc .b2 .p{color:#B8F26A}
+.fc .w2{font:600 4.6cqw/1.2 "Inter Tight",sans-serif;margin-top:1cqw}
+.fc .lg{bottom:auto;top:5cqw}
+.fc .vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:15cqw;height:15cqw;border-radius:50%;background:#B8F26A;color:#0B0E11;display:grid;place-items:center;font:800 4.6cqw "Inter Tight",sans-serif;z-index:2}
+.fd{background:radial-gradient(70% 55% at 50% 62%,rgba(184,242,106,.25),transparent 70%),#07090A;color:#F2F0E8}
+.fd img{position:absolute;left:50%;bottom:9cqw;width:58cqw;transform:translateX(-50%)}
+.fd .bub{position:absolute;left:7cqw;right:7cqw;top:8cqw;background:#F2F0E8;color:#0B0E11;border-radius:5cqw;padding:4.5cqw 5cqw;font:800 7cqw/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.fd .bub::after{content:"";position:absolute;left:46%;bottom:-3.4cqw;border:3.6cqw solid transparent;border-top-color:#F2F0E8;border-bottom:0}
+.fd .bub small{display:block;font:600 3.4cqw "JetBrains Mono",monospace;color:#17A86B;margin-bottom:1.6cqw;letter-spacing:0}
+.mascot{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:center}
+.mascot .pic{background:radial-gradient(60% 60% at 50% 55%,rgba(184,242,106,.22),transparent 70%),#07090A;border:1px solid var(--line);border-radius:20px;display:grid;place-items:center;padding:24px;position:relative}
+.mascot .pic img{width:min(100%,330px);height:auto}
+.mascot .pic .old{position:absolute;left:14px;bottom:14px;display:flex;gap:10px;align-items:center;background:rgba(18,22,27,.9);border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 8px;font-size:13px;color:var(--dim)}
+.mascot .pic .old img{width:44px;border-radius:8px}
+@media(max-width:860px){.mascot{grid-template-columns:minmax(0,1fr)}}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:14px}
+.states div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.35}
+.states b{display:block;color:var(--lime);font-size:15px}
+.cal{display:grid;gap:10px}
+.wk{font:700 15px "JetBrains Mono",monospace;color:var(--lime);margin:22px 0 4px}
+.day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.day .dd{background:#0c0f12;padding:12px 14px;border-right:1px solid var(--line)}
+.day .dd b{display:block;font-size:18px}
+.day .dd span{font-size:13px;color:var(--dim)}
+.day .it2{padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;gap:8px;align-items:center;border-radius:10px;padding:6px 10px;font-size:14px;background:#0c0f12;border:1px solid var(--line);line-height:1.3}
+.chip i{font-style:normal;font:600 12.5px "JetBrains Mono",monospace;padding:2px 6px;border-radius:6px;background:#1d242b;color:var(--dim)}
+.s1 i{background:#3a1d22;color:#ffb3bd}.s2 i{background:#1f2f14;color:var(--lime)}.s3 i{background:#e9ecef;color:#0B0E11}.s4 i{background:#B8F26A;color:#0B0E11}.s5 i{background:#20304a;color:#a9c8ff}.s6 i{background:#3a2f12;color:#f5d27a}
+.day.hot{border-color:#4a6b2a}
+@media(max-width:560px){.day{grid-template-columns:minmax(0,1fr)}.day .dd{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline}}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.repo td:first-child{font-family:"JetBrains Mono",monospace;font-size:14px;white-space:nowrap}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+ol.src{padding-left:20px;font-size:14.5px;color:var(--dim);columns:2 340px;column-gap:32px}
+ol.src li{margin-bottom:6px;break-inside:avoid}
+ol.src a{color:#cfe9a8;overflow-wrap:anywhere}
+.callout{border-left:3px solid var(--lime);padding:6px 0 6px 16px;margin:18px 0;font-size:17px;max-width:70ch}
+.white .callout{border-color:#17A86B}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="w">
+<div class="top"><svg role="img" aria-label="Hotcoin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2005 328"><path fill="#ffffff" fill-rule="evenodd" d="M23.5 304.0L0.5 281.0L83.5 198.0L166.5 115.0L153.5 115.0C113.0 114.9 75.8 102.6 41.0 77.6C31.9 71.1 14.7 56.5 9.0 50.6L5.6 47.0L26.0 26.5C37.3 15.2 46.8 6.0 47.2 6.0C47.6 6.0 54.7 11.1 63.0 17.4C78.2 28.9 84.8 32.9 97.8 38.7C119.6 48.5 154.2 54.3 177.6 52.0C210.6 48.9 234.2 37.4 275.1 4.6L280.6 0.1L304.1 23.6L327.5 47.0L187.5 187.0C110.5 264.0 47.3 327.0 47.0 327.0C46.7 327.0 36.1 316.6 23.5 304.0ZM472.0 169.5L472.0 22.0L503.0 22.0L534.0 22.0L534.0 78.0L534.0 134.0L595.5 134.0L657.0 134.0L657.0 77.9L657.0 21.9L677.2 22.2C697.0 22.5 697.6 22.6 702.6 25.2C708.5 28.3 713.4 33.6 716.4 39.9C718.5 44.5 718.5 44.6 718.8 180.8L719.0 317.0L688.0 317.0L657.0 317.0L657.0 254.0L657.0 191.0L595.5 191.0L534.0 191.0L534.0 254.0L534.0 317.0L503.0 317.0L472.0 317.0L472.0 169.5ZM1084.9 310.6C1069.7 306.4 1057.4 294.5 1051.6 278.5C1050.9 276.6 1050.4 254.5 1050.0 215.5L1049.5 155.5L1036.8 155.2L1024.0 154.9L1024.0 129.0L1024.0 103.0L1037.0 103.0L1050.0 103.0L1050.0 72.4L1050.0 41.8L1068.2 42.2C1086.3 42.5 1086.5 42.5 1091.9 45.5C1094.8 47.1 1098.7 50.3 1100.6 52.5C1106.9 60.2 1107.4 62.5 1107.8 83.8L1108.2 103.0L1145.6 103.0L1183.0 103.0L1183.0 129.0L1183.0 155.0L1145.5 155.0L1108.0 155.0L1108.0 207.5L1108.0 260.0L1145.5 260.0L1183.0 260.0L1183.0 286.0L1183.0 312.0L1136.2 311.9C1101.9 311.8 1088.3 311.5 1084.9 310.6ZM1252.1 310.4C1234.4 305.7 1220.6 289.9 1218.0 271.5C1216.7 262.3 1216.7 152.7 1218.0 143.5C1220.6 125.4 1235.2 109.2 1253.5 104.4C1257.4 103.3 1270.4 103.0 1311.2 103.0C1362.6 103.0 1364.1 103.1 1369.6 105.1C1376.4 107.7 1383.2 114.1 1386.3 120.8C1388.1 124.7 1388.5 127.9 1388.8 140.2L1389.2 155.0L1332.4 155.2L1275.5 155.5L1275.5 207.5L1275.5 259.5L1332.2 259.8L1389.0 260.0L1389.0 286.0L1389.0 312.0L1323.2 311.9C1269.1 311.9 1256.5 311.6 1252.1 310.4ZM1467.0 310.1C1458.2 307.3 1453.0 304.1 1446.8 297.9C1440.3 291.5 1435.7 282.8 1434.0 274.1C1433.4 270.8 1433.0 244.9 1433.0 207.1C1433.0 140.1 1433.2 137.9 1438.7 127.9C1442.1 121.6 1450.9 112.8 1457.4 109.0C1467.9 103.0 1468.3 103.0 1537.5 103.0C1606.2 103.0 1607.3 103.1 1617.0 108.7C1623.0 112.3 1632.6 121.5 1635.7 126.8C1637.1 129.1 1639.1 133.8 1640.1 137.1C1641.9 142.8 1642.0 147.3 1642.0 207.3C1642.0 258.5 1641.7 272.5 1640.6 276.6C1636.3 292.8 1622.7 306.3 1606.5 310.6C1602.6 311.7 1587.8 312.0 1537.0 311.9C1478.0 311.9 1472.0 311.7 1467.0 310.1ZM1796.0 207.5L1796.0 103.0L1879.8 103.0C1972.2 103.0 1970.1 102.9 1980.9 109.3C1987.5 113.3 1997.0 123.2 1999.9 129.4C2005.0 139.9 2005.0 138.6 2005.0 228.2L2005.0 312.0L1976.0 312.0L1947.0 312.0L1947.0 233.5L1947.0 155.0L1900.5 155.0L1854.0 155.0L1854.0 233.5L1854.0 312.0L1825.0 312.0L1796.0 312.0L1796.0 207.5ZM808.0 309.1C794.7 304.8 784.7 296.4 779.2 285.0C774.1 274.1 773.9 271.1 774.2 202.5C774.5 140.6 774.6 139.4 776.7 133.8C782.3 119.0 796.3 106.5 811.1 103.1C813.8 102.4 839.7 102.0 878.5 102.0C947.1 102.0 947.8 102.0 958.2 107.7C965.3 111.6 975.4 122.6 979.3 130.7L982.5 137.5L982.5 206.5L982.5 275.5L978.7 283.4C972.5 296.5 960.0 306.9 946.9 309.9C944.2 310.6 918.0 310.9 878.0 310.9C819.0 310.9 813.0 310.7 808.0 309.1ZM1689.0 208.9L1689.0 107.7L1704.2 108.3C1721.9 108.9 1726.6 110.2 1733.4 116.1C1735.9 118.3 1739.1 122.6 1740.7 125.8L1743.5 131.5L1743.8 220.8L1744.1 310.0L1716.5 310.0L1689.0 310.0L1689.0 208.9ZM1584.0 207.5L1584.0 155.0L1537.5 155.0L1491.0 155.0L1491.0 207.5L1491.0 260.0L1537.5 260.0L1584.0 260.0L1584.0 207.5ZM925.0 206.5L925.0 154.0L878.5 154.0L832.0 154.0L832.0 206.5L832.0 259.0L878.5 259.0L925.0 259.0L925.0 206.5ZM1706.3 87.6C1696.8 84.5 1688.4 76.5 1685.3 67.7C1683.0 60.9 1683.0 50.1 1685.4 43.2C1687.8 36.1 1695.4 28.0 1702.2 25.0C1705.4 23.6 1710.3 22.5 1714.6 22.2C1727.5 21.4 1737.9 26.3 1744.7 36.4C1748.8 42.4 1750.1 47.4 1750.1 55.9C1750.1 69.0 1743.3 80.3 1732.3 85.6C1725.6 88.9 1713.2 89.9 1706.3 87.6Z"/><path fill="#7ec25a" fill-rule="evenodd" d="M244.0 318.4C222.9 312.7 206.9 296.8 201.5 275.9C199.1 266.8 199.8 249.8 203.0 241.5C209.7 223.9 222.7 211.4 240.4 205.5C249.9 202.3 263.8 201.9 273.4 204.5C298.8 211.3 317.0 234.9 317.0 261.0C317.0 277.7 311.6 290.5 299.5 302.5C290.7 311.4 283.0 315.8 271.9 318.5C263.9 320.4 251.2 320.3 244.0 318.4Z"/></svg><span class="small mono">Social audit · data to Dec 14, 2026</span></div>
+<div class="hero">
+<div>
+<h1>Hotcoin posts more than anyone and is seen by almost no one. <span class="it">Fix the system, not the next post.</span></h1>
+<p class="lede">Instagram got 143 posts in 30 days, about 5 a day, to roughly 8,500 followers. TikTok got 137. Most of them reached a few hundred people or fewer. Meanwhile the only posts that broke out had real people in them: Ronaldinho, the team trip, a named con man. Competitors show the same thing: exchange-made content dies everywhere, people-led content lives.</p>
+<div class="kpis">
+<div class="kpi"><b>~5/day</b><span>Instagram posts, Nov 14 to Dec 14 (143 in Publer), from 3 routines on 3 branches</span></div>
+<div class="kpi"><b>32.3K</b><span>Best reach of the month: the Ronaldinho video on X. The best designed graphic did a fraction of that</span></div>
+<div class="kpi"><b>7.5</b><span>Median views per video on Hotcoin's YouTube (last 30 uploads); 29 of 30 under 100</span></div>
+</div>
+</div>
+<div class="chart">
+<h3>On YouTube, the exchange that shows people wins by 1,000x</h3>
+<p class="small" style="margin:0">Median views per video, each channel's last 30 uploads, pulled Dec 14, 2026. Log scale.</p>
+<div class="bars" id="yt"></div>
+<p class="note">OKX's channel is mostly "OKX Friends", long interviews and Shorts with named hosts and creators. HTX, LBank, Bybit and Bitget post product explainers and meme Shorts and get the same nothing Hotcoin gets. Creators (grey) are the ceiling.</p>
+</div>
+</div>
+</div>
+</header>
+
+<nav><div class="scroll">
+<a href="#verdict">Verdict</a><a href="#scorecard">Scorecard</a><a href="#habits">Bad habits</a><a href="#exchanges">Exchanges</a><a href="#dex">DEX protocols</a><a href="#creators">Creators</a><a href="#past">Past research</a><a href="#algos">Algorithms</a><a href="#writing">Writing</a><a href="#identity">Identity v2</a><a href="#mascot">Mascot v2</a><a href="#calendar">Calendar</a><a href="#tests">Tests</a><a href="#kpi">KPIs</a><a href="#sources">Sources</a>
+</div></nav>
+
+<section class="band" id="verdict">
+<div class="w">
+<h2>Five decisions for this week</h2>
+<p class="lede">These are the changes that move reach. Everything else in this report supports them.</p>
+<ol class="do">
+<li><div><b>Cut volume by half, raise the bar to "would someone send this to a friend"</b><span>Instagram from ~5 to 2 posts a day (1 Reel, 1 carousel or Story). TikTok to 2. X stays high because X rewards volume and replies. One owner calendar across all routines, so no two posts land within 6 hours on the same account.</span></div></li>
+<li><div><b>Lock five named series and stop inventing a new look every day</b><span>Scam Files, Then vs Now, One Number, Dot Says, Hotcoin People. Same frame, new content. A follower should know it's Hotcoin in one second without the logo.</span></div></li>
+<li><div><b>Put people in it</b><span>Every breakout this month had a human: the ambassador, the team on the beach, a named swindler. Start a weekly team post and pilot one OKX-style creator conversation before New Year.</span></div></li>
+<li><div><b>Give the mascot a name, a job and a sticker pack</b><span>Stop paying to generate hedgehogs, rats and cats for memes. The one-eyed Dot takes every meme slot, ships as a Telegram sticker pack and a GIPHY set, and reacts to the market every red and green day.</span></div></li>
+<li><div><b>Kill the slop and the farm</b><span>No more "Driven by our vision, toward a world of greater possibilities." No more "follow 3 accounts, like and repost" giveaways as the main engagement driver: they inflate comments and teach the X ranker nothing good.</span></div></li>
+</ol>
+</div>
+</section>
+
+<section class="band white" id="scorecard">
+<div class="w">
+<h2>Scorecard: where Hotcoin stands today</h2>
+<p class="dim">From Publer, Nov 14 to Dec 14, 2026. Followers are estimated from reach divided by reach rate on each account's best post, so treat them as approximate.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Channel</th><th>Followers (est.)</th><th>Posts in 30 days</th><th>Best post</th><th>What a normal post gets</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><b>X main</b></td><td class="n">~138K</td><td class="n">38 in Publer (more posted natively)</td><td>Ronaldinho video, 32.3K reach, 11.7% engagement</td><td>~1,000 reach on daily posts (W46 to W48 notes); campaign posts 12K to 20K</td><td>Big audience, spent on campaign posts. Daily content is invisible.</td></tr>
+<tr><td><b>X Português</b></td><td class="n">~600</td><td class="n">few</td><td>Team at the sea, Bangkok to Pattaya: 26.1K reach, 298 likes</td><td>low hundreds</td><td>The single best organic post of the month came from a 600-follower account with a phone video. Learn from it.</td></tr>
+<tr><td><b>Instagram</b></td><td class="n">~8.5K</td><td class="n">143</td><td>Internet Archive news clip, 3,250 reach</td><td>Story reels 186 to 1,031; carousels 10 to 50 (W45 to W48)</td><td>Over-posted. Reels work, carousels are dead weight.</td></tr>
+<tr><td><b>TikTok</b></td><td class="n">~2.7K</td><td class="n">137</td><td>Ronaldinho, 2,160 reach</td><td>~770 to 930 for the top 10; many under 200</td><td>Then vs Now and news-face videos lead. Volume is not helping.</td></tr>
+<tr><td><b>YouTube</b></td><td class="n">~1.1K</td><td class="n">30 uploads checked</td><td>Invite-friends video, 239 views</td><td>Median 7.5 views</td><td>Dead. Either re-upload the best Reels as Shorts with titles, or stop.</td></tr>
+<tr><td><b>LinkedIn, Telegram, Facebook</b></td><td class="n">n/a</td><td class="n">4, 10, 21</td><td>Data posts</td><td>small</td><td>Fine as secondary channels. LinkedIn wants documents, not single images.</td></tr>
+</tbody></table>
+</div>
+<p class="callout">The giveaway and AMA posts show big reach with almost no clicks: the Dec 3 AMA reached 19.5K with a 0.22% click rate, the Nov 18 trading challenge 18K with zero link clicks. Those comments are entry tickets, not fans.</p>
+</div>
+</section>
+
+<section class="band" id="habits">
+<div class="w">
+<h2>Ten bad habits, said plainly</h2>
+<p class="lede">You asked for aggressive. Each one is backed by something in the repo or in Publer.</p>
+<div id="habitlist"></div>
+</div>
+</section>
+
+<section class="band white" id="exchanges">
+<div class="w">
+<h2>Exchanges: what they do, what to steal, what to avoid</h2>
+<p class="dim">YouTube numbers are medians of each channel's last 30 uploads, pulled with yt-dlp on Dec 14, 2026. X and TikTok pages could not be read from this environment (they need a login), so X figures come from public trackers and press. These are internal notes: none of these names go in public copy.</p>
+<div class="comp" id="ex"></div>
+</div>
+</section>
+
+<section class="band" id="dex">
+<div class="w">
+<h2>DEX protocols: product proof beats adjectives</h2>
+<p class="lede">None of the big DEXs run a "content machine". Their social presence is small, terse and confident, and the community does the memes. That's the opposite of an exchange posting 5 times a day.</p>
+<div class="comp" id="dx"></div>
+</div>
+</section>
+
+<section class="band white" id="creators">
+<div class="w">
+<h2>Creators: the formats that actually pull views</h2>
+<p class="dim">Long-form medians from each channel's last 30 videos (Dec 14). Shorts patterns from the IG desk's weekly scans, W42 to W48.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Creator</th><th>Median views</th><th>Top titles right now</th><th>Pattern to borrow</th></tr></thead>
+<tbody>
+<tr><td><b>Altcoin Daily</b></td><td class="n">84,000</td><td>"Raoul Pal: My Final Warning To Crypto Investors in 2027" (208K); "The NSA Just Crashed Crypto, Michael Saylor Responds" (177K)</td><td>Named person plus stakes in the title. For us: attributed, never our own call.</td></tr>
+<tr><td><b>Coin Bureau</b></td><td class="n">56,000</td><td>"Why is Bitcoin CRASHING?" (331K); "Who DUMPED Bitcoin?" (175K)</td><td>Answer the question everyone is typing today, within hours. Why and who beat what.</td></tr>
+<tr><td><b>Crypto Banter</b></td><td class="n">21,500</td><td>Live market shows and reactions</td><td>Faces and live energy. Our partnership with them is the cheapest path to a human face.</td></tr>
+<tr><td><b>Graham Stephan</b></td><td class="n">Shorts up to 74x his median</td><td>"Ranking The BEST Credit Cards" (2.3M)</td><td>Tier lists that fill one item at a time. Max one a week (we learned it fades).</td></tr>
+<tr><td><b>Humphrey Yang, Mark Tilbury</b></td><td class="n">1.8M, 30M</td><td>"Selling my Diet Coke Silver Bar", "Hater challenges millionaire"</td><td>A physical object or a street conflict. Our version: Then vs Now with the real object on screen.</td></tr>
+</tbody></table>
+</div>
+<p class="callout">X ended paid "yapping" on Jan 15, 2026: it cut API access for apps that reward posting, and Kaito closed its Yapper leaderboards the same day. Creator deals now run as labelled paid partnerships. Budget for one or two real creator collaborations instead of points campaigns.</p>
+</div>
+</section>
+
+<section class="band" id="past">
+<div class="w">
+<h2>What earlier research got right, and where it went stale</h2>
+<div class="cols">
+<div class="card"><h3>Held up</h3><ul>
+<li>Person plus paradox in line one beats a number on a company (daily reel learnings, 6 weeks running). Thodex's "11,000 years" was the best IG post of Dec 3 to 14 by 5x.</li>
+<li>Reels beat carousels on IG by 3 to 5x (W45). Carousels stayed at 10 to 50 reach whatever the design.</li>
+<li>Faces on news covers beat buildings (W45).</li>
+<li>A 6-hour gap matters: Thodex got 8 TikTok reach when posted 3 hours after another reel.</li>
+</ul></div>
+<div class="card"><h3>Went stale or misled</h3><ul>
+<li>The weekly "trend scan" recycled the same YouTube Shorts for 5 weeks. Graham Stephan's credit-card tier list is #1 in W42, W43, W44, W46 and W48. That's not a trend, that's an old video.</li>
+<li>It never looked at a single competitor, X, TikTok or Instagram account. This audit is the first.</li>
+<li>"Learnings" flipped week to week on 1 to 3 reels (history beats crypto, then crypto beats history). Too small to call.</li>
+<li>Publer's IG view count broke on Nov 16 (a flat ~10K on every video). Weeks of decisions used reach only, with no watch time.</li>
+</ul></div>
+<div class="card"><h3>Fix the research loop</h3><ul>
+<li>Scan new uploads only (last 7 days), not a channel's latest 30.</li>
+<li>Add 6 competitor accounts and 6 creators to Publer's competitor tracker. It's empty today.</li>
+<li>Pull watch time and sends from the native IG and TikTok apps weekly. Publer doesn't have them.</li>
+<li>Call a result only at 6+ posts per arm or a 2x gap.</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="band white" id="algos">
+<div class="w">
+<h2>How the feeds rank you in 2026</h2>
+<p class="dim">Mixed source quality: X published its ranking code; Instagram's head has named signals on the record; TikTok and LinkedIn are mostly practitioner analysis. Exact weights are estimates.</p>
+<div class="algo" id="al"></div>
+</div>
+</section>
+
+<section class="band" id="writing">
+<div class="w">
+<h2>How to write a Hotcoin post, and how to cut the slop</h2>
+<div class="cols">
+<div class="card"><h3>The shape of a good post</h3><ul>
+<li>Line 1 is the whole post for most people. Under 70 characters, a person or a thing, and the strange part.</li>
+<li>One number, attached to someone. "$32B exchange died" flops; "one man threw away 8,000 bitcoin" works.</li>
+<li>Write how you'd say it to a trader friend. Contractions. Short words.</li>
+<li>End with one question the reader can answer about themselves: "Would you check the deed or trust the handshake?" got the series' most comments.</li>
+<li>Cashtags on assets. Risk line in the caption. Date of the data.</li>
+</ul></div>
+<div class="card"><h3>The slop test (run it on every caption)</h3><ul>
+<li>Delete the first sentence. Is it better? Then it was throat-clearing.</li>
+<li>Could a rival exchange post this word for word? Then it says nothing.</li>
+<li>Is there a list of three abstract nouns? Cut to the one that's true.</li>
+<li>Does a sentence say "not X, it's Y"? Just say Y.</li>
+<li>Read it aloud. If you wouldn't say it, don't post it.</li>
+</ul></div>
+</div>
+<h3 style="margin-top:28px">Banned in Hotcoin copy</h3>
+<div class="ban" id="banned"></div>
+<h3 style="margin-top:28px">Rewrites of real posts from this month</h3>
+<p class="small">New versions use only facts already in the original posts.</p>
+<div id="rewrites"></div>
+<p class="small">Tooling: <a href="https://github.com/blader/humanizer">blader/humanizer</a> (MIT, ~80K stars) as a Claude skill for English and <a href="https://github.com/op7418/Humanizer-zh">op7418/Humanizer-zh</a> (MIT) for Chinese, plus a small extension of the IG desk's existing lint_public_text.py with the banned list above.</p>
+</div>
+</section>
+
+<section class="band white" id="identity">
+<div class="w">
+<h2>Visual identity v2: five frames, used every week</h2>
+<p class="dim">Rough mock-ups to fix the system, not final art. Real renders come from the repo pipelines with real data and photos.</p>
+<div class="frames" style="margin-top:20px">
+<div class="fr"><figure><div class="f45 fa"><div class="k">ONE NUMBER · BTC 2026</div><div class="big">-45%</div><div class="l1">Bitcoin this year, so far.</div><div class="l2">Green on 167 of 346 days.</div>
+<svg viewBox="0 0 300 100" preserveAspectRatio="none"><polyline fill="none" stroke="#E5484D" stroke-width="2.4" points="0,18 20,14 40,22 60,12 80,26 100,30 120,24 140,40 160,46 180,42 200,58 220,64 240,60 260,78 280,74 300,82"/><line x1="0" y1="99" x2="300" y2="99" stroke="#dfe2e0"/></svg>
+<div class="d">DEC 13, 2026</div><svg class="lg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2005 328"><path fill="#0B0E11" fill-rule="evenodd" d="M23.5 304.0L0.5 281.0L83.5 198.0L166.5 115.0L153.5 115.0C113.0 114.9 75.8 102.6 41.0 77.6C31.9 71.1 14.7 56.5 9.0 50.6L5.6 47.0L26.0 26.5C37.3 15.2 46.8 6.0 47.2 6.0C47.6 6.0 54.7 11.1 63.0 17.4C78.2 28.9 84.8 32.9 97.8 38.7C119.6 48.5 154.2 54.3 177.6 52.0C210.6 48.9 234.2 37.4 275.1 4.6L280.6 0.1L304.1 23.6L327.5 47.0L187.5 187.0C110.5 264.0 47.3 327.0 47.0 327.0C46.7 327.0 36.1 316.6 23.5 304.0ZM472.0 169.5L472.0 22.0L503.0 22.0L534.0 22.0L534.0 78.0L534.0 134.0L595.5 134.0L657.0 134.0L657.0 77.9L657.0 21.9L677.2 22.2C697.0 22.5 697.6 22.6 702.6 25.2C708.5 28.3 713.4 33.6 716.4 39.9C718.5 44.5 718.5 44.6 718.8 180.8L719.0 317.0L688.0 317.0L657.0 317.0L657.0 254.0L657.0 191.0L595.5 191.0L534.0 191.0L534.0 254.0L534.0 317.0L503.0 317.0L472.0 317.0L472.0 169.5ZM1084.9 310.6C1069.7 306.4 1057.4 294.5 1051.6 278.5C1050.9 276.6 1050.4 254.5 1050.0 215.5L1049.5 155.5L1036.8 155.2L1024.0 154.9L1024.0 129.0L1024.0 103.0L1037.0 103.0L1050.0 103.0L1050.0 72.4L1050.0 41.8L1068.2 42.2C1086.3 42.5 1086.5 42.5 1091.9 45.5C1094.8 47.1 1098.7 50.3 1100.6 52.5C1106.9 60.2 1107.4 62.5 1107.8 83.8L1108.2 103.0L1145.6 103.0L1183.0 103.0L1183.0 129.0L1183.0 155.0L1145.5 155.0L1108.0 155.0L1108.0 207.5L1108.0 260.0L1145.5 260.0L1183.0 260.0L1183.0 286.0L1183.0 312.0L1136.2 311.9C1101.9 311.8 1088.3 311.5 1084.9 310.6ZM1252.1 310.4C1234.4 305.7 1220.6 289.9 1218.0 271.5C1216.7 262.3 1216.7 152.7 1218.0 143.5C1220.6 125.4 1235.2 109.2 1253.5 104.4C1257.4 103.3 1270.4 103.0 1311.2 103.0C1362.6 103.0 1364.1 103.1 1369.6 105.1C1376.4 107.7 1383.2 114.1 1386.3 120.8C1388.1 124.7 1388.5 127.9 1388.8 140.2L1389.2 155.0L1332.4 155.2L1275.5 155.5L1275.5 207.5L1275.5 259.5L1332.2 259.8L1389.0 260.0L1389.0 286.0L1389.0 312.0L1323.2 311.9C1269.1 311.9 1256.5 311.6 1252.1 310.4ZM1467.0 310.1C1458.2 307.3 1453.0 304.1 1446.8 297.9C1440.3 291.5 1435.7 282.8 1434.0 274.1C1433.4 270.8 1433.0 244.9 1433.0 207.1C1433.0 140.1 1433.2 137.9 1438.7 127.9C1442.1 121.6 1450.9 112.8 1457.4 109.0C1467.9 103.0 1468.3 103.0 1537.5 103.0C1606.2 103.0 1607.3 103.1 1617.0 108.7C1623.0 112.3 1632.6 121.5 1635.7 126.8C1637.1 129.1 1639.1 133.8 1640.1 137.1C1641.9 142.8 1642.0 147.3 1642.0 207.3C1642.0 258.5 1641.7 272.5 1640.6 276.6C1636.3 292.8 1622.7 306.3 1606.5 310.6C1602.6 311.7 1587.8 312.0 1537.0 311.9C1478.0 311.9 1472.0 311.7 1467.0 310.1ZM1796.0 207.5L1796.0 103.0L1879.8 103.0C1972.2 103.0 1970.1 102.9 1980.9 109.3C1987.5 113.3 1997.0 123.2 1999.9 129.4C2005.0 139.9 2005.0 138.6 2005.0 228.2L2005.0 312.0L1976.0 312.0L1947.0 312.0L1947.0 233.5L1947.0 155.0L1900.5 155.0L1854.0 155.0L1854.0 233.5L1854.0 312.0L1825.0 312.0L1796.0 312.0L1796.0 207.5ZM808.0 309.1C794.7 304.8 784.7 296.4 779.2 285.0C774.1 274.1 773.9 271.1 774.2 202.5C774.5 140.6 774.6 139.4 776.7 133.8C782.3 119.0 796.3 106.5 811.1 103.1C813.8 102.4 839.7 102.0 878.5 102.0C947.1 102.0 947.8 102.0 958.2 107.7C965.3 111.6 975.4 122.6 979.3 130.7L982.5 137.5L982.5 206.5L982.5 275.5L978.7 283.4C972.5 296.5 960.0 306.9 946.9 309.9C944.2 310.6 918.0 310.9 878.0 310.9C819.0 310.9 813.0 310.7 808.0 309.1ZM1689.0 208.9L1689.0 107.7L1704.2 108.3C1721.9 108.9 1726.6 110.2 1733.4 116.1C1735.9 118.3 1739.1 122.6 1740.7 125.8L1743.5 131.5L1743.8 220.8L1744.1 310.0L1716.5 310.0L1689.0 310.0L1689.0 208.9ZM1584.0 207.5L1584.0 155.0L1537.5 155.0L1491.0 155.0L1491.0 207.5L1491.0 260.0L1537.5 260.0L1584.0 260.0L1584.0 207.5ZM925.0 206.5L925.0 154.0L878.5 154.0L832.0 154.0L832.0 206.5L832.0 259.0L878.5 259.0L925.0 259.0L925.0 206.5ZM1706.3 87.6C1696.8 84.5 1688.4 76.5 1685.3 67.7C1683.0 60.9 1683.0 50.1 1685.4 43.2C1687.8 36.1 1695.4 28.0 1702.2 25.0C1705.4 23.6 1710.3 22.5 1714.6 22.2C1727.5 21.4 1737.9 26.3 1744.7 36.4C1748.8 42.4 1750.1 47.4 1750.1 55.9C1750.1 69.0 1743.3 80.3 1732.3 85.6C1725.6 88.9 1713.2 89.9 1706.3 87.6Z"/><path fill="#7ec25a" fill-rule="evenodd" d="M244.0 318.4C222.9 312.7 206.9 296.8 201.5 275.9C199.1 266.8 199.8 249.8 203.0 241.5C209.7 223.9 222.7 211.4 240.4 205.5C249.9 202.3 263.8 201.9 273.4 204.5C298.8 211.3 317.0 234.9 317.0 261.0C317.0 277.7 311.6 290.5 299.5 302.5C290.7 311.4 283.0 315.8 271.9 318.5C263.9 320.4 251.2 320.3 244.0 318.4Z"/></svg></div>
+<figcaption><b>One Number</b><span>Daily data post on X, LinkedIn, TG. White, one red or green number, one chart. Keep the approved style; drop the classical-statue background on every other day.</span></figcaption></figure></div>
+<div class="fr"><figure><div class="f45 fb"><div class="ph"></div><div class="file">SCAM FILES #14</div><div class="stamp">CASE CLOSED</div><div class="tx"><b>He sold Paris a safe with <em>nothing</em> inside.</b></div><svg class="lg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2005 328"><path fill="#ffffff" fill-rule="evenodd" d="M23.5 304.0L0.5 281.0L83.5 198.0L166.5 115.0L153.5 115.0C113.0 114.9 75.8 102.6 41.0 77.6C31.9 71.1 14.7 56.5 9.0 50.6L5.6 47.0L26.0 26.5C37.3 15.2 46.8 6.0 47.2 6.0C47.6 6.0 54.7 11.1 63.0 17.4C78.2 28.9 84.8 32.9 97.8 38.7C119.6 48.5 154.2 54.3 177.6 52.0C210.6 48.9 234.2 37.4 275.1 4.6L280.6 0.1L304.1 23.6L327.5 47.0L187.5 187.0C110.5 264.0 47.3 327.0 47.0 327.0C46.7 327.0 36.1 316.6 23.5 304.0ZM472.0 169.5L472.0 22.0L503.0 22.0L534.0 22.0L534.0 78.0L534.0 134.0L595.5 134.0L657.0 134.0L657.0 77.9L657.0 21.9L677.2 22.2C697.0 22.5 697.6 22.6 702.6 25.2C708.5 28.3 713.4 33.6 716.4 39.9C718.5 44.5 718.5 44.6 718.8 180.8L719.0 317.0L688.0 317.0L657.0 317.0L657.0 254.0L657.0 191.0L595.5 191.0L534.0 191.0L534.0 254.0L534.0 317.0L503.0 317.0L472.0 317.0L472.0 169.5ZM1084.9 310.6C1069.7 306.4 1057.4 294.5 1051.6 278.5C1050.9 276.6 1050.4 254.5 1050.0 215.5L1049.5 155.5L1036.8 155.2L1024.0 154.9L1024.0 129.0L1024.0 103.0L1037.0 103.0L1050.0 103.0L1050.0 72.4L1050.0 41.8L1068.2 42.2C1086.3 42.5 1086.5 42.5 1091.9 45.5C1094.8 47.1 1098.7 50.3 1100.6 52.5C1106.9 60.2 1107.4 62.5 1107.8 83.8L1108.2 103.0L1145.6 103.0L1183.0 103.0L1183.0 129.0L1183.0 155.0L1145.5 155.0L1108.0 155.0L1108.0 207.5L1108.0 260.0L1145.5 260.0L1183.0 260.0L1183.0 286.0L1183.0 312.0L1136.2 311.9C1101.9 311.8 1088.3 311.5 1084.9 310.6ZM1252.1 310.4C1234.4 305.7 1220.6 289.9 1218.0 271.5C1216.7 262.3 1216.7 152.7 1218.0 143.5C1220.6 125.4 1235.2 109.2 1253.5 104.4C1257.4 103.3 1270.4 103.0 1311.2 103.0C1362.6 103.0 1364.1 103.1 1369.6 105.1C1376.4 107.7 1383.2 114.1 1386.3 120.8C1388.1 124.7 1388.5 127.9 1388.8 140.2L1389.2 155.0L1332.4 155.2L1275.5 155.5L1275.5 207.5L1275.5 259.5L1332.2 259.8L1389.0 260.0L1389.0 286.0L1389.0 312.0L1323.2 311.9C1269.1 311.9 1256.5 311.6 1252.1 310.4ZM1467.0 310.1C1458.2 307.3 1453.0 304.1 1446.8 297.9C1440.3 291.5 1435.7 282.8 1434.0 274.1C1433.4 270.8 1433.0 244.9 1433.0 207.1C1433.0 140.1 1433.2 137.9 1438.7 127.9C1442.1 121.6 1450.9 112.8 1457.4 109.0C1467.9 103.0 1468.3 103.0 1537.5 103.0C1606.2 103.0 1607.3 103.1 1617.0 108.7C1623.0 112.3 1632.6 121.5 1635.7 126.8C1637.1 129.1 1639.1 133.8 1640.1 137.1C1641.9 142.8 1642.0 147.3 1642.0 207.3C1642.0 258.5 1641.7 272.5 1640.6 276.6C1636.3 292.8 1622.7 306.3 1606.5 310.6C1602.6 311.7 1587.8 312.0 1537.0 311.9C1478.0 311.9 1472.0 311.7 1467.0 310.1ZM1796.0 207.5L1796.0 103.0L1879.8 103.0C1972.2 103.0 1970.1 102.9 1980.9 109.3C1987.5 113.3 1997.0 123.2 1999.9 129.4C2005.0 139.9 2005.0 138.6 2005.0 228.2L2005.0 312.0L1976.0 312.0L1947.0 312.0L1947.0 233.5L1947.0 155.0L1900.5 155.0L1854.0 155.0L1854.0 233.5L1854.0 312.0L1825.0 312.0L1796.0 312.0L1796.0 207.5ZM808.0 309.1C794.7 304.8 784.7 296.4 779.2 285.0C774.1 274.1 773.9 271.1 774.2 202.5C774.5 140.6 774.6 139.4 776.7 133.8C782.3 119.0 796.3 106.5 811.1 103.1C813.8 102.4 839.7 102.0 878.5 102.0C947.1 102.0 947.8 102.0 958.2 107.7C965.3 111.6 975.4 122.6 979.3 130.7L982.5 137.5L982.5 206.5L982.5 275.5L978.7 283.4C972.5 296.5 960.0 306.9 946.9 309.9C944.2 310.6 918.0 310.9 878.0 310.9C819.0 310.9 813.0 310.7 808.0 309.1ZM1689.0 208.9L1689.0 107.7L1704.2 108.3C1721.9 108.9 1726.6 110.2 1733.4 116.1C1735.9 118.3 1739.1 122.6 1740.7 125.8L1743.5 131.5L1743.8 220.8L1744.1 310.0L1716.5 310.0L1689.0 310.0L1689.0 208.9ZM1584.0 207.5L1584.0 155.0L1537.5 155.0L1491.0 155.0L1491.0 207.5L1491.0 260.0L1537.5 260.0L1584.0 260.0L1584.0 207.5ZM925.0 206.5L925.0 154.0L878.5 154.0L832.0 154.0L832.0 206.5L832.0 259.0L878.5 259.0L925.0 259.0L925.0 206.5ZM1706.3 87.6C1696.8 84.5 1688.4 76.5 1685.3 67.7C1683.0 60.9 1683.0 50.1 1685.4 43.2C1687.8 36.1 1695.4 28.0 1702.2 25.0C1705.4 23.6 1710.3 22.5 1714.6 22.2C1727.5 21.4 1737.9 26.3 1744.7 36.4C1748.8 42.4 1750.1 47.4 1750.1 55.9C1750.1 69.0 1743.3 80.3 1732.3 85.6C1725.6 88.9 1713.2 89.9 1706.3 87.6Z"/><path fill="#7ec25a" fill-rule="evenodd" d="M244.0 318.4C222.9 312.7 206.9 296.8 201.5 275.9C199.1 266.8 199.8 249.8 203.0 241.5C209.7 223.9 222.7 211.4 240.4 205.5C249.9 202.3 263.8 201.9 273.4 204.5C298.8 211.3 317.0 234.9 317.0 261.0C317.0 277.7 311.6 290.5 299.5 302.5C290.7 311.4 283.0 315.8 271.9 318.5C263.9 320.4 251.2 320.3 244.0 318.4Z"/></svg></div>
+<figcaption><b>Scam Files</b><span>Story reels, twice a week. Same cover every time: real or illustrated face, case number, red stamp, one serif word. The number builds the binge.</span></figcaption></figure></div>
+<div class="fr"><figure><div class="f45 fc"><div class="a"><span class="yr">2016 · GTX 1080</span><span class="p">$599</span><span class="w2">the card</span></div><div class="vs">vs</div><div class="b2"><span class="yr">TODAY · NVDA</span><span class="p">$85,008</span><span class="w2">the same $599 in the stock</span></div><svg class="lg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2005 328"><path fill="#ffffff" fill-rule="evenodd" d="M23.5 304.0L0.5 281.0L83.5 198.0L166.5 115.0L153.5 115.0C113.0 114.9 75.8 102.6 41.0 77.6C31.9 71.1 14.7 56.5 9.0 50.6L5.6 47.0L26.0 26.5C37.3 15.2 46.8 6.0 47.2 6.0C47.6 6.0 54.7 11.1 63.0 17.4C78.2 28.9 84.8 32.9 97.8 38.7C119.6 48.5 154.2 54.3 177.6 52.0C210.6 48.9 234.2 37.4 275.1 4.6L280.6 0.1L304.1 23.6L327.5 47.0L187.5 187.0C110.5 264.0 47.3 327.0 47.0 327.0C46.7 327.0 36.1 316.6 23.5 304.0ZM472.0 169.5L472.0 22.0L503.0 22.0L534.0 22.0L534.0 78.0L534.0 134.0L595.5 134.0L657.0 134.0L657.0 77.9L657.0 21.9L677.2 22.2C697.0 22.5 697.6 22.6 702.6 25.2C708.5 28.3 713.4 33.6 716.4 39.9C718.5 44.5 718.5 44.6 718.8 180.8L719.0 317.0L688.0 317.0L657.0 317.0L657.0 254.0L657.0 191.0L595.5 191.0L534.0 191.0L534.0 254.0L534.0 317.0L503.0 317.0L472.0 317.0L472.0 169.5ZM1084.9 310.6C1069.7 306.4 1057.4 294.5 1051.6 278.5C1050.9 276.6 1050.4 254.5 1050.0 215.5L1049.5 155.5L1036.8 155.2L1024.0 154.9L1024.0 129.0L1024.0 103.0L1037.0 103.0L1050.0 103.0L1050.0 72.4L1050.0 41.8L1068.2 42.2C1086.3 42.5 1086.5 42.5 1091.9 45.5C1094.8 47.1 1098.7 50.3 1100.6 52.5C1106.9 60.2 1107.4 62.5 1107.8 83.8L1108.2 103.0L1145.6 103.0L1183.0 103.0L1183.0 129.0L1183.0 155.0L1145.5 155.0L1108.0 155.0L1108.0 207.5L1108.0 260.0L1145.5 260.0L1183.0 260.0L1183.0 286.0L1183.0 312.0L1136.2 311.9C1101.9 311.8 1088.3 311.5 1084.9 310.6ZM1252.1 310.4C1234.4 305.7 1220.6 289.9 1218.0 271.5C1216.7 262.3 1216.7 152.7 1218.0 143.5C1220.6 125.4 1235.2 109.2 1253.5 104.4C1257.4 103.3 1270.4 103.0 1311.2 103.0C1362.6 103.0 1364.1 103.1 1369.6 105.1C1376.4 107.7 1383.2 114.1 1386.3 120.8C1388.1 124.7 1388.5 127.9 1388.8 140.2L1389.2 155.0L1332.4 155.2L1275.5 155.5L1275.5 207.5L1275.5 259.5L1332.2 259.8L1389.0 260.0L1389.0 286.0L1389.0 312.0L1323.2 311.9C1269.1 311.9 1256.5 311.6 1252.1 310.4ZM1467.0 310.1C1458.2 307.3 1453.0 304.1 1446.8 297.9C1440.3 291.5 1435.7 282.8 1434.0 274.1C1433.4 270.8 1433.0 244.9 1433.0 207.1C1433.0 140.1 1433.2 137.9 1438.7 127.9C1442.1 121.6 1450.9 112.8 1457.4 109.0C1467.9 103.0 1468.3 103.0 1537.5 103.0C1606.2 103.0 1607.3 103.1 1617.0 108.7C1623.0 112.3 1632.6 121.5 1635.7 126.8C1637.1 129.1 1639.1 133.8 1640.1 137.1C1641.9 142.8 1642.0 147.3 1642.0 207.3C1642.0 258.5 1641.7 272.5 1640.6 276.6C1636.3 292.8 1622.7 306.3 1606.5 310.6C1602.6 311.7 1587.8 312.0 1537.0 311.9C1478.0 311.9 1472.0 311.7 1467.0 310.1ZM1796.0 207.5L1796.0 103.0L1879.8 103.0C1972.2 103.0 1970.1 102.9 1980.9 109.3C1987.5 113.3 1997.0 123.2 1999.9 129.4C2005.0 139.9 2005.0 138.6 2005.0 228.2L2005.0 312.0L1976.0 312.0L1947.0 312.0L1947.0 233.5L1947.0 155.0L1900.5 155.0L1854.0 155.0L1854.0 233.5L1854.0 312.0L1825.0 312.0L1796.0 312.0L1796.0 207.5ZM808.0 309.1C794.7 304.8 784.7 296.4 779.2 285.0C774.1 274.1 773.9 271.1 774.2 202.5C774.5 140.6 774.6 139.4 776.7 133.8C782.3 119.0 796.3 106.5 811.1 103.1C813.8 102.4 839.7 102.0 878.5 102.0C947.1 102.0 947.8 102.0 958.2 107.7C965.3 111.6 975.4 122.6 979.3 130.7L982.5 137.5L982.5 206.5L982.5 275.5L978.7 283.4C972.5 296.5 960.0 306.9 946.9 309.9C944.2 310.6 918.0 310.9 878.0 310.9C819.0 310.9 813.0 310.7 808.0 309.1ZM1689.0 208.9L1689.0 107.7L1704.2 108.3C1721.9 108.9 1726.6 110.2 1733.4 116.1C1735.9 118.3 1739.1 122.6 1740.7 125.8L1743.5 131.5L1743.8 220.8L1744.1 310.0L1716.5 310.0L1689.0 310.0L1689.0 208.9ZM1584.0 207.5L1584.0 155.0L1537.5 155.0L1491.0 155.0L1491.0 207.5L1491.0 260.0L1537.5 260.0L1584.0 260.0L1584.0 207.5ZM925.0 206.5L925.0 154.0L878.5 154.0L832.0 154.0L832.0 206.5L832.0 259.0L878.5 259.0L925.0 259.0L925.0 206.5ZM1706.3 87.6C1696.8 84.5 1688.4 76.5 1685.3 67.7C1683.0 60.9 1683.0 50.1 1685.4 43.2C1687.8 36.1 1695.4 28.0 1702.2 25.0C1705.4 23.6 1710.3 22.5 1714.6 22.2C1727.5 21.4 1737.9 26.3 1744.7 36.4C1748.8 42.4 1750.1 47.4 1750.1 55.9C1750.1 69.0 1743.3 80.3 1732.3 85.6C1725.6 88.9 1713.2 89.9 1706.3 87.6Z"/><path fill="#7ec25a" fill-rule="evenodd" d="M244.0 318.4C222.9 312.7 206.9 296.8 201.5 275.9C199.1 266.8 199.8 249.8 203.0 241.5C209.7 223.9 222.7 211.4 240.4 205.5C249.9 202.3 263.8 201.9 273.4 204.5C298.8 211.3 317.0 234.9 317.0 261.0C317.0 277.7 311.6 290.5 299.5 302.5C290.7 311.4 283.0 315.8 271.9 318.5C263.9 320.4 251.2 320.3 244.0 318.4Z"/></svg></div>
+<figcaption><b>Then vs Now</b><span>The TikTok winner. Real product photo top, the stock or coin bottom, one lime "vs" coin. Twice a week.</span></figcaption></figure></div>
+<div class="fr"><figure><div class="f45 fd"><div class="bub"><small>BTC -6% TODAY</small>I've seen 9 years of this. Still here.</div><img alt="Dot, the Hotcoin mascot" src="data:image/webp;base64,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"><svg class="lg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2005 328"><path fill="#ffffff" fill-rule="evenodd" d="M23.5 304.0L0.5 281.0L83.5 198.0L166.5 115.0L153.5 115.0C113.0 114.9 75.8 102.6 41.0 77.6C31.9 71.1 14.7 56.5 9.0 50.6L5.6 47.0L26.0 26.5C37.3 15.2 46.8 6.0 47.2 6.0C47.6 6.0 54.7 11.1 63.0 17.4C78.2 28.9 84.8 32.9 97.8 38.7C119.6 48.5 154.2 54.3 177.6 52.0C210.6 48.9 234.2 37.4 275.1 4.6L280.6 0.1L304.1 23.6L327.5 47.0L187.5 187.0C110.5 264.0 47.3 327.0 47.0 327.0C46.7 327.0 36.1 316.6 23.5 304.0ZM472.0 169.5L472.0 22.0L503.0 22.0L534.0 22.0L534.0 78.0L534.0 134.0L595.5 134.0L657.0 134.0L657.0 77.9L657.0 21.9L677.2 22.2C697.0 22.5 697.6 22.6 702.6 25.2C708.5 28.3 713.4 33.6 716.4 39.9C718.5 44.5 718.5 44.6 718.8 180.8L719.0 317.0L688.0 317.0L657.0 317.0L657.0 254.0L657.0 191.0L595.5 191.0L534.0 191.0L534.0 254.0L534.0 317.0L503.0 317.0L472.0 317.0L472.0 169.5ZM1084.9 310.6C1069.7 306.4 1057.4 294.5 1051.6 278.5C1050.9 276.6 1050.4 254.5 1050.0 215.5L1049.5 155.5L1036.8 155.2L1024.0 154.9L1024.0 129.0L1024.0 103.0L1037.0 103.0L1050.0 103.0L1050.0 72.4L1050.0 41.8L1068.2 42.2C1086.3 42.5 1086.5 42.5 1091.9 45.5C1094.8 47.1 1098.7 50.3 1100.6 52.5C1106.9 60.2 1107.4 62.5 1107.8 83.8L1108.2 103.0L1145.6 103.0L1183.0 103.0L1183.0 129.0L1183.0 155.0L1145.5 155.0L1108.0 155.0L1108.0 207.5L1108.0 260.0L1145.5 260.0L1183.0 260.0L1183.0 286.0L1183.0 312.0L1136.2 311.9C1101.9 311.8 1088.3 311.5 1084.9 310.6ZM1252.1 310.4C1234.4 305.7 1220.6 289.9 1218.0 271.5C1216.7 262.3 1216.7 152.7 1218.0 143.5C1220.6 125.4 1235.2 109.2 1253.5 104.4C1257.4 103.3 1270.4 103.0 1311.2 103.0C1362.6 103.0 1364.1 103.1 1369.6 105.1C1376.4 107.7 1383.2 114.1 1386.3 120.8C1388.1 124.7 1388.5 127.9 1388.8 140.2L1389.2 155.0L1332.4 155.2L1275.5 155.5L1275.5 207.5L1275.5 259.5L1332.2 259.8L1389.0 260.0L1389.0 286.0L1389.0 312.0L1323.2 311.9C1269.1 311.9 1256.5 311.6 1252.1 310.4ZM1467.0 310.1C1458.2 307.3 1453.0 304.1 1446.8 297.9C1440.3 291.5 1435.7 282.8 1434.0 274.1C1433.4 270.8 1433.0 244.9 1433.0 207.1C1433.0 140.1 1433.2 137.9 1438.7 127.9C1442.1 121.6 1450.9 112.8 1457.4 109.0C1467.9 103.0 1468.3 103.0 1537.5 103.0C1606.2 103.0 1607.3 103.1 1617.0 108.7C1623.0 112.3 1632.6 121.5 1635.7 126.8C1637.1 129.1 1639.1 133.8 1640.1 137.1C1641.9 142.8 1642.0 147.3 1642.0 207.3C1642.0 258.5 1641.7 272.5 1640.6 276.6C1636.3 292.8 1622.7 306.3 1606.5 310.6C1602.6 311.7 1587.8 312.0 1537.0 311.9C1478.0 311.9 1472.0 311.7 1467.0 310.1ZM1796.0 207.5L1796.0 103.0L1879.8 103.0C1972.2 103.0 1970.1 102.9 1980.9 109.3C1987.5 113.3 1997.0 123.2 1999.9 129.4C2005.0 139.9 2005.0 138.6 2005.0 228.2L2005.0 312.0L1976.0 312.0L1947.0 312.0L1947.0 233.5L1947.0 155.0L1900.5 155.0L1854.0 155.0L1854.0 233.5L1854.0 312.0L1825.0 312.0L1796.0 312.0L1796.0 207.5ZM808.0 309.1C794.7 304.8 784.7 296.4 779.2 285.0C774.1 274.1 773.9 271.1 774.2 202.5C774.5 140.6 774.6 139.4 776.7 133.8C782.3 119.0 796.3 106.5 811.1 103.1C813.8 102.4 839.7 102.0 878.5 102.0C947.1 102.0 947.8 102.0 958.2 107.7C965.3 111.6 975.4 122.6 979.3 130.7L982.5 137.5L982.5 206.5L982.5 275.5L978.7 283.4C972.5 296.5 960.0 306.9 946.9 309.9C944.2 310.6 918.0 310.9 878.0 310.9C819.0 310.9 813.0 310.7 808.0 309.1ZM1689.0 208.9L1689.0 107.7L1704.2 108.3C1721.9 108.9 1726.6 110.2 1733.4 116.1C1735.9 118.3 1739.1 122.6 1740.7 125.8L1743.5 131.5L1743.8 220.8L1744.1 310.0L1716.5 310.0L1689.0 310.0L1689.0 208.9ZM1584.0 207.5L1584.0 155.0L1537.5 155.0L1491.0 155.0L1491.0 207.5L1491.0 260.0L1537.5 260.0L1584.0 260.0L1584.0 207.5ZM925.0 206.5L925.0 154.0L878.5 154.0L832.0 154.0L832.0 206.5L832.0 259.0L878.5 259.0L925.0 259.0L925.0 206.5ZM1706.3 87.6C1696.8 84.5 1688.4 76.5 1685.3 67.7C1683.0 60.9 1683.0 50.1 1685.4 43.2C1687.8 36.1 1695.4 28.0 1702.2 25.0C1705.4 23.6 1710.3 22.5 1714.6 22.2C1727.5 21.4 1737.9 26.3 1744.7 36.4C1748.8 42.4 1750.1 47.4 1750.1 55.9C1750.1 69.0 1743.3 80.3 1732.3 85.6C1725.6 88.9 1713.2 89.9 1706.3 87.6Z"/><path fill="#7ec25a" fill-rule="evenodd" d="M244.0 318.4C222.9 312.7 206.9 296.8 201.5 275.9C199.1 266.8 199.8 249.8 203.0 241.5C209.7 223.9 222.7 211.4 240.4 205.5C249.9 202.3 263.8 201.9 273.4 204.5C298.8 211.3 317.0 234.9 317.0 261.0C317.0 277.7 311.6 290.5 299.5 302.5C290.7 311.4 283.0 315.8 271.9 318.5C263.9 320.4 251.2 320.3 244.0 318.4Z"/></svg></div>
+<figcaption><b>Dot Says</b><span>The mascot reacts to the day's market in one line. Three a week on X and IG, plus reply GIFs on X every day.</span></figcaption></figure></div>
+</div>
+<p class="small" style="margin-top:14px">Fifth series, Hotcoin People: no template on purpose. Phone video of the team, events, the ambassador. The 26K-reach beach post was shot on a phone.</p>
+
+<div class="cols" style="margin-top:32px">
+<div class="card"><h3>Fonts: what's broken</h3><ul>
+<li>70 of 105 render scripts load fonts from Google at render time. Only 7 embed them. A slow network silently renders in a fallback font.</li>
+<li>16 font families across social/. Beyond the 4 brand fonts: Unbounded (31 uses), Archivo, Bricolage Grotesque, Anton, Russo One, Oxanium, Goldman, Manrope, Newsreader, Geist.</li>
+<li>Daily reel covers use a handwriting font that exists nowhere else in the brand.</li>
+</ul></div>
+<div class="card"><h3>Fonts: the fix</h3><ul>
+<li>One shared brand-kit/fonts.css with local @font-face files and font-display: block. Every render waits for document.fonts.ready.</li>
+<li>Four families only: Inter Tight 800 headlines (-0.03em), Inter Tight 500 body, JetBrains Mono for numbers with tabular figures, Instrument Serif italic for one word per frame at most. Noto Sans SC for Chinese.</li>
+<li>Minimum sizes on a 1080 frame: headline 72px+, body 34px, labels 26px. Anything smaller won't read on a phone.</li>
+</ul></div>
+<div class="card"><h3>Backgrounds to build, cheaply</h3><ul>
+<li>Lime halftone of a real object (coin, chart, building), drawn with code. Already proven on the white data post.</li>
+<li>Slow dot-field shader in ink and lime for video loops (paper-design/shaders).</li>
+<li>Paper grain plus one photo cutout (rembg) for the editorial style.</li>
+<li>Rotate a dark chart-grid with glowing line for news, instead of 17 statues that hustle accounts also use.</li>
+</ul></div>
+</div>
+
+<h3 style="margin-top:32px">Repos worth wiring in</h3>
+<div class="scroll"><table class="repo">
+<thead><tr><th>Repo</th><th>Stars · licence</th><th>Use it for</th></tr></thead>
+<tbody id="repos"></tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="mascot">
+<div class="w">
+<div class="mascot">
+<div class="pic"><img alt="Dot, the one-eyed lime mascot, juggling coins" src="data:image/webp;base64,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"><div class="old"><img alt="Original flat mascot from Hotcoin 101" src="data:image/webp;base64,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">v1, Hotcoin 101</div></div>
+<div>
+<h2>Mascot v2: Dot</h2>
+<p class="lede">Today the mascot has three looks (the flat 101 ball, the approved 3D render, the board dot with gloves), no name, no voice, and rules that keep it off most posts. Meanwhile we generate hedgehogs, rats and cats for memes. Pudgy Penguins built a brand on GIF stickers. Uniswap defines its unicorn at four sizes. LBank puts stickers inside the trading screen. Dot can do all three.</p>
+<ul>
+<li><b>Name and job.</b> Dot. One eye because it keeps an eye on the market, so you don't have to stare at charts. Calm, dry, has seen 9 years of cycles. Never predicts a price.</li>
+<li><b>Four sizes.</b> Hero 3D (the approved render), sticker 2D flat, reply GIF, and a 32px micro icon for UI and avatars.</li>
+<li><b>One change to decide:</b> allow an eyelid. Half-closed, wide, squint and closed give 4 emotions with no mouth, so the no-mouth rule stays.</li>
+<li><b>Kill rule.</b> No other animal characters in Hotcoin memes. Dot takes the slot.</li>
+</ul>
+</div>
+</div>
+<h3 style="margin-top:28px">The first 12 stickers</h3>
+<div class="states" id="states"></div>
+<div class="cols" style="margin-top:24px">
+<div class="card"><h3>Weeks 1 to 2</h3><p>Lock one reference sheet (front, side, back, four eyelid states). Draw the 12 stickers. Telegram sticker pack. Dot Says starts on X.</p></div>
+<div class="card"><h3>Weeks 3 to 4</h3><p>GIPHY brand channel so anyone can drop Dot in a reply or a Story. Dot reply GIFs on X under market news, 5 to 10 a day.</p></div>
+<div class="card"><h3>Month 2</h3><p>Propose Dot stickers in the app (chat, share cards, PnL cards). Plush Dot for Ronaldinho events and team videos: a physical object people film.</p></div>
+</div>
+<p class="small" style="margin-top:12px">Any AI generation for Dot (fal, Canva AI) needs your OK each time, per the repo rules. The sticker set can also be drawn as vector art at no cost.</p>
+</div>
+</section>
+
+<section class="band white" id="calendar">
+<div class="w">
+<h2>Calendar: Dec 15 to Jan 3</h2>
+<p class="dim">Times are Beijing. Story reels keep their 6-hour gap. Every dated hook gets checked again on the day it runs.</p>
+<div class="legend"><span class="chip s1"><i>SF</i>Scam Files</span><span class="chip s2"><i>TvN</i>Then vs Now</span><span class="chip s3"><i>1N</i>One Number</span><span class="chip s4"><i>DOT</i>Dot Says</span><span class="chip s5"><i>PPL</i>Hotcoin People</span><span class="chip s6"><i>NEWS</i>News, only if it scores 8/12</span></div>
+<div class="cal" id="cal"></div>
+</div>
+</section>
+
+<section class="band" id="tests">
+<div class="w">
+<h2>Tests for the next three weeks</h2>
+<p class="lede">Each one has a bar to clear. If it doesn't clear, it gets dropped, not tweaked forever.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Test</th><th>Change</th><th>Measure</th><th>Keep it if</th></tr></thead>
+<tbody id="tt"></tbody></table></div>
+</div>
+</section>
+
+<section class="band white" id="kpi">
+<div class="w">
+<h2>KPIs I'll be held to</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Metric</th><th>Now</th><th>Target by Jan 31</th></tr></thead>
+<tbody id="kp"></tbody></table></div>
+<p class="small">"Now" is from Publer for Nov 14 to Dec 14 or the playbook logs. Watch time and sends have no baseline yet because Publer doesn't return them; the first weekly pull from the native apps sets it.</p>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="w">
+<h2>Method, caveats, sources</h2>
+<div class="cols">
+<div class="card"><h3>What I measured</h3><p>Publer analytics for all 8 Hotcoin accounts (Nov 14 to Dec 14). YouTube: last 30 uploads of 11 channels via yt-dlp. Repo: 3 branches, 60 social folders, 105 render scripts, IG desk research W42 to W48, daily reel playbook.</p></div>
+<div class="card"><h3>What I couldn't</h3><p>X, Instagram and TikTok profile pages need a login and weren't readable from here, so competitor X follower counts and cadence come from trackers and press. Next step: add competitors to Publer's tracker for real numbers weekly.</p></div>
+<div class="card"><h3>Read with care</h3><p>LBank's campaign numbers are from its own press releases. Algorithm weights are third-party readings except X's published code. The ~ follower counts for Hotcoin are estimated from reach rates.</p></div>
+</div>
+<ol class="src" id="src" style="margin-top:24px"></ol>
+</div>
+</section>
+
+<footer class="band"><div class="w">Prepared for Alex · Dec 15, 2026, Beijing time · Internal: names other exchanges for research only.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yt=[["Altcoin Daily",84000,"cr"],["Coin Bureau",56000,"cr"],["OKX",19000,"okx"],["Bitget",403,""],["Bybit",337,""],["LBank",62.5,""],["HTX",23.5,""],["Hotcoin",7.5,"us"]];
+const mx=Math.log10(100000);
+document.getElementById('yt').innerHTML=yt.map(([n,v,c])=>`<div class="bar ${c}"><span class="l">${n}</span><div class="t"><div class="f" style="width:${Math.max(4,Math.log10(v)/mx*100).toFixed(1)}%"></div><span class="v">${v.toLocaleString('en-US')}</span></div></div>`).join('');
+
+const habits=[
+["Volume over value","143 Instagram posts and 137 TikToks in 30 days to ~8.5K and ~2.7K followers. Three routines on three branches post to the same accounts; gap checks missed Dec 2, 8 and 13, and a 3-hour gap cost Thodex its TikTok run (8 reach).","Two IG posts a day, two TikToks. One shared schedule file that every routine reads before it posts. Fewer, better, spaced."],
+["No series, no recognition","60 one-off folders in social/: film memes, transit maps, Greek statues, hand-drawn cartoons, 3D dots, Wrapped. The rule \"don't repeat the last layout\" turned into \"never look like ourselves\".","Five locked series frames. Novelty lives in the topic and the hook, never in the frame."],
+["Corporate slop in team copy","The anniversary post: \"Driven by our original vision, moving toward a world of greater possibilities\" and 180 words like it. The partner post: \"empower the next generation of Web3. Together for a stronger ecosystem.\"","Banned-phrase list, the slop test, and every team caption goes through the same lint as the desk."],
+["Typos on live posts","\"#HotocinMagic\" went out on Hotcoin Research and got 1 engagement. The campaign hashtag, misspelled, on a branded account.","Lint every hashtag against a fixed list before scheduling."],
+["Engagement farming","AMA giveaway: 19.5K reach, 43 link clicks. Trading challenge: 18K reach, 0 link clicks. \"Follow 3 accounts, like and repost\" fills comments with entries. X's ranker predicts negative reactions too, and X is suing paid engagement networks.","Keep giveaways for real launches, max one a week. Judge X by replies from non-entrants and link clicks."],
+["The same caption every time","Every story reel ends \"What X teaches: → → →\", then \"Follow Hotcoin for more money stories\", \"Not financial advice\" and ten dot-hashtags. A reader who saw one has seen them all.","Vary the close. One line of lesson at most. Three to five hashtags, chosen for search."],
+["Measuring with broken tools","Publer's IG view counts broke on Nov 16; there's no watch time, no completion, no sends. Weekly \"learnings\" flip on 1 to 3 reels.","Pull native IG and TikTok insights weekly. Call a winner only at 6+ posts or a 2x gap."],
+["A dead YouTube","Median 7.5 views, 29 of 30 uploads under 100. English promos sit next to Chinese how-to videos on one channel.","Re-upload the top 2 Reels a week as Shorts with search titles, or park the channel. Move how-tos to a help playlist."],
+["A mascot nobody uses","Three different looks, no name, kept off data and partner posts. We pay to generate a hedgehog, a rat and a cat for memes instead.","Dot v2 below: name, job, sticker pack, daily use."],
+["Fonts that drift","18 font families in social/, 70 of 105 scripts fetching fonts at render time, one handwriting font on reel covers.","One local fonts.css, four families, minimum sizes. Details in Identity v2."]];
+document.getElementById('habitlist').innerHTML=habits.map(([h,b,f],i)=>`<div class="habit"><div class="bad"><span class="tag">${i+1} · the habit</span><h3>${esc(h)}</h3><p>${esc(b)}</p></div><div class="fix"><span class="tag">the fix</span><p>${esc(f)}</p></div></div>`).join('');
+
+const ex=[
+["OKX","YouTube 657K subs<br>median 19,000 views<br>top: 185,000","<p>Runs \"OKX Friends\" (OKX 的朋友们): long conversations and Shorts where named OKX hosts (Yuki, Misa) sit with creators and traders. Real stories, like the \"bad girl who made 200 million\". Earlier: the 2022 \"What is OKX?\" film with Guardiola and Ricciardo (BBDO, 15M+ YouTube views reported), McLaren and Man City deals.</p>","<ul><li>Steal: named hosts and a recurring people series. Cheap to start with one host and one guest.</li><li>Avoid: copying sponsorship scale we can't fund.</li></ul>"],
+["HTX","YouTube 36.8K subs<br>median 23.5 views<br>26 of 30 under 100<br>Justin Sun on X: ~4.3M","<p>Shorts are stock trader memes: \"Bro said buy the dip again 💀\", \"CRYPTO TRADERS ARE NOT OKAY 😭💀\". The brand leans on its adviser's personal account. The UK FCA sued over promotions on TikTok, X, YouTube and Facebook; HTX agreed to stop UK promotions in late Oct 2026.</p>","<ul><li>Avoid: generic 💀 meme farms. They reach nobody, even with 37K subs.</li><li>Avoid: promo copy that ignores local rules. Our risk lines and reward wording matter.</li></ul>"],
+["LBank","YouTube 28.3K subs<br>median 62.5 views","<p>Culture first: Ponke, Nobody Sausage and Pudgy Penguins tie-ins, a Gen Z pitch, user-designed stickers inside the trading screen's comment layer, rebrand on Oct 26 (\"Your Go-To Crypto Plug\"), Javier Zanetti for the 11th anniversary. Claims 100M impressions, from its own releases.</p>","<ul><li>Steal: stickers inside the product, and user-made content. Dot fits this exactly.</li><li>Note: a football-legend anniversary, same play as ours. Make ours feel less like an ad.</li></ul>"],
+["Bybit · Bitget","Bybit median 337<br>Bitget 1.12M subs, median 403","<p>Bitget runs a \"TradFi 101\" explainer series and lowercase relatable Shorts (\"npc behavior based on pnl\"). Bybit posts product launches and anniversary clips. Bitget Wallet has a mascot, Professor MOEW, teaching basics.</p>","<ul><li>Lesson: 1.1M subscribers and 403 views. Subscriber count is not reach. Product explainers don't travel.</li><li>Steal: one consistent series name, like TradFi 101.</li></ul>"]];
+document.getElementById('ex').innerHTML=ex.map(([n,s,d,t])=>`<div class="co"><div class="who"><b>${n}</b><span class="n">${s}</span></div><div><h4>What they do</h4>${d}</div><div class="steal"><h4>Steal or avoid</h4>${t}</div></div>`).join('');
+
+const dx=[
+["Hyperliquid","X ~412K, flat over 3 months (AltIndex)","<p>Terse product notes on X and Telegram (\"HyperCore and HyperEVM linking is live on mainnet\"). Growth came from the product, points seasons and the airdrop, not content. The community made the memes and the mindshare.</p>","<ul><li>Steal: post proof, not adjectives. \"Listed in 4 minutes\", \"withdrawals in 30s\", reserves numbers.</li></ul>"],
+["Jupiter","Founder posts as \"meow\"","<p>The cat culture came from the community, not a brand team: tokens and memes grew around the founder's cat. \"Jupuary\", the January airdrop, became a yearly ritual people wait for.</p>","<ul><li>Steal: one yearly ritual with a name. Our anniversary could be \"Dot Day\" every year, not a one-off campaign.</li></ul>"],
+["Uniswap","Pink unicorn","<p>Brand system with one logo at four sizes: hero for billboards, primary, micro for favicons, token icon. Designed in the open with community comments.</p>","<ul><li>Steal: define Dot at four sizes so it works from a billboard to a 32px icon.</li></ul>"],
+["Aerodrome","Base's main DEX","<p>Merged with Velodrome (announced Nov 2025) and is moving to a unified cross-chain DEX, Aero. Its social presence is about pools, votes and emissions; I found little on its brand look.</p>","<ul><li>Lesson: a data-heavy community reads numbers. Our One Number series fits DeFi users.</li></ul>"],
+["Pudgy Penguins","Mascot benchmark","<p>Started with about 50 GIF stickers on GIPHY, added more from community ideas, crossed 500M GIF views by Nov 2022. Now reports 300B+ total views. LBank and others pay to borrow it.</p>","<ul><li>Steal: GIFs first. Every reply with a Dot GIF is free reach.</li></ul>"]];
+document.getElementById('dx').innerHTML=dx.map(([n,s,d,t])=>`<div class="co"><div class="who"><b>${n}</b><span class="n">${s}</span></div><div><h4>What they do</h4>${d}</div><div class="steal"><h4>What to take</h4>${t}</div></div>`).join('');
+
+const al=[
+["X","code published Jan 2026","Grok-based ranker predicts each person's positive and negative reactions. Replies weigh far more than likes; copy-link shares weigh most in readings of the code. Out-of-network posts get a discount. Readings of the code find no hard link penalty.","Reply under big accounts with Dot GIFs and real takes. Post 3 to 5 times a day. Links are fine in the post."],
+["Instagram","Mosseri, on the record","Watch time, likes per reach and sends per reach are the named signals. Likes matter more for followers, sends more for new people. Sept 2026: originality, recency and a test audience for small accounts.","Make things people DM: Scam Files, Then vs Now. Original only, no reposted memes with credits."],
+["TikTok","third-party analysis","Watch time and completion lead, especially the first seconds. Rewatches and shares likely count more than likes. Captions, voiceover and on-screen text feed search.","Hook in frame 1, under 35 seconds for news, say the keyword out loud and on screen."],
+["LinkedIn","third-party analysis","Dwell time and real comments outweigh likes. Outside links cut reach by 30 to 60% in practitioner studies. Document carousels hold attention longest.","Post One Number as a 4 to 6 page PDF document, link in a later edit or not at all."],
+["YouTube Shorts","previous scans","Searchable titles plus a face or object in frame. Channels with subscribers but no title strategy still get under 500 views.","Titles people would type: \"Why did bitcoin crash today\", not \"One click 👀\"."],
+["Telegram","no algorithm","Reach is the channel's members, so frequency fatigue is the risk. Stickers spread across groups for free.","Daily One Number plus Dot sticker pack link in the pinned post."]];
+document.getElementById('al').innerHTML=al.map(([n,s,d,t])=>`<div class="card"><h3>${n}<span>${s}</span></h3><p>${esc(d)}</p><p style="margin:0"><b>For us:</b> ${esc(t)}</p></div>`).join('');
+
+const banned=["empower","journey","greater possibilities","beyond trading","next generation of Web3","stronger ecosystem","unlock","seamless","game-changer","we're thrilled","proud to announce","not just X, it's Y","here's the thing","let that sink in","in today's fast-paced","dive in","elevate","revolutionize","3 abstract nouns in a row","🚀 on a serious post","em dash"];
+document.getElementById('banned').innerHTML=banned.map(b=>`<span>${esc(b)}</span>`).join('');
+
+const rw=[
+["Partner post, X, Dec 13","Connecting quality projects with global exchange opportunities.\n\nProud to partner with @stakeclaim to empower the next generation of Web3.\n\nTogether for a stronger ecosystem.","@stakeclaim is now partnered with Hotcoin.\n\nWhat that means for you, in one line: (the actual benefit from the deal).\n\nQuestions? Ask them below, the team will answer."],
+["Anniversary post, X, Dec 4 (opening of 180 words)","9 Years of Dedication. Beyond Trading.\n\n2017–2026. Driven by our original vision, moving toward a world of greater possibilities.","2017: Hotcoin opens.\n2026: 8.1M users in 120+ countries, and @10Ronaldinho on the team.\n\n9 years. What was your first trade? 👇"],
+["Story reel caption close, IG","What the Poyais scam teaches:\n→ A glossy brochure is not proof\n→ If you can't check it exists, don't fund it\n→ Official-looking paper can be printed by anyone\n\nFollow Hotcoin for more money stories.","A glossy brochure is not proof.\n\nWould you have spotted the scam or bought the bond? 🕵️/📜\n\nScam Files #6. Not financial advice."]];
+document.getElementById('rewrites').innerHTML=rw.map(([t,b,g])=>`<p class="small" style="margin:10px 0 6px"><b style="color:var(--ink)">${esc(t)}</b></p><div class="rw"><div class="b"><small>before</small>${esc(b)}</div><div class="g"><small>after</small>${esc(g)}</div></div>`).join('');
+
+const repos=[
+["paper-design/shaders","4.2K · Apache-2.0","Dot-field, grain and dithering shaders for video backgrounds, no dependencies."],
+["DavidHDev/react-bits","54K · check licence","Animated text and background components to lift into Remotion scenes."],
+["vercel/satori","14K · MPL-2.0","HTML to SVG without a browser: faster, font-safe stills for the daily routines."],
+["danielgatis/rembg","26K · MIT","Photo cutouts for the editorial style (already used, keep it)."],
+["rough-stuff/rough-notation","9.8K · MIT","Hand-drawn circles and underlines on data and lesson frames."],
+["remotion-dev/template-tiktok","317 · Remotion","Word-by-word captions with Whisper, for reels and Shorts."],
+["tsparticles/tsparticles","9.2K · MIT","Particle fields for the dots style without hand-rolled code."],
+["blader/humanizer","80K · MIT","Claude skill that strips AI tells from copy. Zh version: op7418/Humanizer-zh."]];
+document.getElementById('repos').innerHTML=repos.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const st=[["GM","eye half-open, coffee"],["Green day","eye wide, arms up"],["Red day","eye squint, holding a tiny umbrella"],["Liquidated","flattened like a coin"],["New ATH","on a rocket? no: on a ladder, looking up"],["Sideways","eye closed, asleep on a flat line"],["Fed day","eye darting, sweat drop"],["Listing","holding a new coin like a trophy"],["HODL","hugging a coin, eye shut tight"],["Rug","standing on a pulled rug, mid-fall"],["Scam alert","magnifying glass over the eye"],["GN","curled up, eye closed, moon"]];
+document.getElementById('states').innerHTML=st.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+
+const S={SF:'s1',TvN:'s2','1N':'s3',DOT:'s4',PPL:'s5',NEWS:'s6'};
+const c=(k,t)=>`<span class="chip ${S[k]}"><i>${k}</i>${esc(t)}</span>`;
+const days=[
+["Week 1 · fewer posts, five series"],
+["Mon","Dec 15",[["1N","X/LI/TG 17:00 · data post"],["TvN","TikTok/IG 21:30"],["DOT","X daily reply GIFs start"],["NEWS","IG 10:00 if 8/12"]]],
+["Tue","Dec 16",[["SF","Scam Files #1: Thérèse Humbert's empty safe, 01:00"],["1N","X/LI/TG"],["DOT","Dot Says #1 on X and IG"]]],
+["Wed","Dec 17",[["1N","\"9 years ago today\": BTC's Dec 17, 2017 top, the year Hotcoin opened (verify the high)"],["PPL","Team post, phone video"]],1],
+["Thu","Dec 18",[["TvN","TikTok/IG"],["1N","X/LI/TG"],["DOT","Dot Says #2"]]],
+["Fri","Dec 19",[["SF","Scam Files #2: Do Kwon and Terra (verify plea and sentence)"],["1N","X/LI/TG"]]],
+["Sat","Dec 20",[["DOT","Weekend Dot meme"],["NEWS","only if 8/12"]]],
+["Sun","Dec 21",[["1N","Weekly chart recap"],["PPL","Ronaldinho clip if the contract allows"]]],
+["Week 2 · Christmas, campaign last push"],
+["Mon","Dec 22",[["TvN","Christmas gifts then vs now (a 2016 gift vs the stock)"],["1N","X/LI/TG"],["DOT","Telegram sticker pack goes live"]],1],
+["Tue","Dec 23",[["SF","Scam Files #3: Ivar Kreuger, the Match King"],["1N","X/LI/TG"]]],
+["Wed","Dec 24",[["DOT","Dot in a Santa hat replaces the hedgehog and Santa memes"],["PPL","Team Christmas"]]],
+["Thu","Dec 25",[["TvN","\"What $100 of BTC from Christmas 2016 is worth\" (verify price)"],["DOT","GN Dot"]],1],
+["Fri","Dec 26",[["SF","Scam Files #4: BitConnect (verify current status)"],["1N","X/LI/TG"]]],
+["Sat","Dec 27",[["1N","Lucky Draw countdown with real numbers"],["DOT","Weekend meme"]]],
+["Sun","Dec 28",[["PPL","Anniversary winners, real people (with consent)"],["1N","Weekly recap"]]],
+["Week 3 · year end and Genesis Day"],
+["Mon","Dec 29",[["TvN","2026 in then vs now"],["1N","X/LI/TG"]]],
+["Tue","Dec 30",[["1N","Anniversary campaign ends 08:00 UTC: final numbers"],["SF","Scam Files #5"]],1],
+["Wed","Dec 31",[["1N","Hotcoin's 2026 in one chart"],["DOT","Dot counts down"]]],
+["Thu","Jan 1",[["DOT","Happy New Year Dot"],["PPL","Team New Year"]]],
+["Fri","Jan 2",[["TvN","TikTok/IG"],["1N","X/LI/TG"]]],
+["Sat","Jan 3",[["SF","Genesis Day: block 0 is 18 years old, story of Jan 3, 2009"],["DOT","Birthday Dot for Bitcoin"]],1]];
+document.getElementById('cal').innerHTML=days.map(d=>d.length===1?`<div class="wk">${esc(d[0])}</div>`:`<div class="day${d[3]?' hot':''}"><div class="dd"><b>${d[1]}</b><span>${d[0]}</span></div><div class="it2">${d[2].map(x=>c(x[0],x[1])).join('')}</div></div>`).join('');
+
+const tt=[
+["T1 · Volume cut","IG from ~5 to 2 posts a day, TikTok to 2","Reach per post and total weekly reach","Reach per post up 50%+ and total down less than 20%"],
+["T2 · Scam Files series cover","Numbered case-file cover on all story reels","IG reach and sends vs the last 6 story reels (~480 avg on history, ~145 on crypto with no villain)","+30% reach or any reel 2x the old best"],
+["T3 · Dot reply GIFs on X","5 to 10 Dot GIF replies a day under big crypto posts","Profile visits and follows from replies","+20% weekly profile visits"],
+["T4 · Hotcoin People weekly","One phone video of the team or events a week, no template","Reach and replies vs designed posts that week","Beats the week's designed-post median"],
+["T5 · Telegram sticker pack","12 Dot stickers, link pinned in Announcements","Pack installs and sticker sends (Telegram stats)","1,000 installs in 3 weeks"],
+["T6 · LinkedIn documents","One Number as a 5-page PDF instead of one image","Impressions and dwell","2x the image version"],
+["T7 · Creator pilot","One OKX-style talk with a Crypto Banter host or a micro-creator, cut into 3 Shorts","Views per Short vs channel median","Any Short over 1,000 views"]];
+document.getElementById('tt').innerHTML=tt.map(r=>`<tr>${r.map((x,i)=>`<td>${i?esc(x):'<b>'+esc(x)+'</b>'}</td>`).join('')}</tr>`).join('');
+
+const kp=[
+["IG reach per post (median)","story reels 186 to 1,031; carousels 10 to 50","story reels 800+; no carousel under 150"],
+["TikTok reach per post (median)","~770 to 930 for the top 10, most far lower","600+"],
+["X main: replies from non-giveaway posts","not tracked","tracked weekly, +50% by Jan 31"],
+["Sends per reach (IG)","no baseline (Publer lacks it)","baseline in week 1, then +30%"],
+["Posts that clear the slop test","not checked","100%"],
+["Typos and wrong hashtags on live posts","at least 1 this month","0"],
+["YouTube median views","7.5","100+, or channel parked"],
+["Dot sticker installs","0","1,000"]];
+document.getElementById('kp').innerHTML=kp.map(r=>`<tr>${r.map((x,i)=>`<td>${i?esc(x):'<b>'+esc(x)+'</b>'}</td>`).join('')}</tr>`).join('');
+
+const src=[
+["Publer analytics, Hotcoin workspace, Nov 14 to Dec 14, 2026",""],
+["YouTube channel pages, last 30 uploads, via yt-dlp, Dec 14, 2026","https://www.youtube.com/@OKX/videos"],
+["aninenfour/sandbox: daily-reel/PLAYBOOK.md, ig-news/research W42 to W48, social/viral-tests","https://github.com/aninenfour/sandbox"],
+["The Block: UK FCA seeks to block HTX over marketing breaches","https://www.theblock.co/post/389455/uk-fca-seeks-to-block-justin-sun-linked-htx-after-alleged-breaches-of-crypto-marketing-rules"],
+["Yahoo Finance: HTX agrees to leave UK in FCA settlement","https://finance.yahoo.com/markets/crypto/articles/justin-suns-htx-agrees-leave-125828365.html"],
+["LunarCrush: Justin Sun X analytics","https://lunarcrush.com/en/creator/x:justinsuntron"],
+["Crypto Daily: LBank lets Gen Z shape its brand (sponsored)","https://cryptodaily.co.uk/2026/11/lbank-is-taking-crypto-exchange-marketing-beyond-trading-by-letting-gen-z-shape-its-brand"],
+["Chainwire: LBank Ponke campaign 10M exposure (press release)","https://chainwire.org/2026/03/25/lbanks-ponke-series-events-reach-10m-exposure-redefining-community-engagement-in-crypto/"],
+["Marketing Beat: OKX \"What is OKX?\" campaign, 2022","https://www.marketing-beat.co.uk/2022/09/08/okx-multi-million-campaign/"],
+["Campaign: OKX CMO Haider Rafique","https://www.campaignlive.com/article/campaign-chemistry-okxs-haider-rafique/1929555"],
+["GlobeNewswire: Bitget Wallet names MOEW mascot","https://www.globenewswire.com/de/news-release/2025/08/12/3131664/0/en/Bitget-Wallet-Names-MOEW-Mascot-in-Push-Into-AI-and-Education.html"],
+["AltIndex: Hyperliquid X followers","https://altindex.com/ticker/hype/twitter-followers"],
+["Hyperliquid announcements (Telegram)","https://t.me/s/hyperliquid_announcements"],
+["Uniswap governance: protocol brand update RFC","https://gov.uniswap.org/t/uniswap-protocol-brand-update-request-for-comment/14822"],
+["Crypto Briefing: Jupiter, Jupuary","https://cryptobriefing.com/jupiter-acquires-moonshot-sonarwatch"],
+["Value the Markets: Aerodrome upgrades ahead of Aero","https://www.valuethemarkets.com/cryptocurrency/news/aerodrome-finance-upgrades-ahead-of-aero-launch-what-investors-should-know"],
+["Bored Ape Gazette: Pudgy Penguins pass 300B views","https://www.theboredapegazette.com/post/hello-from-the-huddle-pudgy-penguins-cross-300-billion-total-views"],
+["tpan: Pudgy Penguins GIF strategy","https://tpan.substack.com/p/short-142-pudgy-penguins-gif-strategy"],
+["BlockEden: Kaito after Yaps","https://blockeden.xyz/blog/2026/04/18/kaito-yaps-attention-economy-infofi-meritocratic-influence/"],
+["Postory: X algorithm 2026 from xAI's open code","https://postory.io/blog/x-algorithm-2026"],
+["Medium: I read X's open-source algorithm","https://medium.com/@enjoykaz/i-read-xs-open-source-algorithm-so-you-don-t-have-to-86a9c8bba2a7"],
+["Buffer: How the Instagram algorithm works, 2026","https://buffer.com/resources/instagram-algorithms/"],
+["Zoomsphere: Instagram 2026, from Mosseri","https://www.zoomsphere.com/blog/instagram-algorithm-2026-what-actually-gets-reach"],
+["Buffer: TikTok algorithm guide 2026","https://buffer.com/library/tiktok-algorithm/"],
+["Hootsuite: TikTok algorithm","https://blog.hootsuite.com/tiktok-algorithm/"],
+["Metricool: LinkedIn algorithm 2026","https://metricool.com/linkedin-algorithm/"],
+["Supercar Blondie: giveaways of AI writing","https://supercarblondie.com/giveaways-that-a-sentence-was-written-by-ai"],
+["Jet Wong: signs of AI writing","https://jetwong.neocities.org/ai/signs-of-ai-writing"],
+["GitHub: blader/humanizer","https://github.com/blader/humanizer"],
+["GitHub: paper-design/shaders","https://github.com/paper-design/shaders"]];
+document.getElementById('src').innerHTML=src.map(([t,u])=>`<li>${u?`<a href="${esc(u)}">${esc(t)}</a>`:esc(t)}</li>`).join('');
+}
+</script>
+</body>
+</html>
