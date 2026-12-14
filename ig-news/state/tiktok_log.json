@@ -1205,7 +1205,7 @@
   "hook": "A Kremlin-backed firm moved $10.8B of $USDT, cash by the bag",
   "status": "scheduled",
   "publer_id": "6b1f2f9215dbf8a1d10e5a5b",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "e62337ac292c4ab3f1580cb0c7ce924c3adb066e"
  },
  {
@@ -1216,7 +1216,7 @@
   "hook": "$BTC just flashed a death cross, its first since Nov 2025",
   "status": "scheduled",
   "publer_id": "6b1f333da9707cfc3216720e",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "8633414edc30fda4edfeee82e146445755b4e285"
  }
 ]
