@@ -83,6 +83,19 @@ Week 3 changes (Monday review, Dec 7; from week 2 numbers, Publer reach Nov 30 t
 | V1 | How-to video | Strategies and tools in a clean chart style (Remotion): DCA vs lump sum, grid bot in a range, position sizing, funding rate, stop placement, reading open interest | Video 60 to 120 s, 4:5 | Education that people finish and save |
 | V2 | Archive clip | Real footage from crypto and money history (news-clip pipeline), re-cut so the story ends on its payoff | Video 45 to 75 s, 4:5 | Human faces on a faceless brand; story completion |
 
+Week 4 changes (Monday review, Dec 14; from week 3 numbers, Publer reach Dec 7 to 13, 22 page posts):
+- The roles carousel is the reach engine again: hiring carousel 2 (Mon 13:00) reached 384 with 316 clicks, 9 likes, 1
+  comment. Next best: the team's "hiring France" post 50, the team's BTC volume single 41. A roles carousel goes out
+  every Monday 13:00 when Moledao changes, always with a new cover (Dec 14: job board cover, 6 new roles, 17 open).
+- Singles beat our carousels on reach: copy trading single 38 vs our carousels 15 to 26 (slip deck 16, Fed 101 15).
+  Carousels still earn clicks (fear 15, Fed 101 8), so 101 topics now go out as one white data single by default and a
+  carousel only when the topic needs steps. The Dec 14 order book part 2 is a single.
+- Saturday is our weakest day (ep 6 12, poll 20, archive 23). Saturday keeps one post only, at 21:00, and the hiring
+  episode that falls on a weekend moves to Friday or Monday instead.
+- Polls flop (Dec 12 poll 20 reach, no votes shown). No native polls for now; ask the question in the caption instead.
+- Weekday episodes hold at 31 to 34 reach (ep 4 34, ep 5 31). Keep every 3 days at 21:00.
+- Still missing: follower counts. Ask the team again for the LinkedIn admin number.
+
 ## 4. Weekly calendar (recommended)
 Times in workspace time (Beijing). Slot A 13:00 (Asia), Slot B 22:30 (Europe / US). Videos take the slot named.
 

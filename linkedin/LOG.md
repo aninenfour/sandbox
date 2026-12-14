@@ -141,10 +141,24 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   thennow.mjs now drops empty subtitle words (sub_fix "" no longer leaves a double space).
   Spare PD candidates: New Girl in the Office (1960, hiring bias, heavy topic), Finding Your Life's Work (1940, careers).
 
+- Dec 14 (Mon, weekly review): week 3 (Dec 7 to 13, Publer reach). Top: hiring carousel 2 384 (316 clicks), team
+  hiring France 50, team BTC volume 41, our copy trading single 38. Bottom: anniversary promo 11, ep 6 12 (6 views),
+  fees (team) 14, Fed 101 15. Followers still unknown. Week 4 rules in STRATEGY.md (singles first for 101, no polls,
+  Saturday one post, roles carousel every Monday when Moledao changes).
+  Moledao rescan (8 listings per page now; new paginated scanner): 19 listings, 17 roles
+  (linkedin/carousels/moledao-scan-2026-12-14.json). New: 3 senior engineers in Shenzhen at $5K to 10K (perps quant
+  backend, Go backend for Web3 data, data platform architect) and 3 remote roles (retail user engagement, C2C BD, SEO
+  site network $2K to 2.5K). Gone: CEX customer service, channel business ops, user growth ops, ops intern.
+  13:00 hiring carousel 3 "6 new roles. Up to $10K a month." (cover mon-hiring3 with a job board, deck hiring3 in
+  slides.mjs, 5 pages). Tracker row 34. Ep 7 caption in Publer updated from 15 to 17 roles.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
-- "Hiring, then and now" episodes (every 3 days, always 21:00): ep 7 ready and scheduled Tue Dec 15. Ep 8 Fri Dec 18:
-  find a new PD film (candidate: Finding Your Life's Work 1940, PD on archive.org; green-flags format next for variety).
-  If the Monday Moledao rescan changes the role count, update the "15 roles" line in the ep 7 caption in Publer.
-- Mon Dec 14: weekly review (week 3 numbers, Moledao rescan, new hiring carousel if roles
-  changed), 13:00 slot for the review post. 21:00 is already booked: order book 101 part 2 (small pairs). Read the Dec 12 poll result on the page.
-  No promo posts of our own unless a new campaign launches (week 3 rule).
+- Tue Dec 15 21:00: ep 7 "Burnout, 1957" (scheduled). 13:00: a white data single from that morning's market move.
+- Wed Dec 16 13:00 and 21:00: one 101 single (singles first, week 4 rule) and one history or archive clip at 21:00.
+- Thu Dec 17: Data Desk single 13:00; careers or Why Hotcoin 21:00.
+- Fri Dec 18 21:00: ep 8. Needs a new PD film (candidate: Finding Your Life's Work 1940, archive.org; green-flags format).
+- Sat Dec 19: one post only, 21:00. Sun rest.
+- Mon Dec 21: weekly review, Moledao rescan, roles carousel 13:00 only if roles changed (new cover again).
+- No native polls and no promo posts of our own unless a new campaign launches.
+- Owner items: follower count from the LinkedIn admin, fal credits, Google Sheets connector, parked old Publer videos
+  (never delete without a yes).
