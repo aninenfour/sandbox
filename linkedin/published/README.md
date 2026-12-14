@@ -15,3 +15,4 @@ Public copies of images already posted on the Hotcoin LinkedIn page, used as a p
 - 2026-12-12/thennow-ep6.mp4: Hiring, then and now ep 6 "Job search, 1941. Count the green flags." (I Want to Be a Secretary, Coronet 1941, Prelinger, PD mark), LinkedIn Dec 12 21:00.
 - 2026-12-14/slip-pairs.jpg: Order book 101 part 2 "Same 10,000 USDT. Up to $65 extra." 12 pairs, cost vs mid (Hotcoin public order books Dec 12 11:10 UTC+8, CoinGecko logos), LinkedIn Dec 14 21:00.
 - 2026-12-15/thennow-ep7.mp4: Hiring, then and now ep 7 "Burnout, 1957. Count the red flags." (Ulcer at Work, Oklahoma State Department of Health 1957, Prelinger, PD mark), LinkedIn Dec 15 21:00.
+- 2026-12-14/hiring3-01..05.jpg: hiring carousel 3 "6 new roles. Up to $10K a month." (Moledao rescan Dec 14: 19 listings, 17 roles), LinkedIn Dec 14 13:00.

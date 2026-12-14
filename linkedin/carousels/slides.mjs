@@ -349,7 +349,42 @@ const SLIP_DECK = {cover: `${ROOT}/linkedin/covers/out/fri-slip.png`, slides: [
    <div style="margin-top:auto;background:#B8F26A;color:#0B0E11;border-radius:24px;padding:40px 44px"><div style="font-weight:800;font-size:50px;letter-spacing:-1.6px;line-height:1.1">A new 101 every week.<br>Follow Hotcoin.</div><div style="font-weight:600;font-size:28px;margin-top:14px;opacity:.8">Data from our public order books. Not financial advice.</div></div>`,
 ]};
 
+// hiring3 (Dec 14): Moledao rescan Dec 14, 2026 (linkedin/carousels/moledao-scan-2026-12-14.json): 19 listings, 17 roles.
+// New (posted Dec 7 to 9, job pages read Dec 14): Senior On-chain Trading and Quantitative Backend Engineer (Perps),
+// Senior Go Backend Engineer (Web3 Data Products), Senior Data Platform Architect (Web3 / On-chain Data): Shenzhen, office,
+// 3 to 5 yrs, $5,000 to 10,000/month, interviews online, on site, online. Retail User Engagement Specialist and C2C BD: remote,
+// 1 to 3 yrs, negotiable. SEO Site Network Specialist: remote, 1 to 3 yrs, $2,000 to 2,500. Gone since Dec 7: CEX Customer
+// Service, Channel Business Operations, User Growth Operations, Operations Intern / Assistant.
+const ENG = (r, what) => `<div style="padding:34px 0;border-top:1px solid rgba(255,255,255,.18)">
+  <div style="font-weight:800;font-size:43px;letter-spacing:-1.1px;line-height:1.1">${r}</div>
+  <div style="font-weight:600;font-size:31px;color:rgba(242,244,239,.75);margin-top:14px;line-height:1.32">${what}</div></div>`;
+const NEW3 = (r, pay, what) => `<div style="padding:48px 0;border-top:1px solid rgba(255,255,255,.18)">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px"><div style="font-weight:800;font-size:46px;letter-spacing:-1.2px">${r}</div><div style="font-family:'JetBrains Mono';font-weight:700;font-size:28px;color:${pay.startsWith('$') ? '#B8F26A' : 'rgba(242,244,239,.75)'};white-space:nowrap">${pay}</div></div>
+  <div style="font-family:'JetBrains Mono';font-weight:700;font-size:20px;letter-spacing:2px;color:rgba(242,244,239,.55);margin-top:10px">REMOTE · 1 TO 3 YEARS</div>
+  <div style="font-weight:600;font-size:31px;color:rgba(242,244,239,.75);margin-top:12px;line-height:1.32">${what}</div></div>`;
+const STILL = (rows) => `<div style="margin-top:34px;border-top:2px solid #B8F26A">${rows.map(([r, w, p]) => `<div style="display:grid;grid-template-columns:1fr 150px 190px;gap:20px;padding:19px 0;border-bottom:1px solid rgba(255,255,255,.14);align-items:baseline">
+  <div style="font-weight:700;font-size:31px;letter-spacing:-.5px">${r}</div><div style="font-family:'JetBrains Mono';font-weight:700;font-size:17px;letter-spacing:2px;color:rgba(242,244,239,.5)">${w}</div><div style="font-family:'JetBrains Mono';font-weight:700;font-size:25px;text-align:right;color:${p.startsWith('$') || p.startsWith('¥') ? '#B8F26A' : 'rgba(242,244,239,.75)'}">${p}</div></div>`).join('')}</div>`;
+const HIRING3_DECK = {cover: `${ROOT}/linkedin/covers/out/mon-hiring3.png`, slides: [
+    `<div class="k">New · engineering · Shenzhen</div><div class="h" style="font-size:76px;margin-bottom:10px">Build our next<br>trading products.</div>
+     <div style="font-family:'JetBrains Mono';font-weight:700;font-size:24px;letter-spacing:2px;color:#B8F26A;margin:18px 0 26px">$5K TO 10K / MONTH · 3 TO 5 YEARS · ON SITE</div>
+     ${ENG('Senior On&#8209;chain Trading and Quant Backend Engineer (Perps)', 'Build our perpetuals platform: market data, orders, positions, accounts and funding.')}
+     ${ENG('Senior Go Backend Engineer (Web3 Data Products)', 'APIs for markets, positions and portfolios, plus wallet login and watchlists.')}
+     ${ENG('Senior Data Platform Architect (Web3 / On&#8209;chain Data)', 'Own the data platform: on-chain indexing, multi-chain data models, storage and queries.')}`,
+    `<div class="k">New · remote</div><div class="h" style="font-size:76px;margin-bottom:26px">Three roles you<br>can do from anywhere.</div>
+     ${NEW3('Retail User Engagement', 'Negotiable', 'Guide new users one to one through KYC, the first deposit and the first trade.')}
+     ${NEW3('C2C BD', 'Negotiable', 'Recruit merchants and make fiat deposits and withdrawals smoother.')}
+     ${NEW3('SEO Site Network', '$2K to 2.5K', 'Plan, build and grow our multilingual site network and its search traffic.')}`,
+    `<div class="k">Still open · 11 roles</div><div class="h" style="font-size:72px">BD, operations,<br>product, interns.</div>${STILL([
+      ['BD Leader', 'REMOTE', '$3K to 5K'], ['Overseas Contract BD, Europe and US', 'REMOTE', '$2K to 5K'],
+      ['Futures BD', 'REMOTE', 'Negotiable'], ['Spot BD (Listing BD)', 'REMOTE', 'Negotiable'], ['C2C Business Lead', 'REMOTE', '¥12K to 30K'],
+      ['Overseas Derivatives Operations', 'REMOTE', '$5K to 10K'], ['Overseas Futures Operations', 'REMOTE', 'Negotiable'],
+      ['Web3 Growth Operations', 'SHENZHEN', '$3K to 5K'], ['Web3 Product Manager', 'SHENZHEN', '$3K to 5K'],
+      ['Growth Operations Intern', 'REMOTE', '$200 to 500'], ['SEO and Brand Content Intern', 'REMOTE', '$500']])}`,
+    `<div class="k">How to apply</div><div class="h">17 roles.<br>One link.</div><div class="s">Full descriptions and the apply button:<br><b style="color:#F2F4EF">moledao.io/companies/hotcoin/jobs</b></div>
+     <div style="margin-top:auto;display:flex;gap:40px;align-items:flex-end"><img src="${b64(`${DIR}/out/hiring-qr.png`)}" style="width:300px;height:300px;border-radius:16px;background:#fff;padding:18px"><div class="s" style="margin:0 0 10px">Scan to see every role.<br>Or DM us here on LinkedIn.<br><span style="font-size:28px;color:rgba(242,244,239,.6)">Monthly pay, as listed on Moledao.</span></div></div>`,
+  ]};
 const DECKS = {
+  hiring3: HIRING3_DECK,
   slip: SLIP_DECK,
   fedhike: FEDHIKE_DECK,
   fed: FED_DECK,
