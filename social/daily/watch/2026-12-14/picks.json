@@ -1,0 +1,9 @@
+{
+ "items": [
+  {"sym": "BTC", "kind": "crypto", "handle": "", "why": "Near $47.4K, down about 1% on Hotcoin in 24h"},
+  {"sym": "STRK", "kind": "crypto", "why": "Up about 7.6% on Hotcoin in 24h, $980K traded"},
+  {"sym": "ORCLB", "kind": "tradfi", "why": "Fiscal Q2 results today, Dec 14, after the US close"},
+  {"sym": "MUB", "kind": "tradfi", "why": "Fiscal Q1 results Thu Dec 17 after the US close"},
+  {"sym": "SPYB", "kind": "tradfi", "why": "US PPI Tue Dec 15, 21:30 UTC+8; triple witching Fri"}
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "date": "DEC 14",
+ "dow": "MON",
+ "template": "gallery",
+ "window": "Prices at Dec 14 11:42 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Near $47.4K, down about 1% on Hotcoin in 24h",
+   "last": 47444.88,
+   "ch": -1.3,
+   "vol": 554538195.36,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "STRK",
+   "name": "Starknet",
+   "kind": "crypto",
+   "handle": "@Starknet",
+   "why": "Up about 7.6% on Hotcoin in 24h, $980K traded",
+   "last": 0.03937,
+   "ch": 7.59,
+   "vol": 982761.51,
+   "logo": "strk",
+   "bg": "#0c0c4f",
+   "glow": "#0c0c4f"
+  },
+  {
+   "sym": "ORCLB",
+   "name": "Oracle",
+   "kind": "tradfi",
+   "handle": "@Oracle",
+   "why": "Fiscal Q2 results today, Dec 14, after the US close",
+   "last": 99.19,
+   "ch": 0.38,
+   "vol": 743341.71,
+   "logo": "orclb",
+   "bg": "#e32124",
+   "glow": "#e32124"
+  },
+  {
+   "sym": "MUB",
+   "name": "Micron",
+   "kind": "tradfi",
+   "handle": "@MicronTech",
+   "why": "Fiscal Q1 results Thu Dec 17 after the US close",
+   "last": 761.23,
+   "ch": -1.11,
+   "vol": 615121.07,
+   "logo": "mub",
+   "bg": "#63027b",
+   "glow": "#6d0288"
+  },
+  {
+   "sym": "SPYB",
+   "name": "S&P 500 ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "US PPI Tue Dec 15, 21:30 UTC+8; triple witching Fri",
+   "last": 709.84,
+   "ch": -0.03,
+   "vol": 621436.82,
+   "logo": "spyb",
+   "bg": "#fcfcfc",
+   "glow": "#f8ab25"
+  }
+ ],
+ "bg": {
+  "id": "13",
+  "side": "l",
+  "x": 0,
+  "layout": "tiles"
+ }
+}
