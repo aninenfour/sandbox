@@ -338,5 +338,20 @@
    "Telegram"
   ],
   "note": "pose 10 rejected again on dark (defringe hole in sleeve badge, elbow straight edge at photo border); pose 09 defringed with edge feather"
+ },
+ {
+  "date": "2026-12-14",
+  "time": "13:48 UTC+8 (scheduled), Telegram 13:50",
+  "slugs": [
+   "spot-all-round-challenge-25"
+  ],
+  "layout": "kv-lime-win",
+  "pose": "02",
+  "channels": [
+   "X main",
+   "Facebook",
+   "Telegram"
+  ],
+  "note": "final day of #25 (ends 23:59): captions opened with 'Last day'; no other campaign running"
  }
 ]
