@@ -4887,5 +4887,65 @@
   ],
   "media_commit": "cfa63f693b2bf3c57fe6aadf209e3c351df59ef0",
   "note": "Built by the late Dec 14 15:40 run (20:05 UTC+8) for the owner's 08:30 morning test. Calendar topic kept (share buyback, Apple); no overlap with the listed recent themes. Tim Cook = executive chairman since Sep 1 2026 (John Ternus CEO); no text calls him CEO. The only price shown is dated (Dec 11 close). Template: news2.py nhero `q` option + render.py nmath lint reads '×'. Publer uploads/submits each timed out at 60 s but created exactly one post per account (checked by listing before every next step); media sent as commit-pinned media_urls."
+ },
+ {
+  "id": "2026-12-15-oracle-sales-up-stock-down",
+  "type": "news",
+  "slot": "2026-12-15T10:00:00+08:00",
+  "title": "Oracle sales up 38%, the stock still down 70%: Q2 FY27 (Dec 14) revenue $22.1B +38% (vs $21.3B expected), adj EPS $2.04 vs $1.89, cloud infra $10.0B +146%; backlog (RPO) $638B, down $26B from $664B in Aug (partly contracts removed under new US chip rules), $523B a year ago; op cash flow $6.4B, capex $30.8B, free cash flow -$24.4B; $42B new AI contracts, $20B raised in stock + bonds; $ORCL close $98.60 Dec 14 vs top close $328.33 Sep 10 2025 (-70%, $1,000 -> ~$300).",
+  "score": 11,
+  "score_detail": "Hook 3, Relevance 2, Freshness 3, Visual 3",
+  "candidates": "Oracle Q2 11/12 (picked); OCC opens stablecoin licence window before the GENIUS Act Jan 18 deadline 10/12 (USDT/stablecoin theme ran Dec 14); Fed's Kashkari 'crypto has no actual use case' 10/12 (Sunday TV opinion); overnight $BTC -4.3% / $ETH -6.1% (price recap, Hotcoin Daily News covers it; ETH $1,384 is above the Dec 5 low $1,246); Trezor 114K-customer leak + Etherscan breach + Mallers/Satoshi coins (key-security theme, paused to Dec 20); Tether 3,800 wallets frozen (repeat of Dec 14 A7/Tether).",
+  "status": "scheduled",
+  "layouts": [
+   "nhero",
+   "nchart",
+   "nbars",
+   "nmath"
+  ],
+  "platforms": [
+   "ig 10:00 (01-05)",
+   "fb 10:00 (01-05)",
+   "tiktok_photo 10:02 (tt/01-04)",
+   "ig_story 10:05",
+   "x_research 11:00 (tt/01-04)"
+  ],
+  "publer_ids": {
+   "ig": "6b2080318444c65792489cd0",
+   "fb": "6b20804dcc0e68fb05543f8e",
+   "tiktok": "6b2080508444c65792489daf",
+   "ig_story": "6b2080528444c65792489db8",
+   "x_research": "6b208055258ae7edff82181f"
+  },
+  "sources": [
+   "Oracle press release 'Oracle Announces Strong Q2 Results, Beating Revenue Guidance by Nearly $1 Billion' (Austin, Dec 14 2026; oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/): revenue +38% to $22.1B; cloud +80% to $14.3B; IaaS +146% to $10.0B; SaaS +10% to $4.3B; GAAP EPS $1.58, non-GAAP EPS $2.04; RPO $638B (+$115B YoY); $42B new OCI contracts with Google, Meta and others; Abilene gigawatt campus completed; operating cash flow $6.4B (+210%); free cash flow -$24.4B (so capex = $30.8B); $20B raised (86.2M shares at $116 + $10B notes); FY27 capex guide $90-95B; FCF positive in 2H FY28; FY27 revenue > $90B; dividend $0.50",
+   "GuruFocus call highlights via Yahoo Finance (Dec 14 2026): RPO $638B, declined $26B sequentially, partly due to removal of contracts after new US Commerce Dept advanced-semiconductor rules; Q2 capex ~$31B; CEO Clay Magouyrk, CFO Hilary Maxson",
+   "TheStreet via Yahoo Finance (Dec 14 2026): revenue $22.09B vs $21.32B expected; adj EPS $2.04 vs $1.89 (S&P Capital IQ)",
+   "Reuters (Dec 14 2026, Google News headline): 'Oracle forecasts third-quarter revenue above estimates on AI cloud demand'; WSJ via Yahoo: 'Oracle's closely watched RPO figure drops'; previews (Coinpaper, Admirals Dec 14): backlog $664B before the report",
+   "Oracle FY26 Q2 release (Dec 10 2025): RPO $523B",
+   "$ORCL daily closes: Yahoo Finance chart API, Aug 1 2025 to Dec 14 2026; top close $328.33 on Sep 10 2025 (the +36% day after the Q1 FY26 backlog jump); Dec 14 2026 close $98.60 (-70.0%); Nasdaq API cross-check Dec 10-11 closes $96.76 / $97.18 match; internal check Hotcoin orclb_usdt Dec 14 close 102.69 (24/7 token incl. after hours), Dec 15 07:42 last 99.98; after hours ORCL ~$99.86 (+1.3%) at 23:41 UTC"
+  ],
+  "photo_credits": [
+   "Larry Ellison on stage: Oracle Corporate Communications, CC BY 2.0, Wikimedia Commons",
+   "Larry Ellison 2016: Oracle PR / Hartmann Studios, CC BY 2.0, Wikimedia Commons",
+   "Data center: Tony Marinescu / Unsplash (fImCPTZ026U)",
+   "Oracle logo: Wikimedia Commons (Oracle_logo.svg)"
+  ],
+  "media_commit": "74a4f9c76f315026fd72c786e8c9d6021b4de0c1",
+  "note": "07:40 run. Second big-tech stock story of the day after the 08:30 Apple buyback Academy, picked because it was the strongest story of the last 24 h (the review's candidate, re-verified: Oracle release + TheStreet/GuruFocus via Yahoo + Reuters/WSJ headlines). The review's '+3-5% after hours' had faded to ~+1.3% ($99.86) by 23:41 UTC, so no after-hours move appears in public text; the only price shown is the dated Dec 14 close. Real face on the cover (Larry Ellison, chairman/CTO; no text calls him CEO; CEO is Clay Magouyrk). No ntrack: the story has no run of dated steps worth a track (experiment 1 of 2 used Dec 14). Oracle logo = real Commons file (assets/logos/ORCL.svg, filled Oracle red #C74634, centred). Stock closes from Yahoo Finance (no exchange named; the Hotcoin orclb token only an internal check). nmath sum: 6.4 - 30.8 = -24.4 (capex = op cash flow - FCF from the release; call says ~$31B). Slide 4 tag collision fixed by moving tags, re-render clean. All 5 Publer submits returned done, one post per account (listing checked)."
+ },
+ {
+  "id": "2026-12-15-memereact-skip",
+  "type": "reel-memereact",
+  "slot": "2026-12-15T12:30:00+08:00",
+  "status": "skipped",
+  "note": "No big news with a clear meme mood: $BTC -4.3% at $45.7K, $ETH -6.1% at $1,384 (Hotcoin price Dec 15 07:41), a dip, not a crash or record; Oracle results are mixed (sales up, backlog down). Last meme Dec 10."
+ },
+ {
+  "id": "2026-12-15-academy-note",
+  "type": "academy",
+  "slot": "2026-12-15T19:00:00+08:00",
+  "status": "skipped",
+  "note": "Owner test week Dec 14-20: Apple buyback Academy already scheduled at 08:30 by the Dec 14 15:40 run; 19:00 stays empty. Not a chart-lesson day (next Dec 17). DOT MATRIX not due (Fri)."
  }
 ]
