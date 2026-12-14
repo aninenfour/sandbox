@@ -415,3 +415,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - PT GM 12/12/2026 (Fernando de Noronha, PE): "Morro Dois Irmãos por um ângulo privilegiado" by Allan Rodrigues on Unsplash (https://unsplash.com/photos/20HcuRSRK14), Unsplash License. File: social/pt/art/noronha.jpg
 - PT GM 13/12/2026 (Pantanal, MT/MS): "Pantanal, Brazil" by Nathalia Segato on Unsplash (https://unsplash.com/photos/Z7qNoZ-nsJc), Unsplash License. File: social/pt/art/pantanal.jpg
 - PT meme 13/12/2026 (serious photo): "Looks comfortable and positive to me" (empty sofa) by Christian Lambert on Unsplash (https://unsplash.com/photos/hlOpCML8twI), Unsplash License, converted to mono. Files: social/pt/art/meme/sofa.jpg, sofa-m.jpg
+- PT GM 14/12/2026 (Praia de Lopes Mendes, Ilha Grande, RJ): "Praia de Lopes Mendes, Ilha Grande, Brazil" by Ferran Feixas on Unsplash (https://unsplash.com/photos/frdRngSJo-w), Unsplash License. File: social/pt/art/ilhagrande.jpg
