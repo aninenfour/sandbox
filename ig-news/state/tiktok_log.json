@@ -1192,10 +1192,11 @@
   "format": "photo",
   "topic": "Crypto 101: what a Bitcoin ETF really holds (IBIT)",
   "hook": "BlackRock's $IBIT holds about 712,000 real $BTC",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1e5431c02012e8455905d4",
   "doc_row": true,
-  "media_commit": "b654ccee5307970caadb4b6da6bc16097b69d1cc"
+  "media_commit": "b654ccee5307970caadb4b6da6bc16097b69d1cc",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7718951138053278996"
  },
  {
   "id": "2026-12-14-a7-usdt-moscow-cash",
@@ -1203,10 +1204,11 @@
   "format": "photo",
   "topic": "Kremlin-backed A7 moved $10.8B of USDT (FT)",
   "hook": "A Kremlin-backed firm moved $10.8B of $USDT, cash by the bag",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1f2f9215dbf8a1d10e5a5b",
   "doc_row": true,
-  "media_commit": "e62337ac292c4ab3f1580cb0c7ce924c3adb066e"
+  "media_commit": "e62337ac292c4ab3f1580cb0c7ce924c3adb066e",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7718974490008358165"
  },
  {
   "id": "2026-12-14-chartlesson-btc-golden-death-cross",
@@ -1214,9 +1216,21 @@
   "format": "video",
   "topic": "CHART LESSON #5: golden cross and death cross, explained",
   "hook": "$BTC just flashed a death cross, its first since Nov 2025",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1f333da9707cfc3216720e",
   "doc_row": true,
-  "media_commit": "8633414edc30fda4edfeee82e146445755b4e285"
+  "media_commit": "8633414edc30fda4edfeee82e146445755b4e285",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7719090349305564434"
+ },
+ {
+  "id": "2026-12-15-academy-apple-buyback",
+  "slot": "2026-12-15T08:32:00+08:00",
+  "format": "photo",
+  "topic": "Stocks 101: why Apple buys back its own stock",
+  "hook": "Why does $AAPL buy back its own stock? $85.8B in one year",
+  "status": "scheduled",
+  "publer_id": "6b1fde65a9707cfc32189152",
+  "doc_row": false,
+  "media_commit": "cfa63f693b2bf3c57fe6aadf209e3c351df59ef0"
  }
 ]

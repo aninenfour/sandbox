@@ -4733,7 +4733,7 @@
   "type": "academy",
   "slot": "2026-12-14T08:30:00+08:00",
   "title": "Crypto 101: BlackRock's Bitcoin fund holds 712K real coins. ngrid coins (712K BTC held for IBIT Dec 11) / vault (offline, cold storage, custodian) / ticker (IBIT on Nasdaq). nmath $46,534 / 1,768 shares per coin = $26.32 (close $26.28, Dec 11). tslide bars yearly fee on $10,000: GBTC 1.5% $150, IBIT 0.25% $25, FBTC 0.25% $25, BTC Mini 0.15% $15",
-  "status": "scheduled",
+  "status": "published",
   "variant": "a",
   "layouts": [
    "nhero",
@@ -4762,7 +4762,8 @@
   ],
   "note": "Built by the Dec 13 15:40 run for the owner's 08:30 morning test (Dec 14-20). Calendar topic kept (what a Bitcoin ETF holds); no overlap with Fed hike, CPI, shutdown, funding fees, key-security/quantum, drawdowns, 1% rule or the week-ahead preview; Dec 14 chart lesson queue item is golden/death cross (different). Exactly 4 slides, no CTA. Variant a (Dec 12 was b); photo in the free space of the tslide (Wall Street sign). All prices dated Dec 11. Custodian not named (it is a competitor exchange). Cover: Larry Fink (Kena Betancur / European Commission, CC BY 4.0). Every submit except the Story timed out at 60 s but created exactly one post (checked by listing).",
   "media_commit": "b654ccee5307970caadb4b6da6bc16097b69d1cc",
-  "review_dec14": "Daily review Dec 14 06:50: TikTok and Research X captions dated (TikTok + 'Numbers as of Dec 11.', X line 1 'BlackRock's $IBIT held about 712,000 $BTC on Dec 11.') via update_publer_post, text only; IG/FB/Story unchanged. Custodian not named on any slide, caption or first comment; fees re-checked (NerdWallet table + Bloomberg/CNBC/The Block); holdings cross-check: cryptonews.net 711,065 BTC on Dec 9 from the iShares holdings file."
+  "review_dec14": "Daily review Dec 14 06:50: TikTok and Research X captions dated (TikTok + 'Numbers as of Dec 11.', X line 1 'BlackRock's $IBIT held about 712,000 $BTC on Dec 11.') via update_publer_post, text only; IG/FB/Story unchanged. Custodian not named on any slide, caption or first comment; fees re-checked (NerdWallet table + Bloomberg/CNBC/The Block); holdings cross-check: cryptonews.net 711,065 BTC on Dec 9 from the iShares holdings file.",
+  "ig_url": "https://www.instagram.com/p/Dg6K_fzihyp/"
  },
  {
   "id": "2026-12-14-a7-usdt-moscow-cash",
@@ -4771,7 +4772,7 @@
   "title": "Kremlin-backed firm moved $10.8B of USDT, cash by the bag: FT (Dec 13) matched leaked A7 files to 169 wallets, $10.8B USDT in total ($10.4B over six months in 2025, July 2025 peak > $2.8B); couriers brought rubles to two Moscow towers (361B rubles ~ $4.3B in ~10 weeks); $1.2B US banknotes to an associate Aug 2025; 48 bag/suitcase purchases; Tether froze 6 of 169 wallets, says it follows OFAC; US sanctions Aug 14 2025, TCO designation Oct 1 2026; FT says A7 still runs a USDT business.",
   "score": 11,
   "score_note": "Hook 3 ($10.8B, cash by the bag), Relevance 3 (USDT/stablecoins, sanctions), Freshness 3 (FT + The Block Dec 13 17:01 UTC), Visual 2 (no face: Moscow City photos + real USDT logo). Not a key-security theme. Runner-up: Saylor hints 7th weekly buy / STRC buybacks $2.02B vs $378M BTC since Oct 1 (The Block Dec 13), 10-11 but Strategy/Saylor covered Dec 1 + Dec 5 (repeat theme).",
-  "status": "scheduled",
+  "status": "published",
   "layouts": [
    "nhero",
    "ntrack",
@@ -4800,14 +4801,15 @@
    "Tether statement to the FT"
   ],
   "media_commit": "e62337ac292c4ab3f1580cb0c7ce924c3adb066e",
-  "note": "Competitor exchanges named in the FT story (two source wallets) kept out of all public text. No crypto price used."
+  "note": "Competitor exchanges named in the FT story (two source wallets) kept out of all public text. No crypto price used.",
+  "ig_url": "https://www.instagram.com/p/Dg6VR0Riokw/"
  },
  {
   "id": "2026-12-14-chartlesson-btc-golden-death-cross",
   "type": "reel-chartlesson",
   "slot": "2026-12-14T17:30:00+08:00",
   "title": "CHART LESSON #5: Golden cross and death cross, explained. Frame 0 result line '$BTC made a death cross on Dec 4'; steps: May 22 2025 golden cross $111.7K -> Oct 6 2025 top close $124.7K; Nov 16 2025 death cross $94.3K -> Feb 5 2026 close $62.9K; Sep 8 2026 golden cross $78.5K, Dec 4 2026 death cross $45.5K (failed within 3 months, -42%). Ends on the on-screen question 'Will this death cross hold?'",
-  "status": "scheduled",
+  "status": "published",
   "topic": "Golden cross and death cross, explained",
   "music": "The Hamptons (Arulo, Mixkit) #331 (a first full render picked #282 Sweet September; re-rendered to fix a wrapped frame-0 note, #282 not published)",
   "numbers_check": "Data: Binance BTCUSDT 1d (internal only; Hotcoin daily history starts 2025-08-03, too short for 200-day warm-up from May 2025). Yahoo BTC-USD: same cross dates (2025-05-22 G, 2025-11-16 D, 2026-09-08 G, 2026-12-04 D), closes 111,673 / 124,753 / 94,177 / 62,702 / 78,439 / 45,358 (all within 0.3%); build check Dec 12 bar: close 47,625 vs Yahoo 47,602 / CoinGecko 47,614, ma50 65,084 vs 64,994, ma200 69,896 vs 69,836, no flags.",
@@ -4825,7 +4827,8 @@
    "telegram": "6b1f33cca9707cfc321673ee"
   },
   "spec": "ig-news/chartlesson/lessons/2026-12-14-btc-golden-death-cross.json",
-  "media_commit": "8633414edc30fda4edfeee82e146445755b4e285"
+  "media_commit": "8633414edc30fda4edfeee82e146445755b4e285",
+  "ig_url": "https://www.instagram.com/reel/Dg7IyJGNGqr/"
  },
  {
   "id": "2026-12-14-memereact-skip",
@@ -4840,5 +4843,49 @@
   "slot": "2026-12-14T19:00:00+08:00",
   "status": "skipped",
   "note": "Owner test week Dec 14-20: Academy already out at 08:30 (BlackRock ETF, scheduled by the Dec 13 15:40 run); 19:00 stays empty. DOT MATRIX not due (next Fri Dec 18)."
+ },
+ {
+  "id": "2026-12-14-reel-skip",
+  "type": "reel",
+  "slot": "2026-12-14T21:30:00+08:00",
+  "status": "skipped",
+  "note": "Monday: no 21:30 story Reel (WHAT IF Wed + Sun, tier list Sat; IN COMMON stopped). Dec 14 15:40 run delivered late (~20:05 UTC+8) after a worker restart; no Dec 15 Academy had been built, committed or scheduled before it."
+ },
+ {
+  "id": "2026-12-15-academy-apple-buyback",
+  "type": "academy",
+  "slot": "2026-12-15T08:30:00+08:00",
+  "title": "Stocks 101: Why does Apple buy its own stock? $85.8B in one year so every share owns more. Cover nhero Tim Cook + W51 'q' hook on top (first use). tslide bars diluted average shares 2013 26.1B / 2016 22.0B / 2020 17.5B / 2023 15.8B / 2026 14.7B (about 44% fewer). nmath 297M x ~$289 = $85.8B; $132.2B / 14.72B = $8.98 (profit +18%, per share +20%). nchart $AAPL daily closes Sep 29 2025 to Dec 11 2026 with the ~$289 average buyback price line, head DEC 11 $339 (+17% on paper).",
+  "status": "scheduled",
+  "variant": "b",
+  "layouts": [
+   "nhero-q",
+   "tslide-bars",
+   "nmath",
+   "nchart"
+  ],
+  "experiment": "W51 hook #1: famous face + the question everyone types in 2 huge lines on top, the answer in plain words at the bottom",
+  "platforms": [
+   "ig 08:30 (01-04)",
+   "fb 08:30 (01-04)",
+   "tiktok_photo 08:32 (tt/01-04)",
+   "ig_story 08:35",
+   "x_research 10:00 (tt/01-04)"
+  ],
+  "publer_ids": {
+   "ig": "6b1fdddb15dbf8a1d1105c9e",
+   "fb": "6b1fde1ec02012e8455dad02",
+   "tiktok": "6b1fde65a9707cfc32189152",
+   "ig_story": "6b1fdea015dbf8a1d1105ec4",
+   "x_research": "6b1fdf0615dbf8a1d1105f92"
+  },
+  "sources": [
+   "Apple FY2026 Form 10-K (SEC accession 0000320193-26-000026; Apple IR PDF): 297M shares repurchased for $85.8B (296,699K), net income $132,175M vs $112,010M, diluted EPS $8.98 vs $7.46, diluted avg shares 14,720,306K vs 15,004,697K",
+   "SEC XBRL diluted avg shares FY2013 6,521,634K x4, FY2016 5,500,281K x4, FY2020 17,528,214K, FY2023 15,812,547K",
+   "Second source: stockanalysis.com EPS 8.98 / 7.46; beancount.io FY2026 analysis (net income +18%)",
+   "$AAPL closes: Yahoo Finance chart API; internal check Hotcoin aaplb_usdt Dec 11-14 closes 339.81 / 340.40 / 340.09"
+  ],
+  "media_commit": "cfa63f693b2bf3c57fe6aadf209e3c351df59ef0",
+  "note": "Built by the late Dec 14 15:40 run (20:05 UTC+8) for the owner's 08:30 morning test. Calendar topic kept (share buyback, Apple); no overlap with the listed recent themes. Tim Cook = executive chairman since Sep 1 2026 (John Ternus CEO); no text calls him CEO. The only price shown is dated (Dec 11 close). Template: news2.py nhero `q` option + render.py nmath lint reads '×'. Publer uploads/submits each timed out at 60 s but created exactly one post per account (checked by listing before every next step); media sent as commit-pinned media_urls."
  }
 ]
