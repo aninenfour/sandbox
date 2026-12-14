@@ -32,6 +32,10 @@ plus ready-to-post copy for X, Instagram, LinkedIn, TikTok and Telegram. Read th
 - Languages: English first; Chinese (and sometimes Vietnamese) versions on request. Chinese sign-up links use `hotcoinv5.com`,
   English ones use `hotcoin.com`.
 
+## 2b. Visual identity v2 (DRAFT on branch claude/project-thread-xiiokj, not approved yet)
+- Proposed replacement for the type and template rules above: `brand-kit/v2/README.md` (Mona Sans system, lime Square,
+  code-made backgrounds, 7 templates, Dot vector mascot, render engine with QA). Until Alex approves, section 2 stands.
+
 ## 3. Styles the team approved (reuse these)
 - **White data post** (best performer): white background, big red/green headline number, bold line plus grey second line,
   clean line/step chart, hairline table, faint halftone background art (e.g. Capitol, USDT coin).
