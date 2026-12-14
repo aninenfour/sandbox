@@ -85,7 +85,9 @@
   },
   {
    "date": "2026-12-14",
-   "angle": "A_campeonato pool update (read landing page)"
+   "angle": "A_campeonato rules (pool up to 4,000,000 USDT, grows with all entrants' futures volume, solo/team, ends 30/12 05:00); own KV pose 10 lime; pool update dropped (landing page live figure unreadable); main account had no #Hotcoin9Years art",
+   "time": "11:47",
+   "status": "scheduled"
   }
  ],
  "_note2": "Owner 08/12: from 08/12 the daily PT post MIRRORS the main-account #Hotcoin9Years series (plan: branch claude/ig-news-automation, ig-news/anniv9/SERIES.md). Each day: take the team's official image from that day's main X post (orig size via cdn.syndication.twimg.com tweet-result -> pbs.twimg.com ?name=orig), replace only the English text with pt-BR (anniv9_pt_overlay.mjs), pt-BR caption <=280 with #Hotcoin9Years #Hotcoin9thAnniversary, pt_PT landing page + UTM and risk line in the first reply, ~11:47 Brasilia. Numbers only if on the landing page rules. Tracker Google Doc (English): https://docs.google.com/document/d/1MUFPSYT2KcpYFCo-3oz7jGA_LXZnc9u6lOgjs70ywKM/edit , update it after each post (status + link)."
