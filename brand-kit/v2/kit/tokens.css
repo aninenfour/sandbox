@@ -1,0 +1,25 @@
+/* Hotcoin visual identity v2 ("Signal"): design tokens. One source of truth for every render. */
+@import url('../fonts/fonts.css');
+:root{
+  /* Ink: default dark */
+  --ink:#07090A; --ink-2:#0F1316; --ink-3:#171C20;
+  --on-ink:#F4F6F5; --on-ink-2:#A3ADA9; --on-ink-line:rgba(255,255,255,.14);
+  /* Paper: data posts (the best performer) */
+  --paper:#FFFFFF; --paper-2:#F3F4F1; --on-paper:#0B0E11; --on-paper-2:#5E6763; --on-paper-line:#E3E6E3;
+  /* Signal */
+  --lime:#B8F26A; --lime-deep:#7EC25A; --lime-ink:#1C2A0C;
+  /* Data */
+  --gain:#17A86B; --loss:#E5484D; --gain-ink:#2DBD85; --loss-ink:#F6465D;
+
+  /* Type: ONE family (Mona Sans, variable width + weight), one mono, one accent serif */
+  --sans:'Mona Sans','Noto Sans SC',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Noto Sans SC',ui-monospace,monospace;
+  --serif:'Instrument Serif',serif;
+
+  /* Type scale on a 1080px-wide canvas. Nothing below 24px. */
+  --t-hero:300px;  /* one number */
+  --t-display:132px; /* condensed headline */
+  --t-h1:88px; --t-h2:60px; --t-body:36px; --t-small:30px; --t-label:24px;
+
+  --gutter:72px; --radius:22px;
+}
