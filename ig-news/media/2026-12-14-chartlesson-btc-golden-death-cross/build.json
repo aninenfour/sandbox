@@ -1,0 +1,77 @@
+{
+ "id": "2026-12-14-chartlesson-btc-golden-death-cross",
+ "topic": "Golden cross and death cross, [explained]",
+ "duration_s": 38.3,
+ "music": {
+  "mixkit_id": "331",
+  "credit": "Music: \"The Hamptons\" by Arulo (Mixkit)",
+  "start": 0.0,
+  "lufs": -21.9
+ },
+ "data_source": "Binance BTCUSDT 1d (data-api.binance.vision; INTERNAL ONLY, public text names no source)",
+ "fetched": "2026-12-13T23:56:51+00:00",
+ "check": {
+  "bar": "2026-12-12",
+  "source": "Binance BTCUSDT 1d",
+  "src_close": 47625.38,
+  "yahoo_close": 47602.06,
+  "yahoo_ma50": 64994.15,
+  "src_ma50": 65083.91,
+  "yahoo_ma200": 69835.93,
+  "src_ma200": 69895.74,
+  "coingecko_close": 47613.85,
+  "flags": []
+ },
+ "copy": {
+  "steps": [
+   {
+    "title": "$BTC made a [death cross] on Dec 4",
+    "note": [
+     "The blue 50-day average fell under",
+     "the orange 200-day. Last time: Nov 2025."
+    ],
+    "marks": [
+     "death cross Dec 4"
+    ]
+   },
+   {
+    "title": "Golden cross: the 50 climbs over the 200",
+    "note": [
+     "May 22, 2025: a golden cross at $111.7K.",
+     "The top close came in October: $124.7K."
+    ],
+    "marks": [
+     "golden cross May 22",
+     "top close $124.7K"
+    ]
+   },
+   {
+    "title": "Death cross: the 50 drops under the 200",
+    "note": [
+     "Nov 16, 2025: a death cross at $94.3K.",
+     "By Feb 5, 2026 $BTC closed at $62.9K."
+    ],
+    "marks": [
+     "death cross Nov 16",
+     "Feb 5 close $62.9K"
+    ]
+   },
+   {
+    "title": "Crosses come late, and some fail",
+    "note": [
+     "Sep 8: a golden cross at $78.5K.",
+     "Dec 4: a death cross at $45.5K."
+    ],
+    "marks": [
+     "golden cross Sep 8",
+     "death cross Dec 4"
+    ]
+   }
+  ],
+  "sowhat": [
+   "Golden cross: the 50-day average moves [above the 200-day].",
+   "Death cross: it drops [below]. Averages use past prices, so both come late.",
+   "The Sep golden cross [failed within 3 months]."
+  ]
+ }
+}

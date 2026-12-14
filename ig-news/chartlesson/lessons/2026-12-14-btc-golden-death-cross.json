@@ -1,0 +1,171 @@
+{
+  "id": "2026-12-14-chartlesson-btc-golden-death-cross",
+  "episode": 5,
+  "topic": "Golden cross and death cross, [explained]",
+  "asset": {
+    "symbol": "BTCUSDT",
+    "pair": "BTC/USDT",
+    "name": "Bitcoin",
+    "ticker": "BTC",
+    "logo": "BTC.svg",
+    "yahoo": "BTC-USD",
+    "coingecko": "bitcoin",
+    "hotcoin": "btc_usdt"
+  },
+  "interval": "1d",
+  "start": "2025-05-01",
+  "scale": "linear",
+  "indicators": [
+    {
+      "id": "ma50",
+      "type": "sma",
+      "period": 50,
+      "label": "50-day average",
+      "color": "blue",
+      "draw_step": 0
+    },
+    {
+      "id": "ma200",
+      "type": "sma",
+      "period": 200,
+      "label": "200-day average",
+      "color": "orange",
+      "draw_step": 0
+    }
+  ],
+  "steps": [
+    {
+      "title": "$BTC made a [death cross] on Dec 4",
+      "note": [
+        "The blue 50-day average fell under",
+        "the orange 200-day. Last time: Nov 2025."
+      ],
+      "marks": [
+        {
+          "type": "ring",
+          "t": "2026-12-04",
+          "on": "ma50",
+          "color": "red",
+          "text": "death cross",
+          "sub": "Dec 4",
+          "at": 0
+        }
+      ],
+      "dur": 3.8
+    },
+    {
+      "title": "Golden cross: the 50 climbs over the 200",
+      "focus": [
+        "2025-05-01",
+        "2025-11-10"
+      ],
+      "note": [
+        "May 22, 2025: a golden cross at {close@2025-05-22:k}.",
+        "The top close came in October: {close@2025-10-06:k}."
+      ],
+      "marks": [
+        {
+          "type": "ring",
+          "t": "2025-05-22",
+          "on": "ma50",
+          "color": "green",
+          "text": "golden cross",
+          "sub": "May 22",
+          "at": 0.6
+        },
+        {
+          "type": "ring",
+          "t": "2025-10-06",
+          "on": "close",
+          "color": "green",
+          "text": "top close",
+          "sub": "{close:k}",
+          "at": 2.6
+        }
+      ],
+      "dur": 8.0
+    },
+    {
+      "title": "Death cross: the 50 drops under the 200",
+      "focus": [
+        "2025-09-01",
+        "2026-03-31"
+      ],
+      "note": [
+        "Nov 16, 2025: a death cross at {close@2025-11-16:k}.",
+        "By Feb 5, 2026 $BTC closed at {close@2026-02-05:k}."
+      ],
+      "marks": [
+        {
+          "type": "ring",
+          "t": "2025-11-16",
+          "on": "ma50",
+          "color": "red",
+          "text": "death cross",
+          "sub": "Nov 16",
+          "at": 0.6
+        },
+        {
+          "type": "ring",
+          "t": "2026-02-05",
+          "on": "low",
+          "color": "red",
+          "text": "Feb 5 close",
+          "sub": "{close:k}",
+          "at": 2.6,
+          "side": "above"
+        }
+      ],
+      "dur": 8.0
+    },
+    {
+      "title": "Crosses come late, and some fail",
+      "focus": [
+        "2026-06-15",
+        null
+      ],
+      "note": [
+        "Sep 8: a golden cross at {close@2026-09-08:k}.",
+        "Dec 4: a death cross at {close@2026-12-04:k}."
+      ],
+      "marks": [
+        {
+          "type": "ring",
+          "t": "2026-09-08",
+          "on": "ma50",
+          "color": "green",
+          "text": "golden cross",
+          "sub": "Sep 8",
+          "at": 0.6
+        },
+        {
+          "type": "ring",
+          "t": "2026-12-04",
+          "on": "ma50",
+          "color": "red",
+          "text": "death cross",
+          "sub": "Dec 4",
+          "at": 2.6
+        }
+      ],
+      "dur": 8.0
+    }
+  ],
+  "sowhat": {
+    "title": "Will this death cross hold?",
+    "points": [
+      "Golden cross: the 50-day average moves [above the 200-day].",
+      "Death cross: it drops [below]. Averages use past prices, so both come late.",
+      "The Sep golden cross [failed within 3 months]."
+    ],
+    "footer": "Not a prediction. Just what the chart shows."
+  },
+  "cta": "Track $BTC live on Hotcoin",
+  "captions": {
+    "ig": "$BTC just flashed a death cross, its first since Nov 2025 👇\n\n📉 On Dec 4 the 50-day average fell under the 200-day, with $BTC near $45.5K.\n📈 The last golden cross, on Sep 8, came right before a 42% drop.\n\nWill this death cross hold? Yes/No\n\nDaily closes. Not financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #ChartLesson #TechnicalAnalysis #CryptoTrading #Hotcoin",
+    "tiktok": "$BTC just flashed a death cross, its first since Nov 2025 👇 The 50-day average fell under the 200-day on Dec 4, and the last golden cross came right before a 42% drop. Will this one hold? Yes/No Not financial advice. #bitcoin #crypto #chartlesson #trading #fintok",
+    "x_research": "$BTC just flashed a death cross.\n\nThe 50-day average fell under the 200-day on Dec 4.\nThe last golden cross came right before a 42% drop.\n\nWill this one hold? 👇\n\n#Bitcoin #ChartLesson",
+    "tg": "$BTC just flashed a death cross 📉\nChart lesson #5: golden cross and death cross, explained. Will this one hold? 👇 Not financial advice.",
+    "first_comment": "Data: $BTC daily closes since May 2025 with 50-day and 200-day simple averages. Cross-checked with Yahoo Finance and CoinGecko.\nNot financial advice."
+  }
+}

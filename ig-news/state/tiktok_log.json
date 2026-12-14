@@ -1156,10 +1156,11 @@
   "format": "photo",
   "topic": "What's on this week Dec 14-20",
   "hook": "$NKE is down 79% since Christmas 2021. It reports this week",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1cffdaa9707cfc3210c130",
   "doc_row": true,
-  "media_commit": "613691e23b22d59e5e03348bca6504512172a3d0"
+  "media_commit": "613691e23b22d59e5e03348bca6504512172a3d0",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7718742912397266196"
  },
  {
   "id": "2026-12-13-bitcoin-key-math-priority",
@@ -1179,10 +1180,11 @@
   "format": "video",
   "topic": "WHAT IF: Musk's $1M McLaren F1 (1999) vs Apple stock",
   "hook": "Musk's $1M McLaren would be about $1B in $AAPL",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1e5121a9707cfc32141ae9",
   "doc_row": true,
-  "media_commit": "fdde6b927ed8f92f220bf29b018d4cad9a0688aa"
+  "media_commit": "fdde6b927ed8f92f220bf29b018d4cad9a0688aa",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7718780665562500359"
  },
  {
   "id": "2026-12-14-academy-bitcoin-etf-inside",
@@ -1194,5 +1196,16 @@
   "publer_id": "6b1e5431c02012e8455905d4",
   "doc_row": true,
   "media_commit": "b654ccee5307970caadb4b6da6bc16097b69d1cc"
+ },
+ {
+  "id": "2026-12-14-a7-usdt-moscow-cash",
+  "slot": "2026-12-14T10:02:00+08:00",
+  "format": "photo",
+  "topic": "Kremlin-backed A7 moved $10.8B of USDT (FT)",
+  "hook": "A Kremlin-backed firm moved $10.8B of $USDT, cash by the bag",
+  "status": "scheduled",
+  "publer_id": "6b1f2f9215dbf8a1d10e5a5b",
+  "doc_row": false,
+  "media_commit": "e62337ac292c4ab3f1580cb0c7ce924c3adb066e"
  }
 ]
