@@ -1,65 +1,65 @@
-// Pip, the Hotcoin dot, v2 canonical character (Dec 2026). One function, every surface.
-// Body = logo dot green #7EC25A, accent lime #B8F26A, ink #0B0E11. No mouth, no teeth, ever.
-// tier: 'flat' (videos, stickers, data posts) | 'gloss' (campaign heroes). Same geometry in both.
+// Pip, the Hotcoin dot. Mascot v2, reconciled (Dec 14, 2026): one character for every surface.
+// Silhouette from Pip (lime flame tuft, no loop, no limbs, no mouth); eye and lid system from Dot (brand-kit/v2/kit/mascot.mjs,
+// PR #1): ONE eye, NO mouth, NO eyebrows. Emotion = top lid (height, tilt, curve) + bottom lid + pupil + body tilt/squash.
+// Body = logo-dot green #7EC25A with a soft top-left light; flame = lime #B8F26A. Every param is a number, so it animates.
 let N = 0;
+// lid/low: 0 open to 1 shut. tilt: top-lid rotation (deg). curve: top-lid bend (+ sad/worried, - angry). look: pupil offset -1..1.
 export const MOODS = {
-  // lt/lb: upper/lower lid cover (0 open, 1 shut). bl/br: brow end offsets, arch: brow middle (neg = up).
-  neutral:   {lt: .16, lb: .06, bl: 0,   br: 0,   arch: -6,  by: 0,   pupil: 1,    look: [0, 0]},
-  stare:     {lt: .50, lb: .14, bl: 0,   br: 0,   arch: 0,   by: 12,  pupil: .95,  look: [0, 2]},   // signature: "seen this chart before"
-  happy:     {lt: .06, lb: .40, bl: 2,   br: 2,   arch: -12, by: -6,  pupil: 1.05, look: [0, 0]},
-  excited:   {lt: 0,   lb: .10, bl: 0,   br: 0,   arch: -14, by: -16, pupil: 1.18, look: [0, -4]},
-  surprised: {lt: 0,   lb: 0,   bl: 4,   br: 4,   arch: -18, by: -24, pupil: .62,  look: [0, 0]},
-  skeptical: {lt: .40, lb: .12, bl: 8,   br: -16, arch: -2,  by: 6,   pupil: .9,   look: [12, 0]},
-  worried:   {lt: .14, lb: .04, bl: 10,  br: 10,  arch: -16, by: -6,  pupil: .78,  look: [0, 6]},
-  focused:   {lt: .34, lb: .26, bl: -6,  br: -6,  arch: 6,   by: 10,  pupil: .88,  look: [-8, 4]},
-  sleepy:    {lt: .70, lb: .22, bl: 4,   br: 4,   arch: 0,   by: 14,  pupil: .9,   look: [0, 6]},
-  rekt:      {lt: .30, lb: 0,   bl: 14,  br: 14,  arch: -20, by: -4,  pupil: .42,  look: [0, 12]},
-  closed:    {lt: 1,   lb: 0,   bl: 2,   br: 2,   arch: -4,  by: 12,  pupil: 1,    look: [0, 0]},
+  neutral:   {lid: .16, low: .05, tilt: 0,   curve: 0,   look: [0, 0]},
+  stare:     {lid: .48, low: .14, tilt: 0,   curve: 0,   look: [0, .1]},   // signature: "seen this chart before"
+  happy:     {lid: .04, low: .34, tilt: 0,   curve: 0,   look: [0, -.3]},
+  excited:   {lid: 0,   low: .12, tilt: 0,   curve: 0,   look: [0, -.2], pupil: 1.15},
+  shocked:   {lid: 0,   low: 0,   tilt: 0,   curve: 0,   look: [0, 0], pupil: .6, eye: 1.05},
+  skeptical: {lid: .46, low: .1,  tilt: -7,  curve: 0,   look: [.85, .05]},
+  smug:      {lid: .36, low: .24, tilt: -8,  curve: 0,   look: [-.7, -.1]},
+  worried:   {lid: .3,  low: 0,   tilt: 0,   curve: 40,  look: [-.1, .5], pupil: .85},
+  angry:     {lid: .46, low: .14, tilt: 0,   curve: -80, look: [0, .15]},
+  focused:   {lid: .4,  low: .14, tilt: 0,   curve: 0,   look: [.2, .1], pupil: .9},
+  sleepy:    {lid: .62, low: .16, tilt: 0,   curve: 0,   look: [0, .4]},
+  rekt:      {lid: .24, low: 0,   tilt: 6,   curve: 34,  look: [0, .8], pupil: .5},
+  up:        {lid: .04, low: 0,   tilt: 0,   curve: 0,   look: [.1, -.95]},
+  closed:    {lid: 1,   low: 0,   tilt: 0,   curve: 0,   look: [0, 0]},
 };
-export function pip({mood = 'neutral', tier = 'flat', size = 400, look, tilt = 0, squash = 1, tuft = true, shadow = true, onDark = false, plain = false, pupilGlyph = null} = {}) {
-  const m = {...MOODS[mood]}; if (look) m.look = look;
+export function pip({mood = 'neutral', size = 400, look, tilt = 0, squash = 1, tuft = true, shadow = true, onDark = false,
+  plain = false, sticker = false, glow = false, pupilGlyph = null, tier} = {}) {
+  const e = {...(MOODS[mood] || MOODS.neutral)}; if (look) e.look = look;
   const id = 'p' + (N++);
-  const G = '#7EC25A', L = '#B8F26A', D = '#3E7A27', INK = '#0B0E11';
-  const body = tier === 'gloss' ? `url(#${id}b)` : G;
-  const ex = 0, ey = -6, rx = 48, ry = 52;
-  const top = ey - ry, bot = ey + ry;
-  const ltY = top + m.lt * 2 * ry, lbY = bot - m.lb * 2 * ry;
-  const [lx, ly] = m.look; const pr = 22 * m.pupil;
-  const browY = top - 16 + m.by;
-  const brow = `<path d="M-32 ${browY + m.bl} Q0 ${browY + m.arch} 32 ${browY + m.br}" stroke="${tier === 'gloss' ? '#2F6A1C' : D}" stroke-width="9" stroke-linecap="round" fill="none"/>`;
-  const closedLash = m.lt >= 1 ? `<path d="M${-rx + 4} ${ey - 6} Q0 ${ey + 8} ${rx - 4} ${ey - 6}" stroke="${D}" stroke-width="7" stroke-linecap="round" fill="none"/>` : '';
-  const glyph = pupilGlyph ? `<text x="${lx}" y="${ey + ly + pr * .42}" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="800" font-size="${pr * 1.25}" fill="${L}">${pupilGlyph}</text>` : '';
-  const eye = plain ? '' : `
-    <clipPath id="${id}c"><ellipse cx="${ex}" cy="${ey}" rx="${rx}" ry="${ry}"/></clipPath>
-    ${m.lt >= 1 ? '' : `<ellipse cx="${ex}" cy="${ey + 3}" rx="${rx + 4}" ry="${ry + 4}" fill="#2F6A1C" opacity="${tier === 'gloss' ? .16 : .22}"/>`}
-    ${m.lt >= 1 ? '' : `<ellipse cx="${ex}" cy="${ey}" rx="${rx}" ry="${ry}" fill="#FBFCF8"/>`}
-    ${m.lt >= 1 ? '' : `<g clip-path="url(#${id}c)">
-      <ellipse cx="${ex}" cy="${ey + 18}" rx="${rx}" ry="${ry}" fill="#E4EBDD" opacity="${tier === 'gloss' ? .9 : 0}"/>
-      <circle cx="${ex + lx}" cy="${ey + ly}" r="${pr * 1.55}" fill="${D}"/>
-      <circle cx="${ex + lx}" cy="${ey + ly}" r="${pr * 1.55 - 6}" fill="#5FA23A"/>
-      <circle cx="${ex + lx}" cy="${ey + ly}" r="${pr}" fill="${INK}"/>
-      ${glyph}
-      ${pupilGlyph ? '' : `<circle cx="${ex + lx + pr * .42}" cy="${ey + ly - pr * .45}" r="${pr * .34}" fill="#fff"/><circle cx="${ex + lx - pr * .38}" cy="${ey + ly + pr * .42}" r="${pr * .14}" fill="#fff" opacity=".85"/>`}
-      <path d="M${-rx - 10} ${top - 10} L${rx + 10} ${top - 10} L${rx + 10} ${ltY} Q0 ${ltY + 9} ${-rx - 10} ${ltY} Z" fill="${body}"/>
-      ${m.lt > .02 ? `<path d="M${-rx - 4} ${ltY} Q0 ${ltY + 9} ${rx + 4} ${ltY}" stroke="${D}" stroke-width="5" fill="none"/>` : ''}
-      <path d="M${-rx - 10} ${bot + 10} L${rx + 10} ${bot + 10} L${rx + 10} ${lbY} Q0 ${lbY - 10} ${-rx - 10} ${lbY} Z" fill="${body}"/>
-      ${m.lb > .02 ? `<path d="M${-rx - 4} ${lbY} Q0 ${lbY - 10} ${rx + 4} ${lbY}" stroke="${D}" stroke-width="4" fill="none" opacity=".7"/>` : ''}
-    </g>`}
-    ${closedLash}${brow}`;
-  const flame = tuft ? `<g transform="translate(0,-88)">
-      <path d="M-26 6 C-34 -10 -26 -24 -15 -31 C-15 -21 -11 -15 -5 -13 C-9 -28 -2 -46 11 -58 C9 -41 19 -33 23 -21 C25 -27 25 -33 23 -38 C34 -27 36 -8 27 6 Z" fill="${tier === 'gloss' ? `url(#${id}f)` : L}" />
-    </g>` : '';
-  const defs = `<defs>
-    <radialGradient id="${id}b" gradientUnits="userSpaceOnUse" cx="-34" cy="-46" r="150"><stop offset="0" stop-color="#E2FBA8"/><stop offset=".28" stop-color="#A9DC6E"/><stop offset=".62" stop-color="#7EC25A"/><stop offset="1" stop-color="#3B7524"/></radialGradient>
-    <linearGradient id="${id}f" x1="0" y1="-58" x2="0" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F1FFD0"/><stop offset=".5" stop-color="#B8F26A"/><stop offset="1" stop-color="#6FB34B"/></linearGradient>
-    <radialGradient id="${id}g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${L}" stop-opacity=".55"/><stop offset="1" stop-color="${L}" stop-opacity="0"/></radialGradient>
-  </defs>`;
-  const gloss = tier === 'gloss' ? `<ellipse cx="-46" cy="-62" rx="30" ry="16" transform="rotate(-35 -46 -62)" fill="#fff" opacity=".55"/><circle cx="0" cy="0" r="99" fill="none" stroke="${L}" stroke-opacity=".5" stroke-width="2"/>` : '';
-  const sh = shadow ? `<ellipse cx="0" cy="${116}" rx="${70 * (2 - squash) * .9}" ry="10" fill="${onDark ? '#000' : INK}" opacity="${onDark ? .6 : .14}"/>` : '';
-  const glow = tier === 'gloss' && onDark ? `<circle cx="0" cy="0" r="190" fill="url(#${id}g)"/>` : '';
+  const G = '#7EC25A', L = '#B8F26A', LINE = '#2F6E22', INK = '#07090A';
+  const ex = 0, ey = -4, rx = 56 * (e.eye || 1), ry = 60 * (e.eye || 1);
+  const ix = ex + e.look[0] * 22, iy = ey + e.look[1] * 24, ir = 30 * (e.pupil || 1) ** .3, pr = 14 * (e.pupil || 1);
+  const lidY = ey - ry + e.lid * ry * 2, lowY = ey + ry - e.low * ry * 2, c = e.curve;
+  const out = sticker ? `stroke="#fff" stroke-width="9" paint-order="stroke"` : '';
+  const glyph = pupilGlyph ? `<text x="${ix}" y="${iy + pr * .45}" text-anchor="middle" font-family="Mona Sans,Inter,sans-serif" font-weight="900" font-size="${pr * 1.4}" fill="${L}">${pupilGlyph}</text>` : '';
+  const eye = plain ? '' : e.lid >= 1
+    ? `<ellipse cx="${ex}" cy="${ey + 3}" rx="${rx + 6}" ry="${ry + 6}" fill="#3E7F27" opacity=".3"/><ellipse cx="${ex}" cy="${ey}" rx="${rx}" ry="${ry}" fill="url(#${id}b)" stroke="#3E7F27" stroke-width="3.5"/>
+      <path d="M${-rx} ${ey + 4} Q0 ${ey + 22} ${rx} ${ey + 4}" stroke="${LINE}" stroke-width="6" stroke-linecap="round" fill="none"/>`
+    : `<clipPath id="${id}c"><ellipse cx="${ex}" cy="${ey}" rx="${rx}" ry="${ry}"/></clipPath>
+    <ellipse cx="${ex}" cy="${ey + 3}" rx="${rx + 6}" ry="${ry + 6}" fill="#3E7F27" opacity=".3"/>
+    <g clip-path="url(#${id}c)">
+      <rect x="${-rx}" y="${ey - ry}" width="${rx * 2}" height="${ry * 2}" fill="url(#${id}w)"/>
+      <circle cx="${ix}" cy="${iy}" r="${ir}" fill="#2F7A35"/><circle cx="${ix}" cy="${iy}" r="${ir - 5}" fill="#1D5525"/>
+      <circle cx="${ix}" cy="${iy}" r="${pr}" fill="${INK}"/>${glyph}
+      ${pupilGlyph ? '' : `<circle cx="${ix - pr * .6}" cy="${iy - pr * .65}" r="${Math.max(3.5, pr * .38)}" fill="#fff"/><circle cx="${ix + pr * .5}" cy="${iy + pr * .55}" r="2.2" fill="#fff" opacity=".8"/>`}
+      <g transform="rotate(${e.tilt} ${ex} ${lidY})">
+        <path d="M${-rx - 30} ${ey - ry - 80} L${-rx - 30} ${lidY + c * .3} Q0 ${lidY - c * .6} ${rx + 30} ${lidY + c * .3} L${rx + 30} ${ey - ry - 80} Z" fill="url(#${id}b)"/>
+        ${e.lid > .02 ? `<path d="M${-rx - 30} ${lidY + c * .3} Q0 ${lidY - c * .6} ${rx + 30} ${lidY + c * .3}" fill="none" stroke="${LINE}" stroke-width="6" stroke-linecap="round"/>` : ''}
+      </g>
+      ${e.low > .02 ? `<path d="M${-rx - 14} ${ey + ry + 30} L${-rx - 14} ${lowY + 11} Q0 ${lowY - 16} ${rx + 14} ${lowY + 11} L${rx + 14} ${ey + ry + 30} Z" fill="url(#${id}b)"/>
+      <path d="M${-rx - 14} ${lowY + 11} Q0 ${lowY - 16} ${rx + 14} ${lowY + 11}" fill="none" stroke="${LINE}" stroke-width="5"/>` : ''}
+    </g>
+    <ellipse cx="${ex}" cy="${ey}" rx="${rx}" ry="${ry}" fill="none" stroke="#3E7F27" stroke-width="3.5"/>`;
+  const flame = tuft ? `<path transform="translate(0,-88)" d="M-26 6 C-34 -10 -26 -24 -15 -31 C-15 -21 -11 -15 -5 -13 C-9 -28 -2 -46 11 -58 C9 -41 19 -33 23 -21 C25 -27 25 -33 23 -38 C34 -27 36 -8 27 6 Z" fill="url(#${id}f)" ${out}/>` : '';
+  const sh = shadow ? `<ellipse cx="0" cy="114" rx="${66 * (2 - squash)}" ry="9" fill="#000" opacity="${onDark ? .5 : .13}"/>` : '';
+  const halo = glow ? `<circle cx="0" cy="0" r="185" fill="url(#${id}g)"/>` : '';
   const vb = 170;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${-vb} ${-vb - 10} ${vb * 2} ${vb * 2}" style="overflow:visible">${defs}${glow}${sh}
-    <g transform="translate(0 ${100 * (1 - squash)}) scale(${2 - squash} ${squash}) rotate(${tilt})">
-      ${flame}<circle cx="0" cy="0" r="100" fill="${body}"/>${gloss}${eye}
-    </g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${-vb} ${-vb - 10} ${vb * 2} ${vb * 2}" style="overflow:visible"><defs>
+    <radialGradient id="${id}b" gradientUnits="userSpaceOnUse" cx="-32" cy="-44" r="160"><stop offset="0" stop-color="#B4EC84"/><stop offset=".5" stop-color="${G}"/><stop offset="1" stop-color="#4F9A33"/></radialGradient>
+    <radialGradient id="${id}w" cx="45%" cy="35%" r="75%"><stop offset=".6" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDE8DA"/></radialGradient>
+    <linearGradient id="${id}f" x1="0" y1="-58" x2="0" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E4FFB8"/><stop offset=".55" stop-color="${L}"/><stop offset="1" stop-color="#8CCB5C"/></linearGradient>
+    <radialGradient id="${id}g"><stop offset="0" stop-color="${L}" stop-opacity=".35"/><stop offset="1" stop-color="${L}" stop-opacity="0"/></radialGradient>
+  </defs>${halo}${sh}
+  <g transform="translate(0 ${100 * (1 - squash)}) scale(${2 - squash} ${squash}) rotate(${tilt})">
+    ${flame}<circle cx="0" cy="0" r="100" fill="url(#${id}b)" ${sticker ? 'stroke="#fff" stroke-width="10"' : ''}/>
+    <ellipse cx="-44" cy="-64" rx="26" ry="11" transform="rotate(-30 -44 -64)" fill="#fff" opacity=".38"/>${eye}
+  </g></svg>`;
 }
