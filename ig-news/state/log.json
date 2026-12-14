@@ -4801,5 +4801,44 @@
   ],
   "media_commit": "e62337ac292c4ab3f1580cb0c7ce924c3adb066e",
   "note": "Competitor exchanges named in the FT story (two source wallets) kept out of all public text. No crypto price used."
+ },
+ {
+  "id": "2026-12-14-chartlesson-btc-golden-death-cross",
+  "type": "reel-chartlesson",
+  "slot": "2026-12-14T17:30:00+08:00",
+  "title": "CHART LESSON #5: Golden cross and death cross, explained. Frame 0 result line '$BTC made a death cross on Dec 4'; steps: May 22 2025 golden cross $111.7K -> Oct 6 2025 top close $124.7K; Nov 16 2025 death cross $94.3K -> Feb 5 2026 close $62.9K; Sep 8 2026 golden cross $78.5K, Dec 4 2026 death cross $45.5K (failed within 3 months, -42%). Ends on the on-screen question 'Will this death cross hold?'",
+  "status": "scheduled",
+  "topic": "Golden cross and death cross, explained",
+  "music": "The Hamptons (Arulo, Mixkit) #331 (a first full render picked #282 Sweet September; re-rendered to fix a wrapped frame-0 note, #282 not published)",
+  "numbers_check": "Data: Binance BTCUSDT 1d (internal only; Hotcoin daily history starts 2025-08-03, too short for 200-day warm-up from May 2025). Yahoo BTC-USD: same cross dates (2025-05-22 G, 2025-11-16 D, 2026-09-08 G, 2026-12-04 D), closes 111,673 / 124,753 / 94,177 / 62,702 / 78,439 / 45,358 (all within 0.3%); build check Dec 12 bar: close 47,625 vs Yahoo 47,602 / CoinGecko 47,614, ma50 65,084 vs 64,994, ma200 69,896 vs 69,836, no flags.",
+  "format_review": "Result line on frame 0 (step 0 title) and on-screen question at the end (takeaway title). No lower panel this time, so the Dec 12 panel-label fix does not apply.",
+  "platforms": [
+   "ig_reel 17:30 (v916.mp4)",
+   "tiktok 17:32 (v916_tiktok.mp4)",
+   "x_research 17:30 (v45_tiktok.mp4)",
+   "telegram 17:30 (v45.mp4)"
+  ],
+  "publer_ids": {
+   "ig_reel": "6b1f32f615dbf8a1d10e60f5",
+   "tiktok": "6b1f333da9707cfc3216720e",
+   "x_research": "6b1f338515dbf8a1d10e62dc",
+   "telegram": "6b1f33cca9707cfc321673ee"
+  },
+  "spec": "ig-news/chartlesson/lessons/2026-12-14-btc-golden-death-cross.json",
+  "media_commit": "8633414edc30fda4edfeee82e146445755b4e285"
+ },
+ {
+  "id": "2026-12-14-memereact-skip",
+  "type": "reel-memereact",
+  "slot": "2026-12-14T12:30:00+08:00",
+  "status": "skipped",
+  "note": "No big news with a clear mood: $BTC +0.3% at $47.7K (Hotcoin price Dec 14 07:42); top story is an FT sanctions investigation. Last meme Dec 10."
+ },
+ {
+  "id": "2026-12-14-academy-note",
+  "type": "academy",
+  "slot": "2026-12-14T19:00:00+08:00",
+  "status": "skipped",
+  "note": "Owner test week Dec 14-20: Academy already out at 08:30 (BlackRock ETF, scheduled by the Dec 13 15:40 run); 19:00 stays empty. DOT MATRIX not due (next Fri Dec 18)."
  }
 ]

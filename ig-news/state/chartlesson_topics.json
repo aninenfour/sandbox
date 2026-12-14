@@ -70,16 +70,27 @@
     "telegram": "6b1b3ea8d3f048765e2a4841"
    },
    "music": "Mixkit #234 Thinking About You"
-  }
- ],
- "queue": [
+  },
   {
    "date": "2026-12-14",
+   "slot": "17:30",
+   "id": "2026-12-14-chartlesson-btc-golden-death-cross",
    "topic": "Golden cross and death cross, explained",
    "asset": "BTC/USDT",
    "interval": "1d",
-   "idea": "50-day and 200-day averages, dots at each cross"
-  },
+   "idea": "50-day and 200-day SMA on daily closes since May 2025, rings at each cross: May 22 2025 golden, Nov 16 2025 death, Sep 8 2026 golden (failed), Dec 4 2026 death (now)",
+   "spec": "ig-news/chartlesson/lessons/2026-12-14-btc-golden-death-cross.json",
+   "status": "scheduled",
+   "publer": {
+    "ig_reel": "6b1f32f615dbf8a1d10e60f5",
+    "tiktok": "6b1f333da9707cfc3216720e",
+    "x_research": "6b1f338515dbf8a1d10e62dc",
+    "telegram": "6b1f33cca9707cfc321673ee"
+   },
+   "music": "Mixkit #331 The Hamptons"
+  }
+ ],
+ "queue": [
   {
    "date": "2026-12-17",
    "topic": "Bitcoin's halving cycle on one chart",
@@ -107,6 +118,13 @@
    "asset": "BTC dominance",
    "interval": "1w",
    "idea": "needs a free dominance history source (CoinGecko global has no history on the free API): check before the run, else swap with a queued topic"
+  },
+  {
+   "date": "2026-12-29",
+   "topic": "How to read MACD",
+   "asset": "BTC/USDT",
+   "interval": "1w",
+   "idea": "MACD lower panel (needs an ema-based panel type: check build.py first, else swap with another topic)"
   }
  ]
 }

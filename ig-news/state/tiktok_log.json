@@ -1207,5 +1207,16 @@
   "publer_id": "6b1f2f9215dbf8a1d10e5a5b",
   "doc_row": false,
   "media_commit": "e62337ac292c4ab3f1580cb0c7ce924c3adb066e"
+ },
+ {
+  "id": "2026-12-14-chartlesson-btc-golden-death-cross",
+  "slot": "2026-12-14T17:32:00+08:00",
+  "format": "video",
+  "topic": "CHART LESSON #5: golden cross and death cross, explained",
+  "hook": "$BTC just flashed a death cross, its first since Nov 2025",
+  "status": "scheduled",
+  "publer_id": "6b1f333da9707cfc3216720e",
+  "doc_row": false,
+  "media_commit": "8633414edc30fda4edfeee82e146445755b4e285"
  }
 ]
