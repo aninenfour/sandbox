@@ -179,10 +179,10 @@ def main(path, export_lines=False):
     F = FORMATS[c.get("format", "reel")]
     W, H, BOX_H = F["W"], F["H"], F["BOX_H"]
     TICK = c.get("ticker")
-    TICK_H = (tk.BAND_H if TICK and TICK.get("calc") else 176) if TICK else 0
+    TICK_H = (tk.BAND_H if TICK.get("calc") else tk.ROW_H) if TICK else 0
     PANEL_TOP = BOX_H                     # where the divider/kicker/headline block starts
     if TICK:                              # footage box gets shorter, ticker band sits right under it
-        BOX_H = BOX_H - 150
+        BOX_H = BOX_H - (TICK_H - 70)
         PANEL_TOP = BOX_H + TICK_H
     slug = c.get("name") or os.path.basename(os.path.dirname(os.path.abspath(path)))
     out_dir = os.path.join(ROOT, "out"); os.makedirs(out_dir, exist_ok=True)

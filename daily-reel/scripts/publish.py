@@ -4,7 +4,7 @@ TikTok and Facebook (Reel). Retries when Publer reports a clash with another pos
 
 Usage: PUBLER_API_KEY=... python3 scripts/publish.py out/<slug>.mp4 episodes/<slug>/caption.md [out/<slug>-thumb.jpg] [--at ISO-time]
 --at schedules the posts for that time (with UTC offset) instead of publishing now.
-Before uploading it refuses to post within 6 h of any other post on the three accounts (gap_check);
+Before uploading it refuses to post within 6 h of another video on IG/TikTok, 2 h of a photo post there, or 1 h of any FB post (gap_check);
 --force skips that check, --only limits it to the listed networks.
 The optional third argument is a cover image (see scripts/thumb.sh). It is uploaded to Publer and set as the
 default thumbnail on all three networks (Instagram cover, Facebook Reel cover, TikTok cover).
@@ -50,8 +50,23 @@ def find_post(account, text_start):
     return {}
 
 
-GAP_H = 6  # min hours between this reel and any other post on the same account (review 2026-12-14:
+GAP_H = 6  # min hours between this video and another VIDEO on Instagram/TikTok (review 2026-12-14:
 # TikTok gave 7 and 8 reach to the two story reels posted ~3 to 6 h after another reel, vs 200 to 700 normally)
+# Owner, Dec 15 2026: IG/TikTok go to 2 videos a day (news clip ~12:00, story reel 21:30), so the gap is per kind:
+GAP_PHOTO_H = 2   # vs a photo/carousel post on Instagram/TikTok
+GAP_FB_H = 1      # Facebook carries 5+ posts a day from other routines; only avoid landing on top of one
+
+
+def is_video(p):
+    """Publer post type; unknown counts as video so the check stays strict."""
+    t = str(p.get('type') or p.get('post_type') or '').lower()
+    return not t or any(k in t for k in ('video', 'reel', 'short'))
+
+
+def gap_hours(net, p):
+    if net == 'facebook':
+        return GAP_FB_H
+    return GAP_H if is_video(p) else GAP_PHOTO_H
 BJ = timezone(timedelta(hours=8))  # Beijing; the container clock is UTC, never read it as Beijing time
 
 
@@ -83,13 +98,13 @@ def gap_check(at_iso=None):
                 if not t:
                     continue
                 seen += 1
-                if abs((t - when).total_seconds()) < GAP_H * 3600:
+                if abs((t - when).total_seconds()) < gap_hours(net, p) * 3600:
                     clashes.append(f"{net}: {(p.get('text') or '')[:50]!r} at {t.astimezone(BJ):%Y-%m-%d %H:%M} Beijing")
     print(f'posting time {when.astimezone(BJ):%Y-%m-%d %H:%M} Beijing')
     if not seen:
         print('gap check: could not read post times from Publer, check the queue by hand')
     elif clashes:
-        sys.exit(f'gap check: another post is within {GAP_H} h, pick a later --at (or --force):\n  ' + '\n  '.join(dict.fromkeys(clashes)))
+        sys.exit(f'gap check: another post is too close ({GAP_H} h video / {GAP_PHOTO_H} h photo on IG/TikTok, {GAP_FB_H} h on FB), pick a later --at (or --force):\n  ' + '\n  '.join(dict.fromkeys(clashes)))
 
 
 AT = None  # optional --at 2026-11-25T20:30:00+08:00 schedules instead of posting now (uses /posts/schedule;

@@ -6,12 +6,12 @@ Sources (checked Dec 15, 2026, 14:00 UTC+8):
   https://decrypt.co/385053/bitcoin-whale-moves-186-million-six-years-dormant-wallets
 - Price: Hotcoin btc_usdt, last $44,442.76 at 14:01 UTC+8 Dec 15 (frozen in ticker-data.json). 1M x $44.4K = ~$44B.
 - Footage: Global Encryption Day Summit 2026, session 5 "Getting Ready for Q-Day", Oct 21 2026, Global Encryption Coalition,
-  CC BY-SA 4.0, https://archive.org/details/global-encryption-2026 (05_Q-Day.mp4, 39:46-39:59 Fabiana da Pieve, European
-  Commission; 33:07-33:19 Neha Kochar, Mozilla). Speaker roles from the summit recap in the same item.
+  CC BY-SA 4.0, https://archive.org/details/global-encryption-2026 (05_Q-Day.mp4, 00:27-00:39 and 00:50-00:56 Svea Windwehr, Mozilla;
+  39:46-39:59 Fabiana da Pieve, European Commission; 33:07-33:19 Neha Kochar, Mozilla). Speaker roles from the summit recap in the same item.
   Licence note: CC BY-SA needs credit + the clip shared under the same licence (first comment says so).
 - Competitor named? No. Mallers (Strike) left out of the public copy on purpose.
 -->
-# Q-Day x Satoshi freeze (news clip + live ticker, test 1)
+# Q-Day x Satoshi freeze (news clip + live ticker, v2: 3 speakers, 42.8 s, slim ticker)
 
 ## Instagram / Facebook / TikTok
 (see caption.txt)

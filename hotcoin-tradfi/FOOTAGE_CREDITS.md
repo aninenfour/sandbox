@@ -415,7 +415,8 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 ## News clip with live ticker: Q-Day x Satoshi freeze (news-clip/clips/qday-satoshi-freeze, Dec 15, 2026)
 - "Getting Ready for Q-Day: Post-Quantum Encryption Leaves the Lab", Global Encryption Day Summit 2026, Oct 21, 2026,
   Global Encryption Coalition (Internet Society, CDT, Mozilla, GPD). CC BY-SA 4.0. https://archive.org/details/global-encryption-2026
-  Used: 05_Q-Day.mp4 39:46-39:59 (Fabiana da Pieve, European Commission) and 33:07-33:19 (Neha Kochar, Mozilla).
+  Used: 05_Q-Day.mp4 00:27-00:39 + 00:50-00:56 (Svea Windwehr, Mozilla), 39:46-39:59 (Fabiana da Pieve, European Commission)
+  and 33:07-33:19 (Neha Kochar, Mozilla).
   Credit in the first comment; the clip is shared under CC BY-SA 4.0.
 - Rejected the same day: "Jack Mallers Explains Proof of Work vs Proof of Stake" (archive.org youtube-61qcknj6ItU). Labelled
   CC BY by the uploader, but it is Bloomberg event footage (Bloomberg backdrop + lower third), so the licence isn't the uploader's to give.

@@ -25,7 +25,8 @@ import urllib.request
 
 UA = {"User-Agent": "Mozilla/5.0 (hotcoin news-clip ticker)"}
 UTC8 = dt.timezone(dt.timedelta(hours=8))
-BAND_H = 236
+BAND_H = 176          # with the story row; 128 without (owner Dec 15: "a little more slim")
+ROW_H = 128
 FPS = 15
 
 
@@ -58,26 +59,26 @@ PAGE = r"""<!doctype html><html><head><meta charset="utf-8">
 html,body{margin:0;width:1080px;height:BANDHpx;background:#07090A;overflow:hidden}
 #b{position:absolute;inset:0;background:#07090A}
 #top{position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#B8F26A,rgba(184,242,106,.15))}
-#logo{position:absolute;left:52px;top:44px;width:92px;height:92px;border-radius:50%;background:#fff center/100% no-repeat}
-#k{position:absolute;left:170px;top:40px;font:700 26px 'JetBrains Mono';letter-spacing:.08em;color:#B8F26A;white-space:nowrap}
-#k i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#B8F26A;margin-right:12px;vertical-align:2px}
-#px{position:absolute;left:166px;top:74px;font:800 76px/1 'Inter Tight';color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-#pill{position:absolute;right:52px;top:38px;font:800 32px/1 'JetBrains Mono';padding:10px 16px;border-radius:10px;color:#fff;font-variant-numeric:tabular-nums}
-#sp{position:absolute;right:52px;top:92px;width:400px;height:74px}
-#calc{position:absolute;left:52px;right:52px;top:176px;height:46px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;align-items:center;padding-top:8px}
-#calc .l{font:700 27px 'JetBrains Mono';letter-spacing:.06em;color:#fff}
-#calc .v{font:800 36px 'JetBrains Mono';color:#B8F26A;font-variant-numeric:tabular-nums}
+#logo{position:absolute;left:52px;top:30px;width:70px;height:70px;border-radius:50%;background:#fff center/100% no-repeat}
+#k{position:absolute;left:142px;top:22px;font:700 24px 'JetBrains Mono';letter-spacing:.08em;color:#B8F26A;white-space:nowrap}
+#k i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#B8F26A;margin-right:10px;vertical-align:2px}
+#px{position:absolute;left:139px;top:54px;font:800 60px/1 'Inter Tight';color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#pill{position:absolute;right:52px;top:20px;font:800 26px/1 'JetBrains Mono';padding:8px 12px;border-radius:10px;color:#fff;font-variant-numeric:tabular-nums}
+#sp{position:absolute;right:52px;top:62px;width:380px;height:56px}
+#calc{position:absolute;left:52px;right:52px;top:126px;height:42px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;align-items:center;padding-top:8px}
+#calc .l{font:700 25px 'JetBrains Mono';letter-spacing:.06em;color:#fff}
+#calc .v{font:800 32px 'JetBrains Mono';color:#B8F26A;font-variant-numeric:tabular-nums}
 </style></head><body><div id="b"><div id="top"></div><div id="logo"></div>
 <div id="k"><i></i>KICK</div><div id="px"></div><div id="pill"></div>
-<svg id="sp" viewBox="0 0 400 74"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+<svg id="sp" viewBox="0 0 380 56"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="COL" stop-opacity=".35"/><stop offset="1" stop-color="COL" stop-opacity="0"/></linearGradient></defs>
 <path id="ghost" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2.5" stroke-linejoin="round"/><path id="area" fill="url(#g)"/><path id="ln" fill="none" stroke="COL" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle id="halo" r="10" fill="COL" opacity=".3"/><circle id="dot" r="5.5" fill="#fff"/></svg>
+<circle id="halo" r="9" fill="COL" opacity=".3"/><circle id="dot" r="5" fill="#fff"/></svg>
 CALC</div>
 <script>
 const D = DATA;
 const lo = Math.min(...D.close), hi = Math.max(...D.close), n = D.close.length;
-const X = i => 6 + i * (388 / (n - 1)), Y = v => 8 + (hi - v) / ((hi - lo) || 1) * 58;
+const X = i => 6 + i * (368 / (n - 1)), Y = v => 6 + (hi - v) / ((hi - lo) || 1) * 44;
 let gp = ''; for (let k = 0; k < n; k++) gp += (k ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(D.close[k]).toFixed(1);
 document.getElementById('ghost').setAttribute('d', gp);
 const fmt = (v, d) => v.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -88,9 +89,9 @@ window.setT = (p, pulse) => {
   for (let k = 0; k <= i; k++) path += (k ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(D.close[k]).toFixed(1);
   path += 'L' + X(f).toFixed(1) + ' ' + Y(v).toFixed(1);
   document.getElementById('ln').setAttribute('d', path);
-  document.getElementById('area').setAttribute('d', path + `L${X(f).toFixed(1)} 74L6 74Z`);
+  document.getElementById('area').setAttribute('d', path + `L${X(f).toFixed(1)} 56L6 56Z`);
   for (const id of ['dot', 'halo']) { const c = document.getElementById(id); c.setAttribute('cx', X(f)); c.setAttribute('cy', Y(v)); }
-  document.getElementById('halo').setAttribute('r', 8 + 7 * pulse);
+  document.getElementById('halo').setAttribute('r', 7 + 6 * pulse);
   document.getElementById('px').textContent = '$' + fmt(v, D.dec);
   const ch = (v / D.open24 - 1) * 100, pill = document.getElementById('pill');
   pill.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%  24H';
@@ -133,7 +134,7 @@ def render(cfg, dur, tmp, here):
     calc = ""
     if cfg.get("calc"):
         calc = f'<div id="calc"><span class="l">{cfg["calc"]["label"]}</span><span class="v" id="cv"></span></div>'
-    band_h = BAND_H if calc else 176
+    band_h = BAND_H if calc else ROW_H
     kick = f'{cfg.get("cashtag", "$" + snap["pair"].split("_")[0].upper())} · HOTCOIN · {span}'
     page = (PAGE.replace("BANDH", str(band_h)).replace("KICK", kick).replace("COL", col).replace("CALC", calc)
             .replace("DATA", json.dumps(data)))
