@@ -1,0 +1,59 @@
+{
+ "window": "24H to Dec 15 22:04 (UTC+8)",
+ "date": "DEC 15",
+ "day": "2026-12-15",
+ "template": "orbit",
+ "gainers": [
+  {
+   "sym": "TPTC",
+   "name": "",
+   "ch": 68.28,
+   "vol": 108978.89,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "O",
+   "name": "",
+   "ch": 26.59,
+   "vol": 488151.03,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "STRK",
+   "name": "Starknet",
+   "ch": 13.29,
+   "vol": 1237764.39,
+   "handle": "@Starknet",
+   "logo": "strk",
+   "bg": "#0c0c4f",
+   "glow": "#0c0c4f"
+  },
+  {
+   "sym": "YATE",
+   "name": "",
+   "ch": 12.59,
+   "vol": 827523.03,
+   "handle": "",
+   "logo": "missing",
+   "bg": "#141414",
+   "glow": "#B8F26A"
+  },
+  {
+   "sym": "CFG",
+   "name": "Centrifuge",
+   "ch": 11.97,
+   "vol": 762241.2,
+   "handle": "@centrifuge",
+   "logo": "cfg",
+   "bg": "#ffffff",
+   "glow": "#9AA3B5"
+  }
+ ],
+ "link": "📊 $TPTC live price and chart: https://www.hotcoin.com/en_US/price/tptc/"
+}

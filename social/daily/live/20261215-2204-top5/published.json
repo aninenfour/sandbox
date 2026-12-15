@@ -1,0 +1,22 @@
+{
+ "twitter": {
+  "state": "published",
+  "link": "https://x.com/1065817584396713984/status/2132839361662087490",
+  "id": "6b21490fcc0e68fb0556e77a",
+  "error": null,
+  "verified_full_text": true
+ },
+ "facebook": {
+  "state": "published",
+  "link": "https://www.facebook.com/107965200554050_1700588131859954",
+  "id": "6b21492a258ae7edff84c725",
+  "error": null
+ },
+ "telegram": {
+  "state": "published",
+  "link": "https://t.me/c/2399913285/6244",
+  "id": "6b2149ebcc0e68fb0556eace",
+  "error": null,
+  "via": "Publer MCP, media_url of the Facebook post image"
+ }
+}
