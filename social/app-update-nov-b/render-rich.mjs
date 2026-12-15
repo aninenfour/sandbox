@@ -408,16 +408,33 @@ for(let r=0;r<rows;r++){let line='';for(let k=0;k<cols;k++){let a=0,l=0,e=0,n=0;
 document.getElementById('ascii').innerHTML=html;})();</script>`;
 S.push(() => page(t('Futures Martingale bot:<br>set the rules, it trades', '合约马丁格尔机器人<br>设好规则，自动执行'), t('Now in Trading bots, next to Futures grid.', '现已上线交易机器人，与合约网格并列。'),
   `${orb(-160, 600, 560, .4)}${orb(720, 980, 460, .4)}
-<div style="position:absolute;left:0;right:0;top:372px;display:flex;justify-content:center;z-index:3">${robotAscii(104, 10)}</div>
-<div class="cow" style="left:60px;right:60px;top:1046px;padding:26px 30px 20px;z-index:5">
-<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:30px;row-gap:22px">
-${[['arrow-down-right', t('Adds on dips', '回调加仓'), t('Adds to your position every 0.5% the price moves against you', '价格每反向波动 0.5%，自动加仓')],
-   ['target', t('Takes profit', '自动止盈'), t('Closes the whole round once it is up 1%', '整轮收益达到 1%，自动全部平仓')],
-   ['arrows-clockwise', t('Runs on repeat', '循环运行'), t('Starts the next round after each close', '每轮平仓后，自动开始下一轮')],
-   ['shield-check', t('Stays in limits', '风险可控'), t('5x leverage, up to 8 adds, optional stop loss', '5x 杠杆、最多加仓 8 次、可设止损')]]
-  .map(([ic, h, d]) => `<div class="row" style="gap:16px;align-items:flex-start"><div class="tile" style="width:64px;height:64px;background:#0B0E11">${i(ic, 'font-size:34px;color:#B8F26A', 'ph-bold')}</div>
-<div><div style="font:700 25px 'Inter Tight',${F()}sans-serif">${h}</div><div style="font:500 18px/1.35 'Inter Tight',${F()}sans-serif;color:#5F656C;margin-top:4px">${d}</div></div></div>`).join('')}</div>
-<div style="margin-top:16px;font:600 15px 'JetBrains Mono';letter-spacing:1px;color:#8A9097;text-align:right">${t('DEFAULT SETTINGS · ALL ADJUSTABLE', '默认参数 · 均可调整')}</div></div>`, BOTTAG()));
+<div style="position:absolute;left:0;right:0;top:352px;display:flex;justify-content:center;z-index:3">${robotAscii(104, 6.6)}</div>
+${(() => {
+  const G = '#2DBD85', L = '#B8F26A', INK = '#0B0E11', M = '#8A9097', DG = '#3E7A22';
+  const mono = (x, y, txt, c = M, sz = 15, anc = 'middle', w = 600) => `<text x="${x}" y="${y}" text-anchor="${anc}" font-family="JetBrains Mono" font-weight="${w}" font-size="${sz}" fill="${c}">${txt}</text>`;
+  // 1 adds on dips: price stepping down, an add at each -0.5%
+  const dips = (() => { const pts = [[10, 18], [70, 30], [100, 24], [160, 46], [190, 40], [250, 64], [280, 58], [340, 84], [400, 80]]; const adds = [[70, 30, '-0.5%'], [160, 46, '-1.0%'], [250, 64, '-1.5%'], [340, 84, '-2.0%']];
+    return `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>${adds.map(([x, y, l]) => `<circle cx="${x}" cy="${y}" r="9" fill="${G}"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="15" fill="#fff">+</text>${mono(x, y - 16, l, DG, 13)}`).join('')}`; })();
+  // 2 takes profit: dip then rise to dashed +1% target
+  const tp = `<line x1="0" x2="410" y1="22" y2="22" stroke="${G}" stroke-width="2" stroke-dasharray="6 5"/>${mono(6, 16, t('TAKE PROFIT +1%', '止盈 +1%'), DG, 13, 'start', 700)}
+<line x1="0" x2="410" y1="62" y2="62" stroke="${M}" stroke-width="1.5" stroke-dasharray="4 5"/>${mono(6, 80, t('avg entry', '开仓均价'), M, 13, 'start')}
+<polyline points="10,48 70,66 120,84 170,90 230,70 290,48 350,22" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="350" cy="22" r="12" fill="${L}" stroke="${INK}" stroke-width="2"/><path d="M344 22l4 4 8-8" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="364" y="34" width="44" height="24" rx="6" fill="${INK}"/>${mono(386, 51, t('SELL', '平仓'), L, 12, 'middle', 700)}`;
+  // 3 runs on repeat: three rounds in a row, each closing at the target
+  const loop = [0, 1, 2].map(k => { const x = k * 138; return `<polyline points="${x + 6},30 ${x + 40},70 ${x + 70},78 ${x + 104},30" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="${x + 104}" cy="30" r="8" fill="${L}" stroke="${INK}" stroke-width="2"/>${mono(x + 55, 100, t('ROUND ', '第 ') + (k + 1) + t('', ' 轮'), DG, 13, 'middle', 700)}${k < 2 ? `<path d="M${x + 114} 30 h16 m-6 -6 l6 6 l-6 6" fill="none" stroke="${M}" stroke-width="2.2"/>` : `<text x="${x + 126}" y="40" font-family="Inter Tight" font-weight="800" font-size="30" fill="${DG}">∞</text>`}`; }).join('');
+  // 4 stays in limits: leverage gauge, add counter, stop loss line
+  const lim = `<g><path d="M20 78 A42 42 0 0 1 104 78" fill="none" stroke="#E4E7EA" stroke-width="10" stroke-linecap="round"/><path d="M20 78 A42 42 0 0 1 50 41" fill="none" stroke="${G}" stroke-width="10" stroke-linecap="round"/><line x1="62" y1="78" x2="44" y2="50" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><circle cx="62" cy="78" r="6" fill="${INK}"/>${mono(62, 104, '5x', INK, 17, 'middle', 800)}</g>
+<g transform="translate(150,0)">${Array.from({length: 8}, (_, k) => `<rect x="${k * 15}" y="${78 - (k + 1) * 6}" width="11" height="${(k + 1) * 6}" rx="2" fill="${k < 5 ? G : '#D5DADF'}"/>`).join('')}${mono(58, 104, t('MAX 8 ADDS', '最多 8 次'), INK, 13, 'middle', 700)}</g>
+<g transform="translate(300,0)"><polyline points="0,30 30,44 60,40 100,66" fill="none" stroke="${INK}" stroke-width="3"/><line x1="0" x2="110" y1="74" y2="74" stroke="#F6465D" stroke-width="2.5" stroke-dasharray="6 4"/>${mono(55, 104, t('STOP LOSS', '止损'), '#F6465D', 13, 'middle', 700)}</g>`;
+  const plates = [[dips, 'arrow-down-right', t('Adds on dips', '回调加仓'), t('Adds every 0.5% the price moves against you', '价格每反向波动 0.5%，自动加仓')],
+    [tp, 'target', t('Takes profit', '自动止盈'), t('Closes the whole round once it is up 1%', '整轮收益达到 1%，自动全部平仓')],
+    [loop, 'arrows-clockwise', t('Runs on repeat', '循环运行'), t('Starts a new round after every close', '每轮平仓后，自动开始下一轮')],
+    [lim, 'shield-check', t('Stays in limits', '风险可控'), t('5x leverage, max 8 adds, optional stop loss', '5x 杠杆、最多加仓 8 次、可设止损')]];
+  return plates.map(([g, ic, h, d], k) => `<div class="cow" style="left:${k % 2 ? 552 : 60}px;top:${k < 2 ? 790 : 1062}px;width:468px;height:252px;padding:18px 22px 18px;border-radius:30px">
+<div style="background:linear-gradient(180deg,#F4F8EF,#EDF4E6);border-radius:18px;height:118px;padding:6px 8px"><svg width="410" height="108" style="display:block;overflow:visible">${g}</svg></div>
+<div class="row" style="gap:12px;margin-top:14px"><div class="tile" style="width:44px;height:44px;border-radius:13px;background:#0B0E11">${i(ic, 'font-size:24px;color:#B8F26A', 'ph-bold')}</div><div style="font:800 25px 'Inter Tight',${F()}sans-serif">${h}</div></div>
+<div style="font:500 17px/1.35 'Inter Tight',${F()}sans-serif;color:#5F656C;margin-top:8px">${d}</div></div>`).join('');
+})()}`, BOTTAG()));
 
 // 12 how a round works
 S.push(() => {
