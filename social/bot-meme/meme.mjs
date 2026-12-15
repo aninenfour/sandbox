@@ -5,7 +5,9 @@
 // Bot facts from the PRD (合约马丁格尔机器人): USDT perps, defaults add step 0.5%, TP 1%, 5x, max adds 8, infinite cycles,
 // optional stop loss, leverage colours <=5x / 6-20x / >20x, max 10 bots per user. Chart prices illustrative (BTC ~44,600, Dec 15 2026).
 // Coin logos: CoinGecko. Mascot: original AI render (fal, see app-update-nov-b/art/ai). No PnL or return claims on screen.
-// Run: PW_PATH=$(npm root -g)/playwright node social/bot-meme/meme.mjs <framesDir> <outDir> [only frames e.g. 30,60]
+// Extra footage (Dec 15 v2): Prelinger Archives, public domain: "The Lady and the Stock Exchange" (1962, NYSE floor/facade) and
+// "Up and Down New York" (1930s street, legs walking, skyscraper canyons). Memes: T-1000 still and hiding-girl meme supplied by the user.
+// Run: MEMES=<dir> CLIPS=<dir> PW_PATH=$(npm root -g)/playwright node social/bot-meme/meme.mjs <framesDir> <outDir> [only frames e.g. 30,60]
 import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
 const require = createRequire(import.meta.url); const { chromium } = require(process.env.PW_PATH || 'playwright');
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.resolve(HERE, '../..');
@@ -18,6 +20,9 @@ for (const k of [1, 2, 3, 4]) A['plate' + k] = d64(`${HERE}/assets/plate${k}.png
 for (const k of ['wave', 'flag', 'shield']) A[k] = d64(`${ROOT}/social/app-update-nov-b/art/ai/bot-${k}-trim.png`);
 A.logo = d64(`${ROOT}/hotcoin-tradfi/public/brand/logo-official-white.png`);
 A.sym = d64(`${ROOT}/hotcoin-tradfi/public/brand/symbol-mono-white.png`);
+// meme bases built by memes/make.py from the user-supplied images, and real clip frames from extract-clips.sh
+const MEMES = process.env.MEMES, CLIPS = process.env.CLIPS;
+A.t1000 = d64(`${MEMES}/t1000-roi.png`); A.anime = d64(`${MEMES}/anime-clean.png`);
 
 // timeline in SOURCE frames (15fps); output frame f -> source s = f/2
 const XQC = [[0, 11], [46, 58], [70, 75], [94, 99], [211, 222], [375, 380]];
@@ -27,18 +32,16 @@ const SC = [
   [31, 37, 'maxadds', {}], [37, 46, 'ladder', {}], [58, 70, 'button', {}], [75, 82, 'chart', { mode: 'dip' }],
   [82, 94, 'wall', { z0: 2.7, z1: 1 }], [99, 106, 'chart', { mode: 'rocket' }], [112, 129, 'img', { k: 'wave', z0: .8, z1: 1.05, y0: 140, y1: 0 }],
   [129, 140, 'title', { a: 'FUTURES', b: 'MARTINGALE BOT' }],
-  [140, 146, 'plate', { k: 1, r0: -4, r1: 2 }], [146, 155, 'img', { k: 'flag', z0: 1.15, z1: 1.3, x0: -40, x1: 30 }], [155, 164, 'chart', { mode: 'scroll' }],
-  [164, 165, 'flash', {}], [165, 170, 'dots', { mode: 'fly' }], [170, 176, 'img', { k: 'shield', z0: 1.25, z1: 1.4, x0: 30, x1: -20 }],
-  [176, 193, 'title', { a: 'SET THE RULES', b: 'IT TRADES' }], [193, 202, 'levcheck', {}], [202, 211, 'plate', { k: 4, r0: 3, r1: -2 }],
-  [222, 228, 'setup', { focus: 1, z0: 1.5, z1: 1.7 }], [228, 234, 'rounds', {}], [234, 241, 'wall', { z0: 1.15, z1: .95 }],
+  // real 1930s NYC footage, graded green with code rain (Matrix-style walk)
+  [140, 152, 'clip', { c: 'walk', g: 'matrix', z0: 1.05, z1: 1.15 }], [152, 164, 'clip', { c: 'canyon', g: 'matrix', z0: 1.1, z1: 1.25 }], [164, 176, 'clip', { c: 'canyon2', g: 'matrix', z0: 1.2, z1: 1.05 }],
+  [176, 193, 'title', { a: 'SET THE RULES', b: 'IT TRADES' }], [193, 202, 'levcheck', {}], [202, 211, 'clip', { c: 'huddle', g: 'vintage', z0: 1.0, z1: 1.12 }],
+  [222, 228, 'setup', { focus: 1, z0: 1.5, z1: 1.7 }], [228, 234, 'rounds', {}], [234, 241, 'clip', { c: 'hats', g: 'bw', z0: 1.1, z1: 1.2 }],
   [241, 249, 'dots', { mode: 'swarm' }], [249, 257, 'chart', { mode: 'full', z: 1.25, u0: .35 }],
   [257, 269, 'title', { a: 'TRADING BOTS', b: 'ARE LIVE' }],
-  [269, 278, 'chart', { mode: 'glitch' }], [278, 283, 'img', { k: 'flag', z0: 1.6, z1: 1.75, x0: 120, x1: 80, y0: 200, y1: 200 }], [283, 288, 'button', { late: 1 }],
-  [288, 295, 'plate', { k: 2, r0: -2, r1: 2 }],
-  [295, 316, 'title', { a: 'ADDS ON DIPS', b: 'EXITS AT TARGET' }],
-  [316, 323, 'img', { k: 'wave', z0: 1.2, z1: 1.35 }], [323, 328, 'setup', { focus: 3, z0: 1.4, z1: 1.55 }], [328, 333, 'levcheck', { late: 1 }],
-  [333, 343, 'img', { k: 'shield', z0: .95, z1: 1.1 }], [343, 351, 'plate', { k: 3, r0: -3, r1: 1 }], [351, 363, 'chart', { mode: 'full', u0: .12 }],
-  [363, 371, 'wall', { z0: 1, z1: 1.2, tilt: 1 }], [371, 375, 'chart', { mode: 'scroll' }],
+  [269, 300, 'tmeme', {}],
+  [300, 308, 'clip', { c: 'facade', g: 'vintage', z0: 1.0, z1: 1.1, top: 'Wall Street traders:' }], [308, 322, 'clip', { c: 'floor2', g: 'vintage', z0: 1.0, z1: 1.3, top: 'Wall Street traders:' }],
+  [322, 331, 'clip', { c: 'bw', g: 'bw', z0: 1.15, z1: 1.0, top: 'Wall Street traders:' }],
+  [331, 375, 'ameme', {}],
   [380, 390, 'dots', { mode: 'form', k: 'wave' }], [390, 398, 'dots', { mode: 'form', k: 'sym' }], [398, 433, 'end', {}],
 ];
 // captions in source frames: [a,b,word,big]
@@ -147,15 +150,29 @@ function end(o,t,fr){const s=t*35;// source-frame units within scene
  return '<div class="ab" style="inset:0;background:#07090A"></div><div class="ab" style="left:50%;top:'+lerp(675,470,eo(lk))+'px;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9ff9e,#B8F26A 45%,#7EC25A);box-shadow:0 0 90px rgba(184,242,106,.55),inset 0 -10px 30px rgba(0,0,0,.25);transform:scale('+sz+') scaleX('+sx+');display:grid;place-items:center"><img src="'+A.sym+'" style="width:150px;filter:invert(1) brightness(.1)"></div>'+
  '<div class="ab" style="left:0;right:0;top:640px;text-align:center;opacity:'+lk+';transform:translateY('+(1-lk)*30+'px)"><img src="'+A.logo+'" style="height:84px"><div class="bb" style="font-size:118px;line-height:1;margin-top:46px;color:#fff">FUTURES <span style="color:'+L+';text-shadow:0 0 30px rgba(184,242,106,.6)">MARTINGALE BOT</span></div><div style="font:600 38px Inter Tight;color:#aeb4ba;margin-top:24px">Now in Trading bots on the Hotcoin app</div></div>'}
 function flash(){return '<div class="ab" style="inset:0;background:#B8F26A"></div>'}
-const FN={setup,slider,maxadds,ladder,button,chart,wall,img,plate,title,levcheck,rounds,dots,end,flash};
+const GR={matrix:'grayscale(1) contrast(1.45) brightness(.8) sepia(1) hue-rotate(58deg) saturate(2.6)',vintage:'contrast(1.12) saturate(1.1)',bw:'grayscale(1) contrast(1.2)'};
+function clip(o,t,fr){const z=lerp(o.z0,o.z1,eo(t));let h='<div class="ab" style="inset:0;background:#000"></div><img src="'+(window.CLIP||'')+'" class="ab" style="left:0;top:0;width:1080px;height:1350px;object-fit:cover;transform:scale('+z+');filter:'+GR[o.g]+'">';
+ if(o.g==='matrix')h+='<div class="ab" style="inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,40,10,0),rgba(0,20,6,.55))"></div><canvas id="rain" class="ab" width="1080" height="1350" style="left:0;top:0;mix-blend-mode:screen"></canvas>';
+ if(o.top)h+='<div class="ab" style="left:0;right:0;top:120px;text-align:center;font:800 76px Inter Tight;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke;text-shadow:0 6px 24px rgba(0,0,0,.8)">'+o.top+'</div>';
+ return h}
+const GLY='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ0123456789HOTCOIN$%+';
+function drawRain(f){const c=document.getElementById('rain');if(!c)return;const x=c.getContext('2d');x.font='700 26px JetBrains Mono';seed=77;for(let k=0;k<40;k++){const col=k*27+4,sp=14+rnd()*16,off=rnd()*1800,len=10+Math.floor(rnd()*16);const head=(off+f*sp)%1800-200;
+ for(let j=0;j<len;j++){const y=head-j*28;if(y<-30||y>1380)continue;seed=(k*977+j*131+Math.floor((f+j)/3)*7)%2147483646+1;const ch=GLY[Math.floor(rnd()*GLY.length)];const a=j?Math.max(0,.85-j/len):1;x.fillStyle=j?'rgba(184,242,106,'+a+')':'#eaffd6';x.shadowColor='#B8F26A';x.shadowBlur=j?4:14;x.fillText(ch,col,y)}seed=77+k*13}}
+function tmeme(o,t){const z=lerp(1,1.5,eio(cl(t*1.15)));
+ return '<div class="ab" style="inset:0;background:#07090A"></div><div class="ab" style="left:0;top:250px;width:1080px;height:540px;overflow:hidden"><img src="'+A.t1000+'" style="width:1080px;height:540px;transform-origin:72% 42%;transform:scale('+z+')"></div>'+
+ '<div class="ab" style="left:60px;right:60px;top:830px;text-align:center;font:800 78px/1.12 Inter Tight;color:#fff">Have you seen this <span style="color:#17E58A;text-shadow:0 0 30px rgba(23,229,138,.5)">profit</span> before?</div>'}
+function ameme(o,t,fr){const z=lerp(1,1.07,eo(t));const pop=k=>cl((fr-k)/3);const lab=(txt,x,y,w,k)=>'<div class="ab" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;text-align:center;font:800 66px/1.04 Inter Tight;color:#0B0E11;-webkit-text-stroke:14px #fff;paint-order:stroke;transform:scale('+(.6+.4*eo(pop(k)))+');opacity:'+pop(k)+'">'+txt+'</div>';
+ return '<div class="ab" style="inset:0;background:#07090A"></div><div class="ab" style="left:0;top:99px;width:1080px;height:1152px;overflow:hidden"><div style="position:absolute;inset:0;transform-origin:55% 40%;transform:scale('+z+')"><img src="'+A.anime+'" style="width:1080px;height:1152px">'+
+ lab('My Hotcoin<br>trading bot',0,232,440,0)+lab('My constantly<br>bleeding wallet',420,650,620,8)+'</div></div>'}
+const FN={setup,slider,maxadds,ladder,button,chart,wall,img,plate,title,levcheck,rounds,dots,end,flash,clip,tmeme,ameme};
 // grain
 const gc=document.getElementById('gr').getContext('2d');function grain(f){seed=1000+f*13;const id=gc.createImageData(1200,1470);for(let i=0;i<id.data.length;i+=4){const v=rnd()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}gc.putImageData(id,0,0)}
 const IM={};async function loadIM(){for(const k of ['wave','sym']){const im=new Image();im.src=A[k];await im.decode();IM[k]=im}}
-window.renderFrame=(f,bg)=>{const s=f/2;const st=document.getElementById('st');let h='';
+window.renderFrame=(f,bg,cf)=>{window.CLIP=cf;const s=f/2;const st=document.getElementById('st');let h='';
  if(bg){h='<img src="'+bg+'" class="ab" style="left:0;top:0;width:1080px;height:1350px"><img src="'+A.wave+'" class="ab" style="left:520px;top:'+(290+(f%2?6:0))+'px;height:1120px;transform:translateX(-50%) rotate(-6deg);transform-origin:50% 35%;clip-path:inset(0 0 41% 0);filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))">'}
  else{const sc=SC.find(([a,b])=>s>=a&&s<b);const [a,b,ty,o]=sc;const t=(s-a)/(b-a),fr=f-a*2,n=(b-a)*2;
   h=FN[ty](o,t,fr);const edge=Math.min(fr,n-1-fr);let fx='';if(ty!=='flash'&&edge<2){const k=edge===0?1:.5;fx='filter:blur('+(10*k)+'px);transform:scale('+(1+.08*k)+') translateX('+(fr<2?-40:40)*k+'px)'}
-  h='<div class="ab" style="inset:0;'+fx+'">'+h+'</div>';st.innerHTML=h;if(ty==='dots')drawDots(o,t,fr);h=null}
+  h='<div class="ab" style="inset:0;'+fx+'">'+h+'</div>';st.innerHTML=h;if(ty==='dots')drawDots(o,t,fr);if(ty==='clip'&&o.g==='matrix')drawRain(f);h=null}
  if(h!==null)st.innerHTML=h;const cp=CAP.find(([a,b])=>s>=a&&s<b);if(cp){const d=document.createElement('div');d.className='cap '+(cp[3]?'big':'sm');d.textContent=cp[2];st.appendChild(d)}
  grain(f);document.getElementById('gr').style.transform='translate('+((f*37)%40-20)+'px,'+((f*53)%40-20)+'px)'};
 window.ready=(async()=>{await document.fonts.ready;await loadIM();return 1})();
@@ -169,7 +186,10 @@ for (let f = 0; f < N; f++) {
   if (ONLY && !ONLY.includes(f)) continue; const s = Math.floor(f / 2);
   if (isX(s)) continue;
   let bg = null; if (s >= FASTER[0] && s < FASTER[1]) bg = d64(`${SRC}/${String(s).padStart(3, '0')}.png`);
-  await page.evaluate(([f, bg]) => window.renderFrame(f, bg), [f, bg]);
+  let cf = null; const sc = SC.find(([a, b]) => s >= a && s < b);
+  if (sc && sc[2] === 'clip') { const dir = `${CLIPS}/${sc[3].c}`; const fl = fs.readdirSync(dir).sort(); const k = Math.min(fl.length - 1, f - sc[0] * 2);
+    cf = 'data:image/jpeg;base64,' + fs.readFileSync(`${dir}/${fl[k]}`).toString('base64'); }
+  await page.evaluate(([f, bg, cf]) => window.renderFrame(f, bg, cf), [f, bg, cf]);
   await page.screenshot({ path: `${OUT}/${String(f).padStart(4, '0')}.png` }); n++;
 }
 await browser.close(); console.log('frames', n);
