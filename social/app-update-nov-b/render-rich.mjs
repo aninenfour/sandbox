@@ -408,9 +408,16 @@ for(let r=0;r<rows;r++){let line='';for(let k=0;k<cols;k++){let a=0,l=0,e=0,n=0;
 document.getElementById('ascii').innerHTML=html;})();</script>`;
 S.push(() => page(t('Futures Martingale bot:<br>set the rules, it trades', '合约马丁格尔机器人<br>设好规则，自动执行'), t('Now in Trading bots, next to Futures grid.', '现已上线交易机器人，与合约网格并列。'),
   `${orb(-160, 600, 560, .4)}${orb(720, 980, 460, .4)}
-<div style="position:absolute;left:0;right:0;top:400px;display:flex;justify-content:center;z-index:3">${robotAscii()}</div>
-${[[t('Add every', '加仓间隔'), '0.5%', 'arrow-down-right', 40, 520], [t('Take profit', '止盈目标'), '1%', 'target', 800, 520], [t('Leverage', '杠杆'), '5x', 'gauge', 40, 1040], [t('Max adds', '最大加仓'), '8', 'stack', 800, 1040]]
-  .map(([a, b, ic, x, y]) => `<div class="co" style="left:${x}px;top:${y}px;width:240px;padding:20px 22px;border-radius:26px"><div class="row" style="gap:10px;color:#8a9097;font:600 19px 'Inter Tight',${F()}sans-serif">${i(ic, 'font-size:24px;color:#B8F26A', 'ph-bold')}${a}</div><div class="mono" style="font-size:52px;font-weight:700;margin-top:4px">${b}</div><div style="font:500 15px 'Inter Tight',${F()}sans-serif;color:#5d646c">${t('default', '默认')}</div></div>`).join('')}`, BOTTAG()));
+<div style="position:absolute;left:0;right:0;top:372px;display:flex;justify-content:center;z-index:3">${robotAscii(104, 10)}</div>
+<div class="cow" style="left:60px;right:60px;top:1046px;padding:26px 30px 20px;z-index:5">
+<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:30px;row-gap:22px">
+${[['arrow-down-right', t('Adds on dips', '回调加仓'), t('Adds to your position every 0.5% the price moves against you', '价格每反向波动 0.5%，自动加仓')],
+   ['target', t('Takes profit', '自动止盈'), t('Closes the whole round once it is up 1%', '整轮收益达到 1%，自动全部平仓')],
+   ['arrows-clockwise', t('Runs on repeat', '循环运行'), t('Starts the next round after each close', '每轮平仓后，自动开始下一轮')],
+   ['shield-check', t('Stays in limits', '风险可控'), t('5x leverage, up to 8 adds, optional stop loss', '5x 杠杆、最多加仓 8 次、可设止损')]]
+  .map(([ic, h, d]) => `<div class="row" style="gap:16px;align-items:flex-start"><div class="tile" style="width:64px;height:64px;background:#0B0E11">${i(ic, 'font-size:34px;color:#B8F26A', 'ph-bold')}</div>
+<div><div style="font:700 25px 'Inter Tight',${F()}sans-serif">${h}</div><div style="font:500 18px/1.35 'Inter Tight',${F()}sans-serif;color:#5F656C;margin-top:4px">${d}</div></div></div>`).join('')}</div>
+<div style="margin-top:16px;font:600 15px 'JetBrains Mono';letter-spacing:1px;color:#8A9097;text-align:right">${t('DEFAULT SETTINGS · ALL ADJUSTABLE', '默认参数 · 均可调整')}</div></div>`, BOTTAG()));
 
 // 12 how a round works
 S.push(() => {
