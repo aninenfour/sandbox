@@ -1,0 +1,254 @@
+{
+ "type": "tutorial",
+ "style": "v2",
+ "variant": "a",
+ "date": "DEC 16",
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "cover.jpg",
+   "photo_pos": "50% 30%",
+   "tag": "TRADING 101",
+   "q": "What is a [limit order]?",
+   "headline": "It buys only at [your price] or lower"
+  },
+  {
+   "kind": "tslide",
+   "photo": "p_phone.jpg",
+   "photo_pos": "50% 45%",
+   "title": "Buy <span class='g'>now</span>, or buy <span class='g'>at your price</span>",
+   "paras": [
+    "A market order fills right away at the best price sellers are asking. A limit order waits in the order book and only fills at your price or better."
+   ],
+   "visual": {
+    "type": "table",
+    "title": "Two ways to place a buy order",
+    "cols": [
+     "",
+     "Market order",
+     "Limit order"
+    ],
+    "rows": [
+     [
+      "Fills",
+      "Right away",
+      "When the price gets there"
+     ],
+     [
+      "You pay",
+      "What sellers ask",
+      "Your price or less"
+     ],
+     [
+      "The risk",
+      "Paying more in a fast market",
+      "It may never fill"
+     ]
+    ]
+   },
+   "source": "How order types work (our explainer)"
+  },
+  {
+   "kind": "nchart",
+   "tag": "DEC 14 TO 15",
+   "title": "The price came down to [$44K]",
+   "photo": "c_chip.jpg",
+   "logo": "logos/BTC.svg",
+   "series": [
+    47665.53,
+    48000.0,
+    47983.23,
+    47980.76,
+    47960.15,
+    47903.6,
+    47852.73,
+    47605.18,
+    47726.59,
+    47170.34,
+    47688.06,
+    47375.01,
+    47300.94,
+    47465.28,
+    47482.85,
+    47327.27,
+    47041.81,
+    46872.62,
+    46886.47,
+    46905.84,
+    46836.03,
+    46888.07,
+    46650.01,
+    47018.54,
+    46868.56,
+    46545.1,
+    46711.38,
+    46814.59,
+    46516.3,
+    46396.73,
+    45314.99,
+    45731.58,
+    45721.51,
+    45583.67,
+    45249.86,
+    45189.44,
+    44748.25,
+    44456.45,
+    43708.01
+   ],
+   "lines": [
+    {
+     "v": [
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000,
+      44000
+     ],
+     "label": "A buy limit at $44,000",
+     "color": "#FFFFFF",
+     "dash": true
+    }
+   ],
+   "marks": [
+    {
+     "i": 0,
+     "label": "DEC 14, 12 AM",
+     "v": "$47.7K",
+     "at": "above"
+    },
+    {
+     "i": 38,
+     "label": "DEC 15, 2 PM",
+     "v": "$43.7K",
+     "neg": true,
+     "at": "above",
+     "lead": 150
+    }
+   ],
+   "neg": true,
+   "dates": [
+    "Dec 14, 12 AM",
+    "Dec 14, noon",
+    "Dec 15, 2 PM"
+   ],
+   "text": "Bitcoin slipped under [$44K] on Dec 15, so that limit order filled.",
+   "source": "$BTC hourly closes, Hotcoin price, Dec 14 00:00 to Dec 15 14:00 (UTC+8)"
+  },
+  {
+   "kind": "nmath",
+   "photo": "m_coin.jpg",
+   "photo_pos": "50% 40%",
+   "tag": "THE MATH",
+   "title": "Same $10,000, a bit more Bitcoin",
+   "tags": [
+    {
+     "x": 300,
+     "y": 430,
+     "l": "Market price, Dec 15 3:41 PM",
+     "v": "$44,369",
+     "rot": -6,
+     "drop": 60,
+     "dark": true
+    },
+    {
+     "x": 790,
+     "y": 560,
+     "l": "Your buy limit",
+     "v": "$44,000",
+     "rot": 5,
+     "drop": 50
+    }
+   ],
+   "eq": [
+    [
+     {
+      "v": "$10,000",
+      "l": "Market buy"
+     },
+     "÷",
+     {
+      "v": "$44,369",
+      "l": "Price at 3:41 PM"
+     },
+     "=",
+     {
+      "v": "0.2254 BTC",
+      "l": "You get"
+     }
+    ],
+    [
+     {
+      "v": "$10,000",
+      "l": "Limit buy"
+     },
+     "÷",
+     {
+      "v": "$44,000",
+      "l": "Your price"
+     },
+     "=",
+     {
+      "v": "0.2273 BTC",
+      "l": "You get"
+     }
+    ]
+   ],
+   "text": "If the price never comes to you, the order just waits and you buy [nothing].",
+   "source": "Hotcoin price, Dec 15 15:41 (UTC+8); our math"
+  }
+ ],
+ "captions": {
+  "ig": "A limit order buys only at your price. $BTC showed how on Dec 15 👇\n\n📉 $BTC slid from about $47.7K to $43.7K in a day and a half, so a buy limit at $44K got filled on the way down.\n⏳ A market order fills right away at whatever sellers ask. A limit order waits for your price, and it may never fill at all.\n\nDo you use limit orders? Yes/No\n\nPrices are Hotcoin prices from Dec 15 (UTC+8). Not financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#LimitOrder #TradingTips #Bitcoin #HotcoinAcademy #Hotcoin",
+  "fb": "A limit order buys only at your price. $BTC showed how on Dec 15 👇\n\n📉 $BTC slid from about $47.7K to $43.7K in a day and a half, so a buy limit at $44K got filled on the way down.\n⏳ A market order fills right away at whatever sellers ask. A limit order waits for your price, and it may never fill at all.\n\nDo you use limit orders? Yes/No\n\nPrices are Hotcoin prices from Dec 15 (UTC+8). Not financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#LimitOrder #TradingTips #Bitcoin #HotcoinAcademy #Hotcoin",
+  "tiktok": "A limit order buys only at your price 👇 $BTC slid from $47.7K to $43.7K on Dec 14-15, so a buy limit at $44K got filled. A market order fills right away. A limit order waits, and may never fill. Do you use limit orders? Yes/No Hotcoin prices, Dec 15. Not financial advice. #limitorder #bitcoin #crypto #tradingtips #fintok",
+  "story": "New post: What a limit order is, shown with $BTC on Dec 15",
+  "x_research": "A buy limit at $44K got filled on Dec 15.\n\n$BTC slid from $47.7K to $43.7K in a day and a half.\nA market order takes any price. A limit order waits for yours, or never fills.\n\nDo you use limit orders? 👇\n\n#Bitcoin #Trading",
+  "first_comment": "Sources: $BTC hourly prices, Hotcoin price, Dec 14 00:00 to Dec 15 15:41 (UTC+8), cross-checked with CoinGecko and Yahoo Finance. The sums are ours: $10,000 ÷ $44,369 = 0.2254 BTC, and $10,000 ÷ $44,000 = 0.2273 BTC.\nPhotos: Maiye Jeremiah, charlesdeluvio, Michael Förtsch and Traxer / Unsplash.\nNot financial advice."
+ },
+ "sources": [
+  "Hotcoin btc_usdt 1h klines (tools/hotcoin_price.py klines btc 1h), UTC+8: Dec 14 00:00 close 47,665.53; Dec 15 14:00 bar low 43,678.78, close 43,708.01. Ticker Dec 15 15:41: last 44,369.20, 24h -6.59%, low 43,678.78.",
+  "Cross-checks (internal only): CoinGecko 5-min prices, min 43,685 around Dec 15 15:00 UTC+8, last 44,322; Yahoo BTC-USD 15m low 43,633.",
+  "nmath: 10,000 / 44,369.20 = 0.22538 -> 0.2254 BTC; 10,000 / 44,000 = 0.22727 -> 0.2273 BTC; difference 0.0019 BTC (~$83 at $44K).",
+  "Topic change: calendar Dec 16 Academy was 'Money History: the 2021 NFT boom, then vs now'; moved to Sat Dec 19 because the Dec 16 21:30 WHAT IF is also an NFT story (Dorsey tweet NFT) and current NFT floor prices could not be verified with two sources today. Dec 19's 'Trading 101: what a limit order is' moved here and tied to the Dec 15 $BTC dip."
+ ],
+ "photo_credits": [
+  "Man with phone (cover): Maiye Jeremiah / Unsplash (wrRXENb8_1o)",
+  "Phone in hand: charlesdeluvio / Unsplash (Dilfan21P8o)",
+  "Bitcoin on a motherboard: Michael Förtsch / Unsplash (AA5sf7WTv10)",
+  "Bitcoin on gold coins: Traxer / Unsplash (VkFLGd6JxOQ)"
+ ]
+}
