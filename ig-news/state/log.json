@@ -4991,5 +4991,44 @@
   "slot": "2026-12-15T21:30:00+08:00",
   "status": "skipped",
   "note": "Tuesday: no 21:30 story Reel (WHAT IF Wed + Sun, tier list Sat; IN COMMON stopped). Not a DOT MATRIX (Fri) or CHART LESSON day (next Dec 17, 07:40 run)."
+ },
+ {
+  "id": "2026-12-16-bitcoin-held-at-loss",
+  "type": "news",
+  "slot": "2026-12-16T10:00:00+08:00",
+  "title": "60.7% of all Bitcoin is held at a loss, the most since Jan 2015 (K33, Dec 15): 2022 bear peak 55.1%, Feb 2019 60.6%, Jan 2015 64.2%; Vetle Lunde 'most severe bear market since 2015'; $BTC -64.5% from the Oct 6 2025 top close $125.0K to $44.4K (Hotcoin price Dec 16 07:41; $1,000 -> $355); realized price ~$51K.",
+  "score": 11,
+  "score_detail": "Hook 3, Relevance 3, Freshness 3, Visual 2 (no named face fits market-wide data: real Unsplash photos of a worried trader, head in hands)",
+  "candidates": "K33 supply at a loss 11/12 (picked: crash-day stat, broad, two sources); WisdomTree SEC no-action letter for tokenized ETF shares 9/12 (no face, technical); Nvidia halts China shipments 9/12 (Nvidia ran Dec 8, second big-tech stock after Oracle); Anthropic stock high on $1.9B Sydney deal 8/12 (AI stock two days running); Strategy admits STRC overissue 8/12 (niche); dormant 15-year coins move (Galaxy) 8/12 (team Reel Dec 14 on 2009 coins + quantum/key theme paused); CertiK record $9.6B hacks 2026 (security theme paused, yearly recap); Coinbase stock perps (competitor promo); BoE stablecoin cap (stablecoins ran Dec 14).",
+  "status": "scheduled",
+  "layouts": [
+   "nhero",
+   "ntrack",
+   "nchart",
+   "nphoto"
+  ],
+  "platforms": [
+   "ig 10:00 (01-05)",
+   "fb 10:00 (01-05)",
+   "tiktok_photo 10:02 (tt/01-04)",
+   "ig_story 10:05",
+   "x_research 11:00 (01-04)"
+  ],
+  "publer_ids": {
+   "ig": "6b21d161d045bb007aebcfbf",
+   "fb": "6b21d166c7a4f7333aaa04b2",
+   "tiktok": "6b21d16fd045bb007aebcfd1",
+   "ig_story": "6b21d171c7a4f7333aaa04c3",
+   "x_research": "6b21d17582c03eb77a48bbd4"
+  },
+  "media_commit": "0695595a1c403fec1b3c0dc1177c49c21b002136",
+  "sources": [
+   "The Block (Dec 15 2026, 'Share of bitcoin supply held at a loss hits 11-year high as BTC erases first weekly gain since October'): K33 Tuesday report, 60.7% of circulating BTC supply held at a loss; 2022 bear peak 55.1%; Feb 2019 60.6%; Jan 2015 peak 64.2%; Vetle Lunde: 'By this measure, BTC is experiencing its most severe bear market since 2015'; LTH share 78.5% -> 73.7% in 10 days; realized price about $51,000",
+   "Atlabyte (Dec 15 2026, 'K33: Bitcoin's loss-making supply share hits 60.7%, an 11-year high'): 60.7%, 2022 55.1%, Feb 2019 60.6%, Jan 2015 64.2%, same Lunde quote",
+   "Crypto Briefing (Dec 15 2026, 'Bitcoin supply held at a loss hits 11-year high of 60.7%'): 60.7%, 11-year high, above the 2018-2019 and 2022 peaks; ChainCatcher (Dec 15): 60.7%, highest since 2015",
+   "Realized price cross-check: CryptoQuant quicktake ~$51,571 on Dec 8 (34 straight daily declines); FXStreet $51,760 (Dec 9); The Block ~$51,000 (Dec 15)",
+   "$BTC daily closes Aug 24 2025 - Dec 15 2026 + live last: Hotcoin btc_usdt 1d klines (bars open 00:00 UTC+8); top close Oct 6 2025 $125,000.01; live Dec 16 07:41 UTC+8 $44,357.19 (-64.5%; $1,000 -> $355). Internal check: Yahoo BTC-USD Oct 6 2025 close ~$124.8K (UTC day); Decrypt Dec 15 'Bitcoin is now down 64% from its peak'"
+  ],
+  "note": "07:40 run Dec 16. ntrack experiment: news post 2 of 7 this week (Dec 14 A7, Dec 16), dated by month with the year printed (2015 / 2019 / 2026; node days set mid-month for spacing only, labels show the month); undated 2022 peak kept in the text line. No exchange named anywhere public (Glassnode's order-book detail with exchange names not used). Live price fetched 07:41, posted 10:00 same day ('this morning'). render.py: no warnings after shortening the track dates. Lint PASS."
  }
 ]
