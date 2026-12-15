@@ -1252,8 +1252,8 @@
   "format": "photo",
   "topic": "Trading 101: what a limit order is",
   "hook": "A limit order buys only at your price",
-  "status": "built-not-scheduled",
-  "publer_id": null,
+  "status": "scheduled",
+  "publer_id": "6b21c48bd045bb007aebb5fa",
   "doc_row": false,
   "media_commit": "6e77ebedddcafd79ed246b136d7a1532787d3cac"
  }
