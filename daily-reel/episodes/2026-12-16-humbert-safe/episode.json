@@ -1,0 +1,205 @@
+{
+ "slug": "humbert-safe",
+ "thumb": {
+  "text": "She borrowed millions on a locked safe",
+  "hi": [
+   "millions",
+   "safe"
+  ],
+  "kicker": "True story",
+  "img": "s01",
+  "zoom": 1.2,
+  "fx": 50,
+  "fy": 65
+ },
+ "highlight": [
+  "twenty",
+  "safe",
+  "Humbert",
+  "millions",
+  "locked",
+  "fortune",
+  "American",
+  "millionaire",
+  "sealed",
+  "brothers",
+  "loans",
+  "in1902",
+  "button",
+  "Madrid",
+  "five",
+  "inside"
+ ],
+ "scenes": [
+  {
+   "at": "One woman",
+   "img": "s02",
+   "mode": "wide"
+  },
+  {
+   "at": "thanks to a",
+   "img": "s03",
+   "mode": "wide"
+  },
+  {
+   "at": "nobody was",
+   "img": "s01",
+   "mode": "wide"
+  },
+  {
+   "at": "Her name",
+   "img": "s01",
+   "mode": "close",
+   "fx": 50,
+   "fy": 30
+  },
+  {
+   "at": "a peasant",
+   "img": "s04",
+   "mode": "wide"
+  },
+  {
+   "at": "who charmed",
+   "img": "s05",
+   "mode": "wide"
+  },
+  {
+   "at": "Bankers lent",
+   "img": "s06",
+   "mode": "wide"
+  },
+  {
+   "at": "all against",
+   "img": "s03",
+   "mode": "close",
+   "fx": 50,
+   "fy": 45
+  },
+  {
+   "at": "So how do",
+   "img": "s07",
+   "mode": "wide"
+  },
+  {
+   "at": "Four steps",
+   "img": "s07",
+   "mode": "close",
+   "fx": 60,
+   "fy": 40
+  },
+  {
+   "at": "Step one",
+   "step": 1
+  },
+  {
+   "at": "She said",
+   "img": "s08",
+   "mode": "wide"
+  },
+  {
+   "at": "on a train",
+   "img": "s08",
+   "mode": "close",
+   "fx": 60,
+   "fy": 40
+  },
+  {
+   "at": "he left",
+   "img": "s09",
+   "mode": "wide"
+  },
+  {
+   "at": "Step two",
+   "step": 2
+  },
+  {
+   "at": "The papers",
+   "img": "s10",
+   "mode": "wide"
+  },
+  {
+   "at": "but a family",
+   "img": "s11",
+   "mode": "wide"
+  },
+  {
+   "at": "kept it",
+   "img": "s11",
+   "mode": "close",
+   "fx": 50,
+   "fy": 55
+  },
+  {
+   "at": "Step three",
+   "step": 3
+  },
+  {
+   "at": "Her own",
+   "img": "s12",
+   "mode": "wide"
+  },
+  {
+   "at": "and new",
+   "img": "s13",
+   "mode": "wide"
+  },
+  {
+   "at": "paid off",
+   "img": "s13",
+   "mode": "close",
+   "fx": 50,
+   "fy": 35
+  },
+  {
+   "at": "Step four",
+   "step": 4
+  },
+  {
+   "at": "In1902",
+   "img": "s15",
+   "mode": "wide"
+  },
+  {
+   "at": "with ten",
+   "img": "s14",
+   "mode": "wide"
+  },
+  {
+   "at": "Inside An",
+   "img": "s16",
+   "mode": "wide"
+  },
+  {
+   "at": "a coin",
+   "img": "s16",
+   "mode": "close",
+   "fx": 55,
+   "fy": 50
+  },
+  {
+   "at": "and a button",
+   "img": "s17",
+   "mode": "wide"
+  },
+  {
+   "at": "She'd already",
+   "img": "s18",
+   "mode": "wide"
+  },
+  {
+   "at": "Police",
+   "img": "s19",
+   "mode": "wide"
+  },
+  {
+   "at": "she got",
+   "img": "s20",
+   "mode": "wide"
+  },
+  {
+   "at": "If nobody",
+   "img": "s21",
+   "mode": "wide"
+  }
+ ]
+}
