@@ -43,3 +43,4 @@ it removes the white studio halo that shows on lime. If a pose shows a white gap
 add a seed for it to `HOLES` in defringe.py and re-run.
 - defringe.py fades the figure out over ~14 px where it touches the photo's left/right/top border (fists, hat), so no straight crop line shows.
 - Pose 10: skip it. On lime the elbow is clipped by the photo edge; on dark (Dec 13) the defringe leaves a hole in the sleeve badge and the elbow shows a straight edge. Rotate 09, 08, 02, 07.
+- Pose 08 at kv.mjs framing (Dec 15): the photo border cuts the torso with a straight edge and the shirt reads "Hotcoi"; prefer 09, 02, 07 until its framing is fixed.
