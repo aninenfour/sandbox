@@ -1,6 +1,6 @@
-# App update carousel (second November release), white version: 10 slides, 1080x1350 (white-en/, white-zh/)
+# App update carousel (second November release), rich white version: 10 slides, 1080x1350 (rich-en/, rich-zh/)
 
-Final slides: `white-en/` and `white-zh/` (the earlier dark set in `en/`, `zh/` was replaced). Sources are in the header of `render.mjs`.
+Final slides: `rich-en/` and `rich-zh/` (render-rich.mjs). Earlier rounds: dark `en/`, `zh/` and plain white `white-en/`, `white-zh/`. Sources are in the header of `render.mjs`.
 The welfare center redesign is left out on purpose: it ships in the app but stays off until ops finish acceptance and reward setup.
 UI numbers on the slides are examples, not market data.
 
