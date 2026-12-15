@@ -4856,7 +4856,7 @@
   "type": "academy",
   "slot": "2026-12-15T08:30:00+08:00",
   "title": "Stocks 101: Why does Apple buy its own stock? $85.8B in one year so every share owns more. Cover nhero Tim Cook + W51 'q' hook on top (first use). tslide bars diluted average shares 2013 26.1B / 2016 22.0B / 2020 17.5B / 2023 15.8B / 2026 14.7B (about 44% fewer). nmath 297M x ~$289 = $85.8B; $132.2B / 14.72B = $8.98 (profit +18%, per share +20%). nchart $AAPL daily closes Sep 29 2025 to Dec 11 2026 with the ~$289 average buyback price line, head DEC 11 $339 (+17% on paper).",
-  "status": "scheduled",
+  "status": "published",
   "variant": "b",
   "layouts": [
    "nhero-q",
@@ -4886,7 +4886,8 @@
    "$AAPL closes: Yahoo Finance chart API; internal check Hotcoin aaplb_usdt Dec 11-14 closes 339.81 / 340.40 / 340.09"
   ],
   "media_commit": "cfa63f693b2bf3c57fe6aadf209e3c351df59ef0",
-  "note": "Built by the late Dec 14 15:40 run (20:05 UTC+8) for the owner's 08:30 morning test. Calendar topic kept (share buyback, Apple); no overlap with the listed recent themes. Tim Cook = executive chairman since Sep 1 2026 (John Ternus CEO); no text calls him CEO. The only price shown is dated (Dec 11 close). Template: news2.py nhero `q` option + render.py nmath lint reads '×'. Publer uploads/submits each timed out at 60 s but created exactly one post per account (checked by listing before every next step); media sent as commit-pinned media_urls."
+  "note": "Built by the late Dec 14 15:40 run (20:05 UTC+8) for the owner's 08:30 morning test. Calendar topic kept (share buyback, Apple); no overlap with the listed recent themes. Tim Cook = executive chairman since Sep 1 2026 (John Ternus CEO); no text calls him CEO. The only price shown is dated (Dec 11 close). Template: news2.py nhero `q` option + render.py nmath lint reads '×'. Publer uploads/submits each timed out at 60 s but created exactly one post per account (checked by listing before every next step); media sent as commit-pinned media_urls.",
+  "ig_url": "https://www.instagram.com/p/Dg8vryninAb/"
  },
  {
   "id": "2026-12-15-oracle-sales-up-stock-down",
@@ -4896,7 +4897,7 @@
   "score": 11,
   "score_detail": "Hook 3, Relevance 2, Freshness 3, Visual 3",
   "candidates": "Oracle Q2 11/12 (picked); OCC opens stablecoin licence window before the GENIUS Act Jan 18 deadline 10/12 (USDT/stablecoin theme ran Dec 14); Fed's Kashkari 'crypto has no actual use case' 10/12 (Sunday TV opinion); overnight $BTC -4.3% / $ETH -6.1% (price recap, Hotcoin Daily News covers it; ETH $1,384 is above the Dec 5 low $1,246); Trezor 114K-customer leak + Etherscan breach + Mallers/Satoshi coins (key-security theme, paused to Dec 20); Tether 3,800 wallets frozen (repeat of Dec 14 A7/Tether).",
-  "status": "scheduled",
+  "status": "published",
   "layouts": [
    "nhero",
    "nchart",
@@ -4932,7 +4933,8 @@
    "Oracle logo: Wikimedia Commons (Oracle_logo.svg)"
   ],
   "media_commit": "74a4f9c76f315026fd72c786e8c9d6021b4de0c1",
-  "note": "07:40 run. Second big-tech stock story of the day after the 08:30 Apple buyback Academy, picked because it was the strongest story of the last 24 h (the review's candidate, re-verified: Oracle release + TheStreet/GuruFocus via Yahoo + Reuters/WSJ headlines). The review's '+3-5% after hours' had faded to ~+1.3% ($99.86) by 23:41 UTC, so no after-hours move appears in public text; the only price shown is the dated Dec 14 close. Real face on the cover (Larry Ellison, chairman/CTO; no text calls him CEO; CEO is Clay Magouyrk). No ntrack: the story has no run of dated steps worth a track (experiment 1 of 2 used Dec 14). Oracle logo = real Commons file (assets/logos/ORCL.svg, filled Oracle red #C74634, centred). Stock closes from Yahoo Finance (no exchange named; the Hotcoin orclb token only an internal check). nmath sum: 6.4 - 30.8 = -24.4 (capex = op cash flow - FCF from the release; call says ~$31B). Slide 4 tag collision fixed by moving tags, re-render clean. All 5 Publer submits returned done, one post per account (listing checked)."
+  "note": "07:40 run. Second big-tech stock story of the day after the 08:30 Apple buyback Academy, picked because it was the strongest story of the last 24 h (the review's candidate, re-verified: Oracle release + TheStreet/GuruFocus via Yahoo + Reuters/WSJ headlines). The review's '+3-5% after hours' had faded to ~+1.3% ($99.86) by 23:41 UTC, so no after-hours move appears in public text; the only price shown is the dated Dec 14 close. Real face on the cover (Larry Ellison, chairman/CTO; no text calls him CEO; CEO is Clay Magouyrk). No ntrack: the story has no run of dated steps worth a track (experiment 1 of 2 used Dec 14). Oracle logo = real Commons file (assets/logos/ORCL.svg, filled Oracle red #C74634, centred). Stock closes from Yahoo Finance (no exchange named; the Hotcoin orclb token only an internal check). nmath sum: 6.4 - 30.8 = -24.4 (capex = op cash flow - FCF from the release; call says ~$31B). Slide 4 tag collision fixed by moving tags, re-render clean. All 5 Publer submits returned done, one post per account (listing checked).",
+  "ig_url": "https://www.instagram.com/p/Dg85__PivOa/"
  },
  {
   "id": "2026-12-15-memereact-skip",

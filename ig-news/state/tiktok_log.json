@@ -1228,10 +1228,11 @@
   "format": "photo",
   "topic": "Stocks 101: why Apple buys back its own stock",
   "hook": "Why does $AAPL buy back its own stock? $85.8B in one year",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b1fde65a9707cfc32189152",
   "doc_row": true,
-  "media_commit": "cfa63f693b2bf3c57fe6aadf209e3c351df59ef0"
+  "media_commit": "cfa63f693b2bf3c57fe6aadf209e3c351df59ef0",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7719322045049277702"
  },
  {
   "id": "2026-12-15-oracle-sales-up-stock-down",
@@ -1239,9 +1240,10 @@
   "format": "photo",
   "topic": "Oracle Q2: sales up 38%, stock still down 70%",
   "hook": "$ORCL sales jumped 38%. Its stock is still 70% below the top",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b2080508444c65792489daf",
   "doc_row": true,
-  "media_commit": "74a4f9c76f315026fd72c786e8c9d6021b4de0c1"
+  "media_commit": "74a4f9c76f315026fd72c786e8c9d6021b4de0c1",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7719345402478169365"
  }
 ]
