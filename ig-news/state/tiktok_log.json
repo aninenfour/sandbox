@@ -1254,7 +1254,7 @@
   "hook": "A limit order buys only at your price",
   "status": "scheduled",
   "publer_id": "6b21c48bd045bb007aebb5fa",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "6e77ebedddcafd79ed246b136d7a1532787d3cac"
  }
 ]

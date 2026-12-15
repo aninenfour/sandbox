@@ -4,7 +4,7 @@ Tutorial kinds: tcover, tslide  — light paper style, numbered chapters, data v
 Weekly kinds:   wcover, wday    — full-bleed photo / gradient, big date titles, event lists.
 Visual blocks for tslide "visual": line, bars, donut, table, timeline, stats, image.
 """
-import html as H, math
+import html as H, math, re
 
 GREEN, RED, INK, PAPER = '#7EC25A', '#E5322D', '#0E1012', '#F3F2EC'
 DGREEN = '#3E8E1E'
@@ -34,7 +34,7 @@ CSS = """
 .vis table{width:100%;border-collapse:collapse;font-size:27px}
 .vis td,.vis th{padding:14px 10px;border-bottom:1px solid #e7e7e2;text-align:left}
 .vis th{font-size:21px;color:#7b8186;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
-.vis td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.vis td.n,.vis th.n{text-align:right;font-variant-numeric:tabular-nums}.vis td.n,.vis td.v{font-weight:600}
 .tsrc{position:absolute;left:62px;bottom:112px;font-size:18px;color:#8c9196}
 .tl{display:flex;flex-direction:column;gap:0}
 .tl .it{display:grid;grid-template-columns:150px 30px 1fr;align-items:start;min-height:84px}
@@ -150,8 +150,14 @@ def vis_html(v, g, base):
     elif t == 'donut':
         inner = svg_donut(v)
     elif t == 'table':
-        head = ''.join(f'<th>{_esc(c)}</th>' for c in v['cols'])
-        rows = ''.join('<tr>' + ''.join(f'<td class="{"n" if j else ""}">{g["inline"](str(c))}</td>' for j, c in enumerate(r)) + '</tr>' for r in v['rows'])
+        # Review Dec 16: only all-number columns are right-aligned, and their header follows them; word columns
+        # (e.g. "Right away" / "When the price gets there") stay left-aligned under a left header.
+        num = re.compile(r'^[\s$€£+\-−~≈<>]*\d[\d.,]*\s*(%|[KMBTx]|BTC|ETH)?\s*$')
+        ncol = len(v['cols'])
+        isnum = [j > 0 and all(num.match(re.sub(r'<[^>]+>', '', str(r[j]))) for r in v['rows'] if j < len(r) and str(r[j]).strip()) for j in range(ncol)]
+        cls = lambda j: 'n' if j < ncol and isnum[j] else ('v' if j else '')
+        head = ''.join(f'<th class="{cls(j)}">{_esc(c)}</th>' for j, c in enumerate(v['cols']))
+        rows = ''.join('<tr>' + ''.join(f'<td class="{cls(j)}">{g["inline"](str(c))}</td>' for j, c in enumerate(r)) + '</tr>' for r in v['rows'])
         inner = f'<table><tr>{head}</tr>{rows}</table>'
     elif t == 'timeline':
         inner = '<div class="tl">' + ''.join(f'<div class="it"><div class="y">{_esc(i["y"])}</div><div class="ln"></div><div class="tx">{g["inline"](i["t"])}</div></div>' for i in v['items']) + '</div>'

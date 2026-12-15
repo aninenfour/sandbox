@@ -1062,5 +1062,33 @@
   "installs": [],
   "owner_decision": "Telegram video posts (tier list Dec 13, chart lesson Dec 14) both show message id 0 in Publer: please confirm both videos are in the channel.",
   "skipped": true
+ },
+ {
+  "date": "2026-12-16",
+  "time_utc": "2026-12-15T22:50Z",
+  "academy_scheduling": "URGENT first: Dec 16 08:30 limit-order Academy was unscheduled (Publer down for the Dec 15 15:40 run). Publer answered at once today. Listing Dec 16 showed the IG 08:30 carousel already created by the Dec 15 submit (6b20f0978444c6579249c280, kept, no duplicate); no Dec 15-16 drafts or failed posts. Scheduled one account per call: FB 08:30 6b21c47f82c03eb77a489d9a, TikTok photo 08:32 6b21c48bd045bb007aebb5fa, IG Story 08:35 6b21c490d045bb007aebb603, Research X 10:00 6b21c498d045bb007aebb63e; re-listed: exactly one per channel. Tracker + TikTok doc rows added (Scheduled).",
+  "looked_at": "Publer IG/FB/TikTok post insights Dec 8-16; every desk post published Dec 15 06:50 to Dec 16 06:50 UTC+8 (Apple buyback Academy and Oracle Q2 news, IG/FB/TikTok/Story/Research X each); everything desk-scheduled to Dec 17 18:50 (limit-order Academy, 5 channels; team X posts out of scope). Renders: Oracle 5 slides + Story, limit-order 4 slides + Story. lint_public_text.py PASS on the Apple, Oracle and limit-order post.json.",
+  "metrics_summary": "Morning Academy test, early: Dec 14 ETF at ~46 h IG 34 / FB 24 / TikTok 717 vs the evening baseline IG 37.7 / FB 16.6 / TikTok 236 (FB and TikTok above, IG just below). Dec 15 Apple at ~22 h IG 13 / FB 10 / TikTok 153 (weak start). Oracle news at ~21 h IG 19 / FB 7 / TikTok 108, the third weak desk morning news in a row. Reels lead IG (Gibson mining video 145, death-cross chart lesson 114) and TikTok (Gibson 793).",
+  "academy_0830_test": "ETF (Dec 14) ~46 h: IG 34, FB 24, TikTok 717. Apple (Dec 15) ~22 h: IG 13, FB 10, TikTok 153. Final judgement Dec 21.",
+  "ntrack_experiment": "Still 1 of 2 used (Dec 14 USDT); Dec 15 Oracle used nchart/nbars/nmath. Judge Dec 21.",
+  "public_text": {
+   "checked": 15,
+   "competitor_hits": 0,
+   "missing_cashtags": 0,
+   "fixed": 0,
+   "detail": "10 desk posts published in the window (Apple, Oracle x5 channels each) + 5 desk posts scheduled (limit-order Academy). CoinGecko and Yahoo Finance in the limit-order first comment are cross-checks, not exchanges; prices on slides and captions are 'Hotcoin price' and dated Dec 15. Team posts out of scope."
+  },
+  "dated_price_rule": "Limit-order Academy shows Dec 15 prices about 17 h later; dated on slides 3-4 and in IG/FB ('Hotcoin prices from Dec 15'), TikTok ('Hotcoin prices, Dec 15') and Research X ('on Dec 15').",
+  "findings": [
+   "Recurring table bug (extra_templates.py tslide visual 'table'): every value column was right-aligned and bold while its header stayed left, so word tables read as one run-on line (limit-order slide 2: 'Right away  When the price gets there'; same in funding-rate Dec 12 and hot/cold wallets Nov 16). Fixed (see changes).",
+   "Limit-order caption line 1 'A limit order buys only at your price. $BTC showed how on Dec 15' has no number in line 1. Catchier: '$BTC fell to $43.7K on Dec 15. A $44K limit order caught it'. Not a rule-1/2 error, so the scheduled post is left as is.",
+   "Oracle slide 2: the red 'DEC 14 $98.60' head label sits flush on the right edge. Cosmetic; published, not touched.",
+   "IG listing shows the Dec 15-created carousel as 'Photo' with one thumbnail, like earlier carousels; its media count and first comment can't be read through the listing tool."
+  ],
+  "changes": [
+   "extra_templates.py table visual: a column is right-aligned (header too) only when every cell is a number ($, %, K/M/B, BTC); word columns stay left-aligned under a left header (value cells keep weight 600). Tested by re-rendering copies of the limit-order (slide 2) and 1% rule (slide 4) posts and comparing before/after; test copies removed. Scheduled/published media untouched."
+  ],
+  "owner_decision": "The 'Grow IG and TikTok' channel changes are still unconfirmed by the owner and were not applied.",
+  "skipped": false
  }
 ]
