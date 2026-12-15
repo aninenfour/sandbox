@@ -12,11 +12,11 @@ fs.rmSync(ROOT, {recursive: true, force: true});
 
 const LANGS = [
   {code: 'EN', posts: require('./posts.cjs'), img: 'rich-en', doc: 'Hotcoin App Update Posts (EN).docx', md: 'posts.md', ea: 'Arial',
-    L: {title: 'Hotcoin app update: release posts', intro: '3 posts for the week of Dec 15, 2026. Pic 1 of every post is the same cover image. Files in the zip (EN folder) are named postN-picN so they can be uploaded in order. Graphics below are embedded at full resolution (2160 x 2700).',
+    L: {title: 'Hotcoin app update: release posts', intro: '4 posts for the week of Dec 15, 2026. Posts 1 to 3 start with the same cover image; Post 4 (trading bots) has its own set. Files in the zip (EN folder) are named postN-picN so they can be uploaded in order. Graphics below are embedded at full resolution (2160 x 2700).',
       head: ['Post', 'Day', 'Theme', 'Images (upload in this order)'], post: 'Post', day: 'Suggested day', copy: 'Post copy', plat: 'Platform', text: 'Copy', x: 'X (thread)',
       long: 'Telegram, Facebook, Instagram', album: 'All images as one album / carousel', igOnly: 'Instagram only, add: ', li: 'LinkedIn', img: 'image', noimg: 'no image'}},
   {code: 'ZH', posts: require('./posts-zh.cjs'), img: 'rich-zh', doc: 'Hotcoin App Update Posts (中文).docx', md: 'posts-zh.md', ea: 'Microsoft YaHei',
-    L: {title: 'Hotcoin App 版本更新：发布帖子', intro: '2026 年 12 月 15 日当周共 3 篇帖子。每篇的第 1 张图均为同一张封面。压缩包 ZH 文件夹中的图片按 postN-picN 命名，按顺序上传即可。下方图片均为原图画质（2160 x 2700）。',
+    L: {title: 'Hotcoin App 版本更新：发布帖子', intro: '2026 年 12 月 15 日当周共 4 篇帖子。帖子 1~3 的第 1 张图为同一张封面；帖子 4（交易机器人）使用独立图片。压缩包 ZH 文件夹中的图片按 postN-picN 命名，按顺序上传即可。下方图片均为原图画质（2160 x 2700）。',
       head: ['帖子', '日期', '主题', '图片（按此顺序上传）'], post: '帖子', day: '建议发布日期', copy: '帖子文案', plat: '平台', text: '文案', x: 'X（Thread）',
       long: 'Telegram、Facebook、Instagram', album: '全部图片作为相册 / 轮播图发布', igOnly: '仅 Instagram 加上：', li: 'LinkedIn', img: '图片', noimg: '无图片'}},
 ];

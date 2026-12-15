@@ -121,4 +121,45 @@ Update the Hotcoin app: hotcoin.com
 Copy trading and futures trading carry high risk. This is not financial advice.
 #Hotcoin #CopyTrading #Privacy #Crypto`,
   },
+  {
+    n: 4, day: 'Sat, Dec 19', theme: 'Trading bots: Futures Martingale',
+    pics: [['11', 'martingale-bot'], ['12', 'how-a-round-works'], ['13', 'risk-controls']],
+    x: [
+      ['Meet the Futures Martingale bot in Hotcoin Trading bots 🤖\n\nSet the rules once. It opens, adds and takes profit for you, round after round.\n\nHow it works 🧵', 1],
+      ['📉 It adds as price dips, then exits at your target\n\nGoing long? Each time price drops by your step (0.5% by default) the bot adds, pulling your average entry closer. At your take profit (1% by default) the round closes.', 2],
+      ['🛡️ Built-in controls\n\nOptional stop loss (1 to 99%), custom cycles, a price trigger to start, a full order preview, and leverage warnings above 5x.', 3],
+      ['Find it under Trading bots 👉 hotcoin.com\n\nMartingale adds to losing positions. Futures and trading bots are high risk and can be liquidated. Not financial advice. #Hotcoin #BTC', 0],
+    ],
+    long: `🤖 Futures Martingale bot: set the rules, it trades
+
+Hotcoin Trading bots now has two strategies: Futures grid and Futures Martingale.
+
+How it works
+📉 Pick a USDT perpetual and a direction. The bot opens a first order and adds each time price moves against you by your step (0.5% by default), pulling your average entry closer to the market price.
+🎯 When price recovers to your take profit target (1% per round by default), the bot closes the whole round. With infinite cycles on, it starts the next round automatically.
+
+Defaults: 0.5% step, 1% take profit, 5x leverage, up to 8 adds. All adjustable.
+
+🛡️ Controls
+• Optional stop loss from 1% to 99%, which takes priority over take profit
+• Infinite or custom cycles (1 to 999), start now or at a trigger price
+• Preview every order and the estimated liquidation price before you start
+• Leverage warnings above 5x and above 20x
+
+📍 Find it under Trading bots: on the home screen, in the futures page tabs and in the futures "More" menu.
+📲 hotcoin.com
+
+⚠️ A Martingale strategy adds to losing positions. Futures and trading bots are high risk and can lead to liquidation. Not financial advice.`,
+    ig: '#Hotcoin #HotcoinMagic #tradingbot #futures #crypto',
+    li: `Hotcoin Trading bots now offers two strategies: Futures grid and Futures Martingale.
+
+The Martingale bot adds to a USDT perpetual position each time price moves against it by a set step, which brings the average entry closer to the market price. When the price recovers to the take profit target, it closes the whole round and can start the next one.
+
+Users set the step, take profit, leverage and maximum number of adds, with an optional stop loss, a custom number of cycles, a full order preview and leverage warnings above 5x.
+
+Find it under Trading bots in the Hotcoin app: hotcoin.com
+
+A Martingale strategy adds to losing positions. Futures and trading bots carry high risk, including liquidation. This is not financial advice.
+#Hotcoin #TradingBots #Futures #Crypto`,
+  },
 ];

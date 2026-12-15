@@ -83,8 +83,8 @@ for(let j=0;j<h;j++)for(let k=0;k<w;k++){const d=Math.hypot(k-w/2,j-h/2)/(w/2);i
 let v=Math.max(0,1-Math.hypot(dx,dy)*.9)*.8+(1-d)*.25;v=Math.min(1,v*(1-Math.pow(d,6)));if(v*64>B[j%8][k%8]){const q=(j*w+k)*4;im.data[q]=126;im.data[q+1]=194;im.data[q+2]=90;im.data[q+3]=255;}}x.putImageData(im,0,0);});
 </script>`;
 
-const page = (title, sub, stage) => `<!doctype html><html><head><meta charset="utf-8">${css()}</head><body><div class="wash"></div>
-<img class="logo" src="${LOGO_B}"><div class="tag">${t('APP UPDATE', 'App 更新')}</div>
+const page = (title, sub, stage, tag) => `<!doctype html><html><head><meta charset="utf-8">${css()}</head><body><div class="wash"></div>
+<img class="logo" src="${LOGO_B}"><div class="tag">${tag || t('APP UPDATE', 'App 更新')}</div>
 <div class="title"><h1>${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div>${stage}${orbJs}</body></html>`;
 
 const phone = (x, y, inner, rot = 0, scale = 1) => `<div class="phone" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg) scale(${scale});transform-origin:center top">
@@ -343,6 +343,73 @@ ${phone(440, 560, orderScreen())}
 ${[['coin', t('Quantity (BTC)', '数量 (BTC)'), '0.448 BTC'], ['scales', t('Contract value', '合约价值'), '20,000 USDT'], ['wallet', t('Cost value', '成本价值'), '1,000 USDT'], ['stack', t('Quantity (Cont)', '数量 (张)'), '448 Cont']]
   .map(([ic, n, ex], k) => `<div class="row" style="gap:14px;padding:16px 16px;margin-top:8px;border-radius:16px;${k === 2 ? 'background:rgba(184,242,106,.10);border:1.5px solid #B8F26A' : 'border:1px solid #20252B'}"><div class="tile" style="width:52px;height:52px;border-radius:15px;background:${k === 2 ? '#B8F26A' : 'rgba(255,255,255,.05)'}">${(k === 2 ? fi : i)(ic, `font-size:30px;color:${k === 2 ? '#0B0E11' : '#8a9097'}`)}</div>
 <span style="flex:1;font:${k === 2 ? 700 : 600} 22px 'Inter Tight',${F()}sans-serif;color:${k === 2 ? '#fff' : '#9aa1a8'}">${n}</span><span class="mono" style="font-size:16px;color:#6d747b">${ex}</span>${k === 2 ? fi('check-circle', 'font-size:28px;color:#B8F26A') : ''}</div>`).join('')}</div>`));
+
+// ---------- trading bots (Post 4): futures Martingale, from the 合约马丁格尔机器人 PRD ----------
+// Defaults from the PRD: add every 0.5% adverse move, 1% take profit per round, 5x leverage, 8 max adds, infinite cycles,
+// start immediately, stop loss optional (1 to 99%). USDT perps only. Leverage colours: <=5x green, 6-20x yellow, >20x red.
+const BOTTAG = () => t('TRADING BOTS', '交易机器人');
+const field = (label, val, unit, hi) => `<div class="inp" style="margin-bottom:9px;${hi ? 'border-color:#B8F26A;background:rgba(184,242,106,.06)' : ''}"><span class="sm" style="${hi ? 'color:#B8F26A' : ''}">${label}</span><span class="mono" style="font-size:18px">${val} <span style="color:#7E858C">${unit}</span></span></div>`;
+const botScreen = () => `<div class="sx row" style="gap:14px;margin:10px 0 14px">${i('caret-left', 'font-size:26px')}<span style="font:700 24px 'Inter Tight',${F()}sans-serif">${t('Trading bots', '交易机器人')}</span><span style="margin-left:auto;font-size:24px;color:#9aa1a8">${i('question')}</span></div>
+<div class="sx row" style="gap:22px;font:600 17px 'Inter Tight',${F()}sans-serif;color:#7E858C;border-bottom:1px solid var(--ln);padding-bottom:12px"><span>${t('Futures grid', '合约网格')}</span>
+<span style="position:relative;color:#fff">${t('Futures Martingale', '合约马丁格尔')}<span style="position:absolute;right:-34px;top:-12px;font:700 10px 'JetBrains Mono';background:#B8F26A;color:#0B0E11;border-radius:4px;padding:2px 4px">NEW</span><span style="position:absolute;left:0;right:0;bottom:-13px;height:3px;border-radius:2px;background:#B8F26A"></span></span></div>
+<div class="sx row" style="gap:10px;margin:14px 0 12px"><img src="${COIN('btc')}" style="width:30px;height:30px"><span style="font:700 19px 'Inter Tight'">BTCUSDT</span><span class="chip" style="padding:3px 7px;font-size:12px;background:#1e2429;color:#9aa1a8">${t('Perp', '永续')}</span><span class="mono" style="margin-left:auto;font-size:16px">44,612.6</span></div>
+<div class="sx"><div class="seg" style="margin-bottom:12px"><div class="on" style="background:#2DBD85;color:#fff">${t('Long', '做多')}</div><div>${t('Short', '做空')}</div></div>
+${field(t('Add every (drop)', '跌多少加仓'), '0.5', '%', 1)}${field(t('Take profit per round', '单周期止盈目标'), '1', '%', 1)}
+<div class="row" style="gap:9px;margin-bottom:9px"><div class="inp" style="flex:1"><span class="sm">${t('Leverage', '杠杆')}</span><span class="chip" style="background:rgba(45,189,133,.16);color:#2DBD85">5x</span></div><div class="inp" style="flex:1"><span class="sm">${t('Max adds', '最大加仓次数')}</span><span class="mono" style="font-size:18px">8</span></div></div>
+${field(t('Initial order margin', '初始订单保证金'), '20', 'USDT')}${field(t('Add order margin', '加仓单保证金'), '20', 'USDT')}
+<div style="background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:6px 14px;margin:4px 0 10px">${[[t('Cycles', '循环次数'), t('Infinite', '无限循环')], [t('Start', '开始条件'), t('Immediately', '立即触发')], [t('Stop loss', '止损条件'), t('Not set', '未设置')]].map(([a, b], k) => `<div class="row" style="justify-content:space-between;padding:9px 0;${k ? 'border-top:1px solid var(--ln)' : ''}"><span class="sm">${a}</span><span style="font:600 15px 'Inter Tight',${F()}sans-serif">${b} ${i('caret-right', 'font-size:13px;color:#7E858C')}</span></div>`).join('')}</div>
+<div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="sm">${t('Total margin', '总保证金')}</span><span class="mono" style="font-size:16px">180 USDT</span></div>
+<div class="btn" style="background:#B8F26A;color:#0B0E11">${t('Preview orders', '预览订单')}</div></div>`;
+
+// 11 bot hero
+S.push(() => page(t('Futures Martingale bot:<br>set the rules, it trades', '合约马丁格尔机器人<br>设好规则，自动执行'), t('Now in Trading bots, next to Futures grid.', '现已上线交易机器人，与合约网格并列。'),
+  `${orb(-140, 560, 540, .45)}${orb(760, 1040, 400, .35)}<div class="layer lg1" style="left:410px;top:480px;width:560px;height:900px;transform:rotate(5deg)"></div>
+${phone(440, 430, botScreen())}
+<div class="co" style="left:60px;top:620px;width:540px;padding:28px">
+<div class="row" style="gap:16px;margin-bottom:20px"><div class="tile" style="width:60px;height:60px;border-radius:18px;background:#B8F26A">${fi('robot', 'font-size:36px;color:#0B0E11')}</div><span class="lbl">${t('Default setup', '默认参数')}</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${[[t('Add every', '加仓间隔'), '0.5%', 'arrow-down-right'], [t('Take profit', '止盈目标'), '1%', 'target'], [t('Leverage', '杠杆'), '5x', 'gauge'], [t('Max adds', '最大加仓'), '8', 'stack']].map(([a, b, ic]) => `<div style="background:rgba(255,255,255,.05);border:1px solid #23282E;border-radius:20px;padding:18px">
+<div class="row" style="gap:10px;color:#8a9097;font:600 18px 'Inter Tight',${F()}sans-serif">${i(ic, 'font-size:24px;color:#B8F26A', 'ph-bold')}${a}</div><div class="mono" style="font-size:46px;font-weight:700;margin-top:6px">${b}</div></div>`).join('')}</div></div>`, BOTTAG()));
+
+// 12 how a round works
+S.push(() => {
+  const P0 = 44600, step = .005, adds = 3; const P = [P0, ...Array.from({length: adds}, (_, k) => P0 * (1 - step * (k + 1)))];
+  const avg = (n) => n / P.slice(0, n).reduce((a, p) => a + 1 / p, 0); const A = avg(P.length), TP = A * 1.01;
+  const fmt = v => v.toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const W = 840, H = 610, mn = 43700, mx = 44950; const y = v => 20 + (H - 40) * (1 - (v - mn) / (mx - mn));
+  // price path: start at P0, dip through the add levels, rebound to TP
+  const path = [[0, P0 + 40], [60, P0], [150, P[1] + 60], [200, P[1]], [260, P[1] + 90], [330, P[2]], [380, P[2] + 70], [450, P[3]], [490, P[3] - 60], [560, P[3] + 120], [640, A], [720, TP - 60], [770, TP]];
+  const d = path.map(([x, v], k) => `${k ? 'L' : 'M'}${x},${y(v).toFixed(1)}`).join('');
+  const marks = [[60, P[0], t('First order', '首单')], [200, P[1], t('Add 1', '加仓 1')], [330, P[2], t('Add 2', '加仓 2')], [450, P[3], t('Add 3', '加仓 3')]];
+  return page(t('It adds as price dips<br>and exits at your target', '下跌时自动加仓<br>到达目标自动止盈'), t('Each add pulls your average entry closer to the price.', '每次加仓，开仓均价都更接近市价。'),
+    `${orb(-160, 560, 520, .45)}${orb(760, 1000, 420, .35)}<div class="layer lg2" style="left:90px;top:470px;width:900px;height:800px;transform:rotate(-3deg)"></div>
+<div class="ink" style="position:absolute;left:60px;top:450px;width:960px;height:820px;padding:36px 40px;z-index:4;border-radius:40px;background:linear-gradient(180deg,#161A1F,#0C0F12);box-shadow:0 60px 120px -20px rgba(11,14,17,.35)">
+<div class="row" style="justify-content:space-between;margin-bottom:18px"><div class="row" style="gap:12px"><img src="${COIN('btc')}" style="width:40px;height:40px"><span style="font:700 26px 'Inter Tight';color:#fff">BTCUSDT · ${t('Long', '做多')} · 5x</span></div><span class="lbl">${t('One round', '一轮示意')}</span></div>
+<svg width="${W + 40}" height="${H}" style="display:block;overflow:visible">
+<line x1="0" x2="${W}" y1="${y(TP)}" y2="${y(TP)}" stroke="#B8F26A" stroke-width="2" stroke-dasharray="8 6"/><line x1="0" x2="${W}" y1="${y(A)}" y2="${y(A)}" stroke="#8C939B" stroke-width="1.6" stroke-dasharray="5 6"/>
+<path d="${d}" fill="none" stroke="#E9ECEF" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+${marks.map(([x, v, l], k) => `<circle cx="${x}" cy="${y(v)}" r="11" fill="#2DBD85" stroke="#0C0F12" stroke-width="4"/><text x="${k ? x : x + 6}" y="${y(v) + 44}" text-anchor="${k ? 'middle' : 'end'}" font-family="Inter Tight" font-weight="700" font-size="19" fill="#2DBD85">${l}</text><text x="${k ? x : x + 6}" y="${y(v) + 68}" text-anchor="${k ? 'middle' : 'end'}" font-family="JetBrains Mono" font-size="16" fill="#8C939B">${fmt(v)}</text>`).join('')}
+<circle cx="770" cy="${y(TP)}" r="13" fill="#B8F26A"/><g transform="translate(600,${y(TP) - 70})"><rect width="240" height="48" rx="12" fill="#B8F26A"/><text x="120" y="32" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="21" fill="#0B0E11">${t('Round closed +1%', '本轮止盈 +1%')}</text></g>
+<text x="560" y="${y(TP) - 14}" text-anchor="end" font-family="JetBrains Mono" font-size="17" fill="#B8F26A">${t('Take profit', '止盈价')} ${fmt(TP)}</text>
+<text x="560" y="${y(A) - 14}" text-anchor="end" font-family="JetBrains Mono" font-size="17" fill="#8C939B">${t('Avg entry', '开仓均价')} ${fmt(A)}</text>
+</svg>
+<div class="row" style="gap:14px;margin-top:8px;color:#8a9097;font:500 20px 'Inter Tight',${F()}sans-serif">${i('arrows-clockwise', 'font-size:26px;color:#B8F26A', 'ph-bold')}${t('With infinite cycles on, the next round starts after each close.', '开启无限循环时，每轮平仓后自动开启下一轮。')}</div>
+<div style="font:500 16px 'Inter Tight',${F()}sans-serif;color:#5d646c;margin-top:8px">${t('Illustration with default settings (0.5% steps, equal margin per order).', '示意图，按默认参数（0.5% 间隔、每笔保证金相同）。')}</div></div>`, BOTTAG());
+});
+
+// 13 risk controls
+const advScreen = () => `${botScreen()}<div class="dim"></div><div class="sheet"><div class="grab"></div>
+<div style="font:700 22px 'Inter Tight',${F()}sans-serif;margin-bottom:14px">${t('Advanced settings', '高级设置')}</div>
+${[[t('Cycles', '循环次数'), [t('Infinite', '无限循环'), t('Custom (1 to 999)', '自定义 (1~999)')], 0], [t('Start condition', '开始条件'), [t('Immediately', '立即触发'), t('Price trigger', '价格触发')], 0]].map(([h, opts, on]) => `<div class="sm" style="margin:6px 0 8px">${h}</div><div class="seg" style="margin-bottom:12px">${opts.map((o, k) => `<div class="${k === on ? 'on' : ''}">${o}</div>`).join('')}</div>`).join('')}
+<div class="sm" style="margin:6px 0 8px">${t('Stop loss (1 to 99%)', '止损条件 (1~99%)')}</div>${field(t('Close the round at', '触发亏损'), '-8', '%', 1)}
+<div class="btn" style="background:#B8F26A;color:#0B0E11;margin-top:8px">${t('Confirm', '确定')}</div></div>`;
+S.push(() => page(t('Stop loss, cycles and<br>leverage warnings built in', '止损、循环次数<br>杠杆风险提示齐全'), t('Preview every order and the liquidation price first.', '提交前可预览全部订单和预估强平价。'),
+  `${orb(700, 560, 520, .45)}${orb(-160, 1000, 420, .35)}<div class="layer lg1" style="left:110px;top:480px;width:560px;height:900px;transform:rotate(-5deg)"></div>
+${phone(110, 430, advScreen())}
+<div class="co" style="left:480px;top:560px;width:540px;padding:26px 28px">
+<div class="row" style="gap:16px;margin-bottom:14px"><div class="tile" style="width:60px;height:60px;border-radius:18px;background:#B8F26A">${fi('gauge', 'font-size:36px;color:#0B0E11')}</div><span class="lbl">${t('Leverage check', '杠杆提示')}</span></div>
+${[['#2DBD85', '≤ 5x', t('Default zone', '默认区间')], ['#F0B90B', '6 to 20x', t('"Leverage is high"', '「当前杠杆偏高」')], ['#F6465D', '> 20x', t('"Liquidation risk"', '「强平风险」')]].map(([c, a, b], k) => `<div class="row" style="gap:16px;padding:14px 0;${k ? 'border-top:1px solid #20252B' : ''}"><span style="width:16px;height:16px;border-radius:50%;background:${c};box-shadow:0 0 16px ${c}"></span><span class="mono" style="font-size:28px;font-weight:700;width:150px;color:${c}">${a}</span><span style="font:600 21px 'Inter Tight',${F()}sans-serif;color:#cfd4d9">${b}</span></div>`).join('')}</div>
+<div class="cow" style="left:520px;top:960px;width:480px;padding:24px 26px">
+<div class="row" style="gap:16px"><div class="tile" style="width:64px;height:64px;background:#0B0E11">${fi('shield-warning', 'font-size:36px;color:#B8F26A')}</div><div><div class="lbl" style="color:#3E7A22">${t('Stop loss', '止损')}</div><div style="font:700 24px/1.25 'Inter Tight',${F()}sans-serif;margin-top:4px">${t('Closes the round at your limit, before take profit', '达到止损即平仓，优先于止盈')}</div></div></div></div>`, BOTTAG()));
 
 const [lang = 'en', scale = '2', only] = process.argv.slice(2);
 L = lang;
