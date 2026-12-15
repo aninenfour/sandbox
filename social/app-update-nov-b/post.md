@@ -2,7 +2,7 @@
 
 Final slides: `white-en/` and `white-zh/` (the earlier dark set in `en/`, `zh/` was replaced). Sources are in the header of `render.mjs`.
 The welfare center redesign is left out on purpose: it ships in the app but stays off until ops finish acceptance and reward setup.
-UI numbers on the slides are examples, not market data (chart slide is labelled "Illustrative chart").
+UI numbers on the slides are examples, not market data.
 
 ## X (EN), 4 images max: slides 1, 2, 3, 8
 New in the Hotcoin app 🚀
@@ -17,7 +17,7 @@ Update your app 👉 hotcoin.com
 
 Futures trading is high risk. Not financial advice.
 
-## Instagram / Facebook (EN), all 9 slides
+## Instagram / Facebook (EN), all 10 slides
 What's new in the Hotcoin app: 9 upgrades, swipe through 👉
 
 TradFi now has its own tab. Set TP/SL by PnL, ROI or price change, for the full position or just part of it. Preview your new average entry and liquidation price before you add. See the % gap to price right on the chart. Hotcoin Card 3.0 adds Dogpay Mastercard next to Wasabi Visa. Plus lead trader settings, a tidier inbox, privacy blur and faster Android alerts.
