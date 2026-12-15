@@ -160,6 +160,10 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   red, only TRX up (+0.8%), ZEC -12.5%, NEAR -9.0%. No cause claimed (no dated source found). Tracker row 35.
   21:00 ep 7 already scheduled.
 
+- Dec 15, 22:47 check: ep 7 did not go out at 21:00. Publer listed it as Draft, most likely reset by the Dec 14 caption
+  edit (update_publer_post). Moved to 23:15; releasing it from Draft to Scheduled needs the owner's OK in Publer.
+  Rule from now on: after any update_publer_post on a scheduled post, list it again and confirm status is Scheduled.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - Wed Dec 16 13:00 and 21:00: one 101 single (singles first, week 4 rule) and one history or archive clip at 21:00.
 - Thu Dec 17: Data Desk single 13:00; careers or Why Hotcoin 21:00.
