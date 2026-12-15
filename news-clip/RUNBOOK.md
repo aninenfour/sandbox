@@ -19,6 +19,9 @@ One run = one finished news-clip reel posted to Instagram (Reel), TikTok and Fac
   build time. Optional `calc` row ties the price to the story ("SATOSHI'S ~1M $BTC  $44.4B").
 - Pick the asset the story moves: coin news -> that coin; company news -> its tokenised stock on Hotcoin (`mstrb`, `nvdab`,
   `coinb`, `tslab`, `aaplb`); macro/Fed -> $BTC. Logo only from CoinGecko `image` (coins); no logo for stocks unless official.
+- Layout (owner Dec 15 v3): no kicker/date line, no extra story row on the band; the headline sits on the bottom safe line
+  (280 px reserve), the band and divider stack above it and the footage fills the rest. Put each speaker's name + role in
+  clip.json "names" (one entry per segment): a name tag shows above the ticker for that segment.
 - The first build freezes the data in `clips/<slug>/ticker-data.json`; re-renders reuse it so numbers match the caption.
   Build and post the same day; the caption says the time of the price ("Hotcoin $BTC, Dec 15, 14:00 UTC+8").
 - Footage priority: (1) same-week video of the person in the news under a free licence (government = public domain,

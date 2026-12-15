@@ -31,7 +31,7 @@ FF = "/usr/bin/ffmpeg"
 # format: canvas, footage box height, space kept free at the bottom (platform UI), subtitle offset above box bottom,
 # divider/kicker/headline sizes
 FORMATS = {
-    "reel": dict(W=1080, H=1920, BOX_H=1180, BOTTOM=330, SUB_UP=210, SUB_PX=58, KICK_PX=34, HL_PX=76, LOGO_PX=40),
+    "reel": dict(W=1080, H=1920, BOX_H=1180, BOTTOM=330, BOTTOM_TICK=280, SUB_UP=210, SUB_PX=58, KICK_PX=34, HL_PX=76, LOGO_PX=40),
     "x45":  dict(W=1080, H=1350, BOX_H=760,  BOTTOM=48,  SUB_UP=150, SUB_PX=50, KICK_PX=28, HL_PX=62, LOGO_PX=34),
 }
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -138,19 +138,24 @@ html,body{margin:0;width:WIDTHpx;height:HEIGHTpx;background:transparent;overflow
 .hi{color:#B8F26A}
 #sub{position:absolute;left:60px;right:60px;top:calc(BOXHpx - SUBUPpx);text-align:center;font:800 SUBPXpx/1.1 'Inter Tight';color:#fff;
  -webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+#name{position:absolute;left:40px;display:none;background:rgba(7,9,10,.86);border-left:6px solid #B8F26A;border-radius:6px;padding:10px 18px 12px}
+#name b{display:block;font:800 32px/1.1 'Inter Tight';color:#fff}
+#name i{display:block;font:700 24px/1.2 'JetBrains Mono';font-style:normal;color:#B8F26A;letter-spacing:.04em;margin-top:4px}
 </style></head><body>
 <div id="fade"></div><div id="panel"></div>
 <div id="div"><div class="ln"></div><img src="LOGO"><div class="ln"></div></div>
 <div id="kick">KICKER</div>
 <div id="hl">HEADLINE</div>
 <div id="sub"></div>
+<div id="name"></div>
 </body></html>"""
 
 JS = r"""
 const { chromium } = require('playwright');
 (async () => {
-  const [,, htmlPath, outDir, subsJson, W, H, BOTTOM] = process.argv;
+  const [,, htmlPath, outDir, subsJson, W, H, BOTTOM, TICKH, namesJson, SUBUP] = process.argv;
   const subs = JSON.parse(require('fs').readFileSync(subsJson, 'utf8'));
+  const names = JSON.parse(require('fs').readFileSync(namesJson, 'utf8'));
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: +W, height: +H }, deviceScaleFactor: 1 });
   await p.goto('file://' + htmlPath);
@@ -159,15 +164,41 @@ const { chromium } = require('playwright');
   // shrink the headline until it fits above the Reels caption zone (bottom ~330px)
   await p.evaluate(lim => { const h = document.getElementById('hl'); let s = parseFloat(getComputedStyle(h).fontSize);
     while (h.getBoundingClientRect().bottom > lim && s > 34) { s -= 2; h.style.fontSize = s + 'px'; } }, (+H) - (+BOTTOM));
+  // ticker clips (owner Dec 15: "why so high, bottom is so empty"): anchor the block to the bottom safe line,
+  // headline -> divider -> ticker band stacked upwards, the footage fills everything above
+  let box = 0;
+  if (+TICKH > 0) box = await p.evaluate(([lim, th, subup]) => {
+    const $ = id => document.getElementById(id), hl = $('hl'), k = $('kick'), dv = $('div');
+    hl.style.top = '0px'; let s = parseFloat(getComputedStyle(hl).fontSize);
+    while (hl.getBoundingClientRect().height > 230 && s > 40) { s -= 2; hl.style.fontSize = s + 'px'; }
+    let top = lim - hl.getBoundingClientRect().height; hl.style.top = top + 'px';
+    if (k.textContent.trim()) { top -= k.getBoundingClientRect().height + 14; k.style.top = top + 'px'; } else k.style.display = 'none';
+    const dh = dv.getBoundingClientRect().height; top -= dh + 22; dv.style.top = top + 'px';
+    const bx = Math.round(top - 18 - th);
+    $('panel').style.top = bx + 'px'; $('panel').style.height = (innerHeight - bx) + 'px';
+    $('fade').style.top = (bx - 160) + 'px'; $('sub').style.top = (bx - subup) + 'px';
+    return bx;
+  }, [(+H) - (+BOTTOM), +TICKH, +SUBUP]);
   await p.screenshot({ path: outDir + '/panel.png', omitBackground: true });
   // subtitles: one transparent PNG per chunk (panel hidden)
   await p.evaluate(() => { for (const id of ['panel','fade','div','kick','hl']) document.getElementById(id).style.visibility = 'hidden'; });
+  // speaker name tags (owner Dec 15): one PNG per segment that has a name, sitting just above the ticker
+  for (let i = 0; i < names.length; i++) {
+    if (!names[i]) continue;
+    await p.evaluate(([n, bx]) => { const e = document.getElementById('name');
+      e.innerHTML = ''; const b = document.createElement('b'); b.textContent = n[0]; e.appendChild(b);
+      if (n[1]) { const r = document.createElement('i'); r.textContent = n[1]; e.appendChild(r); }
+      e.style.display = 'block'; e.style.top = (bx - 24 - e.getBoundingClientRect().height) + 'px'; }, [names[i], box]);
+    await p.screenshot({ path: `${outDir}/name${String(i).padStart(2,'0')}.png`, omitBackground: true });
+  }
+  await p.evaluate(() => { document.getElementById('name').style.display = 'none'; });
   for (let i = 0; i < subs.length; i++) {
     await p.evaluate(t => { document.getElementById('sub').textContent = t; }, subs[i][2]);
     await p.screenshot({ path: `${outDir}/sub${String(i).padStart(3,'0')}.png`, omitBackground: true });
   }
   const info = await p.evaluate(() => ({ hl: getComputedStyle(document.getElementById('hl')).fontSize,
     bottom: document.getElementById('hl').getBoundingClientRect().bottom }));
+  info.box = box;
   console.log(JSON.stringify(info));
   await b.close();
 })();
@@ -211,7 +242,14 @@ def main(path, export_lines=False):
     open(f"{tmp}/page.html", "w").write(page)
     open(f"{tmp}/r.js", "w").write(JS)
     env = dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip())
-    subprocess.run(["node", f"{tmp}/r.js", f"{tmp}/page.html", tmp, f"{tmp}/subs.json", str(W), str(H), str(F["BOTTOM"])], check=True, env=env)
+    names = c.get("names") or []                       # per segment: ["Name", "Role, Org"] or null
+    json.dump(names, open(f"{tmp}/names.json", "w"))
+    bottom = F.get("BOTTOM_TICK", F["BOTTOM"]) if TICK else F["BOTTOM"]
+    r = subprocess.run(["node", f"{tmp}/r.js", f"{tmp}/page.html", tmp, f"{tmp}/subs.json", str(W), str(H), str(bottom),
+                        str(TICK_H), f"{tmp}/names.json", str(F["SUB_UP"])], check=True, env=env, capture_output=True, text=True)
+    info = json.loads(r.stdout.strip().splitlines()[-1]); print(json.dumps(info))
+    if TICK and info.get("box"):
+        BOX_H = info["box"]
 
     # 1) cut + join segments, footage scaled to fill the box
     seg_crops = c.get("seg_crops") or []
@@ -241,6 +279,13 @@ def main(path, export_lines=False):
         fc += f";[{n_in}:v]fps=30,setpts=PTS-STARTPTS[tk];[v1][tk]overlay=0:{BOX_H}:eof_action=repeat[vt]"
         last, n_in = "vt", n_in + 1
         print("ticker:", snap["pair"], len(snap["close"]), "bars, last", snap["close"][-1], "fetched", snap["fetched_utc8"], "UTC+8")
+    t0 = 0.0
+    for i, (sa, sb) in enumerate(segs):           # speaker name tags, held for each segment that has one
+        if i < len(names) and names[i]:
+            inputs += ["-i", f"{tmp}/name{i:02d}.png"]
+            fc += f";[{last}][{n_in}]overlay=0:0:enable='between(t,{t0:.2f},{t0 + sb - sa - 0.02:.2f})'[nm{i}]"
+            last, n_in = f"nm{i}", n_in + 1
+        t0 += sb - sa
     for i, (a, b, _) in enumerate(subs):
         inputs += ["-i", f"{tmp}/sub{i:03d}.png"]
         fc += f";[{last}][{i + n_in}]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[s{i}]"

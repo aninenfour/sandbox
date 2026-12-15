@@ -25,7 +25,7 @@
     "902:860:719:165"
   ],
   "transcript": "src/qday3.txt.json",
-  "kicker": "OCT 21, 2026 · GLOBAL ENCRYPTION DAY SUMMIT",
+  "kicker": "",
   "headline": "Satoshi's 1 million bitcoin vs quantum computers. Watch what experts warned",
   "hi": [
     "1 million bitcoin",
@@ -35,10 +35,24 @@
     "pair": "btc",
     "cashtag": "$BTC",
     "logo": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png",
-    "window_min": 240,
-    "calc": {
-      "label": "SATOSHI'S ~1M $BTC",
-      "mult": 1000000
-    }
-  }
+    "window_min": 240
+  },
+  "names": [
+    [
+      "Svea Windwehr",
+      "POLICY MANAGER, MOZILLA"
+    ],
+    [
+      "Svea Windwehr",
+      "POLICY MANAGER, MOZILLA"
+    ],
+    [
+      "Fabiana da Pieve",
+      "POST-QUANTUM TEAM LEADER, EU COMMISSION"
+    ],
+    [
+      "Neha Kochar",
+      "DIRECTOR OF ENGINEERING, MOZILLA"
+    ]
+  ]
 }
