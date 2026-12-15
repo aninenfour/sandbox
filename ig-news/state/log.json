@@ -4949,5 +4949,39 @@
   "slot": "2026-12-15T19:00:00+08:00",
   "status": "skipped",
   "note": "Owner test week Dec 14-20: Apple buyback Academy already scheduled at 08:30 by the Dec 14 15:40 run; 19:00 stays empty. Not a chart-lesson day (next Dec 17). DOT MATRIX not due (Fri)."
+ },
+ {
+  "id": "2026-12-16-academy-limit-order",
+  "type": "academy",
+  "slot": "2026-12-16T08:30:00+08:00",
+  "title": "Trading 101: What is a limit order? It buys only at your price or lower. nchart $BTC hourly closes Dec 14 00:00 $47.7K -> Dec 15 14:00 $43.7K under a $44K buy limit (Hotcoin price); nmath $10,000 / $44,369 (market, Dec 15 15:41) = 0.2254 BTC vs $10,000 / $44,000 (limit) = 0.2273 BTC.",
+  "status": "built-not-scheduled",
+  "variant": "a",
+  "layouts": [
+   "nhero-q",
+   "tslide-table",
+   "nchart",
+   "nmath"
+  ],
+  "platforms_planned": [
+   "ig 08:30 (01-04)",
+   "fb 08:30 (01-04)",
+   "tiktok_photo 08:32 (tt/01-04)",
+   "ig_story 08:35 (story.jpg)",
+   "x_research 10:00 (tt/01-04)"
+  ],
+  "media_commit": "6e77ebedddcafd79ed246b136d7a1532787d3cac",
+  "sources": [
+   "Hotcoin btc_usdt 1h klines + ticker Dec 15 15:41 UTC+8 (last 44,369.20, low 43,678.78)",
+   "Cross-check internal: CoinGecko min 43,685, Yahoo BTC-USD low 43,633"
+  ],
+  "note": "Dec 15 15:40 run. Topic changed from the calendar's 'NFT boom then vs now' (swapped with Dec 19: the Dec 16 21:30 WHAT IF is also an NFT story, and current NFT floors could not be checked twice); calendar updated. Rendered, lint PASS, no render warnings, pushed (6e77ebe). PUBLER DOWN: upload_publer_media_from_url timed out (16:xx), then submit_publer_posts IG carousel 08:30 (media_urls = raw 01-04 at 6e77ebe, caption + first_comment from post.json captions) returned 'upstream closed the stream before sending a response' (MAY HAVE BEEN CREATED), and every later Publer call (list_publer_posts x8, lookup_publer_media, get_publer_user) timed out over ~40 min. Stopped per Hard rules. NEXT RUN (Dec 16 07:40, 50 min before the slot): list Dec 16 scheduled posts first; if the IG 08:30 carousel exists keep it, else schedule it; then FB 08:30, TikTok photo 08:32 (tt/01-04), IG Story 08:35 (story.jpg), Research X 10:00 (tt/01-04), all captions in posts/2026-12-16-academy-limit-order/post.json. If 08:30 can no longer be met, use the next open slot (19:00 is free this week) and keep the Dec 15 date on prices."
+ },
+ {
+  "id": "2026-12-15-reel-skip",
+  "type": "reel",
+  "slot": "2026-12-15T21:30:00+08:00",
+  "status": "skipped",
+  "note": "Tuesday: no 21:30 story Reel (WHAT IF Wed + Sun, tier list Sat; IN COMMON stopped). Not a DOT MATRIX (Fri) or CHART LESSON day (next Dec 17, 07:40 run)."
  }
 ]

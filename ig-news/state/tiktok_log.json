@@ -1245,5 +1245,16 @@
   "doc_row": true,
   "media_commit": "74a4f9c76f315026fd72c786e8c9d6021b4de0c1",
   "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7719345402478169365"
+ },
+ {
+  "id": "2026-12-16-academy-limit-order",
+  "slot": "2026-12-16T08:32:00+08:00",
+  "format": "photo",
+  "topic": "Trading 101: what a limit order is",
+  "hook": "A limit order buys only at your price",
+  "status": "built-not-scheduled",
+  "publer_id": null,
+  "doc_row": false,
+  "media_commit": "6e77ebedddcafd79ed246b136d7a1532787d3cac"
  }
 ]
