@@ -208,6 +208,15 @@
    "url": "https://www.hotcoin.com/en_US/announcement/HotcoinWillDelistSelectedTradingPairson2026-12-18/",
    "hook": "depósitos param 17/12 08:00 UTC, trading 18/12 08:00 UTC, saques até 2027-01-17 08:00 UTC",
    "reward_type": "none"
+  },
+  {
+   "id": "delist-futures-1216-b",
+   "pt": "Deslistagem de futuros (PNUT, LYN, GUA)",
+   "start": "2026-12-15T22:06:00+08:00",
+   "end": "2026-12-16T15:00:00+08:00",
+   "url": "https://www.hotcoin.com/en_US/announcement/HotcoinWillDelistSelectedPerpetualFutureson2026-12-16-2/",
+   "hook": "novas posições param 16/12 06:30 UTC, fechamento e deslistagem 07:00 UTC; ordens abertas canceladas",
+   "reward_type": "none"
   }
  ]
 }

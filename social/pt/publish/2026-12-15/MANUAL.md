@@ -52,3 +52,24 @@ futuros envolvem alto risco. não é recomendação de investimento.
 qual evento da Hotcoin você tá jogando em dezembro? 👇
 
 Options: Campeonato 9 anos / TradFi taxa zero / Stardrop PREDICT / nenhum ainda
+
+## 6. Placar do dia (check 2, post as soon as possible; data is from 12:12)
+Image: https://raw.githubusercontent.com/aninenfour/sandbox/claude/modest-davinci-f0eab9/social/pt/publish/2026-12-15/placar.jpg
+
+o $BTC caiu 4,6% em 24h e o $STRK, da Starknet, subiu 15,2%: maior alta cripto da Hotcoin hoje 📊
+
+tava de olho nesse?
+
+(24h até 15/12, 12:12 de Brasília. não é recomendação de investimento)
+
+## 7. Futures delisting heads-up (any time before tonight, text only)
+mais uma deslistagem de futuros na Hotcoin, horário de Brasília 📌
+
+PNUT, LYN e GUA (USDT): novas posições param qua 16/12, 03:30, e o que estiver aberto fecha às 04:00. ordens abertas são canceladas
+
+anúncio no reply 👇
+
+Reply:
+https://www.hotcoin.com/pt_PT/announcement/HotcoinWillDelistSelectedPerpetualFutureson2026-12-16-2/
+
+futuros envolvem alto risco.
