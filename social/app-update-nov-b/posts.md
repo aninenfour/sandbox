@@ -1,12 +1,10 @@
-# Hotcoin app update: 3 release posts
-
-Images: pack/Hotcoin-App-Update-Posts/PostN/. pic1 of every post is the cover. UI numbers in the graphics are examples.
+# Hotcoin app update: release posts
 
 ## Post 1 (Wed, Dec 16): TradFi tab + Hotcoin Card 3.0
 
-Images: post1-pic1-cover.png, post1-pic2-tradfi-tab.png, post1-pic3-card-3.0.png
+post1-pic1-cover.png, post1-pic2-tradfi-tab.png, post1-pic3-card-3.0.png
 
-### X thread
+### X (thread)
 
 **1/** [image: post1-pic1-cover.png]
 
@@ -37,7 +35,7 @@ Update your app and try it today 👉 hotcoin.com
 More from this release later this week.
 Futures trading is high risk. Not financial advice. #Hotcoin
 
-### Telegram / Facebook / Instagram
+### Telegram, Facebook, Instagram
 
 🚀 New Hotcoin app: TradFi tab + Hotcoin Card 3.0
 
@@ -54,7 +52,7 @@ Dogpay Mastercard joins Wasabi Visa. Both cards share one application entry, and
 More upgrades from this release are coming this week.
 Futures trading is high risk. Not financial advice.
 
-Instagram hashtags: #Hotcoin #HotcoinMagic #TradFi #crypto #appupdate
+Instagram only, add: #Hotcoin #HotcoinMagic #TradFi #crypto #appupdate
 
 ### LinkedIn
 
@@ -71,9 +69,9 @@ Futures trading carries high risk. This is not financial advice.
 
 ## Post 2 (Fri, Dec 18): Futures tools: TP/SL, add preview, chart gap, cost value
 
-Images: post2-pic1-cover.png, post2-pic2-tp-sl.png, post2-pic3-add-preview.png, post2-pic4-chart-gap.png, post2-pic5-cost-value.png
+post2-pic1-cover.png, post2-pic2-tp-sl.png, post2-pic3-add-preview.png, post2-pic4-chart-gap.png, post2-pic5-cost-value.png
 
-### X thread
+### X (thread)
 
 **1/** [image: post2-pic1-cover.png]
 
@@ -109,7 +107,7 @@ Update your app 👉 hotcoin.com
 
 Futures trading is high risk. Not financial advice. #Hotcoin #BTC
 
-### Telegram / Facebook / Instagram
+### Telegram, Facebook, Instagram
 
 ⚙️ 4 futures upgrades in the new Hotcoin app
 
@@ -130,7 +128,7 @@ In the futures order panel, "Margin (USDT)" is renamed "Cost value (USDT)". Posi
 📲 Update your app: hotcoin.com
 Futures trading is high risk. Not financial advice.
 
-Instagram hashtags: #Hotcoin #HotcoinMagic #futures #crypto #BTC #trading
+Instagram only, add: #Hotcoin #HotcoinMagic #futures #crypto #BTC #trading
 
 ### LinkedIn
 
@@ -148,9 +146,9 @@ Futures trading carries high risk. This is not financial advice.
 
 ## Post 3 (Sun, Dec 20): Lead traders, privacy blur, inbox
 
-Images: post3-pic1-cover.png, post3-pic2-lead-traders.png, post3-pic3-privacy-blur.png, post3-pic4-inbox.png
+post3-pic1-cover.png, post3-pic2-lead-traders.png, post3-pic3-privacy-blur.png, post3-pic4-inbox.png
 
-### X thread
+### X (thread)
 
 **1/** [image: post3-pic1-cover.png]
 
@@ -181,7 +179,7 @@ Also new: Google push first on Android with a backup channel, plus better layout
 Update 👉 hotcoin.com
 Copy trading and futures are high risk. Not financial advice.
 
-### Telegram / Facebook / Instagram
+### Telegram, Facebook, Instagram
 
 ✨ More from the new Hotcoin app
 
@@ -201,7 +199,7 @@ Deposits and withdrawals are grouped under Funds, platform events under Promotio
 📲 Update your app: hotcoin.com
 Copy trading and futures trading are high risk. Not financial advice.
 
-Instagram hashtags: #Hotcoin #HotcoinMagic #copytrading #crypto #appupdate
+Instagram only, add: #Hotcoin #HotcoinMagic #copytrading #crypto #appupdate
 
 ### LinkedIn
 
