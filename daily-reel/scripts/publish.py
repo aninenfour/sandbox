@@ -4,11 +4,14 @@ TikTok and Facebook (Reel). Retries when Publer reports a clash with another pos
 
 Usage: PUBLER_API_KEY=... python3 scripts/publish.py out/<slug>.mp4 episodes/<slug>/caption.md [out/<slug>-thumb.jpg] [--at ISO-time]
 --at schedules the posts for that time (with UTC offset) instead of publishing now.
+Before uploading it refuses to post within 6 h of any other post on the three accounts (gap_check);
+--force skips that check, --only limits it to the listed networks.
 The optional third argument is a cover image (see scripts/thumb.sh). It is uploaded to Publer and set as the
 default thumbnail on all three networks (Instagram cover, Facebook Reel cover, TikTok cover).
 The API key comes from the environment only. Never commit it.
 """
 import json, os, subprocess, sys, time
+from datetime import datetime, timedelta, timezone
 
 KEY = os.environ['PUBLER_API_KEY']
 WS = '6a6d512f7524b69b86f9c4dc'  # Publer workspace "hotcoin"
@@ -47,6 +50,48 @@ def find_post(account, text_start):
     return {}
 
 
+GAP_H = 6  # min hours between this reel and any other post on the same account (review 2026-12-14:
+# TikTok gave 7 and 8 reach to the two story reels posted ~3 to 6 h after another reel, vs 200 to 700 normally)
+BJ = timezone(timedelta(hours=8))  # Beijing; the container clock is UTC, never read it as Beijing time
+
+
+def post_time(p):
+    for k in ('scheduled_at', 'published_at', 'created_at'):
+        v = p.get(k) if isinstance(p, dict) else None
+        if v:
+            try:
+                t = datetime.fromisoformat(str(v).replace('Z', '+00:00'))
+                return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+            except ValueError:
+                pass
+    return None
+
+
+def gap_check(at_iso=None):
+    """Stop if another post on the IG/TikTok/FB accounts is within GAP_H hours of our posting time.
+    Fails open (warns and goes on) if Publer's answer can't be read. --force skips it."""
+    when = datetime.fromisoformat(at_iso) if at_iso else datetime.now(timezone.utc)
+    clashes, seen = [], 0
+    for net, acc in ACCOUNTS.items():
+        if ONLY and net not in ONLY:
+            continue
+        for q in ('', '&state=scheduled'):
+            r = curl(f'{API}/posts?account_ids[]={acc}&limit=10{q}')
+            posts = r.get('posts', []) if isinstance(r, dict) else (r if isinstance(r, list) else [])
+            for p in posts:
+                t = post_time(p)
+                if not t:
+                    continue
+                seen += 1
+                if abs((t - when).total_seconds()) < GAP_H * 3600:
+                    clashes.append(f"{net}: {(p.get('text') or '')[:50]!r} at {t.astimezone(BJ):%Y-%m-%d %H:%M} Beijing")
+    print(f'posting time {when.astimezone(BJ):%Y-%m-%d %H:%M} Beijing')
+    if not seen:
+        print('gap check: could not read post times from Publer, check the queue by hand')
+    elif clashes:
+        sys.exit(f'gap check: another post is within {GAP_H} h, pick a later --at (or --force):\n  ' + '\n  '.join(dict.fromkeys(clashes)))
+
+
 AT = None  # optional --at 2026-11-25T20:30:00+08:00 schedules instead of posting now (uses /posts/schedule;
 # /posts/schedule/publish ignores scheduled_at and posts immediately, learned 2026-11-23). Untested: check Publer's queue after use.
 ONLY = None  # optional --only tiktok,facebook (e.g. to finish a run that stopped after one network)
@@ -54,6 +99,11 @@ if '--only' in sys.argv:
     i = sys.argv.index('--only'); ONLY = sys.argv[i + 1].split(','); del sys.argv[i:i + 2]
 if '--at' in sys.argv:
     i = sys.argv.index('--at'); AT = sys.argv[i + 1]; del sys.argv[i:i + 2]
+FORCE = '--force' in sys.argv
+if FORCE:
+    sys.argv.remove('--force')
+if __name__ == '__main__' and not FORCE:
+    gap_check(AT)
 video, caption_file = sys.argv[1], sys.argv[2]
 caption = open(caption_file).read().strip()
 up = curl('-X', 'POST', f'{API}/media', '-F', f'file=@{video};type=video/mp4', '-F', 'in_library=true')
