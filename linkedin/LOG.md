@@ -152,8 +152,15 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   13:00 hiring carousel 3 "6 new roles. Up to $10K a month." (cover mon-hiring3 with a job board, deck hiring3 in
   slides.mjs, 5 pages). Tracker row 34. Ep 7 caption in Publer updated from 15 to 17 roles.
 
+- Dec 14 results (as of Dec 15 08:35): hiring carousel 3 reach 40, 3 likes, 2 comments, 39 clicks (8 h in). Order book
+  part 2 live 21:01, not synced yet. Followers: Publer's reach_rate is reach / page followers, so 40 / 4.56% = about 877
+  followers (Nov 30: 318 / 38% = about 837). First follower number we have; track it from the reach_rate field each day.
+- Dec 15: 13:00 Data Desk single "-$84B wiped off crypto in 24 hours" (linkedin/singles/tue-red.mjs, new tile-grid
+  layout): CoinGecko total cap $1.703T, -4.69% 24h (Dec 15 08:26 UTC+8); 16 biggest coins with a Hotcoin USDT pair, 15
+  red, only TRX up (+0.8%), ZEC -12.5%, NEAR -9.0%. No cause claimed (no dated source found). Tracker row 35.
+  21:00 ep 7 already scheduled.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
-- Tue Dec 15 21:00: ep 7 "Burnout, 1957" (scheduled). 13:00: a white data single from that morning's market move.
 - Wed Dec 16 13:00 and 21:00: one 101 single (singles first, week 4 rule) and one history or archive clip at 21:00.
 - Thu Dec 17: Data Desk single 13:00; careers or Why Hotcoin 21:00.
 - Fri Dec 18 21:00: ep 8. Needs a new PD film (candidate: Finding Your Life's Work 1940, archive.org; green-flags format).
