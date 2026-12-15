@@ -60,7 +60,7 @@ h1{font:700 ${L === 'zh' ? 64 : 58}px/1.12 'Unbounded',${F()}sans-serif;letter-s
 .tabbar i{font-size:27px}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:#14181C;border-radius:30px 30px 0 0;border-top:1px solid #2a3036;padding:14px 22px 30px;box-shadow:0 -20px 60px rgba(0,0,0,.6)}
 .grab{width:46px;height:5px;border-radius:3px;background:#3a4047;margin:0 auto 14px}
-.dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.42)}
 /* callouts */
 .co{position:absolute;z-index:6;border-radius:34px;background:linear-gradient(180deg,#171B20,#0D1013);color:#fff;border:1px solid rgba(255,255,255,.10);
  box-shadow:0 60px 110px -25px rgba(11,14,17,.5),0 20px 40px -15px rgba(11,14,17,.3),inset 0 1px 0 rgba(255,255,255,.12)}
@@ -99,13 +99,26 @@ const pairHead = (lead) => `<div class="sx row" style="justify-content:space-bet
 <div><div style="font:700 22px 'Inter Tight'">BTCUSDT ${i('caret-down', 'font-size:15px;color:#7E858C')}</div><div class="row" style="gap:6px;margin-top:3px"><span class="chip" style="padding:3px 7px;font-size:12px;background:#1e2429;color:#9aa1a8">${t('Perp', '永续')}</span><span class="mono" style="font-size:14px;color:#2DBD85">+2.14%</span>${lead ? `<span class="chip" style="padding:3px 8px;font-size:12px;background:rgba(184,242,106,.14);color:#B8F26A">${fi('crown-simple')} ${t('Leading', '带单中')}</span>` : ''}</div></div></div>
 <div class="row" style="gap:16px;font-size:24px;color:#9aa1a8">${i('chart-line')}${i('star')}${i('dots-three')}</div></div>`;
 
+const area = (W, H, seed = 5) => { let s2 = seed, p = 50; const pts = []; for (let k = 0; k < 40; k++) { s2 = (s2 * 9301 + 49297) % 233280; p += (s2 / 233280 - .42) * 6; pts.push(p); }
+  const mx = Math.max(...pts), mn = Math.min(...pts); const xy = pts.map((v, k) => [k / 39 * W, 8 + (H - 16) - (v - mn) / (mx - mn) * (H - 16)]);
+  const d = xy.map(([x, y], k) => `${k ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
+  return `<svg width="${W}" height="${H}" style="display:block"><defs><linearGradient id="ag${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2DBD85" stop-opacity=".35"/><stop offset="1" stop-color="#2DBD85" stop-opacity="0"/></linearGradient></defs>
+<path d="${d}L${W},${H}L0,${H}Z" fill="url(#ag${seed})"/><path d="${d}" fill="none" stroke="#2DBD85" stroke-width="2.4"/><circle cx="${xy[39][0] - 3}" cy="${xy[39][1]}" r="5" fill="#2DBD85"/></svg>`; };
+const book = () => { const asks = [['87,418.5', '0.842'], ['87,417.0', '1.205'], ['87,415.2', '0.318'], ['87,414.0', '2.611'], ['87,413.1', '0.957']];
+  const bids = [['87,412.6', '1.774'], ['87,411.3', '0.462'], ['87,410.0', '3.108'], ['87,408.7', '0.889'], ['87,407.2', '1.530']];
+  const r = (a, c, w) => `<div style="position:relative;display:flex;justify-content:space-between;padding:5px 6px;font:500 14px 'JetBrains Mono'"><span style="position:absolute;right:0;top:2px;bottom:2px;width:${w}%;background:${c}1f;border-radius:3px"></span><span style="color:${c};position:relative">${a[0]}</span><span style="color:#c9ced3;position:relative">${a[1]}</span></div>`;
+  return `<div class="sx row" style="gap:14px;margin-top:12px;align-items:flex-start"><div style="flex:1">${bids.map((a, k) => r(a, '#2DBD85', [62, 30, 88, 41, 70][k])).join('')}</div><div style="flex:1">${asks.map((a, k) => r(a, '#F6465D', [38, 66, 22, 91, 47][k])).join('')}</div></div>`; };
+const priceLine = () => `<div class="sx row" style="justify-content:space-between;align-items:flex-end;margin-bottom:8px"><div><div class="mono" style="font-size:34px;font-weight:700;color:#2DBD85">87,412.6</div><div class="sm">≈ $87,412.6</div></div><div class="sm" style="text-align:right">${t('Funding', '资金费率')} <span class="mono" style="color:#fff">0.0100%</span><br>${t('Countdown', '倒计时')} <span class="mono" style="color:#fff">03:41:22</span></div></div>`;
+const fillBg = () => `<div style="padding:4px 22px 0">${area(398, 160, 9)}</div><div class="sx row sm" style="justify-content:space-between;margin-top:12px"><span>${t('Bids', '买盘')}</span><span>${t('Asks', '卖盘')}</span></div>${book()}`;
+
 const S = [];
 
 // ---------- screens ----------
 const tradfiScreen = () => {
   const rows = [['gold', 'Au', t('Gold', '黄金'), 'XAUUSDT', '+0.84%', 1, '#E8C45A,#9B7A1E'], ['silver', 'Ag', t('Silver', '白银'), 'XAGUSDT', '+1.26%', 1, '#E6E9EC,#8D949B'],
     ['oil', '', t('Brent crude oil', '布伦特原油'), 'UKOILUSDT', '-0.42%', 0, '#2b3137,#0f1214'], ['copper', 'Cu', t('Copper', '铜'), 'COPPERUSDT', '+0.31%', 1, '#E08A5B,#8A4520'],
-    ['gas', '', t('Natural gas', '天然气'), 'NGASUSDT', '-1.08%', 0, '#2b3137,#0f1214'], ['plat', 'Pt', t('Platinum', '铂金'), 'XPTUSDT', '+0.57%', 1, '#D9DDE1,#7A8188']];
+    ['gas', '', t('Natural gas', '天然气'), 'NGASUSDT', '-1.08%', 0, '#2b3137,#0f1214'], ['plat', 'Pt', t('Platinum', '铂金'), 'XPTUSDT', '+0.57%', 1, '#D9DDE1,#7A8188'],
+    ['oil', '', t('WTI crude oil', 'WTI 原油'), 'USOILUSDT', '+0.18%', 1, '#2b3137,#0f1214'], ['pd', 'Pd', t('Palladium', '钯金'), 'XPDUSDT', '-0.66%', 0, '#C9CED3,#6E757C']];
   return `<div class="sx row" style="justify-content:space-between;margin:10px 0 16px"><span style="font:800 32px 'Inter Tight'">TradFi</span><span class="row" style="gap:16px;font-size:26px;color:#9aa1a8">${i('magnifying-glass')}${i('star')}</span></div>
 <div class="sx row" style="gap:22px;font:600 17px 'Inter Tight',${F()}sans-serif;color:#7E858C;border-bottom:1px solid var(--ln);padding-bottom:12px">
 <span style="color:#fff;position:relative">${t('Commodity perps', '商品永续')}<span style="position:absolute;left:0;right:0;bottom:-13px;height:3px;border-radius:2px;background:#B8F26A"></span></span><span>${t('Stock perps', '股票永续')}</span><span>${t('Stock spot', '股票现货')}</span></div>
@@ -117,7 +130,7 @@ ${spark(q * 77 + 13, up, 70, 28)}<span class="chip mono" style="width:86px;justi
 ${tabbar('TradFi')}`;
 };
 
-const tpslScreen = () => `${pairHead()}<div class="sx" style="opacity:.35"><div class="mono" style="font-size:34px;font-weight:700">87,412.6</div></div>
+const tpslScreen = () => `${pairHead()}${priceLine()}${fillBg()}
 <div class="dim"></div><div class="sheet"><div class="grab"></div>
 <div class="row" style="justify-content:space-between;margin-bottom:12px"><span style="font:700 22px 'Inter Tight',${F()}sans-serif">${t('TP/SL', '止盈止损')}</span><span class="chip" style="background:rgba(45,189,133,.14);color:#2DBD85">${t('Long', '多')} 20x</span></div>
 <div class="row" style="justify-content:space-between;margin-bottom:16px">${[[t('Entry', '开仓价'), '86,940.0'], [t('Mark', '标记价'), '87,412.6'], [t('Liq.', '强平价'), '83,105.2']].map(([a, b]) => `<div><div class="sm">${a}</div><div class="mono" style="font-size:16px;margin-top:4px">${b}</div></div>`).join('')}</div>
@@ -133,7 +146,7 @@ const addScreen = () => `${pairHead()}
 <div class="sx"><div style="background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:16px">
 <div class="row" style="justify-content:space-between"><span class="row" style="gap:8px;font:700 17px 'Inter Tight'">BTCUSDT <span class="chip" style="padding:3px 7px;background:rgba(45,189,133,.14);color:#2DBD85;font-size:12px">${t('Long', '多')} 20x</span></span><span class="mono" style="color:#2DBD85;font-size:16px">+312.40</span></div>
 <div class="row" style="justify-content:space-between;margin-top:12px">${[[t('Size', '持仓量'), '0.100 BTC'], [t('Entry', '开仓价'), '87,087.3'], [t('Liq.', '强平价'), '84,410.2']].map(([a, b]) => `<div><div class="sm">${a}</div><div class="mono" style="font-size:15px;margin-top:3px">${b}</div></div>`).join('')}</div></div></div>
-<div class="dim"></div><div class="sheet"><div class="grab"></div>
+${fillBg()}<div class="dim"></div><div class="sheet"><div class="grab"></div>
 <div style="font:700 22px 'Inter Tight',${F()}sans-serif;margin-bottom:14px">${t('Add to position', '加仓')}</div>
 <div class="inp" style="margin-bottom:12px"><span class="sm">${t('Amount', '数量')}</span><span class="mono" style="font-size:20px">0.050 <span style="color:#7E858C">BTC</span></span></div>
 <div class="row" style="gap:8px;margin-bottom:16px">${['25%', '50%', '75%', '100%'].map((x, k) => `<span class="chip" style="flex:1;justify-content:center;background:${k === 1 ? 'rgba(184,242,106,.14)' : '#1e2429'};color:${k === 1 ? '#B8F26A' : '#9aa1a8'}">${x}</span>`).join('')}</div>
@@ -159,12 +172,14 @@ const chartScreen = () => { const c = chartSvg(420, 440, .16, 17);
 <div style="text-align:right" class="sm"><div>${t('24h high', '24h 最高')} <span class="mono" style="color:#fff">89,120.4</span></div><div>${t('24h low', '24h 最低')} <span class="mono" style="color:#fff">85,206.8</span></div></div></div>
 <div class="sx row" style="gap:16px;font:600 15px 'Inter Tight';color:#7E858C;margin-bottom:12px">${['15m', '1H', '4H', '1D', '1W'].map(x => `<span style="${x === '1H' ? 'color:#fff;background:#1e2429;padding:4px 10px;border-radius:8px' : 'padding:4px 0'}">${x}</span>`).join('')}<span style="margin-left:auto">${i('crosshair-simple', 'font-size:20px;color:#B8F26A')}</span></div>
 <div style="padding-left:12px">${c.svg}</div>
+<div style="padding:10px 22px 0"><svg width="320" height="60">${Array.from({length: 30}, (_, k) => { const h = 12 + ((k * 37) % 41) + (k % 5) * 3; return `<rect x="${k * 10.6}" y="${60 - h}" width="7" height="${h}" rx="1.5" fill="${k % 3 === 1 ? '#F6465D' : '#2DBD85'}" opacity=".55"/>`; }).join('')}</svg><div class="sm" style="margin-top:4px">${t('Vol', '成交量')} <span class="mono" style="color:#fff">12,408 BTC</span></div></div>
 <div class="sx row" style="gap:10px;position:absolute;bottom:34px;left:0;right:0"><div class="btn" style="flex:1;background:#2DBD85;color:#fff">${t('Buy / Long', '买入/做多')}</div><div class="btn" style="flex:1;background:#F6465D;color:#fff">${t('Sell / Short', '卖出/做空')}</div></div>`; };
 
 const leadScreen = () => `<div class="sx row" style="gap:14px;margin:10px 0 18px">${i('caret-left', 'font-size:26px')}<span style="font:700 24px 'Inter Tight',${F()}sans-serif">${t('Lead trading settings', '带单设置')}</span></div>
 <div class="sx"><div style="background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:18px;display:flex;align-items:center;gap:14px">
 <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#B8F26A,#3E7A22);display:flex;align-items:center;justify-content:center">${fi('user', 'font-size:30px;color:#0B0E11')}</div>
 <div style="flex:1"><div style="font:700 19px 'Inter Tight'">TraderAlpha</div><div class="sm" style="margin-top:3px">${t('Lead trader', '带单员')} · 1,284 ${t('copiers', '跟单人')}</div></div><span class="chip" style="background:rgba(184,242,106,.14);color:#B8F26A">${fi('crown-simple')} ${t('Active', '带单中')}</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">${[[t('30D ROI', '30日收益率'), '+48.2%', '#2DBD85'], [t('Win rate', '胜率'), '71.4%', '#fff'], [t('Copiers', '跟单人数'), '1,284', '#fff'], [t('Copier PnL', '跟单收益'), '+86,120', '#2DBD85']].map(([a, b, c]) => `<div style="background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:12px 14px"><div class="sm">${a}</div><div class="mono" style="font-size:20px;font-weight:700;color:${c};margin-top:4px">${b}</div></div>`).join('')}</div>
 <div style="margin-top:22px;font:700 18px 'Inter Tight',${F()}sans-serif" class="row">${t('Profit share', '分润比例')}<span class="mono" style="margin-left:auto;color:#B8F26A;font-size:20px">10%</span></div>
 <div style="position:relative;height:8px;border-radius:4px;background:#262B31;margin:18px 0 8px"><div style="width:33%;height:8px;border-radius:4px;background:#B8F26A"></div><div style="position:absolute;left:calc(33% - 12px);top:-8px;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid #B8F26A"></div></div>
 <div class="row sm" style="justify-content:space-between"><span>0%</span><span>30%</span></div>
@@ -177,7 +192,9 @@ const inboxScreen = () => `<div class="sx row" style="gap:14px;margin:10px 0 14p
 <div class="sx row" style="gap:22px;font:600 17px 'Inter Tight',${F()}sans-serif;color:#7E858C;border-bottom:1px solid var(--ln);padding-bottom:12px">${[t('Announcements', '公告'), t('System', '系统'), t('Market', '行情'), t('Trade', '交易')].map((x, k) => `<span style="position:relative;${k === 1 ? 'color:#fff' : ''}">${x}${k === 1 ? '<span style="position:absolute;left:0;right:0;bottom:-13px;height:3px;border-radius:2px;background:#B8F26A"></span>' : ''}</span>`).join('')}</div>
 <div class="sx row" style="gap:8px;margin:14px 0 6px;flex-wrap:nowrap;overflow:hidden">${[t('All', '全部'), t('Security', '安全与认证'), t('Funds', '资金变动'), 'C2C', t('Rewards', '奖励与权益')].map((x, k) => `<span class="chip" style="white-space:nowrap;background:${k === 2 ? '#B8F26A' : '#1a1f24'};color:${k === 2 ? '#0B0E11' : '#9aa1a8'}">${x}</span>`).join('')}</div>
 ${[['arrow-down-left', '#2DBD85', t('Deposit successful', '充值成功'), '500.00 USDT · TRC20', '10:24', 1], ['arrow-up-right', '#B8F26A', t('Withdrawal completed', '提现完成'), '0.25 ETH · ERC20', '09:02', 1],
-  ['shield-check', '#7EC25A', t('Deposit review completed', '充值风控处理完成'), t('Funds credited to your account', '资金已到账'), t('Yesterday', '昨天'), 0], ['arrow-down-left', '#2DBD85', t('Deposit successful', '充值成功'), '0.015 BTC · Bitcoin', 'Dec 12', 0]]
+  ['shield-check', '#7EC25A', t('Deposit review completed', '充值风控处理完成'), t('Funds credited to your account', '资金已到账'), t('Yesterday', '昨天'), 0], ['arrow-down-left', '#2DBD85', t('Deposit successful', '充值成功'), '0.015 BTC · Bitcoin', 'Dec 12', 0],
+  ['arrow-up-right', '#B8F26A', t('Withdrawal completed', '提现完成'), '1,200.00 USDT · TRC20', 'Dec 11', 0], ['arrow-down-left', '#2DBD85', t('Deposit successful', '充值成功'), '2.50 SOL · Solana', 'Dec 10', 0],
+  ['shield-check', '#7EC25A', t('Deposit review completed', '充值风控处理完成'), t('Funds credited to your account', '资金已到账'), 'Dec 9', 0]]
   .map(([ic, c, h, b, tm, un]) => `<div class="sx row" style="gap:14px;padding:16px 22px;border-bottom:1px solid var(--ln);align-items:flex-start"><div style="width:44px;height:44px;border-radius:14px;background:${c}1f;display:flex;align-items:center;justify-content:center">${i(ic, `font-size:24px;color:${c}`, 'ph-bold')}</div>
 <div style="flex:1"><div class="row" style="gap:8px;font:600 18px 'Inter Tight',${F()}sans-serif">${h}${un ? '<span style="width:8px;height:8px;border-radius:50%;background:#B8F26A"></span>' : ''}</div><div class="sm" style="margin-top:4px">${b}</div></div><span class="sm mono" style="font-size:13px">${tm}</span></div>`).join('')}`;
 
@@ -189,7 +206,10 @@ const orderScreen = () => `${pairHead()}<div class="sx">
 <div style="position:relative;height:6px;border-radius:3px;background:#262B31;margin:16px 0 18px"><div style="width:40%;height:6px;border-radius:3px;background:#B8F26A"></div>${[0, 25, 50, 75, 100].map(p => `<span style="position:absolute;left:calc(${p}% - 6px);top:-4px;width:14px;height:14px;border-radius:4px;transform:rotate(45deg);background:${p <= 40 ? '#B8F26A' : '#262B31'};border:2px solid #0A0C0E"></span>`).join('')}</div>
 <div class="row" style="justify-content:space-between" ><span class="sm">${t('Position size', '持仓量')}</span><span class="mono" style="font-size:15px">20,000 USDT</span></div>
 <div class="row" style="justify-content:space-between;margin:8px 0 16px"><span class="sm">${t('Available', '可用')}</span><span class="mono" style="font-size:15px">4,812.33 USDT</span></div>
-<div class="btn" style="background:#2DBD85;color:#fff;margin-bottom:10px">${t('Buy / Long', '买入/做多')}</div><div class="btn" style="background:#F6465D;color:#fff">${t('Sell / Short', '卖出/做空')}</div></div>
+<div class="btn" style="background:#2DBD85;color:#fff;margin-bottom:10px">${t('Buy / Long', '买入/做多')}</div><div class="btn" style="background:#F6465D;color:#fff">${t('Sell / Short', '卖出/做空')}</div>
+<div class="row" style="gap:20px;margin:20px 0 12px;font:600 16px 'Inter Tight',${F()}sans-serif;color:#7E858C"><span style="color:#fff">${t('Positions', '持仓')} (1)</span><span>${t('Orders', '委托')} (0)</span><span>${t('Assets', '资产')}</span></div>
+<div style="background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:14px"><div class="row" style="justify-content:space-between"><span class="row" style="gap:8px;font:700 16px 'Inter Tight'">BTCUSDT <span class="chip" style="padding:3px 7px;font-size:12px;background:rgba(45,189,133,.14);color:#2DBD85">${t('Long', '多')} 20x</span></span><span class="mono" style="color:#2DBD85;font-size:15px">+312.40 USDT</span></div>
+<div class="row" style="justify-content:space-between;margin-top:10px">${[[t('Size', '持仓量'), '8,741 USDT'], [t('Entry', '开仓价'), '86,940.0'], [t('Liq.', '强平价'), '83,105.2']].map(([a, b]) => `<div><div class="sm" style="font-size:13px">${a}</div><div class="mono" style="font-size:14px;margin-top:3px">${b}</div></div>`).join('')}</div></div></div>
 ${tabbar(t('Trade', '交易'))}`;
 
 // ---------- slides ----------
@@ -262,12 +282,12 @@ ${face(false, 'Visa', 'by Wasabi', 7, 380, 480, 2)}${face(true, 'Mastercard', 'b
 // 7 lead traders
 S.push(() => page(t('Lead traders: set your<br>profit share and pairs', '带单员可调整<br>分润比例和带单币对'), t('Pairs you lead get a badge on trade and chart pages.', '交易页和 K 线页会标出正在带单的币对。'),
   `${orb(-140, 560, 540, .45)}${orb(760, 1040, 400, .35)}<div class="layer lg1" style="left:410px;top:480px;width:560px;height:900px;transform:rotate(5deg)"></div>
-${phone(440, 430, leadScreen())}
+${phone(440, 590, leadScreen())}
 <div class="co" style="left:60px;top:540px;width:520px;padding:26px 28px">
 <div class="lbl" style="margin-bottom:16px">${t('On the trade page', '交易页')}</div>
 <div class="row" style="gap:14px"><img src="${COIN('btc')}" style="width:56px;height:56px"><div><div style="font:800 30px 'Inter Tight'">BTCUSDT</div><div class="row" style="gap:8px;margin-top:8px"><span style="font:600 16px 'Inter Tight',${F()}sans-serif;background:#1e2429;color:#9aa1a8;border-radius:8px;padding:5px 10px">${t('Perp', '永续')}</span>
 <span style="font:700 18px 'Inter Tight',${F()}sans-serif;background:#B8F26A;color:#0B0E11;border-radius:8px;padding:5px 12px;display:inline-flex;gap:6px;align-items:center">${fi('crown-simple')} ${t('Leading', '带单中')}</span></div></div></div></div>
-<div class="cow" style="left:110px;top:1150px;width:400px;padding:22px 26px"><div class="row" style="gap:12px">${fi('percent', 'font-size:30px;color:#3E7A22')}<span style="font:700 22px 'Inter Tight',${F()}sans-serif">${t('Profit share: 10%', '分润比例：10%')}</span></div></div>`));
+<div class="cow" style="left:110px;top:1000px;width:400px;padding:22px 26px"><div class="row" style="gap:12px">${fi('percent', 'font-size:30px;color:#3E7A22')}<span style="font:700 22px 'Inter Tight',${F()}sans-serif">${t('Profit share: 10%', '分润比例：10%')}</span></div></div>`));
 
 // 8 privacy
 S.push(() => {
@@ -281,10 +301,12 @@ ${ghost(-170, -2, 'note', t('Notes', '备忘录'))}${ghost(890, 2, 'camera', t('
 <div style="position:absolute;left:300px;top:470px;width:480px;z-index:4">
 <div class="row" style="gap:12px;margin-bottom:16px;justify-content:center;font:700 26px 'Inter Tight'"><div style="width:48px;height:48px;border-radius:13px;background:#0B0E11;display:flex;align-items:center;justify-content:center"><img src="${SYM_W}" style="height:26px"></div>Hotcoin</div>
 <div style="position:relative;height:800px;border-radius:52px;overflow:hidden;background:#0A0C0E;box-shadow:0 70px 120px -30px rgba(11,14,17,.5),0 0 0 1px rgba(11,14,17,.1)">
-<div style="position:absolute;inset:0;padding:70px 34px;filter:blur(18px);color:#fff">
+<div style="position:absolute;inset:0;padding:70px 34px;filter:blur(11px) brightness(1.25);color:#fff;background:linear-gradient(180deg,#111519,#0A0C0E)">
 <div style="font:500 22px 'Inter Tight';color:#8A9097">${t('Total assets (USDT)', '总资产 (USDT)')}</div><div class="mono" style="font-size:54px;font-weight:700;margin-top:12px">128,406.52</div><div class="mono" style="font-size:24px;color:#2DBD85;margin-top:8px">+2,318.40</div>
-${['btc', 'eth', 'sol', 'usdt'].map(c => `<div class="row" style="gap:14px;margin-top:40px"><img src="${COIN(c)}" style="width:44px;height:44px"><div style="flex:1;height:22px;border-radius:6px;background:#2a3036"></div><div style="width:110px;height:22px;border-radius:6px;background:#2DBD85;opacity:.7"></div></div>`).join('')}</div>
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,17,.25),rgba(11,14,17,.55));backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px">
+<div style="margin:26px -10px 0">${area(420, 170, 3)}</div>
+<div class="row" style="gap:10px;margin-top:22px">${['#B8F26A', '#2a3036', '#2a3036', '#2a3036'].map(c => `<div style="flex:1;height:46px;border-radius:12px;background:${c}"></div>`).join('')}</div>
+${['btc', 'eth', 'sol', 'usdt'].map((c, k) => `<div class="row" style="gap:14px;margin-top:30px"><img src="${COIN(c)}" style="width:46px;height:46px"><div style="flex:1"><div style="width:${[60, 70, 50, 65][k]}%;height:20px;border-radius:6px;background:#3a4047"></div><div style="width:40%;height:14px;border-radius:5px;background:#2a3036;margin-top:8px"></div></div><div style="width:110px;height:22px;border-radius:6px;background:${k === 2 ? '#F6465D' : '#2DBD85'};opacity:.8"></div></div>`).join('')}</div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,17,0),rgba(11,14,17,.25));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px">
 <div style="width:140px;height:140px;border-radius:42px;background:#B8F26A;display:flex;align-items:center;justify-content:center;box-shadow:0 0 80px rgba(184,242,106,.6)">${fi('lock-simple', 'font-size:70px;color:#0B0E11')}</div>
 <div class="row" style="gap:10px;font:700 26px 'Inter Tight',${F()}sans-serif;color:#fff">${i('eye-slash', 'font-size:30px;color:#B8F26A', 'ph-bold')}${t('Balance hidden', '资产已隐藏')}</div></div></div></div>`);
 });
@@ -292,8 +314,8 @@ ${['btc', 'eth', 'sol', 'usdt'].map(c => `<div class="row" style="gap:14px;margi
 // 9 inbox
 S.push(() => page(t('Your inbox,<br>now sorted', '站内信<br>分类更清晰'), t('Deposits and withdrawals now sit under Funds.', '充值提现统一归入「资金变动」。'),
   `${orb(700, 560, 520, .45)}${orb(-160, 1000, 420, .35)}<div class="layer lg2" style="left:110px;top:480px;width:560px;height:900px;transform:rotate(-5deg)"></div>
-${phone(110, 430, inboxScreen())}
-<div class="co" style="left:500px;top:620px;width:510px;padding:26px 28px">
+${phone(110, 590, inboxScreen())}
+<div class="co" style="left:500px;top:560px;width:510px;padding:26px 28px">
 <div class="lbl" style="margin-bottom:6px">${t('New folders', '新分类')}</div>
 ${[['shield-check', t('Security & verification', '安全与认证'), t('Logins, KYC, 2FA', '登录、KYC、双重验证')], ['arrows-down-up', t('Funds', '资金变动'), t('Deposits and withdrawals', '充值与提现')], ['gift', t('Rewards & perks', '奖励与权益'), t('Vouchers, airdrops, VIP', '卡券、空投、VIP')], ['megaphone', t('Promotions', '活动福利'), t('Events and campaigns', '活动与福利')]]
   .map(([ic, n, d], k) => `<div class="row" style="gap:16px;padding:16px 0;${k ? 'border-top:1px solid #20252B' : ''}"><div style="width:52px;height:52px;border-radius:16px;background:${k === 1 ? '#B8F26A' : 'rgba(184,242,106,.12)'};display:flex;align-items:center;justify-content:center">${fi(ic, `font-size:28px;color:${k === 1 ? '#0B0E11' : '#B8F26A'}`)}</div>
@@ -302,8 +324,8 @@ ${[['shield-check', t('Security & verification', '安全与认证'), t('Logins, 
 // 10 cost value
 S.push(() => page(t('"Margin" is now<br>"Cost value"', '「保证金」更名为<br>「成本价值」'), t('In the futures order panel. Units follow your order mode.', '合约下单面板，持仓量单位跟随下单方式。'),
   `${orb(-140, 560, 540, .45)}${orb(760, 1040, 400, .35)}<div class="layer lg1" style="left:410px;top:480px;width:560px;height:900px;transform:rotate(5deg)"></div>
-${phone(440, 430, orderScreen())}
-<div class="co" style="left:60px;top:640px;width:520px;padding:26px 26px 20px">
+${phone(440, 560, orderScreen())}
+<div class="co" style="left:60px;top:560px;width:520px;padding:26px 26px 20px">
 <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="lbl">${t('Order mode', '下单方式')}</span><span class="row" style="gap:8px;font:600 17px 'Inter Tight',${F()}sans-serif"><span style="color:#6d747b;text-decoration:line-through">${t('Margin', '保证金')}</span>${i('arrow-right', 'color:#B8F26A', 'ph-bold')}<span style="color:#B8F26A">${t('Cost value', '成本价值')}</span></span></div>
 ${[['coin', t('Quantity (BTC)', '数量 (BTC)'), '0.229 BTC'], ['scales', t('Contract value', '合约价值'), '20,000 USDT'], ['wallet', t('Cost value', '成本价值'), '1,000 USDT'], ['stack', t('Quantity (Cont)', '数量 (张)'), '229 Cont']]
   .map(([ic, n, ex], k) => `<div class="row" style="gap:14px;padding:16px 16px;margin-top:8px;border-radius:16px;${k === 2 ? 'background:rgba(184,242,106,.10);border:1.5px solid #B8F26A' : 'border:1px solid #20252B'}">${(k === 2 ? fi : i)(ic, `font-size:28px;color:${k === 2 ? '#B8F26A' : '#7d848c'}`)}
