@@ -361,14 +361,56 @@ ${field(t('Initial order margin', '初始订单保证金'), '20', 'USDT')}${fiel
 <div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="sm">${t('Total margin', '总保证金')}</span><span class="mono" style="font-size:16px">180 USDT</span></div>
 <div class="btn" style="background:#B8F26A;color:#0B0E11">${t('Preview orders', '预览订单')}</div></div>`;
 
-// 11 bot hero
+// 11 bot hero: ASCII-art robot (original drawing, rasterised in the page and converted to characters)
+const robotAscii = (cols = 112, fs = 12) => `<div style="position:relative;display:inline-block"><canvas id="rb" width="600" height="640" style="display:none"></canvas><canvas id="rm" width="600" height="640" style="display:none"></canvas>
+<pre id="ascii" style="margin:0;font:800 ${fs}px/${fs}px 'JetBrains Mono',monospace;letter-spacing:0;white-space:pre"></pre></div>
+<script>(function(){
+const c=document.getElementById('rb').getContext('2d'),m=document.getElementById('rm').getContext('2d');
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();};
+const shade=(x,y,w,h,a='#d8d8d8',b='#4a4a4a')=>{const g=c.createLinearGradient(x,y,x+w*.9,y+h);g.addColorStop(0,a);g.addColorStop(1,b);return g;};
+const glow=(f)=>{m.fillStyle='#fff';f(m);};
+// antenna
+c.strokeStyle='#6a6a6a';c.lineWidth=14;c.beginPath();c.moveTo(300,105);c.lineTo(300,40);c.stroke();
+c.fillStyle='#fff';c.beginPath();c.arc(300,34,24,0,7);c.fill();glow(g=>{g.beginPath();g.arc(300,34,24,0,7);g.fill();});
+// ears
+c.fillStyle=shade(118,150,40,110);rr(c,118,160,44,100,16);c.fill();c.fillStyle=shade(438,150,40,110,'#cfcfcf','#444');rr(c,438,160,44,100,16);c.fill();
+// head
+c.fillStyle=shade(150,100,300,230);rr(c,150,100,300,230,70);c.fill();
+// visor
+c.fillStyle='#161616';rr(c,182,150,236,120,52);c.fill();
+// eyes
+[[245,210],[355,210]].forEach(([x,y])=>{c.fillStyle='#fff';rr(c,x-30,y-24,60,48,22);c.fill();glow(g=>{rr(g,x-30,y-24,60,48,22);g.fill();});});
+// neck
+c.fillStyle=shade(255,325,90,40,'#bdbdbd','#555');rr(c,255,322,90,44,14);c.fill();
+// body
+c.fillStyle=shade(140,360,320,270);rr(c,140,360,320,270,60);c.fill();
+// chest screen with chart
+c.fillStyle='#161616';rr(c,195,410,210,140,28);c.fill();
+const pts=[[215,520],[250,500],[278,512],[310,470],[340,484],[385,430]];
+c.strokeStyle='#fff';c.lineWidth=12;c.lineJoin='round';c.beginPath();pts.forEach(([x,y],k)=>k?c.lineTo(x,y):c.moveTo(x,y));c.stroke();
+m.strokeStyle='#fff';m.lineWidth=12;m.lineJoin='round';m.beginPath();pts.forEach(([x,y],k)=>k?m.lineTo(x,y):m.moveTo(x,y));m.stroke();
+// arms
+c.fillStyle=shade(70,380,70,200);rr(c,72,385,62,200,31);c.fill();c.fillStyle=shade(466,380,70,200,'#d6d6d6','#444');rr(c,466,385,62,200,31);c.fill();
+// buttons
+[[230,590],[300,590],[370,590]].forEach(([x,y],k)=>{c.fillStyle=k===1?'#fff':'#3a3a3a';c.beginPath();c.arc(x,y,13,0,7);c.fill();if(k===1)glow(g=>{g.beginPath();g.arc(x,y,13,0,7);g.fill();});});
+const W=600,H=640,cols=${cols},cw=W/cols,ch=cw*(1/0.6),rows=Math.floor(H/ch);
+const im=c.getImageData(0,0,W,H).data,mm=m.getImageData(0,0,W,H).data;
+const ramp=' .:-=+*#%@';const pal=['#6FB84C','#5AA63A','#46902C','#347420','#235614','#0B0E11'];
+let html='';
+for(let r=0;r<rows;r++){let line='';for(let k=0;k<cols;k++){let a=0,l=0,e=0,n=0;
+ for(let yy=Math.floor(r*ch);yy<Math.floor((r+1)*ch);yy+=2)for(let xx=Math.floor(k*cw);xx<Math.floor((k+1)*cw);xx+=2){const q=(yy*W+xx)*4;a+=im[q+3]/255;l+=(im[q]+im[q+1]+im[q+2])/765;e+=mm[q+3]/255;n++;}
+ a/=n;l/=n;e/=n;
+ if(a<.35){line+=' ';continue;}
+ if(e>.35){line+='<b style="color:#B8F26A;text-shadow:0 0 6px rgba(184,242,106,.9)">'+'@#%*'[(r+k)%4]+'</b>';continue;}
+ const lum=l/a;const d=.5+.5*(1-lum);const chx=ramp[Math.min(9,Math.max(1,Math.round(d*9)))];
+ const col=pal[Math.min(5,Math.floor((1-lum)*6))];line+='<span style="color:'+col+'">'+chx+'</span>';}
+ html+=line+'\\n';}
+document.getElementById('ascii').innerHTML=html;})();</script>`;
 S.push(() => page(t('Futures Martingale bot:<br>set the rules, it trades', '合约马丁格尔机器人<br>设好规则，自动执行'), t('Now in Trading bots, next to Futures grid.', '现已上线交易机器人，与合约网格并列。'),
-  `${orb(-140, 560, 540, .45)}${orb(760, 1040, 400, .35)}<div class="layer lg1" style="left:410px;top:480px;width:560px;height:900px;transform:rotate(5deg)"></div>
-${phone(440, 430, botScreen())}
-<div class="co" style="left:60px;top:620px;width:540px;padding:28px">
-<div class="row" style="gap:16px;margin-bottom:20px"><div class="tile" style="width:60px;height:60px;border-radius:18px;background:#B8F26A">${fi('robot', 'font-size:36px;color:#0B0E11')}</div><span class="lbl">${t('Default setup', '默认参数')}</span></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${[[t('Add every', '加仓间隔'), '0.5%', 'arrow-down-right'], [t('Take profit', '止盈目标'), '1%', 'target'], [t('Leverage', '杠杆'), '5x', 'gauge'], [t('Max adds', '最大加仓'), '8', 'stack']].map(([a, b, ic]) => `<div style="background:rgba(255,255,255,.05);border:1px solid #23282E;border-radius:20px;padding:18px">
-<div class="row" style="gap:10px;color:#8a9097;font:600 18px 'Inter Tight',${F()}sans-serif">${i(ic, 'font-size:24px;color:#B8F26A', 'ph-bold')}${a}</div><div class="mono" style="font-size:46px;font-weight:700;margin-top:6px">${b}</div></div>`).join('')}</div></div>`, BOTTAG()));
+  `${orb(-160, 600, 560, .4)}${orb(720, 980, 460, .4)}
+<div style="position:absolute;left:0;right:0;top:400px;display:flex;justify-content:center;z-index:3">${robotAscii()}</div>
+${[[t('Add every', '加仓间隔'), '0.5%', 'arrow-down-right', 40, 520], [t('Take profit', '止盈目标'), '1%', 'target', 800, 520], [t('Leverage', '杠杆'), '5x', 'gauge', 40, 1040], [t('Max adds', '最大加仓'), '8', 'stack', 800, 1040]]
+  .map(([a, b, ic, x, y]) => `<div class="co" style="left:${x}px;top:${y}px;width:240px;padding:20px 22px;border-radius:26px"><div class="row" style="gap:10px;color:#8a9097;font:600 19px 'Inter Tight',${F()}sans-serif">${i(ic, 'font-size:24px;color:#B8F26A', 'ph-bold')}${a}</div><div class="mono" style="font-size:52px;font-weight:700;margin-top:4px">${b}</div><div style="font:500 15px 'Inter Tight',${F()}sans-serif;color:#5d646c">${t('default', '默认')}</div></div>`).join('')}`, BOTTAG()));
 
 // 12 how a round works
 S.push(() => {
