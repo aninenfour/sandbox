@@ -5030,5 +5030,31 @@
    "$BTC daily closes Aug 24 2025 - Dec 15 2026 + live last: Hotcoin btc_usdt 1d klines (bars open 00:00 UTC+8); top close Oct 6 2025 $125,000.01; live Dec 16 07:41 UTC+8 $44,357.19 (-64.5%; $1,000 -> $355). Internal check: Yahoo BTC-USD Oct 6 2025 close ~$124.8K (UTC day); Decrypt Dec 15 'Bitcoin is now down 64% from its peak'"
   ],
   "note": "07:40 run Dec 16. ntrack experiment: news post 2 of 7 this week (Dec 14 A7, Dec 16), dated by month with the year printed (2015 / 2019 / 2026; node days set mid-month for spacing only, labels show the month); undated 2022 peak kept in the text line. No exchange named anywhere public (Glassnode's order-book detail with exchange names not used). Live price fetched 07:41, posted 10:00 same day ('this morning'). render.py: no warnings after shortening the track dates. Lint PASS."
+ },
+ {
+  "id": "2026-12-16-memereact-btc-underwater",
+  "type": "reel-memereact",
+  "slot": "2026-12-16T12:30:00+08:00",
+  "title": "MEME REACT: 'Most Bitcoin is now held at a loss. I'm part of the 60%.' Stats 60.7% (BTC at a loss, most since 2015, K33 Dec 15) / -64% (BTC Dec 16 vs Oct 2025 top, Hotcoin price). Neymar sad, sad violin.",
+  "meme": "Neymar sad, face in hand (Brazil shirt)",
+  "music": "sad violin (archive.org SadViolinMLGSoundEffectsHD; last used Nov 26)",
+  "status": "sent_to_owner",
+  "tg_pending": true,
+  "captions": {
+   "ig": "60.7% of all $BTC is now held at a loss. Some of it is mine 😢\n\n📉 That's the most since January 2015, says K33 Research.\n🕰 $BTC is about 64% below its October 2025 top.\n\nAre you in the 60% too? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #CryptoMemes #BTC #BearMarket #Hotcoin",
+   "tiktok": "60.7% of all $BTC is now held at a loss. Some of it is mine 😢 That's the most since January 2015, and $BTC is about 64% below its 2025 top. Are you in the 60% too? Yes/No Not financial advice. #bitcoin #cryptomemes #crypto #btc #fintok",
+   "first_comment": "Sources: K33 Research report (Dec 15, 2026) via The Block, Crypto Briefing and Atlabyte. $BTC: Hotcoin price, Dec 16.\nMeme: Neymar sad (greenscreenmemes.com). Music: sad violin (archive.org).\nNot financial advice."
+  },
+  "sources": {
+   "k33": "K33 Dec 15 2026: 60.7% of circulating BTC held at a loss, highest since Jan 2015 (64.2%); above Feb 2019 60.6% and 2022 55.1% (The Block, Atlabyte, Crypto Briefing, ChainCatcher)",
+   "btc": "Hotcoin btc_usdt: top daily close Oct 6 2025 $125,000.01; Dec 16 07:41 UTC+8 last $44,357.19 (-64.5%)",
+   "meme": "https://greenscreenmemes.com/neymar-sad-green-screen/ (Neymar, Brazil shirt, face in hand, 0-6.9 s once at 0.85x, hold last frame)",
+   "music": "https://archive.org/details/SadViolinMLGSoundEffectsHD (last used Nov 26)"
+  },
+  "files": [
+   "ig-news/media/2026-12-16-memereact-btc-underwater/memereact.mp4",
+   "ig-news/media/2026-12-16-memereact-btc-underwater/memereact_nomusic.mp4"
+  ],
+  "note": "Built after the 10:00 news (same story, two sources). Not submitted to Publer (owner posts memes by hand, Dec 1). Meme 1 of ~2 this week; new cutout (no Neymar before). 9.4 s, reaction plays once at 0.85x then holds."
  }
 ]
