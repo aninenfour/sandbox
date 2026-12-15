@@ -410,3 +410,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - Spare music candidates downloaded: 659748 Groovy Beat (Seth_Makes_Sounds), 608667 House loops 103 (josefpres), 268766 Hip-Hop Loop Moving On (PaynesBeats)
 - Santa side-eye meme (Dec 13, 2026): Unsplash photo duJvseqfcPQ by Jamie Street (dog in Santa hat), Unsplash License, cropped 4:5 with caption.
 - News clip early-mining-2011 (Dec 14, 2026): Security Now episode 287 "BitCoin CryptoCurrency" (Steve Gibson, Tom Merritt), TWiT, Feb 9, 2011, archive.org/details/Security_Now_287 (CC BY-NC-SA 3.0, credited in caption.md). Used 48:35 to 48:53, 1:10:18 to 1:10:31, 50:37 to 50:46, cropped to Steve Gibson.
+- Pip mascot meme example (Dec 15, 2026, social/mascot-v2/examples): Unsplash photo GiWQkGhmLZs by Kin Li (city window view), Unsplash License, no people. Pip mascot and GIFs: drawn in code (social/mascot-v2/pip.mjs).

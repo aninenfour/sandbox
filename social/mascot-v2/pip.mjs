@@ -21,8 +21,8 @@ export const MOODS = {
   closed:    {lid: 1,   low: 0,   tilt: 0,   curve: 0,   look: [0, 0]},
 };
 export function pip({mood = 'neutral', size = 400, look, tilt = 0, squash = 1, tuft = true, shadow = true, onDark = false,
-  plain = false, sticker = false, glow = false, pupilGlyph = null, tier} = {}) {
-  const e = {...(MOODS[mood] || MOODS.neutral)}; if (look) e.look = look;
+  plain = false, sticker = false, glow = false, pupilGlyph = null, flame: fl = {}, lid, low, tier} = {}) {
+  const e = {...(MOODS[mood] || MOODS.neutral)}; if (look) e.look = look; if (lid != null) e.lid = lid; if (low != null) e.low = low;
   const id = 'p' + (N++);
   const G = '#7EC25A', L = '#B8F26A', LINE = '#2F6E22', INK = '#07090A';
   const ex = 0, ey = -4, rx = 56 * (e.eye || 1), ry = 60 * (e.eye || 1);
@@ -48,7 +48,7 @@ export function pip({mood = 'neutral', size = 400, look, tilt = 0, squash = 1, t
       <path d="M${-rx - 14} ${lowY + 11} Q0 ${lowY - 16} ${rx + 14} ${lowY + 11}" fill="none" stroke="${LINE}" stroke-width="5"/>` : ''}
     </g>
     <ellipse cx="${ex}" cy="${ey}" rx="${rx}" ry="${ry}" fill="none" stroke="#3E7F27" stroke-width="3.5"/>`;
-  const flame = tuft ? `<path transform="translate(0,-88)" d="M-26 6 C-34 -10 -26 -24 -15 -31 C-15 -21 -11 -15 -5 -13 C-9 -28 -2 -46 11 -58 C9 -41 19 -33 23 -21 C25 -27 25 -33 23 -38 C34 -27 36 -8 27 6 Z" fill="url(#${id}f)" ${out}/>` : '';
+  const flame = tuft ? `<path transform="translate(0,-82) skewX(${fl.k || 0}) scale(${fl.sx || 1},${fl.s || 1}) translate(0,-6)" d="M-26 6 C-34 -10 -26 -24 -15 -31 C-15 -21 -11 -15 -5 -13 C-9 -28 -2 -46 11 -58 C9 -41 19 -33 23 -21 C25 -27 25 -33 23 -38 C34 -27 36 -8 27 6 Z" fill="url(#${id}f)" ${out}/>` : '';
   const sh = shadow ? `<ellipse cx="0" cy="114" rx="${66 * (2 - squash)}" ry="9" fill="#000" opacity="${onDark ? .5 : .13}"/>` : '';
   const halo = glow ? `<circle cx="0" cy="0" r="185" fill="url(#${id}g)"/>` : '';
   const vb = 170;
