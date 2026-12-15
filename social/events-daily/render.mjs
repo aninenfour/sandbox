@@ -27,9 +27,11 @@ for (const l of links) {
   const L = text(await (await fetch(BASE + l.path, UA)).text());
   const i = L.findIndex(x => /Campaign Period/i.test(x));
   if (i < 0) continue;
-  const m = L.slice(i, i + 3).join(' ').match(/(\d{4}-\d\d-\d\d \d\d:\d\d)\s*[–-]\s*(\d{4}-\d\d-\d\d \d\d:\d\d)\s*\(UTC\+8\)/);
+  // pages give the period in (UTC+8) or, since Dec 2026, in (UTC)
+  const m = L.slice(i, i + 3).join(' ').match(/(\d{4}-\d\d-\d\d \d\d:\d\d)\s*[–-]\s*(\d{4}-\d\d-\d\d \d\d:\d\d)\s*\(UTC(\+8)?\)/);
   if (!m) continue;
-  const start = new Date(m[1].replace(' ', 'T') + ':00+08:00'), end = new Date(m[2].replace(' ', 'T') + ':00+08:00');
+  const tz = m[3] ? '+08:00' : 'Z';
+  const start = new Date(m[1].replace(' ', 'T') + ':00' + tz), end = new Date(m[2].replace(' ', 'T') + ':00' + tz);
   const intro = L.slice(Math.max(0, i - 8), i).join(' ');
   events.push({...l, url: BASE + l.path, start, end, intro});
 }
