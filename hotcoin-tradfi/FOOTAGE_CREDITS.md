@@ -411,3 +411,12 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - Santa side-eye meme (Dec 13, 2026): Unsplash photo duJvseqfcPQ by Jamie Street (dog in Santa hat), Unsplash License, cropped 4:5 with caption.
 - News clip early-mining-2011 (Dec 14, 2026): Security Now episode 287 "BitCoin CryptoCurrency" (Steve Gibson, Tom Merritt), TWiT, Feb 9, 2011, archive.org/details/Security_Now_287 (CC BY-NC-SA 3.0, credited in caption.md). Used 48:35 to 48:53, 1:10:18 to 1:10:31, 50:37 to 50:46, cropped to Steve Gibson.
 - App update carousel art (Dec 15, 2026): Unsplash photos KPMPvdg5Pv0 by Arda E. Genç (ancient column) and BEKde68fePU by Gaétan Marceau Caron (Lady Justice statue), Unsplash License, background removed and dithered in brand green (social/app-update-nov-b/art).
+
+## News clip with live ticker: Q-Day x Satoshi freeze (news-clip/clips/qday-satoshi-freeze, Dec 15, 2026)
+- "Getting Ready for Q-Day: Post-Quantum Encryption Leaves the Lab", Global Encryption Day Summit 2026, Oct 21, 2026,
+  Global Encryption Coalition (Internet Society, CDT, Mozilla, GPD). CC BY-SA 4.0. https://archive.org/details/global-encryption-2026
+  Used: 05_Q-Day.mp4 00:27-00:39 + 00:50-00:56 (Svea Windwehr, Mozilla), 39:46-39:59 (Fabiana da Pieve, European Commission)
+  and 33:07-33:19 (Neha Kochar, Mozilla).
+  Credit in the first comment; the clip is shared under CC BY-SA 4.0.
+- Rejected the same day: "Jack Mallers Explains Proof of Work vs Proof of Stake" (archive.org youtube-61qcknj6ItU). Labelled
+  CC BY by the uploader, but it is Bloomberg event footage (Bloomberg backdrop + lower third), so the licence isn't the uploader's to give.

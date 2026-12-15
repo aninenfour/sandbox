@@ -1,0 +1,44 @@
+{
+  "src": "src/qday3.mp4",
+  "segments": [
+    [
+      26.9,
+      38.75
+    ],
+    [
+      49.9,
+      56.1
+    ],
+    [
+      86.58,
+      99.93
+    ],
+    [
+      140.22,
+      151.62
+    ]
+  ],
+  "seg_crops": [
+    "902:860:509:165",
+    "902:860:509:165",
+    "902:860:569:160",
+    "902:860:719:165"
+  ],
+  "transcript": "src/qday3.txt.json",
+  "kicker": "OCT 21, 2026 · GLOBAL ENCRYPTION DAY SUMMIT",
+  "headline": "Satoshi's 1 million bitcoin vs quantum computers. Watch what experts warned",
+  "hi": [
+    "1 million bitcoin",
+    "quantum"
+  ],
+  "ticker": {
+    "pair": "btc",
+    "cashtag": "$BTC",
+    "logo": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png",
+    "window_min": 240,
+    "calc": {
+      "label": "SATOSHI'S ~1M $BTC",
+      "mult": 1000000
+    }
+  }
+}

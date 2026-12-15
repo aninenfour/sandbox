@@ -1,7 +1,7 @@
 # News-clip reels: Runbook
 
-One run = one finished news-clip reel posted to Instagram (Reel), TikTok and Facebook (Reel). Cadence: every 3 days
-(owner, Nov 23, 2026; runs the day after each story reel, at about 11:40 Beijing). Format approved by the owner on Nov 23 ("Looks good ... lets push"). See README.md for the format.
+One run = one finished news-clip reel posted to Instagram (Reel), TikTok and Facebook (Reel). Cadence: 5 a week, Sun/Mon/Wed/Fri/Sat at about 12:00 Beijing
+(owner, Dec 15, 2026, "double down"; was every 3 days). Format approved by the owner on Nov 23 ("Looks good ... lets push"). See README.md for the format.
 
 ## Owner rules (Nov 23)
 - Plain words only. We post for a broad audience: everyone must get the point at once. No idioms or insider phrases in the
@@ -12,6 +12,19 @@ One run = one finished news-clip reel posted to Instagram (Reel), TikTok and Fac
 - Human-centric: a real person's face on screen for most of the clip. We lack faces on the channel; that is the point.
 - Real footage only (no AI images). Clip like news accounts do; credit the source in the caption comment and in
   hotcoin-tradfi/FOOTAGE_CREDITS.md.
+
+## Live ticker (owner, Dec 15, 2026: "clips with updated news, person talks, price ticker below or above")
+- Every news clip now carries a `"ticker"` block in clip.json (see make.py / ticker.py): a band under the face that replays the
+  real Hotcoin 1-minute price path of the last 4 h for the coin or tokenised stock the story is about, landing on the price at
+  build time. Optional `calc` row ties the price to the story ("SATOSHI'S ~1M $BTC  $44.4B").
+- Pick the asset the story moves: coin news -> that coin; company news -> its tokenised stock on Hotcoin (`mstrb`, `nvdab`,
+  `coinb`, `tslab`, `aaplb`); macro/Fed -> $BTC. Logo only from CoinGecko `image` (coins); no logo for stocks unless official.
+- The first build freezes the data in `clips/<slug>/ticker-data.json`; re-renders reuse it so numbers match the caption.
+  Build and post the same day; the caption says the time of the price ("Hotcoin $BTC, Dec 15, 14:00 UTC+8").
+- Footage priority: (1) same-week video of the person in the news under a free licence (government = public domain,
+  CC BY / CC BY-SA conference uploads), (2) archive of a person this week's news makes relevant. Check the licence is the
+  uploader's to give: a re-upload of TV or event footage (Bloomberg, CNBC backdrop, lower thirds) is not free, whatever
+  the label says.
 
 ## 1. Pick
 - Check this week's finance/crypto news (web search) and Publer (what the account posted, what worked).
