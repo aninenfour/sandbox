@@ -1,0 +1,9 @@
+{
+ "items": [
+  {"sym": "BTC", "kind": "crypto", "handle": "", "why": "Slid to about $45K from a 24h high near $47.6K"},
+  {"sym": "ETH", "kind": "crypto", "why": "Glamsterdam forks Hoodi testnet Dec 16, 03:12 UTC+8"},
+  {"sym": "ORCLB", "kind": "tradfi", "why": "Q2 revenue up 38% to $22.1B, out after Monday's close"},
+  {"sym": "TSLAB", "kind": "tradfi", "why": "Up 3.8% Dec 14 on unconfirmed China FSD reports"},
+  {"sym": "XAUT", "kind": "tradfi", "why": "US November PPI lands today at 21:30 UTC+8"}
+ ]
+}

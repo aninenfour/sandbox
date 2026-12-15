@@ -1,0 +1,79 @@
+{
+ "date": "DEC 15",
+ "dow": "TUE",
+ "template": "gallery",
+ "window": "Prices at Dec 15 11:51 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "Slid to about $45K from a 24h high near $47.6K",
+   "last": 45174.27,
+   "ch": -4.84,
+   "vol": 693985824.52,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "ETH",
+   "name": "Ethereum",
+   "kind": "crypto",
+   "handle": "@ethereum",
+   "why": "Glamsterdam forks Hoodi testnet Dec 16, 03:12 UTC+8",
+   "last": 1379.46,
+   "ch": -6.38,
+   "vol": 173917262.9,
+   "logo": "eth",
+   "bg": "#ffffff",
+   "glow": "#62688f"
+  },
+  {
+   "sym": "ORCLB",
+   "name": "Oracle",
+   "kind": "tradfi",
+   "handle": "@Oracle",
+   "why": "Q2 revenue up 38% to $22.1B, out after Monday's close",
+   "last": 100.43,
+   "ch": 1.04,
+   "vol": 801274.93,
+   "logo": "orclb",
+   "bg": "#e32124",
+   "glow": "#e32124"
+  },
+  {
+   "sym": "TSLAB",
+   "name": "Tesla",
+   "kind": "tradfi",
+   "handle": "@Tesla",
+   "why": "Up 3.8% Dec 14 on unconfirmed China FSD reports",
+   "last": 363.46,
+   "ch": 2.46,
+   "vol": 644274.97,
+   "logo": "tslab",
+   "bg": "#df1632",
+   "glow": "#df1632"
+  },
+  {
+   "sym": "XAUT",
+   "name": "Tether Gold",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "US November PPI lands today at 21:30 UTC+8",
+   "last": 3676.68,
+   "ch": -0.34,
+   "vol": 7067948.21,
+   "logo": "xaut",
+   "bg": "#ffffff",
+   "glow": "#d3b25b"
+  }
+ ],
+ "bg": {
+  "id": "10",
+  "side": "l",
+  "x": 0,
+  "layout": "panel"
+ }
+}
