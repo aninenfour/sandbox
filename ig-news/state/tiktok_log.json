@@ -1265,17 +1265,7 @@
   "hook": "60.7% of all $BTC is held at a loss. Worst since 2015",
   "status": "scheduled",
   "publer_id": "6b21d16fd045bb007aebcfd1",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "0695595a1c403fec1b3c0dc1177c49c21b002136"
- },
- {
-  "id": "2026-12-16-memereact-btc-underwater",
-  "slot": "2026-12-16T12:30:00+08:00",
-  "format": "video",
-  "topic": "MEME REACT: most Bitcoin held at a loss",
-  "hook": "Most Bitcoin is now held at a loss. I'm part of the 60%.",
-  "status": "sent_to_owner",
-  "publer_id": null,
-  "doc_row": false
  }
 ]
