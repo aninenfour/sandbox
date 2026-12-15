@@ -17,12 +17,15 @@ clip.json:
   "format": "reel",                                   # "reel" (1080x1920, default) or "x45" (1080x1350 for X)
   "name": "fed-shock-pt-x",                           # optional output name (default: folder name)
   "subs_lines": "lines_pt.json",                      # optional translated lines (see --lines) instead of English words
-  "sub_chars": 26                                     # optional max characters per on-screen subtitle chunk
+  "sub_chars": 26,                                    # optional max characters per on-screen subtitle chunk
+  "ticker": {"pair": "btc", "cashtag": "$BTC", "logo": "...", "window_min": 240}   # optional live-style Hotcoin price
+                                                     # band under the footage (see ticker.py); reel format only
 }
 Translated subtitles: `python3 make.py clips/<slug>/clip.json --lines` writes clips/<slug>/lines_en.json
 ([[start, end, text], ...] on the output timeline). Translate each text, keep start/end, save as lines_pt.json.
 """
 import json, os, subprocess, sys, tempfile, re, html
+import ticker as tk
 
 FF = "/usr/bin/ffmpeg"
 # format: canvas, footage box height, space kept free at the bottom (platform UI), subtitle offset above box bottom,
@@ -127,11 +130,11 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8">
 html,body{margin:0;width:WIDTHpx;height:HEIGHTpx;background:transparent;overflow:hidden}
 #panel{position:absolute;left:0;top:BOXHpx;width:WIDTHpx;height:calc(HEIGHTpx - BOXHpx);background:#07090A}
 #fade{position:absolute;left:0;top:calc(BOXHpx - 160px);width:WIDTHpx;height:160px;background:linear-gradient(to bottom,rgba(7,9,10,0),#07090A)}
-#div{position:absolute;left:56px;right:56px;top:calc(BOXHpx + 10px);display:flex;align-items:center;gap:22px}
+#div{position:absolute;left:56px;right:56px;top:calc(PANELTOPpx + 10px);display:flex;align-items:center;gap:22px}
 #div .ln{flex:1;height:3px;background:#fff;opacity:.9}
 #div img{height:LOGOPXpx}
-#kick{position:absolute;left:0;right:0;top:calc(BOXHpx + KICKTOPpx);text-align:center;font:700 KICKPXpx 'JetBrains Mono';letter-spacing:.1em;color:#B8F26A}
-#hl{position:absolute;left:48px;right:48px;top:calc(BOXHpx + HLTOPpx);text-align:center;font:900 HLSIZEpx/1.04 'Inter Tight';text-transform:uppercase;color:#fff;letter-spacing:-.01em}
+#kick{position:absolute;left:0;right:0;top:calc(PANELTOPpx + KICKTOPpx);text-align:center;font:700 KICKPXpx 'JetBrains Mono';letter-spacing:.1em;color:#B8F26A}
+#hl{position:absolute;left:48px;right:48px;top:calc(PANELTOPpx + HLTOPpx);text-align:center;font:900 HLSIZEpx/1.04 'Inter Tight';text-transform:uppercase;color:#fff;letter-spacing:-.01em}
 .hi{color:#B8F26A}
 #sub{position:absolute;left:60px;right:60px;top:calc(BOXHpx - SUBUPpx);text-align:center;font:800 SUBPXpx/1.1 'Inter Tight';color:#fff;
  -webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 4px 18px rgba(0,0,0,.6)}
@@ -175,6 +178,12 @@ def main(path, export_lines=False):
     c = json.load(open(path))
     F = FORMATS[c.get("format", "reel")]
     W, H, BOX_H = F["W"], F["H"], F["BOX_H"]
+    TICK = c.get("ticker")
+    TICK_H = (tk.BAND_H if TICK and TICK.get("calc") else 176) if TICK else 0
+    PANEL_TOP = BOX_H                     # where the divider/kicker/headline block starts
+    if TICK:                              # footage box gets shorter, ticker band sits right under it
+        BOX_H = BOX_H - 150
+        PANEL_TOP = BOX_H + TICK_H
     slug = c.get("name") or os.path.basename(os.path.dirname(os.path.abspath(path)))
     out_dir = os.path.join(ROOT, "out"); os.makedirs(out_dir, exist_ok=True)
     tmp = tempfile.mkdtemp(prefix=f"nc-{slug}-")
@@ -193,7 +202,7 @@ def main(path, export_lines=False):
     json.dump(subs, open(f"{tmp}/subs.json", "w"))
     json.dump(subs, open(os.path.join(here, f"subs-{slug}.json"), "w"), indent=0, ensure_ascii=False)
 
-    page = (PAGE.replace("WIDTH", str(W)).replace("HEIGHT", str(H)).replace("BOXH", str(BOX_H))
+    page = (PAGE.replace("WIDTH", str(W)).replace("HEIGHT", str(H)).replace("PANELTOP", str(PANEL_TOP)).replace("BOXH", str(BOX_H))
             .replace("LOGOPX", str(F["LOGO_PX"])).replace("KICKPX", str(F["KICK_PX"])).replace("SUBUP", str(F["SUB_UP"]))
             .replace("SUBPX", str(F["SUB_PX"])).replace("KICKTOP", str(round(F["KICK_PX"] * 2.3)))
             .replace("HLTOP", str(round(F["KICK_PX"] * 4.2))).replace("LOGO", "file://" + os.path.abspath(LOGO))
@@ -225,9 +234,16 @@ def main(path, export_lines=False):
               "-i", f"{tmp}/joined.mp4", "-i", f"{tmp}/panel.png"]
     fc = "[1:v]setpts=PTS-STARTPTS[fv];[0][fv]overlay=0:0:eof_action=repeat[v0];[v0][2]overlay=0:0[v1]"
     last = "v1"
+    n_in = 3
+    if TICK:
+        pat, tfps, _, snap = tk.render(TICK, dur, tmp, here)
+        inputs += ["-framerate", str(tfps), "-i", pat]
+        fc += f";[{n_in}:v]fps=30,setpts=PTS-STARTPTS[tk];[v1][tk]overlay=0:{BOX_H}:eof_action=repeat[vt]"
+        last, n_in = "vt", n_in + 1
+        print("ticker:", snap["pair"], len(snap["close"]), "bars, last", snap["close"][-1], "fetched", snap["fetched_utc8"], "UTC+8")
     for i, (a, b, _) in enumerate(subs):
         inputs += ["-i", f"{tmp}/sub{i:03d}.png"]
-        fc += f";[{last}][{i + 3}]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[s{i}]"
+        fc += f";[{last}][{i + n_in}]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[s{i}]"
         last = f"s{i}"
     # gentle loudness normalise of the original speech
     fc += ";[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[a]"
