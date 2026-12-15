@@ -3,6 +3,7 @@
 // Each slide: plain feature title, a realistic phone screen in the centre and an enlarged pop-out callout of the key UI.
 // Content sources: see render.mjs header (release sync doc + PRDs). Welfare center left out (not switched on yet).
 // UI numbers are illustrative examples, not market data. Icons: Phosphor Icons (MIT, unpkg @phosphor-icons/web 2.1.1).
+// Bot mascot (slides 11 to 13): original AI renders made for Hotcoin on fal (google/nano-banana-3, then /edit with transparent background), Dec 15, 2026. Files in art/ai/.
 // Coin logos: CoinGecko (copied from social/dips/assets and social/reserve-oct29/assets). Art: see FOOTAGE_CREDITS.md.
 // Run: PW_PATH=$(npm root -g)/playwright node social/app-update-nov-b/render-rich.mjs [en|zh] [scale]
 import {createRequire} from 'module';
@@ -408,7 +409,7 @@ for(let r=0;r<rows;r++){let line='';for(let k=0;k<cols;k++){let a=0,l=0,e=0,n=0;
 document.getElementById('ascii').innerHTML=html;})();</script>`;
 S.push(() => page(t('Futures Martingale bot:<br>set the rules, it trades', '合约马丁格尔机器人<br>设好规则，自动执行'), t('Now in Trading bots, next to Futures grid.', '现已上线交易机器人，与合约网格并列。'),
   `${orb(-160, 600, 560, .4)}${orb(720, 980, 460, .4)}
-<div style="position:absolute;left:0;right:0;top:352px;display:flex;justify-content:center;z-index:3">${robotAscii(104, 6.6)}</div>
+<img src="${U('art/ai/bot-wave-trim.png')}" style="position:absolute;left:50%;top:362px;height:425px;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 30px 40px rgba(11,14,17,.18))">
 ${(() => {
   const G = '#2DBD85', L = '#B8F26A', INK = '#0B0E11', M = '#8A9097', DG = '#3E7A22';
   const mono = (x, y, txt, c = M, sz = 15, anc = 'middle', w = 600) => `<text x="${x}" y="${y}" text-anchor="${anc}" font-family="JetBrains Mono" font-weight="${w}" font-size="${sz}" fill="${c}">${txt}</text>`;
@@ -449,17 +450,18 @@ S.push(() => {
   return page(t('It adds as price dips<br>and exits at your target', '下跌时自动加仓<br>到达目标自动止盈'), t('Each add pulls your average entry closer to the price.', '每次加仓，开仓均价都更接近市价。'),
     `${orb(-160, 560, 520, .45)}${orb(760, 1000, 420, .35)}<div class="layer lg2" style="left:90px;top:470px;width:900px;height:800px;transform:rotate(-3deg)"></div>
 <div class="ink" style="position:absolute;left:60px;top:450px;width:960px;height:820px;padding:36px 40px;z-index:4;border-radius:40px;background:linear-gradient(180deg,#161A1F,#0C0F12);box-shadow:0 60px 120px -20px rgba(11,14,17,.35)">
-<div class="row" style="justify-content:space-between;margin-bottom:18px"><div class="row" style="gap:12px"><img src="${COIN('btc')}" style="width:40px;height:40px"><span style="font:700 26px 'Inter Tight';color:#fff">BTCUSDT · ${t('Long', '做多')} · 5x</span></div><span class="lbl">${t('One round', '一轮示意')}</span></div>
+<div class="row" style="justify-content:space-between;margin-bottom:18px"><div class="row" style="gap:12px"><img src="${COIN('btc')}" style="width:40px;height:40px"><span style="font:700 26px 'Inter Tight';color:#fff">BTCUSDT · ${t('Long', '做多')} · 5x</span></div></div>
 <svg width="${W + 40}" height="${H}" style="display:block;overflow:visible">
 <line x1="0" x2="${W}" y1="${y(TP)}" y2="${y(TP)}" stroke="#B8F26A" stroke-width="2" stroke-dasharray="8 6"/><line x1="0" x2="${W}" y1="${y(A)}" y2="${y(A)}" stroke="#8C939B" stroke-width="1.6" stroke-dasharray="5 6"/>
 <path d="${d}" fill="none" stroke="#E9ECEF" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
 ${marks.map(([x, v, l], k) => `<circle cx="${x}" cy="${y(v)}" r="11" fill="#2DBD85" stroke="#0C0F12" stroke-width="4"/><text x="${k ? x : x + 6}" y="${y(v) + 44}" text-anchor="${k ? 'middle' : 'end'}" font-family="Inter Tight" font-weight="700" font-size="19" fill="#2DBD85">${l}</text><text x="${k ? x : x + 6}" y="${y(v) + 68}" text-anchor="${k ? 'middle' : 'end'}" font-family="JetBrains Mono" font-size="16" fill="#8C939B">${fmt(v)}</text>`).join('')}
-<circle cx="770" cy="${y(TP)}" r="13" fill="#B8F26A"/><g transform="translate(600,${y(TP) - 70})"><rect width="240" height="48" rx="12" fill="#B8F26A"/><text x="120" y="32" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="21" fill="#0B0E11">${t('Round closed +1%', '本轮止盈 +1%')}</text></g>
+<circle cx="770" cy="${y(TP)}" r="13" fill="#B8F26A"/>
 <text x="560" y="${y(TP) - 14}" text-anchor="end" font-family="JetBrains Mono" font-size="17" fill="#B8F26A">${t('Take profit', '止盈价')} ${fmt(TP)}</text>
 <text x="560" y="${y(A) - 14}" text-anchor="end" font-family="JetBrains Mono" font-size="17" fill="#8C939B">${t('Avg entry', '开仓均价')} ${fmt(A)}</text>
 </svg>
 <div class="row" style="gap:14px;margin-top:8px;color:#8a9097;font:500 20px 'Inter Tight',${F()}sans-serif">${i('arrows-clockwise', 'font-size:26px;color:#B8F26A', 'ph-bold')}${t('With infinite cycles on, the next round starts after each close.', '开启无限循环时，每轮平仓后自动开启下一轮。')}</div>
-<div style="font:500 16px 'Inter Tight',${F()}sans-serif;color:#5d646c;margin-top:8px">${t('Illustration with default settings (0.5% steps, equal margin per order).', '示意图，按默认参数（0.5% 间隔、每笔保证金相同）。')}</div></div>`, BOTTAG());
+<div style="font:500 16px 'Inter Tight',${F()}sans-serif;color:#5d646c;margin-top:8px">${t('Illustration with default settings (0.5% steps, equal margin per order).', '示意图，按默认参数（0.5% 间隔、每笔保证金相同）。')}</div></div>
+<img src="${U('art/ai/bot-flag-trim.png')}" style="position:absolute;left:745px;top:880px;height:420px;z-index:6;filter:drop-shadow(0 30px 40px rgba(11,14,17,.18))">`, BOTTAG());
 });
 
 // 13 risk controls
@@ -474,7 +476,8 @@ ${phone(110, 430, advScreen())}
 <div class="co" style="left:480px;top:560px;width:540px;padding:26px 28px">
 <div class="row" style="gap:16px;margin-bottom:14px"><div class="tile" style="width:60px;height:60px;border-radius:18px;background:#B8F26A">${fi('gauge', 'font-size:36px;color:#0B0E11')}</div><span class="lbl">${t('Leverage check', '杠杆提示')}</span></div>
 ${[['#2DBD85', '≤ 5x', t('Default zone', '默认区间')], ['#F0B90B', '6 to 20x', t('"Leverage is high"', '「当前杠杆偏高」')], ['#F6465D', '> 20x', t('"Liquidation risk"', '「强平风险」')]].map(([c, a, b], k) => `<div class="row" style="gap:16px;padding:14px 0;${k ? 'border-top:1px solid #20252B' : ''}"><span style="width:16px;height:16px;border-radius:50%;background:${c};box-shadow:0 0 16px ${c}"></span><span class="mono" style="font-size:28px;font-weight:700;width:150px;color:${c}">${a}</span><span style="font:600 21px 'Inter Tight',${F()}sans-serif;color:#cfd4d9">${b}</span></div>`).join('')}</div>
-<div class="cow" style="left:520px;top:960px;width:480px;padding:24px 26px">
+<img src="${U('art/ai/bot-shield-trim.png')}" style="position:absolute;right:14px;top:900px;height:430px;z-index:7;filter:drop-shadow(0 30px 40px rgba(11,14,17,.18))">
+<div class="cow" style="left:70px;top:1150px;width:500px;padding:22px 24px;z-index:8">
 <div class="row" style="gap:16px"><div class="tile" style="width:64px;height:64px;background:#0B0E11">${fi('shield-warning', 'font-size:36px;color:#B8F26A')}</div><div><div class="lbl" style="color:#3E7A22">${t('Stop loss', '止损')}</div><div style="font:700 24px/1.25 'Inter Tight',${F()}sans-serif;margin-top:4px">${t('Closes the round at your limit, before take profit', '达到止损即平仓，优先于止盈')}</div></div></div></div>`, BOTTAG()));
 
 const [lang = 'en', scale = '2', only] = process.argv.slice(2);
