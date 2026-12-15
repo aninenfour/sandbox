@@ -1,4 +1,5 @@
 // Hotcoin app update carousel, white "rich" version (Dec 15, 2026): 10 slides 1080x1350 @2x, EN + ZH.
+// UI numbers rebased on BTC at about 44,600 USDT (Binance public ticker, Dec 15, 2026 05:25 UTC); add-position and TP/SL examples are internally consistent (20x long).
 // Each slide: plain feature title, a realistic phone screen in the centre and an enlarged pop-out callout of the key UI.
 // Content sources: see render.mjs header (release sync doc + PRDs). Welfare center left out (not switched on yet).
 // UI numbers are illustrative examples, not market data. Icons: Phosphor Icons (MIT, unpkg @phosphor-icons/web 2.1.1).
@@ -105,11 +106,11 @@ const area = (W, H, seed = 5) => { let s2 = seed, p = 50; const pts = []; for (l
   const d = xy.map(([x, y], k) => `${k ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
   return `<svg width="${W}" height="${H}" style="display:block"><defs><linearGradient id="ag${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2DBD85" stop-opacity=".35"/><stop offset="1" stop-color="#2DBD85" stop-opacity="0"/></linearGradient></defs>
 <path d="${d}L${W},${H}L0,${H}Z" fill="url(#ag${seed})"/><path d="${d}" fill="none" stroke="#2DBD85" stroke-width="2.4"/><circle cx="${xy[39][0] - 3}" cy="${xy[39][1]}" r="5" fill="#2DBD85"/></svg>`; };
-const book = () => { const asks = [['87,418.5', '0.842'], ['87,417.0', '1.205'], ['87,415.2', '0.318'], ['87,414.0', '2.611'], ['87,413.1', '0.957']];
-  const bids = [['87,412.6', '1.774'], ['87,411.3', '0.462'], ['87,410.0', '3.108'], ['87,408.7', '0.889'], ['87,407.2', '1.530']];
+const book = () => { const asks = [['44,618.5', '0.842'], ['44,617.0', '1.205'], ['44,615.2', '0.318'], ['44,614.0', '2.611'], ['44,613.1', '0.957']];
+  const bids = [['44,612.6', '1.774'], ['44,611.3', '0.462'], ['44,610.0', '3.108'], ['44,608.7', '0.889'], ['44,607.2', '1.530']];
   const r = (a, c, w) => `<div style="position:relative;display:flex;justify-content:space-between;padding:5px 6px;font:500 14px 'JetBrains Mono'"><span style="position:absolute;right:0;top:2px;bottom:2px;width:${w}%;background:${c}1f;border-radius:3px"></span><span style="color:${c};position:relative">${a[0]}</span><span style="color:#c9ced3;position:relative">${a[1]}</span></div>`;
   return `<div class="sx row" style="gap:14px;margin-top:12px;align-items:flex-start"><div style="flex:1">${bids.map((a, k) => r(a, '#2DBD85', [62, 30, 88, 41, 70][k])).join('')}</div><div style="flex:1">${asks.map((a, k) => r(a, '#F6465D', [38, 66, 22, 91, 47][k])).join('')}</div></div>`; };
-const priceLine = () => `<div class="sx row" style="justify-content:space-between;align-items:flex-end;margin-bottom:8px"><div><div class="mono" style="font-size:34px;font-weight:700;color:#2DBD85">87,412.6</div><div class="sm">≈ $87,412.6</div></div><div class="sm" style="text-align:right">${t('Funding', '资金费率')} <span class="mono" style="color:#fff">0.0100%</span><br>${t('Countdown', '倒计时')} <span class="mono" style="color:#fff">03:41:22</span></div></div>`;
+const priceLine = () => `<div class="sx row" style="justify-content:space-between;align-items:flex-end;margin-bottom:8px"><div><div class="mono" style="font-size:34px;font-weight:700;color:#2DBD85">44,612.6</div><div class="sm">≈ $44,612.6</div></div><div class="sm" style="text-align:right">${t('Funding', '资金费率')} <span class="mono" style="color:#fff">0.0100%</span><br>${t('Countdown', '倒计时')} <span class="mono" style="color:#fff">03:41:22</span></div></div>`;
 const fillBg = () => `<div style="padding:4px 22px 0">${area(398, 160, 9)}</div><div class="sx row sm" style="justify-content:space-between;margin-top:12px"><span>${t('Bids', '买盘')}</span><span>${t('Asks', '卖盘')}</span></div>${book()}`;
 
 const S = [];
@@ -134,9 +135,9 @@ ${tabbar('TradFi')}`;
 const tpslScreen = () => `${pairHead()}${priceLine()}${fillBg()}
 <div class="dim"></div><div class="sheet"><div class="grab"></div>
 <div class="row" style="justify-content:space-between;margin-bottom:12px"><span style="font:700 22px 'Inter Tight',${F()}sans-serif">${t('TP/SL', '止盈止损')}</span><span class="chip" style="background:rgba(45,189,133,.14);color:#2DBD85">${t('Long', '多')} 20x</span></div>
-<div class="row" style="justify-content:space-between;margin-bottom:16px">${[[t('Entry', '开仓价'), '86,940.0'], [t('Mark', '标记价'), '87,412.6'], [t('Liq.', '强平价'), '83,105.2']].map(([a, b]) => `<div><div class="sm">${a}</div><div class="mono" style="font-size:16px;margin-top:4px">${b}</div></div>`).join('')}</div>
+<div class="row" style="justify-content:space-between;margin-bottom:16px">${[[t('Entry', '开仓价'), '44,380.0'], [t('Mark', '标记价'), '44,612.6'], [t('Liq.', '强平价'), '42,338.5']].map(([a, b]) => `<div><div class="sm">${a}</div><div class="mono" style="font-size:16px;margin-top:4px">${b}</div></div>`).join('')}</div>
 <div class="seg" style="margin-bottom:14px"><div class="on">${t('Full position', '全部仓位')}</div><div>${t('Partial', '部分仓位')}</div></div>
-${[[t('Take profit', '止盈'), '#2DBD85', 1, '+25.00 %', '+543.50'], [t('Stop loss', '止损'), '#F6465D', 2, '-3.00 %', '-130.40']].map(([n, c, on, v, pnl]) => `
+${[[t('Take profit', '止盈'), '#2DBD85', 1, '+25.00 %', '+55.48'], [t('Stop loss', '止损'), '#F6465D', 2, '-3.00 %', '-133.14']].map(([n, c, on, v, pnl]) => `
 <div class="row" style="justify-content:space-between;margin:6px 0 8px"><span style="font:700 17px 'Inter Tight',${F()}sans-serif;color:${c}">${n}</span><span class="sm">${t('Market', '市价')} ${i('caret-down', 'font-size:12px')}</span></div>
 <div class="seg" style="margin-bottom:8px">${[t('PnL', '盈亏'), t('ROI', '收益率'), t('Price %', '涨跌幅')].map((x, k) => `<div class="${k === on ? 'on' : ''}" style="${k === on ? `background:${c}22;color:${c}` : ''}">${x}</div>`).join('')}</div>
 <div class="inp" style="margin-bottom:6px"><span class="sm">${t('Trigger', '触发')}</span><span class="mono" style="font-size:20px;color:${c}">${v}</span></div>
@@ -145,19 +146,19 @@ ${[[t('Take profit', '止盈'), '#2DBD85', 1, '+25.00 %', '+543.50'], [t('Stop l
 
 const addScreen = () => `${pairHead()}
 <div class="sx"><div style="background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:16px">
-<div class="row" style="justify-content:space-between"><span class="row" style="gap:8px;font:700 17px 'Inter Tight'">BTCUSDT <span class="chip" style="padding:3px 7px;background:rgba(45,189,133,.14);color:#2DBD85;font-size:12px">${t('Long', '多')} 20x</span></span><span class="mono" style="color:#2DBD85;font-size:16px">+312.40</span></div>
-<div class="row" style="justify-content:space-between;margin-top:12px">${[[t('Size', '持仓量'), '0.100 BTC'], [t('Entry', '开仓价'), '87,087.3'], [t('Liq.', '强平价'), '84,410.2']].map(([a, b]) => `<div><div class="sm">${a}</div><div class="mono" style="font-size:15px;margin-top:3px">${b}</div></div>`).join('')}</div></div></div>
+<div class="row" style="justify-content:space-between"><span class="row" style="gap:8px;font:700 17px 'Inter Tight'">BTCUSDT <span class="chip" style="padding:3px 7px;background:rgba(45,189,133,.14);color:#2DBD85;font-size:12px">${t('Long', '多')} 20x</span></span><span class="mono" style="color:#F6465D;font-size:16px">-40.74</span></div>
+<div class="row" style="justify-content:space-between;margin-top:12px">${[[t('Size', '持仓量'), '0.100 BTC'], [t('Entry', '开仓价'), '45,020.0'], [t('Liq.', '强平价'), '42,949.1']].map(([a, b]) => `<div><div class="sm">${a}</div><div class="mono" style="font-size:15px;margin-top:3px">${b}</div></div>`).join('')}</div></div></div>
 ${fillBg()}<div class="dim"></div><div class="sheet"><div class="grab"></div>
 <div style="font:700 22px 'Inter Tight',${F()}sans-serif;margin-bottom:14px">${t('Add to position', '加仓')}</div>
 <div class="inp" style="margin-bottom:12px"><span class="sm">${t('Amount', '数量')}</span><span class="mono" style="font-size:20px">0.050 <span style="color:#7E858C">BTC</span></span></div>
 <div class="row" style="gap:8px;margin-bottom:16px">${['25%', '50%', '75%', '100%'].map((x, k) => `<span class="chip" style="flex:1;justify-content:center;background:${k === 1 ? 'rgba(184,242,106,.14)' : '#1e2429'};color:${k === 1 ? '#B8F26A' : '#9aa1a8'}">${x}</span>`).join('')}</div>
-${[[t('Est. avg entry', '预估开仓均价'), '87,087.3', '86,742.1'], [t('Est. liq. price', '预估强平价'), '84,410.2', '84,066.9']].map(([a, b, c]) => `<div class="row" style="justify-content:space-between;padding:12px 0;border-top:1px solid var(--ln)"><span class="sm" style="font-size:16px">${a}</span><span class="mono" style="font-size:16px"><span style="color:#6d747b">${b}</span> <span style="color:#B8F26A">→</span> ${c}</span></div>`).join('')}
+${[[t('Est. avg entry', '预估开仓均价'), '45,020.0', '44,884.2'], [t('Est. liq. price', '预估强平价'), '42,949.1', '42,819.5']].map(([a, b, c]) => `<div class="row" style="justify-content:space-between;padding:12px 0;border-top:1px solid var(--ln)"><span class="sm" style="font-size:16px">${a}</span><span class="mono" style="font-size:16px"><span style="color:#6d747b">${b}</span> <span style="color:#B8F26A">→</span> ${c}</span></div>`).join('')}
 <div class="btn" style="background:#B8F26A;color:#0B0E11;margin-top:12px">${t('Confirm', '确认')}</div></div>`;
 
 const chartData = () => { let s = 21; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280; let p = 200; const cs = [];
   for (let k = 0; k < 30; k++) { const o = p; p += (rnd() - .42) * 22; cs.push({o, c: p, hi: Math.max(o, p) + rnd() * 9, lo: Math.min(o, p) - rnd() * 9}); } return cs; };
 const chartSvg = (W, H, crossF, cxIdx) => { const cs = chartData(); const n = cs.length, cw = (W - 110) / n; const all = cs.flatMap(c => [c.hi, c.lo]); const mx = Math.max(...all) + 10, mn = Math.min(...all) - 6;
-  const y = v => H - (v - mn) / (mx - mn) * H; const last = cs[n - 1].c, cross = mx - (mx - mn) * crossF; const real = v => 86400 + (v - 200) * 30; const pct = (real(cross) - real(last)) / real(last) * 100;
+  const y = v => H - (v - mn) / (mx - mn) * H; const last = cs[n - 1].c, cross = mx - (mx - mn) * crossF; const real = v => 44400 + (v - 200) * 16; const pct = (real(cross) - real(last)) / real(last) * 100;
   const fmt = v => real(v).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1}); const cx = cxIdx * cw + cw / 2;
   const svg = `<svg width="${W}" height="${H}" style="display:block;overflow:visible">${[.2, .4, .6, .8].map(f => `<line x1="0" x2="${W - 100}" y1="${H * f}" y2="${H * f}" stroke="#1b2025"/>`).join('')}
 ${cs.map((c, k) => { const x = k * cw + cw / 2, col = c.c >= c.o ? '#2DBD85' : '#F6465D'; return `<line x1="${x}" x2="${x}" y1="${y(c.hi)}" y2="${y(c.lo)}" stroke="${col}" stroke-width="1.6"/><rect x="${x - cw * .33}" y="${Math.min(y(c.o), y(c.c))}" width="${cw * .66}" height="${Math.max(2, Math.abs(y(c.o) - y(c.c)))}" fill="${col}" rx="1.5"/>`; }).join('')}
@@ -170,7 +171,7 @@ ${cs.map((c, k) => { const x = k * cw + cw / 2, col = c.c >= c.o ? '#2DBD85' : '
   return {svg, pct, fmt: fmt(cross), last: fmt(last)}; };
 const chartScreen = () => { const c = chartSvg(420, 440, .16, 17);
   return `${pairHead()}<div class="sx row" style="justify-content:space-between;align-items:flex-end;margin-bottom:12px"><div><div class="mono" style="font-size:34px;font-weight:700;color:#2DBD85">${c.last}</div><div class="sm">≈ $${c.last}</div></div>
-<div style="text-align:right" class="sm"><div>${t('24h high', '24h 最高')} <span class="mono" style="color:#fff">89,120.4</span></div><div>${t('24h low', '24h 最低')} <span class="mono" style="color:#fff">85,206.8</span></div></div></div>
+<div style="text-align:right" class="sm"><div>${t('24h high', '24h 最高')} <span class="mono" style="color:#fff">45,920.4</span></div><div>${t('24h low', '24h 最低')} <span class="mono" style="color:#fff">43,980.6</span></div></div></div>
 <div class="sx row" style="gap:16px;font:600 15px 'Inter Tight';color:#7E858C;margin-bottom:12px">${['15m', '1H', '4H', '1D', '1W'].map(x => `<span style="${x === '1H' ? 'color:#fff;background:#1e2429;padding:4px 10px;border-radius:8px' : 'padding:4px 0'}">${x}</span>`).join('')}<span style="margin-left:auto">${i('crosshair-simple', 'font-size:20px;color:#B8F26A')}</span></div>
 <div style="padding-left:12px">${c.svg}</div>
 <div style="padding:10px 22px 0"><svg width="320" height="60">${Array.from({length: 30}, (_, k) => { const h = 12 + ((k * 37) % 41) + (k % 5) * 3; return `<rect x="${k * 10.6}" y="${60 - h}" width="7" height="${h}" rx="1.5" fill="${k % 3 === 1 ? '#F6465D' : '#2DBD85'}" opacity=".55"/>`; }).join('')}</svg><div class="sm" style="margin-top:4px">${t('Vol', '成交量')} <span class="mono" style="color:#fff">12,408 BTC</span></div></div>
@@ -202,15 +203,15 @@ ${[['arrow-down-left', '#2DBD85', t('Deposit successful', '充值成功'), '500.
 const orderScreen = () => `${pairHead()}<div class="sx">
 <div class="seg" style="margin-bottom:12px"><div class="on" style="background:#2DBD85;color:#fff">${t('Open', '开仓')}</div><div>${t('Close', '平仓')}</div></div>
 <div class="row" style="gap:8px;margin-bottom:12px"><span class="chip" style="background:#1e2429;color:#fff">${t('Cross', '全仓')}</span><span class="chip" style="background:#1e2429;color:#fff">20x</span><span class="chip" style="background:#1e2429;color:#fff;margin-left:auto">${t('Limit', '限价')} ${i('caret-down')}</span></div>
-<div class="inp" style="margin-bottom:10px"><span class="sm">${t('Price', '价格')}</span><span class="mono" style="font-size:18px">87,400.0</span></div>
+<div class="inp" style="margin-bottom:10px"><span class="sm">${t('Price', '价格')}</span><span class="mono" style="font-size:18px">44,600.0</span></div>
 <div class="inp" style="margin-bottom:10px;border-color:#B8F26A;background:rgba(184,242,106,.06)"><span class="sm" style="color:#B8F26A">${t('Cost value', '成本价值')}</span><span class="mono" style="font-size:18px">1,000 <span style="color:#7E858C">USDT</span></span></div>
 <div style="position:relative;height:6px;border-radius:3px;background:#262B31;margin:16px 0 18px"><div style="width:40%;height:6px;border-radius:3px;background:#B8F26A"></div>${[0, 25, 50, 75, 100].map(p => `<span style="position:absolute;left:calc(${p}% - 6px);top:-4px;width:14px;height:14px;border-radius:4px;transform:rotate(45deg);background:${p <= 40 ? '#B8F26A' : '#262B31'};border:2px solid #0A0C0E"></span>`).join('')}</div>
 <div class="row" style="justify-content:space-between" ><span class="sm">${t('Position size', '持仓量')}</span><span class="mono" style="font-size:15px">20,000 USDT</span></div>
 <div class="row" style="justify-content:space-between;margin:8px 0 16px"><span class="sm">${t('Available', '可用')}</span><span class="mono" style="font-size:15px">4,812.33 USDT</span></div>
 <div class="btn" style="background:#2DBD85;color:#fff;margin-bottom:10px">${t('Buy / Long', '买入/做多')}</div><div class="btn" style="background:#F6465D;color:#fff">${t('Sell / Short', '卖出/做空')}</div>
 <div class="row" style="gap:20px;margin:20px 0 12px;font:600 16px 'Inter Tight',${F()}sans-serif;color:#7E858C"><span style="color:#fff">${t('Positions', '持仓')} (1)</span><span>${t('Orders', '委托')} (0)</span><span>${t('Assets', '资产')}</span></div>
-<div style="background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:14px"><div class="row" style="justify-content:space-between"><span class="row" style="gap:8px;font:700 16px 'Inter Tight'">BTCUSDT <span class="chip" style="padding:3px 7px;font-size:12px;background:rgba(45,189,133,.14);color:#2DBD85">${t('Long', '多')} 20x</span></span><span class="mono" style="color:#2DBD85;font-size:15px">+312.40 USDT</span></div>
-<div class="row" style="justify-content:space-between;margin-top:10px">${[[t('Size', '持仓量'), '8,741 USDT'], [t('Entry', '开仓价'), '86,940.0'], [t('Liq.', '强平价'), '83,105.2']].map(([a, b]) => `<div><div class="sm" style="font-size:13px">${a}</div><div class="mono" style="font-size:14px;margin-top:3px">${b}</div></div>`).join('')}</div></div></div>
+<div style="background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:14px"><div class="row" style="justify-content:space-between"><span class="row" style="gap:8px;font:700 16px 'Inter Tight'">BTCUSDT <span class="chip" style="padding:3px 7px;font-size:12px;background:rgba(45,189,133,.14);color:#2DBD85">${t('Long', '多')} 20x</span></span><span class="mono" style="color:#2DBD85;font-size:15px">+23.26 USDT</span></div>
+<div class="row" style="justify-content:space-between;margin-top:10px">${[[t('Size', '持仓量'), '4,438 USDT'], [t('Entry', '开仓价'), '44,380.0'], [t('Liq.', '强平价'), '42,338.5']].map(([a, b]) => `<div><div class="sm" style="font-size:13px">${a}</div><div class="mono" style="font-size:14px;margin-top:3px">${b}</div></div>`).join('')}</div></div></div>
 ${tabbar(t('Trade', '交易'))}`;
 
 // ---------- slides ----------
@@ -253,7 +254,7 @@ S.push(() => page(t('See your new entry and<br>liq. price before you add', '加�
 ${phone(440, 430, addScreen())}
 <div class="co" style="left:60px;top:700px;width:560px;padding:28px 30px">
 <div class="row" style="gap:16px"><div class="tile" style="width:60px;height:60px;border-radius:18px;background:#B8F26A">${fi('calculator', 'font-size:34px;color:#0B0E11')}</div><span class="lbl">${t('Preview before you add', '加仓预览')}</span></div>
-${[[t('Avg entry price', '开仓均价'), '87,087.3', '86,742.1'], [t('Liquidation price', '强平价'), '84,410.2', '84,066.9']].map(([a, b, c]) => `<div style="padding:20px 0 4px"><div style="font:500 20px 'Inter Tight',${F()}sans-serif;color:#8a9097;margin-bottom:8px">${a}</div>
+${[[t('Avg entry price', '开仓均价'), '45,020.0', '44,884.2'], [t('Liquidation price', '强平价'), '42,949.1', '42,819.5']].map(([a, b, c]) => `<div style="padding:20px 0 4px"><div style="font:500 20px 'Inter Tight',${F()}sans-serif;color:#8a9097;margin-bottom:8px">${a}</div>
 <div class="row mono" style="gap:14px;font-size:26px"><span style="color:#6d747b;text-decoration:line-through">${b}</span>${i('arrow-right', 'color:#B8F26A;font-size:26px', 'ph-bold')}<b style="font-size:38px;color:#fff">${c}</b></div></div>`).join('')}</div>`));
 
 // 5 chart gap
@@ -339,7 +340,7 @@ S.push(() => page(t('"Margin" is now<br>"Cost value"', '「保证金」更名为
 ${phone(440, 560, orderScreen())}
 <div class="co" style="left:60px;top:560px;width:520px;padding:26px 26px 20px">
 <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="lbl">${t('Order mode', '下单方式')}</span><span class="row" style="gap:8px;font:600 17px 'Inter Tight',${F()}sans-serif"><span style="color:#6d747b;text-decoration:line-through">${t('Margin', '保证金')}</span>${i('arrow-right', 'color:#B8F26A', 'ph-bold')}<span style="color:#B8F26A">${t('Cost value', '成本价值')}</span></span></div>
-${[['coin', t('Quantity (BTC)', '数量 (BTC)'), '0.229 BTC'], ['scales', t('Contract value', '合约价值'), '20,000 USDT'], ['wallet', t('Cost value', '成本价值'), '1,000 USDT'], ['stack', t('Quantity (Cont)', '数量 (张)'), '229 Cont']]
+${[['coin', t('Quantity (BTC)', '数量 (BTC)'), '0.448 BTC'], ['scales', t('Contract value', '合约价值'), '20,000 USDT'], ['wallet', t('Cost value', '成本价值'), '1,000 USDT'], ['stack', t('Quantity (Cont)', '数量 (张)'), '448 Cont']]
   .map(([ic, n, ex], k) => `<div class="row" style="gap:14px;padding:16px 16px;margin-top:8px;border-radius:16px;${k === 2 ? 'background:rgba(184,242,106,.10);border:1.5px solid #B8F26A' : 'border:1px solid #20252B'}"><div class="tile" style="width:52px;height:52px;border-radius:15px;background:${k === 2 ? '#B8F26A' : 'rgba(255,255,255,.05)'}">${(k === 2 ? fi : i)(ic, `font-size:30px;color:${k === 2 ? '#0B0E11' : '#8a9097'}`)}</div>
 <span style="flex:1;font:${k === 2 ? 700 : 600} 22px 'Inter Tight',${F()}sans-serif;color:${k === 2 ? '#fff' : '#9aa1a8'}">${n}</span><span class="mono" style="font-size:16px;color:#6d747b">${ex}</span>${k === 2 ? fi('check-circle', 'font-size:28px;color:#B8F26A') : ''}</div>`).join('')}</div>`));
 
