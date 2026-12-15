@@ -1,0 +1,49 @@
+{
+  "issue": 1,
+  "date": "Dec 15, 2026",
+  "scan": "data/moledao-2026-12-15.json",
+  "note": "Rival exchange roles are shown as 'Global exchange (confidential)' and get no job link in public copy (owner decision pending, recommended option).",
+  "cover": {
+    "big": "$340K",
+    "bigUnit": "a year",
+    "bigLabel": "Top pay this week · Korea Country Manager, Seoul",
+    "h1": "12 web3 roles. Pay on every one.",
+    "h2": "Hand-picked from 182 live roles at Moledao, our recruiting partner."
+  },
+  "sections": [
+    {
+      "kicker": "01 · Leadership and BD",
+      "title": "Own a market.",
+      "jobs": [
+        {"id": "J01", "code": "mjw8ra", "title": "Korea Country Manager", "co": "Global exchange (confidential)", "where": "Seoul", "pay": "$230K to 340K", "per": "year"},
+        {"id": "J02", "code": "c4wmqd", "title": "C2C Business Lead", "co": "Hotcoin", "where": "Remote", "pay": "$12K to 30K", "per": "month"},
+        {"id": "J03", "code": "vixrst", "title": "Institutional BD Manager, EU", "co": "Moledao client", "where": "Berlin, London, Amsterdam, Paris, Zurich", "pay": "€7K to 15K", "per": "month"},
+        {"id": "J04", "code": "b8sl57", "title": "Head of Crypto Payments, OTC and on-chain", "co": "starpago", "where": "Remote", "pay": "$8K to 10K", "per": "month"}
+      ]
+    },
+    {
+      "kicker": "02 · Product, engineering, design",
+      "title": "Build the product.",
+      "jobs": [
+        {"id": "J05", "code": "oaypol", "title": "API Product Manager", "co": "Moledao client", "where": "Remote", "pay": "$10K to 15K", "per": "month"},
+        {"id": "J06", "code": "c7jexd", "title": "Product Manager, AI Forecasting", "co": "Moledao client", "where": "Singapore", "pay": "S$12K to 16K", "per": "month"},
+        {"id": "J07", "code": "2f2gee", "title": "Senior Visual Designer", "co": "Moledao client", "where": "Remote", "pay": "$5K to 10K", "per": "month"},
+        {"id": "J08", "code": "46bvos", "title": "Remittance Product Manager", "co": "UPay Technology", "where": "Dubai", "pay": "$4K to 7K", "per": "month"}
+      ]
+    },
+    {
+      "kicker": "03 · Payments, VIP, growth",
+      "title": "Grow the business.",
+      "jobs": [
+        {"id": "J09", "code": "zbm3o4", "title": "Head of Contract BD", "co": "Global exchange (confidential)", "where": "Remote", "pay": "$5K to 8K", "per": "month", "rival": true},
+        {"id": "J10", "code": "3rl5bi", "title": "BD Manager, Korea, Taiwan, Australia", "co": "Global exchange (confidential)", "where": "Seoul, Taipei, Sydney", "pay": "$5K to 10K", "per": "month", "rival": true},
+        {"id": "J11", "code": "202rbx", "title": "Head of Local Payments, Asia", "co": "starpago", "where": "Malaysia, Philippines, India, Indonesia", "pay": "$5K to 8K", "per": "month"},
+        {"id": "J12", "code": "96qkpv", "title": "Japan VIP Relationship Manager", "co": "Moledao client", "where": "Japan", "pay": "$5.2K to 8K", "per": "month"}
+      ]
+    }
+  ],
+  "apply": {
+    "openJobs": "22,433",
+    "newJobs7d": "1,663"
+  }
+}
