@@ -76,7 +76,7 @@ That is 1 graphic and 3 quote posts on X a week. 20:00 sits between the 17:00 On
 - Volume Sprint: USDT-M futures volume between Mon 00:00 and Sun 23:59 after the UID is registered, min 10,000 USDT. Wash or self-trading disqualifies.
 - Random winners are drawn from all valid entries that didn't win a top prize. One prize per person per week: prizes don't stack.
 - Winners DM their Hotcoin UID within 48 hours of the winners post or the prize passes to a reserve.
-- Prizes are **futures trial funds** [TYPE TO CONFIRM: trial funds vs futures fee voucher], credited within 7 business days, valid for [X] days [TBC ops].
+- Prizes are **futures trial funds** (confirmed by Alex, Dec 16), credited within 7 business days, valid for [X] days [TBC ops].
 - Bots, giveaway-farm accounts and accounts created after launch are excluded. Hotcoin reserves the right of final interpretation.
 
 ## 5. Week 1 pilot: Call the Close, Thu Dec 17 to Sun Dec 20
@@ -157,7 +157,7 @@ If a mechanic misses two runs in a row, swap it out.
 
 ## 7. Open items before launch
 
-1. Reward type: futures trial funds or futures fee voucher, and validity days (ops).
+1. Trial fund validity days and credit timing (ops). Reward type is decided: futures trial funds.
 2. Christmas x TaskOn dates. The Drop uses replies and quotes, not follow tasks, so it doesn't duplicate TaskOn, but the launch should not go out the same day as the TaskOn launch post.
 3. Sign-up link: plain register link with UTM above, or the referral link (icCode) used for BTH.
 4. Volume Sprint: ops can pull futures volume per registered UID weekly?
