@@ -43,7 +43,7 @@ One name, one look, one weekly rhythm: **The Weekly Drop** (#HotcoinWeeklyDrop).
 
 | Week | Mechanic | Pool | Entry | Winners | Background |
 |---|---|---|---|---|---|
-| A | **Call the Close**: guess $BTC at Sunday 20:00 | 150 USDT | Follow + reply with one price | Closest 50, 2nd 30, 3rd 20, 10 random x 5 | Athena |
+| A | **Call the Close**: guess $BTC at Sunday 20:00 | 200 USDT | Follow + reply with one price | 10 closest: 45, 30, 20, then 7 x 15 | Athena |
 | B | **Caption This**: one-line caption for a statue/meme image | 150 USDT | Follow + quote the post with a caption | Top 3 captions x 30 (team picks), 12 random x 5 | Medusa (rotates) |
 | C | **Volume Sprint**: futures volume leaderboard | 200 USDT | Reply IN with UID, then trade USDT-M futures | 1st 60, 2nd 40, 3rd 30, 4th to 10th x 10 | Winged Victory |
 
@@ -89,16 +89,16 @@ Graphic: `social/weekly-drop/out/w01-call-the-close.png` (re-render 30 min befor
 
 > Where does $BTC close on Sunday? 🎯
 >
-> Call it and win 150 USDT in futures trial funds.
+> Call it and win 200 USDT in futures trial funds.
 >
 > 1️⃣ Follow @HotcoinGlobal
 > 2️⃣ Reply with one price, like $45,250
 > 3️⃣ Entries close Sat Dec 19, 20:00 (UTC+8)
 >
-> 🥇 Closest: 50 USDT
+> 🥇 Closest: 45 USDT
 > 🥈 2nd: 30 USDT
 > 🥉 3rd: 20 USDT
-> 🎲 10 random entries: 5 USDT each
+> 🏅 4th to 10th: 15 USDT each
 >
 > Settles on Hotcoin's $BTC price on Sun Dec 20 at 20:00 (UTC+8).
 >
@@ -120,7 +120,7 @@ Graphic: `social/weekly-drop/out/w01-call-the-close.png` (re-render 30 min befor
 > 🎯 The Weekly Drop is live: Call the Close
 >
 > Where does $BTC close on Sunday Dec 20 at 20:00 (UTC+8)?
-> Win 150 USDT in futures trial funds: closest 50, 2nd 30, 3rd 20, plus 10 random winners x 5 USDT.
+> Win 200 USDT in futures trial funds. The 10 closest guesses win: 45, 30 and 20 USDT for the top 3, then 15 USDT each for 4th to 10th.
 >
 > Enter on X: follow @HotcoinGlobal and reply with one price 👉 [X post link]
 > Entries close Sat Dec 19, 20:00 (UTC+8).
@@ -129,7 +129,7 @@ Graphic: `social/weekly-drop/out/w01-call-the-close.png` (re-render 30 min befor
 
 ### Instagram story
 
-Graphic + link sticker "Enter on X" to the X post. Text sticker: "Guess Sunday's $BTC close. 150 USDT."
+Graphic + link sticker "Enter on X" to the X post. Text sticker: "Guess Sunday's $BTC close. 200 USDT."
 
 ### Mid-week quote (Sat 18:00 last call)
 
@@ -161,3 +161,6 @@ If a mechanic misses two runs in a row, swap it out.
 2. Christmas x TaskOn dates. The Drop uses replies and quotes, not follow tasks, so it doesn't duplicate TaskOn, but the launch should not go out the same day as the TaskOn launch post.
 3. Sign-up link: plain register link with UTM above, or the referral link (icCode) used for BTH.
 4. Volume Sprint: ops can pull futures volume per registered UID weekly?
+
+## 8. Mascot giveaways
+See the doc (https://claude.ai/artifact/3sunUWiURUBbje5UPjpi3y) section 8. Name our mascot video: social/mascot-name/.

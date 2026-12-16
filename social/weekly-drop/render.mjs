@@ -41,6 +41,7 @@ h1{font-weight:900;font-size:${d.h1Size || 104}px;line-height:.92;letter-spacing
 .prize span{font-weight:700;font-size:34px;color:${C.dim};line-height:1.15}
 .chips{display:flex;gap:14px;margin-top:34px;flex-wrap:nowrap}
 .chip{font-weight:700;font-size:30px;padding:16px 22px;border-radius:16px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);white-space:nowrap}
+.line{font-weight:600;font-size:36px;color:rgba(255,255,255,.8);margin-top:30px;line-height:1.3}
 .chip.hl{background:${C.lime};color:${C.ink};border-color:${C.lime}}
 </style></head><body><div id="canvas">
 <div class="ab photo"></div><div class="ab fade"></div>
@@ -49,14 +50,14 @@ h1{font-weight:900;font-size:${d.h1Size || 104}px;line-height:.92;letter-spacing
 <div class="ab" style="left:56px;right:56px;bottom:64px">
   <h1>${d.h1}</h1>
   <div class="prize"><b>${d.prize}</b><span>${d.prizeNote}</span></div>
-  <div class="chips">${d.chips.map((c, i) => `<div class="chip${i === d.chips.length - 1 ? ' hl' : ''}">${c}</div>`).join('')}</div>
+  ${d.line ? `<div class="line">${d.line}</div>` : `<div class="chips">${d.chips.map((c, i) => `<div class="chip${i === d.chips.length - 1 ? ' hl' : ''}">${c}</div>`).join('')}</div>`}
 </div></div></body></html>`;
 }
 
 const JOBS = {
   close: { name: 'w01-call-the-close', img: 'close.jpg', imgY: '-40px', pill: 'Weekly Drop #1',
-    h1: 'Guess Sunday’s<br>$BTC price', prize: '150 USDT', prizeNote: 'in futures<br>trial funds',
-    chips: ['Reply with your price', 'Closest wins', 'Ends Dec 19'] },
+    h1: 'Guess Sunday’s<br>$BTC price', prize: '200 USDT', prizeNote: '10 closest guesses<br>win futures trial funds',
+    line: 'Reply with your price. Entries close Sat, Dec 19.' },
   caption: { name: 'tpl-caption-this', img: 'caption.jpg', imgY: '-20px', pill: 'Weekly Drop #2',
     h1: 'Caption this<br>hedgehog', prize: '150 USDT', prizeNote: 'in futures<br>trial funds',
     chips: ['Quote with a caption', 'Funniest 3 win', 'Ends Dec 26'] },
