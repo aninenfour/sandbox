@@ -110,7 +110,7 @@ ${lockup(56)}
  <div style="position:relative;font-weight:500;font-size:24px;line-height:1.38;margin-top:24px;opacity:.85;width:540px">Every new user gets a free shot. Sign up on Hotcoin, kick the ball and unwrap a prize.</div>
  <div style="position:relative;display:flex;align-items:center;gap:18px;margin-top:34px">
   <div style="font-weight:800;font-size:26px;color:${INK};background:linear-gradient(180deg,#D4FF92,${LIME} 55%,#8FD04A);padding:16px 40px;border-radius:40px;white-space:nowrap;box-shadow:0 10px 30px rgba(184,242,106,.35)">Shoot Now</div>
-  <div class="m" style="font-size:15px;white-space:nowrap;padding:12px 14px;border-radius:12px;background:rgba(7,9,10,.6);box-shadow:inset 0 0 0 1.5px ${LIME}">hotcoin.com/en_US/campaign/anniversary9</div></div>
+  ${process.env.NOLINK ? `<div style="font-weight:600;font-size:20px;opacity:.75;white-space:nowrap">Visit hotcoin.com to claim yours</div>` : `<div class="m" style="font-size:15px;white-space:nowrap;padding:12px 14px;border-radius:12px;background:rgba(7,9,10,.6);box-shadow:inset 0 0 0 1.5px ${LIME}">hotcoin.com/en_US/campaign/anniversary9</div>`}</div>
 </div></body></html>`;
 
 // lockup on graphic 2 is Hotcoin only (website campaign, not TaskOn)
@@ -118,7 +118,7 @@ const siteHtml = site.replace(/<div class="lock"[\s\S]*?TaskOn<\/span><\/div>/, 
 
 const out = `${DIR}/out`; fs.mkdirSync(out, {recursive: true});
 const br = await chromium.launch();
-for (const [name, html] of [['hotcoin-xmas-taskon-main-2x1', main], ['hotcoin-xmas-website-gift-2x1', siteHtml]]) {
+for (const [name, html] of [['hotcoin-xmas-taskon-main-2x1', main], [process.env.NOLINK ? 'hotcoin-xmas-website-gift-nolink-2x1' : 'hotcoin-xmas-website-gift-2x1', siteHtml]]) {
   const p = await br.newPage({viewport: {width: W, height: H}, deviceScaleFactor: 2});
   await p.setContent(html, {waitUntil: 'networkidle'}); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
   await p.screenshot({path: `${out}/${name}.png`}); await p.close(); console.log(name);
