@@ -1090,5 +1090,38 @@
   ],
   "owner_decision": "The 'Grow IG and TikTok' channel changes are still unconfirmed by the owner and were not applied.",
   "skipped": false
+ },
+ {
+  "date": "2026-12-17",
+  "time_utc": "2026-12-16T22:50Z",
+  "mode": "LIGHT review (owner asked another session to review the desk, 'wait til morning'): check and report only; no template, STYLE_NOTES, PLAYBOOK or REVIEW changes today.",
+  "looked_at": "Publer scheduled Dec 16-18, failed Dec 15-18 (none), published Dec 16-17; IG/FB/TikTok post insights Dec 10-17. Renders: 2026-12-17-academy-2026-ranked (4 slides + tt/01-04 + Story), 2026-12-16-bitcoin-held-at-loss (5 slides + Story), Dorsey WHAT IF contact sheet, memereact contact sheet (sent to owner, not a desk post). lint_public_text.py PASS on academy-2026-ranked, bitcoin-held-at-loss, limit-order post.json and Dorsey whatif.json.",
+  "academy_dec17_status": "All 5 still Scheduled, none failed: IG 08:30 6b22ba26d045bb007aee9166, FB 08:30 6b22bb20c7a4f7333aacbb35, TikTok 08:32 6b22bb39c7a4f7333aacbb76, IG Story 08:35 6b22bb6cc7a4f7333aacbc8e, Research X 10:00 6b22bb8282c03eb77a4b6443. Exactly one per channel.",
+  "dec16_check": "08:30 limit-order Academy and 10:00 '60.7% of Bitcoin held at a loss' news published on all 5 channels each (IG, FB, TikTok, Story, Research X). ig_url and tiktok_url already in log.json / tiktok_log.json; nothing added.",
+  "dorsey_whatif": "Only the IG Reel is out (https://www.instagram.com/reel/DhAt5B7qGAS/, published 21:32). Early numbers: not yet in Publer insights at ~9 h (query 'Dorsey' on IG returned 0 rows). FB Reel, TikTok, X main, IG Story: not in Publer (no scheduled, draft-failed or failed rows); NOT rescheduled, owner deciding.",
+  "metrics_summary": "Academy 08:30 test so far vs evening baseline IG 37.7 / FB 16.6 / TikTok 236: Dec 14 ETF (~70 h) IG 37 / FB 26 / TikTok 718; Dec 15 Apple (~46 h) IG 29 / FB 16 / TikTok 377; Dec 16 limit-order (~22 h) IG 12 / FB 4 / TikTok 109. Dec 16 news 'held at a loss' (~21 h) IG 23 / FB 3 / TikTok 151. FB photo reach collapsed on Dec 16 (desk photos 3-4) while the team Nvidia Reel reached 267 on FB, 808 on TikTok, 128 on IG. Reels keep leading IG (Thodex 1034, Gibson 151, Musk WHAT IF 130).",
+  "academy_0830_test": "ETF Dec 14 ~70 h: IG 37, FB 26, TikTok 718. Apple Dec 15 ~46 h: IG 29, FB 16, TikTok 377. Limit-order Dec 16 ~22 h: IG 12, FB 4, TikTok 109. Dec 17 '2026 ranked' scheduled. Final judgement Dec 21.",
+  "ntrack_experiment": "2 of 2 used this week; judge Dec 21.",
+  "public_text": {
+   "checked": 16,
+   "competitor_hits": 0,
+   "missing_cashtags": 0,
+   "fixed": 0,
+   "detail": "11 desk posts published in the window (limit-order x5, held-at-loss x5, Dorsey IG Reel) + 5 desk posts scheduled (Dec 17 Academy). No exchange named as a price/data source (K33, Yahoo Finance, CoinDesk etc. are not exchanges); prices are 'Hotcoin price(s)'. Dec 17 Academy captions say 'gold' and 'S&P 500' without a cashtag ($XAUT/$SPY are in the IG/FB first comment, not on TikTok); generic gold and an index are not flagged by the lint and match earlier precedent, so not treated as an error. Team posts out of scope."
+  },
+  "findings": [
+   "Dec 17 Academy cover and Story: the Micron logo badge is cut by the right edge (circle clipped). Cosmetic, scheduled post left as is (not a wrong fact or broken render).",
+   "Dec 17 Academy is otherwise clean: hook 'Micron is up 169% in 2026. $BTC is down 49%' is under 70 chars with two numbers; bars, grid and chart match the post.json figures; dated 'through Dec 16'.",
+   "FB desk photo posts reached only 3-4 on Dec 16 (limit-order, held-at-loss) vs 16-26 for the Dec 14-15 Academy; one day, too early to conclude.",
+   "Dorsey WHAT IF IG Reel has no Publer insights yet."
+  ],
+  "proposals_for_owner": [
+   "Badge safe area: keep the round logo badge fully inside the frame on nhero covers and the Story card (proposal only, no template change today).",
+   "If FB photo reach stays under 10 through Dec 18, consider posting the Academy to FB as a short slideshow video/Reel instead of a photo carousel (Reels reach 200+ on FB).",
+   "Dorsey WHAT IF: FB Reel, TikTok, X main and Story still unposted; owner to choose a new slot or drop them."
+  ],
+  "changes": [],
+  "owner_decision": "Grow IG and TikTok channel changes still unconfirmed, not applied. Dorsey remaining channels: owner deciding.",
+  "skipped": true
  }
 ]
