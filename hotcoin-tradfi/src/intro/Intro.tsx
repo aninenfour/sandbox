@@ -171,7 +171,7 @@ const Vertical: React.FC<{s: Shot}> = ({s}) => {
   const src = staticFile(s.src);
   const from = f(s.from ?? 0);
   const top = s.vert === 'top';
-  const h = top ? 860 : 960, w = top ? 816 : 540;
+  const h = top ? 740 : 960, w = top ? 816 : 540;
   return (
     <AbsoluteFill>
       <OffthreadVideo src={src} startFrom={from} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(48px) brightness(0.32) saturate(0.8)', transform: 'scale(1.2)'}} />
