@@ -46,6 +46,9 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#D8FF9C,#8EE04E);-webki
 .ph{display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-weight:700;font-size:14px;letter-spacing:2.5px;color:#8C968F;text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1)}
 .grid{display:grid;grid-template-columns:repeat(${cols},1fr);column-gap:34px}
 .it{display:flex;align-items:baseline;gap:14px;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.07)}
+.hero{display:flex;align-items:baseline;gap:14px;padding:34px 4px 18px}
+.hero b{font-weight:900;font-size:104px;letter-spacing:-3px;line-height:1}
+.hero small{font-family:'JetBrains Mono';font-weight:700;font-size:34px;color:#7E8883}
 .it i{font-style:normal;font-family:'JetBrains Mono';font-size:14px;color:#5F6A64;width:22px}
 .it b{font-weight:800;font-size:28px;letter-spacing:-.3px}
 .it small{font-size:16px;color:#7E8883;font-weight:500;white-space:nowrap}
@@ -61,11 +64,11 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#D8FF9C,#8EE04E);-webki
   <div class="times">${card.rows.filter(([k, v]) => !/cancel/i.test(v)).map(([k, v]) => `<div class="t ${/until/i.test(k) ? 'warn' : ''}"><b>${v.replace(' · ', ' ')}</b><span>${k}</span></div>`).join('')}${card.rows.some(([k, v]) => /cancel/i.test(v)) ? '<div class="note">All open orders will be cancelled after delisting</div>' : ''}</div>
  </div>
  <div class="right"><div class="panel">
-  <div class="ph"><span>${card.head}</span><span>${items.length} contracts</span></div>
-  <div class="grid">${items.map((s, i) => { const [b, q] = split(s); return `<div class="it"><i>${String(i + 1).padStart(2, '0')}</i><b>${b}</b><small>${q}</small></div>`; }).join('')}</div>
+  <div class="ph"><span>${card.head}</span><span>${items.length === 1 ? '' : items.length + ' ' + (A.unit || 'contracts')}</span></div>
+  ${items.length === 1 ? (() => { const [b, q] = split(items[0]); return `<div class="hero"><b>${b}</b><small>${q}</small></div>`; })() : ''}<div class="grid" style="${items.length === 1 ? 'display:none' : ''}">${items.map((s, i) => { const [b, q] = split(s); return `<div class="it"><i>${String(i + 1).padStart(2, '0')}</i><b>${b}</b><small>${q}</small></div>`; }).join('')}</div>
  </div></div>
 </div>
-<div class="foot"><span>hotcoin.com · Announcements</span><span>Trade responsibly. Futures carry high risk.</span></div>
+<div class="foot"><span>hotcoin.com · Announcements</span><span>${A.risk || 'Trade responsibly. Futures carry high risk.'}</span></div>
 </div></body></html>`;
 
 const out = `${SCR}/${A.slug}-noir.html`; fs.writeFileSync(out, html);

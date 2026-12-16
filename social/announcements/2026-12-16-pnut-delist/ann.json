@@ -1,0 +1,31 @@
+{
+  "slug": "pnut-delist",
+  "tag": "Delisting Notice",
+  "noirTitle": "Spot delisting<br><em>on Dec 16</em>",
+  "title": "PNUT/USDT Delisting",
+  "title2": "Spot trading pair removal",
+  "sub": "All times UTC+8",
+  "risk": "Trade responsibly.",
+  "cards": [
+    {
+      "head": "Spot pair",
+      "items": [
+        "PNUT/USDT"
+      ],
+      "rows": [
+        [
+          "Deposits suspended",
+          "Dec 16 \u00b7 17:00"
+        ],
+        [
+          "Trading halts",
+          "Dec 16 \u00b7 18:00"
+        ],
+        [
+          "Withdrawals until",
+          "Jan 15, 2027 \u00b7 18:00"
+        ]
+      ]
+    }
+  ]
+}
