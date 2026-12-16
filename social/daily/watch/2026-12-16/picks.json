@@ -1,0 +1,9 @@
+{
+ "items": [
+  {"sym": "BTC", "kind": "crypto", "handle": "", "why": "US spot ETFs lost about $527M over Dec 10 to 14"},
+  {"sym": "ARB", "kind": "crypto", "why": "Monthly unlock of about 92.65M ARB dated today, Dec 16"},
+  {"sym": "NVDAB", "kind": "tradfi", "why": "Fell 3.6% on Dec 15 to its lowest close since May 2025"},
+  {"sym": "MUB", "kind": "tradfi", "why": "Fiscal Q1 results tomorrow, Dec 17, after the US close"},
+  {"sym": "SPYB", "kind": "tradfi", "why": "US November retail sales land today at 21:30 UTC+8"}
+ ]
+}

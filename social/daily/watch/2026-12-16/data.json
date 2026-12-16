@@ -1,0 +1,79 @@
+{
+ "date": "DEC 16",
+ "dow": "WED",
+ "template": "gallery",
+ "window": "Prices at Dec 16 11:42 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "US spot ETFs lost about $527M over Dec 10 to 14",
+   "last": 44791.58,
+   "ch": -0.96,
+   "vol": 1117184584.57,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "ARB",
+   "name": "Arbitrum",
+   "kind": "crypto",
+   "handle": "@arbitrum",
+   "why": "Monthly unlock of about 92.65M ARB dated today, Dec 16",
+   "last": 0.1001,
+   "ch": 2.35,
+   "vol": 1754828.81,
+   "logo": "arb",
+   "bg": "#354d67",
+   "glow": "#213148"
+  },
+  {
+   "sym": "NVDAB",
+   "name": "NVIDIA",
+   "kind": "tradfi",
+   "handle": "@nvidia",
+   "why": "Fell 3.6% on Dec 15 to its lowest close since May 2025",
+   "last": 120.23,
+   "ch": -3.26,
+   "vol": 748771.94,
+   "logo": "nvdab",
+   "bg": "#82bd05",
+   "glow": "#457608"
+  },
+  {
+   "sym": "MUB",
+   "name": "Micron",
+   "kind": "tradfi",
+   "handle": "@MicronTech",
+   "why": "Fiscal Q1 results tomorrow, Dec 17, after the US close",
+   "last": 764.97,
+   "ch": 2.3,
+   "vol": 723386.77,
+   "logo": "mub",
+   "bg": "#63027b",
+   "glow": "#6d0288"
+  },
+  {
+   "sym": "SPYB",
+   "name": "S&P 500 ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "US November retail sales land today at 21:30 UTC+8",
+   "last": 693.88,
+   "ch": -1.27,
+   "vol": 743754.99,
+   "logo": "spyb",
+   "bg": "#fcfcfc",
+   "glow": "#f8ab25"
+  }
+ ],
+ "bg": {
+  "id": "11",
+  "side": "r",
+  "x": -150,
+  "layout": "split"
+ }
+}
