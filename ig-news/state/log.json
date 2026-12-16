@@ -5056,5 +5056,58 @@
    "ig-news/media/2026-12-16-memereact-btc-underwater/memereact_nomusic.mp4"
   ],
   "note": "v2 rebuilt Dec 16 per owner feedback ('I'm part of the 60% is not readable', 'video must have a joke', setup/punchline with a clip and music switch). Built with ig-news/memebeats.py (new two-beat renderer); 8.7 s (4.5 + 4.2), cut on frame 135, -14.4 LUFS, -1.4 dBTP. Stat boxes removed; lines 110 px black on a white meme band, 3 lines each. v1 (stats + Neymar) kept in git history only (never posted). Not submitted to Publer (owner posts memes by hand). Not in tiktok_log / TikTok doc until the owner posts it."
+ },
+ {
+  "id": "2026-12-16-whatif-dorsey-tweet-nvda",
+  "type": "reel-whatif-b2",
+  "slot": "2026-12-16T21:30:00+08:00",
+  "title": "WHAT IF B2: someone (Sina Estavi) paid $2.9M (1,630.58 ETH) for Jack Dorsey's first tweet NFT on Mar 22 2021; top bid ~$280 in Apr 2022. Same $2.9M in Nvidia: NVDA 13.18625 (Mar 22 2021, split-adj.) -> Hotcoin nvdab 121.25 (Dec 16 15:42) = $26.7M, 9.2x, price only. Hook 'A man paid $2.9M / for Jack Dorsey's first tweet. / In Nvidia, it'd be $27M.'",
+  "status": "partial: IG Reel scheduled; other channels NOT confirmed (Publer down)",
+  "music": "Eyes in the Puddle (Arulo, Mixkit) #257",
+  "platforms_done": [
+   "ig_reel 21:30 (submit returned 'Scheduled 1 post', no id returned)"
+  ],
+  "platforms_pending": [
+   "fb_reel 21:30: submit TIMED OUT, outcome unknown: LIST Publer (Dec 16 scheduled, query 'Dorsey') before any retry",
+   "ig_story 21:35: media_url https://raw.githubusercontent.com/aninenfour/sandbox/435b9f419be7aacf71666d8b4158bbdaf41eb03b/ig-news/media/2026-12-16-whatif-dorsey-tweet-nvda/story.mp4, media_filename dorsey-tweet-nvda-story.mp4, caption captions.story",
+   "tiktok 21:30: media_url https://raw.githubusercontent.com/aninenfour/sandbox/435b9f419be7aacf71666d8b4158bbdaf41eb03b/ig-news/media/2026-12-16-whatif-dorsey-tweet-nvda/tiktok.mp4, captions.tiktok, network_options details PUBLIC_TO_EVERYONE/comment/duet/stitch true",
+   "x_main (Hotcoin 🟩 6a72f2aa4bc9fe4b339c4e09) 21:30: post_type video, media_url https://raw.githubusercontent.com/aninenfour/sandbox/435b9f419be7aacf71666d8b4158bbdaf41eb03b/ig-news/media/2026-12-16-whatif-dorsey-tweet-nvda/story_x45.mp4, captions.x"
+  ],
+  "media_commit": "435b9f419be7aacf71666d8b4158bbdaf41eb03b",
+  "layouts": [
+   "b2"
+  ],
+  "sources": [
+   "Sale: Bloomberg Mar 23 2021, Al Jazeera, Engadget, CoinDesk (1,630.5825601 ETH = $2,915,835 per Cent CEO)",
+   "Top bid ~$280 after a week: Fortune Apr 14 2022, Independent/Yahoo UK",
+   "NVDA Yahoo close Mar 22 2021 13.18625; StatMuse 13.10 (div-adj.); Yahoo Dec 14 2026 123.62; Hotcoin nvdab 121.25 Dec 16 15:42 UTC+8"
+  ],
+  "note": "Dec 16 15:40 run. Calendar topic kept (Dorsey tweet), asset changed Bitcoin -> Nvidia: $2.9M in BTC (54,071 Mar 22 2021 close -> Hotcoin 44,306) = $2.38M (-18%), not a clear 'instead' number; calendar updated (Dec 20 note: pick a non-Nvidia asset / non-NFT story). Checked cover (Dorsey face, hook low ~y1585), contact sheet, card ($26.7M, 9.2x), X 4:5 frame 0, TikTok end card. Lint PASS. PUBLER: IG Reel scheduled OK; FB Reel submit timed out (unknown), then list_publer_posts timed out twice (~25 min apart): stopped Publer per Hard rules."
+ },
+ {
+  "id": "2026-12-17-academy-2026-ranked",
+  "type": "academy",
+  "slot": "2026-12-17T08:30:00+08:00",
+  "title": "Data Day: Who won 2026 so far? Micron +169%, Bitcoin -49% (Dec 31 2025 close -> Hotcoin prices Dec 16 16:14). Bars: Micron +169, Apple +21, Amazon +9, S&P 500 +2, Gold -16, Nvidia -35, Bitcoin -49, Ethereum -53. ngrid $1,000 -> $2,690 / $1,211 / $842 / $505. nchart Micron +325% at the Jun 25 top ($1,213.56), -37% since; reports Dec 17 after the US close.",
+  "status": "built, NOT scheduled (Publer down)",
+  "variant": "b",
+  "layouts": [
+   "nhero-q",
+   "tslide-bars",
+   "ngrid",
+   "nchart"
+  ],
+  "media_commit": "329ef18e2436089559ffcf0e4107fed3bf5d41d7",
+  "platforms_pending": [
+   "ig 08:30 photo: media_urls https://raw.githubusercontent.com/aninenfour/sandbox/329ef18e2436089559ffcf0e4107fed3bf5d41d7/ig-news/media/2026-12-17-academy-2026-ranked/01.jpg..04.jpg, captions.ig + first_comment",
+   "fb 08:30 photo: same slides, captions.fb + first_comment",
+   "tiktok 08:32 photo: https://raw.githubusercontent.com/aninenfour/sandbox/329ef18e2436089559ffcf0e4107fed3bf5d41d7/ig-news/media/2026-12-17-academy-2026-ranked/tt/01.jpg..tt/04.jpg, captions.tiktok",
+   "ig_story 08:35: https://raw.githubusercontent.com/aninenfour/sandbox/329ef18e2436089559ffcf0e4107fed3bf5d41d7/ig-news/media/2026-12-17-academy-2026-ranked/story.jpg, captions.story",
+   "x_research (6ae9c2c6fae3382e748574da) 10:00: tt/01-04, captions.x_research"
+  ],
+  "sources": [
+   "see posts/2026-12-17-academy-2026-ranked/post.json sources"
+  ],
+  "note": "Dec 16 15:40 run. Calendar topic 'Data Day: 2026 so far, assets ranked (ngrid 2x2)', variant b after Dec 16 variant a; not the Dec 17 chart lesson (halving cycle). Live prices fetched Dec 16 16:14, post 16 h later: slides and captions say 'through Dec 16' / 'Prices as of Dec 16'. Micron CEO photo unavailable (Wikimedia 429 all run, micron.com blocks downloads): RAM stick cover + real Micron logo badge. Render: no warnings after moving the peak mark below. Lint PASS. NEXT RUN (Dec 17 07:40): list Publer Dec 16-17 first, then schedule the pending channels above if 08:30 is still >= 20 min away, else move to 19:00."
  }
 ]
