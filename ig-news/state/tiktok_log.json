@@ -1277,7 +1277,7 @@
   "topic": "WHAT IF: Dorsey's $2.9M tweet vs Nvidia",
   "hook": "$2.9M for one tweet. The same money in $NVDA: about $27M",
   "status": "draft",
-  "note": "built, NOT in Publer yet (Publer down Dec 16 15:40 run); set status scheduled + publer_id when scheduled",
+  "note": "NOT scheduled: the 21:30 Dec 16 slot was missed (Publer submit hung ~4.75 h and returned time-passed, nothing created). Needs a new slot from the owner.",
   "doc_row": false,
   "media_commit": "435b9f419be7aacf71666d8b4158bbdaf41eb03b"
  },
@@ -1287,9 +1287,10 @@
   "format": "photo",
   "topic": "Academy: Who won 2026 so far?",
   "hook": "Micron is up 169% in 2026. $BTC is down 49%",
-  "status": "draft",
-  "note": "built, NOT in Publer yet (Publer down Dec 16 15:40 run)",
+  "status": "scheduled",
+  "note": "scheduled 08:32 Dec 17 (photo, tt/01-04)",
   "doc_row": false,
-  "media_commit": "329ef18e2436089559ffcf0e4107fed3bf5d41d7"
+  "media_commit": "329ef18e2436089559ffcf0e4107fed3bf5d41d7",
+  "publer_id": "6b22bb39c7a4f7333aacbb76"
  }
 ]
