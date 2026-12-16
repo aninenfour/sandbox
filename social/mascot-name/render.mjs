@@ -17,7 +17,7 @@ const { chromium } = require(process.env.PW_PATH || 'playwright');
 const SRC = join(ROOT, 'social/rat-winter/out/hotcoin-dot-winter-dance.mp4');
 const LOGO = readFileSync(join(ROOT, 'brand-kit/logo/hotcoin-logo-white.svg'), 'utf8').replace(/fill="#ffffff"/gi, 'fill="currentColor"').replace('<svg', '<svg style="height:36px;width:auto"');
 const lime = '#B8F26A', ink = '#07090A', FPS = 30, DUR = 15, FOOT = 150, TOP = 1080 - FOOT;
-const FONTS = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=JetBrains+Mono:wght@700&display=block">`;
+const FONTS = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=JetBrains+Mono:wght@700&family=Instrument+Serif:ital@1&display=block">`;
 
 let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
 const snow = Array.from({ length: 60 }, () => `<i style="left:${(rnd() * 960).toFixed(0)}px;top:${(rnd() * TOP).toFixed(0)}px;width:${(2 + rnd() * 5).toFixed(1)}px;height:${(2 + rnd() * 5).toFixed(1)}px;opacity:${(0.15 + rnd() * 0.35).toFixed(2)}"></i>`).join('');
@@ -27,7 +27,9 @@ const panel = `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>
 #c{position:relative;width:960px;height:${TOP}px;background:radial-gradient(120% 80% at 100% 0%,#13233a 0%,${ink} 62%);color:#fff;font-family:'Inter Tight';-webkit-font-smoothing:antialiased;overflow:hidden}
 i{position:absolute;border-radius:50%;background:#fff} .ab{position:absolute}
 .pill{display:inline-block;font:700 20px 'JetBrains Mono';letter-spacing:2px;background:${lime};color:${ink};padding:10px 16px;border-radius:999px}
-h1{font-weight:900;font-size:60px;line-height:1;letter-spacing:-1.5px;margin-top:26px}
+h1{font-weight:900;font-size:104px;line-height:.92;letter-spacing:-3px}
+.share{font-weight:800;font-size:56px;letter-spacing:-1px;margin-top:34px;color:#fff} .share b{color:${lime};font-weight:900}
+.opts{font-family:'Instrument Serif';font-style:italic;font-size:44px;color:rgba(255,255,255,.72);margin-top:40px} .opts span{color:${lime}}
 .cards{display:flex;gap:14px;margin-top:48px;width:600px}
 .card{flex:1;height:120px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25)}
 .card b{font-weight:900;font-size:52px;line-height:1} .card span{font-weight:700;font-size:20px;color:rgba(255,255,255,.65);margin-top:6px}
@@ -37,16 +39,15 @@ h1{font-weight:900;font-size:60px;line-height:1;letter-spacing:-1.5px;margin-top
 .prize span{font-weight:700;font-size:24px;color:rgba(255,255,255,.75);line-height:1.15}
 </style></head><body><div id="c">${snow}
 <div class="ab" style="left:72px;top:64px;color:#fff;display:flex">${LOGO}</div>
-<div class="ab" style="left:72px;top:300px">
- <div class="pill">NAME OUR MASCOT</div>
- <h1>He needs a name<br>before Christmas</h1>
- <div class="cards"><div class="card"><b>Pip</b><span>Vote A</span></div><div class="card"><b>Dot</b><span>Vote B</span></div><div class="card q"><b>?</b><span>Your idea</span></div></div>
- <div class="prize"><b>200 USDT</b><span>in futures<br>trial funds</span></div>
+<div class="ab" style="left:72px;top:330px">
+ <h1>Name our<br>mascot</h1>
+ <div class="share">Share <b>200 USDT</b></div>
+ <div class="opts">Pip? Dot? <span>Or something better?</span></div>
 </div></div></body></html>`;
 
 // Hand-drawn arrow over the full 1920x1080 frame: from the end of "name" across the split to the dancer.
 const arrow = `<!doctype html><html><body style="margin:0;background:transparent"><svg width="1920" height="1080" viewBox="0 0 1920 1080">
-<path d="M560 392 C 700 320, 860 290, 1000 370 S 1140 490, 1175 525" fill="none" stroke="${lime}" stroke-width="7" stroke-linecap="round"/>
+<path d="M560 400 C 700 320, 860 290, 1000 370 S 1140 490, 1175 525" fill="none" stroke="${lime}" stroke-width="7" stroke-linecap="round"/>
 <path d="M1140 522 L1178 528 L1168 490" fill="none" stroke="${lime}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></body></html>`;
 
