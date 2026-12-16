@@ -164,8 +164,18 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   edit (update_publer_post). Moved to 23:15; releasing it from Draft to Scheduled needs the owner's OK in Publer.
   Rule from now on: after any update_publer_post on a scheduled post, list it again and confirm status is Scheduled.
 
+- Dec 15 results (as of Dec 16 08:40): -$84B single reach 7, 1 like, 2 clicks. Ep 7 went live late, Dec 16 00:13 (after the
+  owner released the draft); Publer metrics not synced yet. Hiring carousel 3 at reach 100, 5 likes, 3 comments, 75 clicks
+  (followers about 882 from reach_rate).
+- Dec 16: 13:00 Hotcoin 101 single "Same $5,000 in Bitcoin" (linkedin/singles/wed-dca.mjs, chart layout): $100 every Monday
+  (50 buys) now $3,153 (-37%, average price $70.7K) vs $5,000 on Jan 1 now $2,544 (-49%); BTCUSDT daily, Binance public data,
+  to Dec 16 08:40 UTC+8; caption says a lump sum usually wins in a rising year. 21:00 archive clip "Skip the hot tip. Buy a
+  little every month. Advice from 1957" (Working Dollars, 1957, Sutherland for the NYSE members, Prelinger PD; 41 s, li45
+  news-clip, clips/archive-hot-tip-1957). Left out the film's "mines in Nigeria, Tasmania, Somaliland" joke line. Both checked as
+  Scheduled in Publer after submit. Tracker rows 36 to 37.
+  news-clip/make.py now joins whisper's split hyphen words ("fly", "-by", "-night") and does not break a subtitle after "Mr.".
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
-- Wed Dec 16 13:00 and 21:00: one 101 single (singles first, week 4 rule) and one history or archive clip at 21:00.
 - Thu Dec 17: Data Desk single 13:00; careers or Why Hotcoin 21:00.
 - Fri Dec 18 21:00: ep 8. Needs a new PD film (candidate: Finding Your Life's Work 1940, archive.org; green-flags format).
 - Sat Dec 19: one post only, 21:00. Sun rest.
