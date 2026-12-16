@@ -7,7 +7,8 @@ The promise to followers: when Hotcoin says BREAKING, it happened, it matters fo
 is short. Being right beats being first. Most hours post nothing.
 
 ## 0. Gate
-1. Read `config.json`. `mode` = `off`: do steps 1 to 3 and log only near-misses, post nothing.
+1. Read `config.json`. `mode` = `demo` (current): do every step, but step 4 writes a row to the Google Doc instead of
+   Publer, and nothing in Publer is created or changed. `mode` = `off`: steps 1 to 3, log near-misses only.
 2. Publer, X main (`x_account_id`): list published posts of the last 24 h and scheduled posts of the next 2 h.
    - Count today's posts (Beijing day). At `main_account_daily_cap`: stop.
    - Count today's posts labelled `BREAKING` (or starting "🟩 BREAKING" / "🟩 JUST IN"). At the cap: stop.
@@ -55,7 +56,18 @@ and maintenance: skip (the team covers them).
   `$<TICKER> on Hotcoin now: <price> <▲/▼><24h %> (24h)` / `Not financial advice.` / `<trade_link>`.
   Check `<slug>` resolves (HTTP 200) before using it; otherwise use https://www.hotcoin.com/en_US/markets/.
 
-## 4. Post
+## 4. Post (or, in demo mode, write the demo row)
+- `mode` = `demo`: write exactly ONE row per run to the Google Doc `demo_doc_id`, POST or SKIP alike. Columns, in
+  order: checked (e.g. "Dec 17, 14:37"), verdict (POST / JUST IN / SKIP), top story + when the first outlet
+  published it (Beijing time), the exact post we would send (for SKIP: "Nothing." plus, if useful, what it would
+  have looked like), source links (real article URLs from check.py `links`, max 3), reaction time ("would have been
+  about N min after it broke" = run time + 3 min minus first publish time), why (one or two sentences).
+  How (Google Docs connector, 2 guarded writes; load the google-workspace skill if unsure):
+  1. `read_doc`, save the JSON to a file, `python3 -I social/x-voice/breaking/gdoc_row.py add-row FILE`, send its
+     output to `update_doc` (it inserts an empty row under the last one, guarded by the revisionId).
+  2. `read_doc` again, save it, write the 7 strings as a JSON list to row.json,
+     `python3 -I social/x-voice/breaking/gdoc_row.py fill-last FILE --data row.json`, send its output to `update_doc`.
+  On a revision mismatch, read again and redo that step. Never create a second doc. No em dashes in the row.
 - `mode` = `publish`: `submit_publer_posts` with `when: "now"`, `account: x_account_id`, `platform: "twitter"`,
   `labels: ["BREAKING"]`. One call. A timeout: check `get_publer_job_status` and the published list before trying
   again, never submit twice.
@@ -63,5 +75,5 @@ and maintenance: skip (the team covers them).
 - Check it went out (published list, or the job status), then log it.
 
 ## 5. Log
-Append one row to `log.md` for every post, draft or near-miss (a candidate scoring 7+ that you skipped), then
+Demo mode: the Google Doc row is the log; do not commit. Other modes: append one row to `log.md` for every post, draft or near-miss (a candidate scoring 7+ that you skipped), then
 commit and push to the working branch with a one-line message. Plain skips are not logged.

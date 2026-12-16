@@ -1,6 +1,6 @@
 {
-  "_note": "Read by every hourly BREAKING run (RUNBOOK.md). mode: off = check and log only, draft = save to Publer as a draft for a human to publish, publish = post now. Alex chose Dec 17: drafts on Thu Dec 17, auto-post (publish) from Fri Dec 18 if the Thursday drafts look right.",
-  "mode": "draft",
+  "_note": "Read by every hourly BREAKING run (RUNBOOK.md). mode: demo = write one row per hour to the Google Doc demo_doc_id and touch nothing in Publer; off = log only; draft = Publer draft; publish = post now. Alex Dec 17 01:00: demo only, Google Doc table, no Publer drafts.",
+  "mode": "demo",
   "publer_workspace": "hotcoin",
   "x_account_id": "6a72f2aa4bc9fe4b339c4e09",
   "x_account_label": "Hotcoin 🟩 (X main, @HotcoinGlobal)",
@@ -10,7 +10,13 @@
   "main_account_daily_cap": 13,
   "breaking_max_age_min": 60,
   "just_in_max_age_min": 180,
-  "price_trigger_pct_1h": {"BTC": 2.5, "ETH": 3.5, "other_top": 5.0},
+  "price_trigger_pct_1h": {
+    "BTC": 2.5,
+    "ETH": 3.5,
+    "other_top": 5.0
+  },
   "trade_link": "https://www.hotcoin.com/en_US/price/{slug}/?utm_source=twitter&utm_medium=social&utm_campaign=breaking",
-  "label": "BREAKING"
+  "label": "BREAKING",
+  "demo_doc_id": "1Xzi8c5PCiTtMs2TT1aqT7qDwoOCty_8KpdS1Sj89u10",
+  "demo_doc_url": "https://docs.google.com/document/d/1Xzi8c5PCiTtMs2TT1aqT7qDwoOCty_8KpdS1Sj89u10/edit"
 }
