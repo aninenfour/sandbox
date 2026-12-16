@@ -32,42 +32,81 @@ const f = (sec: number) => Math.round(sec * FPS);
 // ---------- timeline ----------
 type Seg = 'hook' | 'what' | 'history' | 'events' | 'people' | 'ronaldinho' | 'security' | 'cta';
 const VO: Record<Seg, number> = {hook: 12.68, what: 43.19, history: 40.36, events: 37.52, people: 19.13, ronaldinho: 20.71, security: 41.24, cta: 13.42};
-const JOE = FOOTAGE.joe ? FOOTAGE.joe.dur : 0; // Joe's own words, after the people VO
-const AURA = FOOTAGE.aura ? FOOTAGE.aura.dur : 0; // Ronaldinho film with its own sound
+const JOE = FOOTAGE.joe ? FOOTAGE.joe.dur : 0; // Joe in his own words, cut into the people VO
+const R10 = FOOTAGE.r10 ? FOOTAGE.r10.dur : 0; // Ronaldinho in his own words, cut into the ronaldinho VO
+const FILM = FOOTAGE.film ? FOOTAGE.film.dur : 0; // 9th anniversary film at TOKEN2049, after the events VO
+// a VO segment plays as one or more pieces: [start in timeline, start in wav, duration]
+type Piece = {at: number; from: number; dur: number};
+const P = {} as Record<Seg, Piece[]>;
 const T = (() => {
   const t: Record<string, number> = {};
+  const one = (s: Seg) => { P[s] = [{at: t[s], from: 0, dur: VO[s]}]; };
   let x = 0.8;
-  t.hook = x; x += VO.hook + 0.4; t.sting = x; x += 2.6;
-  t.c1 = x; t.what = x + 1.0; x = t.what + VO.what + 1.2;
-  t.c2 = x; t.history = x + 1.0; x = t.history + VO.history + 1.2;
-  t.c3 = x; t.events = x + 1.0; x = t.events + VO.events + 1.4;
-  t.c4 = x; t.people = x + 1.0; x = t.people + VO.people + 0.5; t.joe = x; x += JOE + (JOE ? 0.6 : 0.8);
-  t.c5 = x; t.ronaldinho = x + 1.0; x = t.ronaldinho + VO.ronaldinho + 0.6; t.aura = x; x += AURA + (AURA ? 0.6 : 0.8);
-  t.c6 = x; t.security = x + 1.0; x = t.security + VO.security + 1.4;
-  t.cta = x; x += VO.cta; t.end = x + 0.6; x = t.end + 7;
+  t.hook = x; one('hook'); x += VO.hook + 0.4; t.sting = x; x += 2.6;
+  t.c1 = x; t.what = x + 1.0; one('what'); x = t.what + VO.what + 1.2;
+  t.c2 = x; t.history = x + 1.0; one('history'); x = t.history + VO.history + 1.2;
+  t.c3 = x; t.events = x + 1.0; one('events'); x = t.events + VO.events + (FILM ? 0.5 : 1.4);
+  t.film = x; x += FILM ? FILM + 0.6 : 0;
+  t.c4 = x; t.people = x + 1.0;
+  if (JOE) {
+    // "...explaining Hotcoin Live in Hong Kong." | Joe | "It's the same reason..." (the VO's own summary of Joe's point is dropped)
+    P.people = [{at: t.people, from: 0, dur: 7.62}];
+    t.joe = t.people + 7.62 + 0.35; x = t.joe + JOE + 0.45;
+    P.people.push({at: x, from: 13.7, dur: VO.people - 13.7}); x += VO.people - 13.7 + 0.6;
+  } else { one('people'); x = t.people + VO.people + 1.2; t.joe = x; }
+  t.c5 = x; t.ronaldinho = x + 1.0;
+  if (R10) {
+    // "...brand ambassador in Brazil." | Ronaldinho says the line himself | "The anniversary came with..."
+    P.ronaldinho = [{at: t.ronaldinho, from: 0, dur: 10.45}];
+    t.r10 = t.ronaldinho + 10.45 + 0.35; x = t.r10 + R10 + 0.45;
+    P.ronaldinho.push({at: x, from: 12.7, dur: VO.ronaldinho - 12.7}); x += VO.ronaldinho - 12.7 + 0.8;
+  } else { one('ronaldinho'); x = t.ronaldinho + VO.ronaldinho + 1.2; t.r10 = x; }
+  t.c6 = x; t.security = x + 1.0; one('security'); x = t.security + VO.security + 1.4;
+  t.cta = x; one('cta'); x += VO.cta; t.end = x + 0.6; x = t.end + 7;
   t.total = x;
   return t;
 })();
 export const TL = T;
 export const INTRO_DURATION = f(T.total);
 
-// absolute time of the first occurrence of a word in a VO segment at or after `after` seconds (punctuation ignored)
+// absolute time of the first occurrence of a word in a VO segment at or after `after` seconds of the wav (punctuation ignored)
 const W = (seg: Seg, word: string, after = 0) => {
   const list = (words as unknown as Record<string, [string, number, number][]>)[seg];
   const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9$]/g, '');
   const hit = list.find(([w, st]) => norm(w) === norm(word) && st >= after);
   if (!hit) throw new Error(`word ${word} not in ${seg} after ${after}`);
-  return T[seg] + hit[1];
+  const pc = P[seg].find((q) => hit[1] >= q.from && hit[1] < q.from + q.dur);
+  if (!pc) throw new Error(`word ${word} in ${seg} was cut`);
+  return pc.at + hit[1] - pc.from;
 };
 
 // ---------- shots ----------
-type Shot = {a: number; b: number; src: string; vid?: boolean; from?: number; vol?: number; pos?: string; zoom?: [number, number]; pan?: [number, number]; dim?: number; fit?: 'cover' | 'contain'; bg?: string};
+const XF = 0.35; // seconds of cross-dissolve into each shot
+type Shot = {a: number; b: number; src: string; vid?: boolean; from?: number; vol?: number; rate?: number; vert?: 'full' | 'top'; hard?: boolean; pos?: string; zoom?: [number, number]; pan?: [number, number]; dim?: number; fit?: 'cover' | 'contain'; bg?: string};
 const img = (a: number, b: number, file: string, o: Partial<Shot> = {}): Shot => ({a, b, src: `intro/img/${file}`, ...o});
 const clip = (a: number, b: number, key: string, o: Partial<Shot> = {}): Shot | null => {
   const c = FOOTAGE.clips[key];
-  return c ? {a, b, src: `intro/footage/${c.file}`, vid: true, from: c.from, vol: 0, ...o} : null;
+  if (!c) return null;
+  const rate = c.rate ?? 1;
+  if (c.max && (b - a + 2 * XF) * rate > c.max) return null; // would run into burned-in titles: use the still instead
+  return {a, b, src: `intro/footage/${c.file}`, vid: true, from: c.from, rate, vol: 0, ...o};
 };
 const pick = (...s: (Shot | null)[]) => s.find(Boolean) as Shot; // first available (footage first, still as fallback)
+
+// Joe's insert: his own picture while he is on screen in the source, our b-roll where the source cuts away
+const joeShots = (j: NonNullable<typeof FOOTAGE.joe>): Shot[] => {
+  const out: Shot[] = [];
+  const at = (src: number) => T.joe + src - j.from;
+  const broll = ['phone-hand.jpg', 'web_trade.jpg'];
+  let cur = j.from;
+  (j.cut ?? []).forEach(([c0, c1], i) => {
+    out.push({a: at(cur), b: at(c0), src: `intro/footage/${j.file}`, vid: true, from: cur - XF, vol: 0, vert: 'full', zoom: [1, 1], hard: i === 0});
+    out.push(img(at(c0), at(c1), broll[i % broll.length], {zoom: [1.0, 1.08], dim: 0.1, pos: '30% 40%'}));
+    cur = c1;
+  });
+  out.push({a: at(cur), b: at(j.from + j.dur) + 0.2, src: `intro/footage/${j.file}`, vid: true, from: cur - XF, vol: 0, vert: 'full', zoom: [1, 1]});
+  return out;
+};
 
 const SHOTS: Shot[] = [
   // HOOK
@@ -97,18 +136,24 @@ const SHOTS: Shot[] = [
   pick(clip(W('events', 'Blockchain'), W('events', 'Plus'), 'crowd-1'), img(W('events', 'Blockchain'), W('events', 'Plus'), 'ev-052.jpg', {dim: 0.3})),
   pick(clip(W('events', 'Plus'), W('events', 'This'), 'party'), img(W('events', 'Plus'), W('events', 'This'), 'ev-048.jpg', {dim: 0.3})),
   pick(clip(W('events', 'This'), W('events', 'had'), 't49-4'), img(W('events', 'This'), W('events', 'had'), 'ev-056.jpg', {dim: 0.2, zoom: [1.15, 1.03]})),
-  pick(clip(W('events', 'had'), T.c4, 't49-5'), img(W('events', 'had'), T.c4, 'ev-050.jpg', {dim: 0.2, zoom: [1.0, 1.12]})),
+  pick(clip(W('events', 'had'), T.film || T.c4, 't49-5'), img(W('events', 'had'), T.film || T.c4, 'ev-050.jpg', {dim: 0.2, zoom: [1.0, 1.12]})),
+  ...(FOOTAGE.film ? [{a: T.film, b: T.c4, src: `intro/footage/${FOOTAGE.film.file}`, vid: true, from: FOOTAGE.film.from - XF, vol: 0, zoom: [1, 1]} as Shot] : []),
   // CH4 people
-  pick(clip(T.c4, W('people', 'Like'), 't49-6'), img(T.c4, W('people', 'Like'), 'ev-042.jpg', {dim: 0.3})),
-  pick(clip(W('people', 'Like'), W('people', 'It\'s'), 'joe-broll'), img(W('people', 'Like'), W('people', 'It\'s'), 'ev-054.jpg', {dim: 0.3})),
-  pick(clip(W('people', 'It\'s'), T.joe, 'team'), img(W('people', 'It\'s'), T.joe, 'ev-048.jpg', {dim: 0.3})),
-  ...(FOOTAGE.joe ? [{a: T.joe, b: T.c5, src: `intro/footage/${FOOTAGE.joe.file}`, vid: true, from: FOOTAGE.joe.from, vol: 1, fit: FOOTAGE.joe.fit} as Shot] : []),
+  img(T.c4, W('people', 'Like'), 'ev-042.jpg', {dim: 0.3}),
+  ...(FOOTAGE.joe ? [
+    {a: W('people', 'Like'), b: T.joe, src: `intro/footage/${FOOTAGE.joe.file}`, vid: true, from: 28.0, vol: 0, vert: 'top', zoom: [1, 1]} as Shot,
+    ...joeShots(FOOTAGE.joe),
+    img(T.joe + JOE, T.c5, 'ev-048.jpg', {dim: 0.3}),
+  ] : [
+    img(W('people', 'Like'), W('people', 'It\'s'), 'ev-054.jpg', {dim: 0.3}),
+    img(W('people', 'It\'s'), T.c5, 'ev-048.jpg', {dim: 0.3}),
+  ]),
   // CH5 ronaldinho
-  pick(clip(T.c5, W('ronaldinho', 'In'), 'r10-2'), img(T.c5, W('ronaldinho', 'In'), 'r10-deck-black.jpg', {zoom: [1.0, 1.08], pos: '50% 40%'})),
-  pick(clip(W('ronaldinho', 'In'), W('ronaldinho', 'Play'), 'r10-3'), img(W('ronaldinho', 'In'), W('ronaldinho', 'Play'), 'r10-deck-hero.jpg', {zoom: [1.1, 1.0], pos: '75% 40%'})),
-  img(W('ronaldinho', 'Play'), W('ronaldinho', 'The', 12), 'r10_playyourway_16x9.png', {zoom: [1.0, 1.05]}),
-  pick(clip(W('ronaldinho', 'The', 12), T.aura, 'anniv'), img(W('ronaldinho', 'The', 12), T.aura, 'landing_hero_poster.png', {zoom: [1.06, 1.0], dim: 0.3})),
-  ...(FOOTAGE.aura ? [{a: T.aura, b: T.c6, src: `intro/footage/${FOOTAGE.aura.file}`, vid: true, from: FOOTAGE.aura.from, vol: 1} as Shot] : []),
+  img(T.c5, W('ronaldinho', 'In'), 'r10-deck-black.jpg', {zoom: [1.0, 1.08], pos: '50% 40%'}),
+  img(W('ronaldinho', 'In'), T.r10, 'r10-deck-hero.jpg', {zoom: [1.1, 1.0], pos: '75% 40%'}),
+  ...(FOOTAGE.r10 ? [{a: T.r10, b: T.r10 + R10 + 0.2, src: `intro/footage/${FOOTAGE.r10.file}`, vid: true, from: FOOTAGE.r10.from - XF, vol: 0, vert: 'full', zoom: [1, 1]} as Shot] : []),
+  img(T.r10 + R10 + 0.2, W('ronaldinho', 'six') - 0.15, 'r10_playyourway_16x9.png', {zoom: [1.0, 1.05]}),
+  img(W('ronaldinho', 'six') - 0.15, T.c6, 'landing_hero_poster.png', {zoom: [1.06, 1.0], dim: 0.3}),
   // CH6 security
   img(T.c6, W('security', 'Proof'), 'sec-bank.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.08], pan: [560, 0], dim: 0.1}),
   img(W('security', 'Proof'), W('security', 'On'), 'coins-wave.jpg', {fit: 'contain', bg: '#000', zoom: [1.04, 1.0], pan: [480, 0], dim: 0.3}),
@@ -119,7 +164,23 @@ const SHOTS: Shot[] = [
 ];
 
 SHOTS.forEach((x, i) => { if (x.b <= x.a) throw new Error(`shot ${i} ${x.src} ${x.a} ${x.b}`); });
-const XF = 0.35; // seconds of cross-dissolve into each shot
+
+// a 9:16 phone video in the 16:9 frame: blurred copy behind, the clip as a card on the right
+// 'top' crops to head and shoulders (hides the creator's burned-in captions)
+const Vertical: React.FC<{s: Shot}> = ({s}) => {
+  const src = staticFile(s.src);
+  const from = f(s.from ?? 0);
+  const top = s.vert === 'top';
+  const h = top ? 860 : 960, w = top ? 816 : 540;
+  return (
+    <AbsoluteFill>
+      <OffthreadVideo src={src} startFrom={from} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(48px) brightness(0.32) saturate(0.8)', transform: 'scale(1.2)'}} />
+      <div style={{position: 'absolute', left: 1920 - 150 - w, top: (1080 - h) / 2, width: w, height: h, borderRadius: 20, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,0.55)', outline: '1px solid rgba(244,245,242,0.14)'}}>
+        <OffthreadVideo src={src} startFrom={from} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: top ? '50% 4%' : '50% 50%'}} />
+      </div>
+    </AbsoluteFill>
+  );
+};
 
 const Plate: React.FC<{s: Shot; first?: boolean}> = ({s, first}) => {
   const fr = useCurrentFrame();
@@ -128,11 +189,11 @@ const Plate: React.FC<{s: Shot; first?: boolean}> = ({s, first}) => {
   const z = s.zoom ? interpolate(p, [0, 1], s.zoom) : interpolate(p, [0, 1], [1.02, 1.07]);
   const px = s.pan ? s.pan[0] : 0;
   const py = s.pan ? s.pan[1] : 0;
-  const op = first ? 1 : interpolate(fr, [0, f(XF)], [0, 1], cl);
+  const op = first ? 1 : s.hard ? (fr >= f(XF) ? 1 : 0) : interpolate(fr, [0, f(XF)], [0, 1], cl); // hard = straight cut on the beat
   const style: React.CSSProperties = {width: '100%', height: '100%', objectFit: s.fit ?? 'cover', objectPosition: s.pos ?? '50% 50%', transform: `translate(${px}px, ${py}px) scale(${z})`};
   return (
     <AbsoluteFill style={{opacity: op, background: s.bg ?? INK}}>
-      {s.vid ? <OffthreadVideo src={staticFile(s.src)} startFrom={f(s.from ?? 0)} volume={s.vol ?? 0} style={style} /> : <Img src={staticFile(s.src)} style={style} />}
+      {s.vert ? <Vertical s={s} /> : s.vid ? <OffthreadVideo src={staticFile(s.src)} startFrom={f(s.from ?? 0)} playbackRate={s.rate ?? 1} volume={s.vol ?? 0} style={style} /> : <Img src={staticFile(s.src)} style={style} />}
       {s.dim ? <AbsoluteFill style={{background: `rgba(7,9,10,${s.dim})`}} /> : null}
     </AbsoluteFill>
   );
@@ -347,6 +408,25 @@ const EndCard: React.FC<{dur: number}> = ({dur}) => {
 
 // ---------- overlay schedule ----------
 type Ov = {a: number; b: number; el: (dur: number) => React.ReactNode};
+// spoken lines that replace each other (translation of a soundbite), left side
+const Subs: React.FC<{lines: [number, React.ReactNode][]; dur: number; kicker: string}> = ({lines, dur, kicker}) => {
+  const fr = useCurrentFrame();
+  const t = fr / FPS;
+  const {op} = useInOut(dur);
+  let idx = 0;
+  lines.forEach(([st], i) => { if (t >= st) idx = i; });
+  const k = easeOut((t - lines[idx][0]) / 0.3);
+  return (
+    <AbsoluteFill style={{opacity: op}}>
+      <Scrim side="left" />
+      <AbsoluteFill style={{justifyContent: 'center', padding: '0 120px'}}>
+        <Kicker>{kicker}</Kicker>
+        <div style={{marginTop: 26, width: 1000, fontFamily: SANS, fontWeight: 700, fontSize: 96, lineHeight: 1.04, color: WHITE, letterSpacing: -1.5, opacity: t < lines[0][0] ? 0 : k, transform: `translateY(${(1 - k) * 20}px)`}}>{lines[idx][1]}</div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
 const OV: Ov[] = [
   {a: T.hook + 0.1, b: W('hook', 'Nine') - 0.1, el: (d) => <Line kicker="Est. 2017" text={<>A small team. <Em>One exchange.</Em></>} dur={d} />},
   {a: W('hook', 'eight') - 0.15, b: W('hook', 'hundred') - 0.1, el: (d) => <Stat value="8.1M+" label="Users worldwide" dur={d} />},
@@ -377,11 +457,21 @@ const OV: Ov[] = [
   {a: W('events', 'This') - 0.1, b: W('events', 'had') - 0.1, el: (d) => <Line kicker="TOKEN2049 Singapore · Oct 2026" text={<>Level 5. <Em>The green booth.</Em></>} dur={d} />},
 
   {a: T.c4, b: T.people + 2.0, el: (d) => <ChapterCard n="04" title="The" accent="people" dur={d} />},
-  ...(FOOTAGE.clips['joe-broll'] ? [{a: W('people', 'Joe'), b: W('people', 'Real') - 0.1, el: (d) => <Line kicker="Southeast Asia representative" text="Joe" size={110} dur={d} />} as Ov] : []),
-  {a: W('people', 'It\'s') - 0.1, b: T.joe - 0.1, el: (d) => <Line text={<>Hotcoin Academy.<br /><Em>Hotcoin Research.</Em></>} dur={d} />},
+  ...(FOOTAGE.joe ? (() => {
+    const j = FOOTAGE.joe!;
+    const at = (src: number) => T.joe + src - j.from;
+    const [c1, c2] = j.cut ?? [[0, 0], [0, 0]];
+    return [
+      {a: W('people', 'Joe'), b: at(c1[0]) - 0.1, el: (d) => <Line pos="left" kicker="Hotcoin · HK Web3 Festival 2026" size={120} text={<>Joe<br /><Em>Southeast Asia</Em></>} dur={d} />},
+      {a: at(c1[1]) + 0.1, b: at(c2[0]) - 0.1, el: (d) => <Line pos="left" kicker="Hotcoin Live" size={96} text={<>Pro traders,<br /><Em>trading live.</Em></>} dur={d} />},
+      {a: at(c2[1]) + 0.1, b: T.joe + JOE - 0.2, el: (d) => <Line pos="left" kicker="Interview: Why Scripted" size={96} text={<>Learn while<br /><Em>you watch.</Em></>} dur={d} />},
+    ] as Ov[];
+  })() : []),
+  {a: W('people', 'It\'s') - 0.1, b: T.c5 - 0.1, el: (d) => <Line text={<>Hotcoin Academy.<br /><Em>Hotcoin Research.</Em></>} dur={d} />},
 
   {a: T.c5, b: T.ronaldinho + 4.0, el: (d) => <ChapterCard n="05" title="Nine years," accent="one legend" dur={d} />},
-  {a: W('ronaldinho', 'Ronaldinho'), b: W('ronaldinho', 'Play') - 0.1, el: (d) => <Line kicker="Brand ambassador · Brazil · Nov 2026" text="Ronaldinho" size={130} dur={d} />},
+  {a: W('ronaldinho', 'Ronaldinho'), b: T.r10 - 0.1, el: (d) => <Line kicker="Brand ambassador · Brazil · Nov 2026" text="Ronaldinho" size={130} dur={d} />},
+  ...(FOOTAGE.r10 ? [{a: T.r10 + 0.3, b: T.r10 + R10 - 0.1, el: (d) => <Subs kicker="Ronaldinho, in his words" dur={d} lines={([[5.3, <>Ronaldinho here.</>], [6.48, <>Play your way.</>], [7.52, <>Make the <Em>magic</Em> happen.</>], [9.18, <>See you at <Em>Hotcoin.</Em></>]] as [number, React.ReactNode][]).map(([t, el]) => [T.r10 + t - FOOTAGE.r10!.from - (T.r10 + 0.3), el] as [number, React.ReactNode])} />} as Ov] : []),
   {a: W('ronaldinho', 'six') - 0.15, b: W('ronaldinho', 'limited-edition') - 0.1, el: (d) => <Stat value="6,000,000" label="USDT · 9th anniversary rewards" dur={d} />},
 
   {a: T.c6, b: T.security + 1.6, el: (d) => <ChapterCard n="06" title="Built on" accent="trust" dur={d} />},
@@ -410,8 +500,16 @@ const MUSIC: {file: string; a: number; b: number; from: number; bed: number; ope
   {file: 'intro/music/480.mp3', a: T.c5, b: T.total, from: 0, bed: 0.065, open: 0.257},
 ];
 // VO windows (absolute seconds) for ducking
-const VOWIN: [number, number][] = (Object.keys(VO) as Seg[]).map((s) => [T[s], T[s] + VO[s]]);
-const DUCKWIN: [number, number][] = [...VOWIN, ...(JOE ? [[T.joe, T.joe + JOE] as [number, number]] : []), ...(AURA ? [[T.aura - 0.3, T.aura + AURA + 0.3] as [number, number]] : [])];
+const VOWIN: [number, number][] = (Object.keys(VO) as Seg[]).flatMap((s) => P[s].map((q) => [q.at, q.at + q.dur] as [number, number]));
+const DUCKWIN: [number, number][] = [...VOWIN, ...(JOE ? [[T.joe, T.joe + JOE] as [number, number]] : [])];
+// inserts with their own music: our music drops out
+const MUTEWIN: [number, number][] = [...(R10 ? [[T.r10 - 0.3, T.r10 + R10 + 0.3] as [number, number]] : []), ...(FILM ? [[T.film - 0.3, T.film + FILM + 0.3] as [number, number]] : [])];
+const mute = (t: number) => {
+  let m = 0;
+  for (const [a, b] of MUTEWIN) m = Math.max(m, Math.min(interpolate(t, [a - 0.6, a], [0, 1], cl), interpolate(t, [b, b + 1.0], [1, 0], cl)));
+  return 1 - m;
+};
+const INSERTS = ([[FOOTAGE.joe, T.joe], [FOOTAGE.r10, T.r10], [FOOTAGE.film, T.film]] as const).filter(([x]) => x) as unknown as [NonNullable<typeof FOOTAGE.joe>, number][];
 const duck = (t: number) => {
   // 0 = open, 1 = fully ducked; 0.5 s ramps
   let d = 0;
@@ -446,11 +544,23 @@ export const Intro: React.FC = () => {
           {o.el(o.b - o.a)}
         </Sequence>
       ))}
-      {(Object.keys(VO) as Seg[]).map((s) => (
-        <Sequence key={`vo-${s}`} from={f(T[s])} durationInFrames={f(VO[s]) + 15} layout="none">
-          <Audio src={staticFile(`intro/vo/${s}.wav`)} />
-        </Sequence>
-      ))}
+      {(Object.keys(VO) as Seg[]).flatMap((s) => P[s].map((q, i) => {
+        const n = f(q.dur) + (i === P[s].length - 1 ? 15 : 0);
+        const last = i === P[s].length - 1;
+        return (
+          <Sequence key={`vo-${s}-${i}`} from={f(q.at)} durationInFrames={n} layout="none">
+            <Audio src={staticFile(`intro/vo/${s}.wav`)} startFrom={f(q.from)} volume={(lf) => (last ? 1 : interpolate(lf, [n - 4, n], [1, 0], cl)) * (i ? interpolate(lf, [0, 3], [0, 1], cl) : 1)} />
+          </Sequence>
+        );
+      }))}
+      {INSERTS.map(([x, at], i) => {
+        const n = f(x.dur);
+        return (
+          <Sequence key={`ins${i}`} from={f(at)} durationInFrames={n} layout="none">
+            <Audio src={staticFile(`intro/footage/${x.file}`)} startFrom={f(x.from)} volume={(lf) => x.gain * Math.min(interpolate(lf, [0, 5], [0, 1], cl), interpolate(lf, [n - (x.vertical ? 8 : 24), n], [1, 0], cl))} />
+          </Sequence>
+        );
+      })}
       {MUSIC.map((m, i) => (
         <Sequence key={`m${i}`} from={f(m.a)} durationInFrames={f(m.b - m.a)} layout="none">
           <Audio src={staticFile(m.file)} startFrom={f(m.from)} volume={(lf) => {
@@ -458,7 +568,7 @@ export const Intro: React.FC = () => {
             const fade = Math.min(interpolate(lf, [0, f(1.2)], [0, 1], cl), interpolate(lf, [f(m.b - m.a) - f(1.6), f(m.b - m.a)], [1, 0], cl));
             const fadeEnd = i === MUSIC.length - 1 ? interpolate(t, [T.total - 3, T.total - 0.2], [1, 0], cl) : 1;
             const lvl = m.open + (m.bed - m.open) * duck(t);
-            return lvl * fade * fadeEnd * (AURA && t > T.aura - 0.3 && t < T.aura + AURA + 0.3 ? 0 : 1);
+            return lvl * fade * fadeEnd * mute(t);
           }} />
         </Sequence>
       ))}
