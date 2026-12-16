@@ -5035,26 +5035,26 @@
   "id": "2026-12-16-memereact-btc-underwater",
   "type": "reel-memereact",
   "slot": "2026-12-16T12:30:00+08:00",
-  "title": "MEME REACT: 'Most Bitcoin is now held at a loss. I'm part of the 60%.' Stats 60.7% (BTC at a loss, most since 2015, K33 Dec 15) / -64% (BTC Dec 16 vs Oct 2025 top, Hotcoin price). Neymar sad, sad violin.",
-  "meme": "Neymar sad, face in hand (Brazil shirt)",
-  "music": "sad violin (archive.org SadViolinMLGSoundEffectsHD; last used Nov 26)",
+  "title": "MEME REACT v2 (two-beat, owner feedback Dec 16): 'When you check how far $BTC fell from the ATH' (Neymar sad, sad violin) -> hard cut -> 'Then you realize $BTC is on a 64% off sale' (Haaland aura helmet reveal, trap drop on the cut). No stats on screen; 60.7% fact in the caption.",
+  "meme": "beat 1: Neymar sad, face in hand (Brazil shirt); beat 2: Haaland aura (helmet off, calm stare)",
+  "music": "beat 1: sad violin (archive.org SadViolinMLGSoundEffectsHD); beat 2: Mixkit 369 'Need for Speed' by Arulo from 13.705 s (drop on the cut)",
   "status": "sent_to_owner",
   "tg_pending": true,
   "captions": {
-   "ig": "60.7% of all $BTC is now held at a loss. Some of it is mine 😢\n\n📉 That's the most since January 2015, says K33 Research.\n🕰 $BTC is about 64% below its October 2025 top.\n\nAre you in the 60% too? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #CryptoMemes #BTC #BearMarket #Hotcoin",
-   "tiktok": "60.7% of all $BTC is now held at a loss. Some of it is mine 😢 That's the most since January 2015, and $BTC is about 64% below its 2025 top. Are you in the 60% too? Yes/No Not financial advice. #bitcoin #cryptomemes #crypto #btc #fintok",
-   "first_comment": "Sources: K33 Research report (Dec 15, 2026) via The Block, Crypto Briefing and Atlabyte. $BTC: Hotcoin price, Dec 16.\nMeme: Neymar sad (greenscreenmemes.com). Music: sad violin (archive.org).\nNot financial advice."
+   "ig": "60.7% of all $BTC is now held at a loss 📉\nStep 1: cry. Step 2: spot the 64% off tag 🏷\n\n📉 The most since January 2015, says K33 Research.\n🕰 $BTC at $44.4K vs its $125.0K top close (Oct 6, 2025): about 64% lower.\n\nCrying or shopping? 😢 or 🛒\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #CryptoMemes #BTC #BearMarket #Hotcoin",
+   "first_comment": "Sources: K33 Research report (Dec 15, 2026) via The Block, Crypto Briefing and Atlabyte. $BTC: Hotcoin price, Dec 16 ($44.4K; top daily close $125.0K on Oct 6, 2025).\nMeme: Neymar sad and Haaland aura green screens (greenscreenmemes.com). Music: sad violin (archive.org) and \"Need for Speed\" by Arulo (Mixkit, free license).\nNot financial advice.",
+   "tiktok": "60.7% of all $BTC is now held at a loss 📉 The most since January 2015, says K33. Step 1: cry about the ATH. Step 2: notice $BTC is about 64% off its top 🏷 Crying or shopping? 😢 or 🛒 Not financial advice. #bitcoin #cryptomemes #crypto #btc #fintok"
   },
   "sources": {
    "k33": "K33 Dec 15 2026: 60.7% of circulating BTC held at a loss, highest since Jan 2015 (64.2%); above Feb 2019 60.6% and 2022 55.1% (The Block, Atlabyte, Crypto Briefing, ChainCatcher)",
    "btc": "Hotcoin btc_usdt: top daily close Oct 6 2025 $125,000.01; Dec 16 07:41 UTC+8 last $44,357.19 (-64.5%)",
-   "meme": "https://greenscreenmemes.com/neymar-sad-green-screen/ (Neymar, Brazil shirt, face in hand, 0-6.9 s once at 0.85x, hold last frame)",
-   "music": "https://archive.org/details/SadViolinMLGSoundEffectsHD (last used Nov 26)"
+   "meme": "beat 1: https://greenscreenmemes.com/neymar-sad-green-screen/ (Neymar, face in hand, 0-3.825 s once at 0.85x); beat 2: https://greenscreenmemes.com/haaland-aura-green-screen/ (Haaland takes off the helmet, calm stare, 4.3-8.5 s once at 1.0x; lion medallions only, no brand logos)",
+   "music": "beat 1: https://archive.org/details/SadViolinMLGSoundEffectsHD from 0.6 s; beat 2: Mixkit 369 'Need for Speed' by Arulo (Mixkit Stock Music Free License, https://assets.mixkit.co/music/369/369.mp3) from 13.705 s, its 808 drop lands on the cut frame 135 (4.50 s)"
   },
   "files": [
    "ig-news/media/2026-12-16-memereact-btc-underwater/memereact.mp4",
    "ig-news/media/2026-12-16-memereact-btc-underwater/memereact_nomusic.mp4"
   ],
-  "note": "Built after the 10:00 news (same story, two sources). Not submitted to Publer (owner posts memes by hand, Dec 1). Meme 1 of ~2 this week; new cutout (no Neymar before). 9.4 s, reaction plays once at 0.85x then holds. Not in tiktok_log / TikTok doc until the owner posts it (same as Dec 4 and Dec 10 memes)."
+  "note": "v2 rebuilt Dec 16 per owner feedback ('I'm part of the 60% is not readable', 'video must have a joke', setup/punchline with a clip and music switch). Built with ig-news/memebeats.py (new two-beat renderer); 8.7 s (4.5 + 4.2), cut on frame 135, -14.4 LUFS, -1.4 dBTP. Stat boxes removed; lines 110 px black on a white meme band, 3 lines each. v1 (stats + Neymar) kept in git history only (never posted). Not submitted to Publer (owner posts memes by hand). Not in tiktok_log / TikTok doc until the owner posts it."
  }
 ]

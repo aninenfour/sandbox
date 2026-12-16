@@ -11,6 +11,10 @@ Newest rules win over older ones and over PLAYBOOK.md wording where they conflic
 - Don't touch posts that are already scheduled or published.
 - Done Oct 29: news v2 (news2.py) + Academy v2. See PLAYBOOK §4/§6. Before/after: research/2026-W44/style-revision-before-after.jpg.
 
+## OWNER FEEDBACK, Dec 16: MEME REACT (mandatory)
+- Owner Dec 16: meme videos carry a joke, not the news line; stats go in the caption. Two-beat setup/punchline with a clip and music switch works. Text must be big and readable at a glance.
+- Owner's words: "I'm part of the 60% is not readable", "the most bitcoin in loss is line from caption of the post not video, video must have a joke". Rebuilt the same day as a two-beat meme with ig-news/memebeats.py: setup clip + top line + sad music, hard cut, punchline clip (an "aura" moment) + top line + a banger whose drop lands on the cut frame. No stat boxes on screen. Lines ~110 px black on a white meme band, max 3 lines. Example: media/2026-12-16-memereact-btc-underwater/ (Neymar sad then Haaland aura).
+
 ## OWNER FEEDBACK, Dec 8: "write normal sentences" (mandatory, every format and channel)
 - Copy reads like a person talking: full, natural sentences. No list/stat fragments ("Wallets: 14. Networks: 9."),
   no "Me: / Him:" dialogue, no clipped telegram style.

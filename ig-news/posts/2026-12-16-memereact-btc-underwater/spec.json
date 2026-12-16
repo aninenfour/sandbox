@@ -1,50 +1,72 @@
 {
- "title": "MOST _BITCOIN_ IS NOW\nHELD AT A *LOSS*.\nI'M PART OF THE 60%.",
- "handle": "",
- "stats": [
+ "format": "memebeats (two-beat MEME REACT, owner Dec 16)",
+ "band_bottom": 720,
+ "beats": [
   {
-   "label": "BTC AT A LOSS",
-   "sub": "most since 2015",
-   "value": "60.7%",
-   "tone": "neg"
+   "clip": "meme_neymar_sad.mp4",
+   "start": 0.0,
+   "end": 3.825,
+   "speed": 0.85,
+   "text": "When you check how far $BTC fell from the ATH",
+   "bg": "cold",
+   "grade": "cold",
+   "scale": 1.92,
+   "x": -33,
+   "y": 750,
+   "zoom": 0.04,
+   "key": "auto",
+   "similarity": 0.25,
+   "blend": 0.06,
+   "music": {
+    "path": "sad_violin.mp3",
+    "start": 0.6,
+    "lufs": -15
+   },
+   "crop": [
+    280,
+    640,
+    780,
+    1280
+   ]
   },
   {
-   "label": "BTC, DEC 16",
-   "sub": "from the Oct 2025 top",
-   "value": "-64%",
-   "tone": "neg"
+   "clip": "meme_haaland_aura.mp4",
+   "start": 4.3,
+   "end": 8.5,
+   "speed": 1.0,
+   "text": "Then you realize $BTC is on a *64% off sale*",
+   "bg": "aura",
+   "grade": "warm",
+   "crop": [
+    172,
+    260,
+    740,
+    1660
+   ],
+   "scale": 1.4595,
+   "x": 0,
+   "y": 398,
+   "zoom": 0.05,
+   "key": "auto",
+   "similarity": 0.25,
+   "blend": 0.06,
+   "music": {
+    "path": "banger_mixkit_369_need_for_speed.mp3",
+    "start": 13.705,
+    "lufs": -13,
+    "fade_out": 0.6
+   }
   }
  ],
- "row_gap": 64,
- "meme": {
-  "start": 0.0,
-  "end": 6.9,
-  "speed": 0.85,
-  "extend": "hold",
-  "duration": 9.4,
-  "peak": 4.0,
-  "key": "auto",
-  "similarity": 0.25,
-  "blend": 0.06,
-  "volume": 0,
-  "scale": 1.35
- },
- "audio": {
-  "start": 0.6,
-  "fade_in": 0.0,
-  "fade_out": 1.2,
-  "lufs": -14
- },
- "wm_opacity": 0.07,
  "captions": {
-  "ig": "60.7% of all $BTC is now held at a loss. Some of it is mine 😢\n\n📉 That's the most since January 2015, says K33 Research.\n🕰 $BTC is about 64% below its October 2025 top.\n\nAre you in the 60% too? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #CryptoMemes #BTC #BearMarket #Hotcoin",
-  "tiktok": "60.7% of all $BTC is now held at a loss. Some of it is mine 😢 That's the most since January 2015, and $BTC is about 64% below its 2025 top. Are you in the 60% too? Yes/No Not financial advice. #bitcoin #cryptomemes #crypto #btc #fintok",
-  "first_comment": "Sources: K33 Research report (Dec 15, 2026) via The Block, Crypto Briefing and Atlabyte. $BTC: Hotcoin price, Dec 16.\nMeme: Neymar sad (greenscreenmemes.com). Music: sad violin (archive.org).\nNot financial advice."
+  "ig": "60.7% of all $BTC is now held at a loss 📉\nStep 1: cry. Step 2: spot the 64% off tag 🏷\n\n📉 The most since January 2015, says K33 Research.\n🕰 $BTC at $44.4K vs its $125.0K top close (Oct 6, 2025): about 64% lower.\n\nCrying or shopping? 😢 or 🛒\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #CryptoMemes #BTC #BearMarket #Hotcoin",
+  "first_comment": "Sources: K33 Research report (Dec 15, 2026) via The Block, Crypto Briefing and Atlabyte. $BTC: Hotcoin price, Dec 16 ($44.4K; top daily close $125.0K on Oct 6, 2025).\nMeme: Neymar sad and Haaland aura green screens (greenscreenmemes.com). Music: sad violin (archive.org) and \"Need for Speed\" by Arulo (Mixkit, free license).\nNot financial advice.",
+  "tiktok": "60.7% of all $BTC is now held at a loss 📉 The most since January 2015, says K33. Step 1: cry about the ATH. Step 2: notice $BTC is about 64% off its top 🏷 Crying or shopping? 😢 or 🛒 Not financial advice. #bitcoin #cryptomemes #crypto #btc #fintok"
  },
  "sources": {
   "k33": "K33 Dec 15 2026: 60.7% of circulating BTC held at a loss, highest since Jan 2015 (64.2%); above Feb 2019 60.6% and 2022 55.1% (The Block, Atlabyte, Crypto Briefing, ChainCatcher)",
   "btc": "Hotcoin btc_usdt: top daily close Oct 6 2025 $125,000.01; Dec 16 07:41 UTC+8 last $44,357.19 (-64.5%)",
-  "meme": "https://greenscreenmemes.com/neymar-sad-green-screen/ (Neymar, Brazil shirt, face in hand, 0-6.9 s once at 0.85x, hold last frame)",
-  "music": "https://archive.org/details/SadViolinMLGSoundEffectsHD (last used Nov 26)"
+  "meme": "beat 1: https://greenscreenmemes.com/neymar-sad-green-screen/ (Neymar, face in hand, 0-3.825 s once at 0.85x); beat 2: https://greenscreenmemes.com/haaland-aura-green-screen/ (Haaland takes off the helmet, calm stare, 4.3-8.5 s once at 1.0x; lion medallions only, no brand logos)",
+  "music": "beat 1: https://archive.org/details/SadViolinMLGSoundEffectsHD from 0.6 s; beat 2: Mixkit 369 'Need for Speed' by Arulo (Mixkit Stock Music Free License, https://assets.mixkit.co/music/369/369.mp3) from 13.705 s, its 808 drop lands on the cut frame 135 (4.50 s)"
  }
 }
