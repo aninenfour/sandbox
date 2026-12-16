@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Publer__submit_publer_posts",
+      "mcp__Publer__upload_publer_media_from_url",
+      "mcp__Publer__upload_publer_media",
+      "mcp__Publer__list_publer_posts",
+      "mcp__Publer__get_publer_job_status",
+      "mcp__Publer__lookup_publer_accounts",
+      "mcp__Publer__lookup_publer_media"
+    ]
+  }
+}
