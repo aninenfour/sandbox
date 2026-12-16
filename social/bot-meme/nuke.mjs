@@ -4,14 +4,15 @@
 // raising (5x to 125x, coloured by the bot's leverage zones <=5x / 6-20x / >20x) and the estimated liquidation line climbing
 // toward price until they touch. Then the template's own explosion, LIQUIDATED, and a white end card.
 // Liq. estimate for a long: entry x (1 - 1/leverage + 0.5% maintenance margin), entry 44,600 (BTC about 44.6k, Dec 15 2026).
-// Illustrative joke numbers, not data. Music: make-nuke-beat.py (original).
+// Illustrative joke numbers, not data. Audio (mix-nuke.py): his voice separated from the template with demucs, original music
+// (make-nuke-beat.py) ducked under it, uisfx 0.4.0 CC0 sounds; mastered to -16 LUFS in the encode.
 // Run: PW_PATH=$(npm root -g)/playwright node social/bot-meme/nuke.mjs <cutDir> <templateFramesDir> <outDir> [frames]
 import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
 const require = createRequire(import.meta.url); const { chromium } = require(process.env.PW_PATH || 'playwright');
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.resolve(HERE, '../..');
 const CUT = process.argv[2], TPL = process.argv[3], OUT = process.argv[4]; fs.mkdirSync(OUT, { recursive: true });
 const d64 = p => 'data:image/png;base64,' + fs.readFileSync(p).toString('base64');
-const A = { logo: d64(`${ROOT}/hotcoin-tradfi/public/brand/logo-official-black.png`), sym: d64(`${ROOT}/hotcoin-tradfi/public/brand/symbol-mono-white.png`) };
+const A = { btc: d64(`${ROOT}/social/app-update-nov-b/assets/coins/btc.png`), logo: d64(`${ROOT}/hotcoin-tradfi/public/brand/logo-official-black.png`), sym: d64(`${ROOT}/hotcoin-tradfi/public/brand/symbol-mono-white.png`) };
 const BOOM = 244, LIQ = 257, END = 281, N = 372;
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -27,25 +28,29 @@ const STEPS=[[0,5],[40,10],[70,20],[100,50],[130,75],[170,100],[205,125]];
 const levAt=f=>{let v=5,s=0;for(const [a,l] of STEPS)if(f>=a){v=l;s=a}return [v,s]};
 const zone=l=>l<=5?G:l<=20?Y:R;const E=44600,liqOf=l=>E*(1-1/l+.005);
 const fmt=v=>Math.round(v).toLocaleString('en-US');
-function price(x){return 44600-120*(x)+38*Math.sin(x*21)+22*Math.sin(x*53)-(x>.9?Math.pow((x-.9)/.1,2)*150:0)} // x 0..1 over the whole clip, ends near 44,480
+function price(x){return 44600-120*(x)+55*Math.sin(x*21)+34*Math.sin(x*53)+14*Math.sin(x*131)-(x>.9?Math.pow((x-.9)/.1,2)*150:0)} // x 0..1 over the whole clip, ends near 44,480
 function caption(){return '<div class="ab" style="left:0;top:0;width:1080px;height:360px;background:#fff;display:grid;place-items:center;padding:0 54px"><div style="font:800 60px/1.18 Inter Tight;color:#000;text-align:center">My trading bot trying to stop me from nuking my portfolio with my manual setup:</div></div>'}
 function chart(f){const [lev,s0]=levAt(f);const pop=cl((f-s0)/6);const col=zone(lev);
- // liquidation line eases to its new level after each press
  const prev=STEPS.filter(([a])=>a<s0).pop();const lq=lerp(prev?liqOf(prev[1]):liqOf(5),liqOf(lev),eo(cl((f-s0)/10)));
- const mn=43850,mx=44720,X0=40,X1=1040,Y0=505,Y1=765;const Yv=v=>Y1-(Y1-Y0)*(v-mn)/(mx-mn);
- const prog=cl(f/(BOOM-2));const xs=[];for(let i=0;i<=120;i++){const u=i/120;if(u>prog)break;xs.push([X0+(X1-X0-160)*u,price(u)])}
- const hd=xs[xs.length-1];const touch=f>=BOOM-4;const lqY=Math.max(Y0,Math.min(Y1+18,Yv(lq)));
- let s='<path d="'+xs.map(([x,v],i)=>(i?'L':'M')+x+','+Yv(v)).join('')+'" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>';
- s+='<rect x="'+X0+'" y="'+Math.min(lqY,Yv(hd[1]))+'" width="'+(X1-X0)+'" height="'+Math.abs(lqY-Yv(hd[1]))+'" fill="rgba(246,70,93,'+(.06+.14*cl((lev-20)/105))+')"/>';
- s+='<line x1="'+X0+'" x2="'+X1+'" y1="'+lqY+'" y2="'+lqY+'" stroke="'+R+'" stroke-width="4" stroke-dasharray="14 10"/>';
- s+='<circle cx="'+hd[0]+'" cy="'+Yv(hd[1])+'" r="12" fill="'+(touch?R:'#fff')+'" style="filter:drop-shadow(0 0 14px '+(touch?R:'#fff')+')"/>';
- const below=Yv(lq)>Y1+18;
- let h='<div class="ab" style="left:0;top:360px;width:1080px;height:990px;background:radial-gradient(circle at 50% 25%,#141a20,#07090A 70%)"></div>';
- h+='<svg class="ab" width="1080" height="1350" style="left:0;top:0">'+s+'</svg>';
- h+='<div class="ab mono" style="right:40px;top:'+(lqY+10)+'px;font-size:26px;font-weight:700;color:'+R+';background:rgba(7,9,10,.75);padding:2px 10px;border-radius:8px">Est. liquidation '+fmt(lq)+(below?' ↓':'')+'</div>';
- h+='<div class="ab mono" style="left:'+(hd[0]+18)+'px;top:'+(Yv(hd[1])-44)+'px;font-size:24px;color:#fff;background:rgba(7,9,10,.75);padding:2px 8px;border-radius:8px">'+fmt(hd[1])+'</div>';
- h+='<div class="ab" style="left:40px;top:388px"><div class="mono" style="font-size:22px;letter-spacing:4px;color:#9aa1a8">LEVERAGE</div><div class="mono" style="font-size:'+(96+26*(1-pop))+'px;line-height:1;font-weight:700;color:'+col+';text-shadow:0 0 30px '+col+'88">'+lev+'x</div></div>';
- if(lev>20){const k=cl((f-70)/8);h+='<div class="ab" style="right:40px;top:400px;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:999px;background:rgba(246,70,93,.14);border:2px solid '+R+';opacity:'+k+'"><span style="width:30px;height:30px;border-radius:9px;background:'+L+';display:grid;place-items:center"><img src="'+A.sym+'" style="width:18px;filter:invert(1)"></span><span style="font:800 24px Inter Tight;color:#fff">Hotcoin bot:</span><span style="font:700 24px Inter Tight;color:'+R+'">liquidation risk</span></div>'}
+ // app-style futures chart: candles built from the price path, right-side price tags, dashed liq line
+ const prog=cl(f/(BOOM-2)),NC=26,X0=36,X1=880,CW=(X1-X0)/NC;const mn=44230,mx=44700,Y0=560,Y1=800;const Yv=v=>Y1-(Y1-Y0)*(v-mn)/(mx-mn);
+ const done=Math.max(1,Math.ceil(prog*NC));let c='';let last=0;
+ for(let i=0;i<done;i++){const u0=i/NC,u1=Math.min(prog,(i+1)/NC);let hi=-1e9,lo=1e9;for(let k=0;k<=6;k++){const v=price(lerp(u0,u1,k/6));hi=Math.max(hi,v+6);lo=Math.min(lo,v-6)}
+  const o=price(u0),cc=price(u1);last=cc;const up=cc>=o;const x=X0+i*CW+CW/2;const colr=up?G:R;
+  c+='<line x1="'+x+'" x2="'+x+'" y1="'+Yv(hi)+'" y2="'+Yv(lo)+'" stroke="'+colr+'" stroke-width="2"/><rect x="'+(x-CW*.34)+'" y="'+Yv(Math.max(o,cc))+'" width="'+CW*.68+'" height="'+Math.max(3,Math.abs(Yv(o)-Yv(cc)))+'" fill="'+colr+'"/>'}
+ for(let g=0;g<4;g++){const y=Y0+g*(Y1-Y0)/3;c='<line x1="'+X0+'" x2="'+X1+'" y1="'+y+'" y2="'+y+'" stroke="#1c2228" stroke-width="1"/>'+c}
+ const below=Yv(lq)>Y1+10;const lqY=Math.min(Y1+10,Yv(lq));const touch=f>=BOOM-4;
+ c+='<line x1="'+X0+'" x2="'+X1+'" y1="'+lqY+'" y2="'+lqY+'" stroke="#F0B90B" stroke-width="3" stroke-dasharray="10 8"/>';
+ c+='<line x1="'+X0+'" x2="'+X1+'" y1="'+Yv(last)+'" y2="'+Yv(last)+'" stroke="'+(touch?R:G)+'" stroke-width="1.5" stroke-dasharray="4 5"/>';
+ const tag=(y,txt,bg,fg)=>'<div class="ab mono" style="left:888px;top:'+(y-19)+'px;width:170px;height:38px;border-radius:8px;background:'+bg+';color:'+fg+';font-size:21px;font-weight:700;display:grid;place-items:center">'+txt+'</div>';
+ let h='<div class="ab" style="left:0;top:360px;width:1080px;height:990px;background:#0B0E11"></div>';
+ // header like the app: coin, pair, Perp chip, change; leverage chip on the right
+ h+='<div class="ab" style="left:36px;top:384px;display:flex;align-items:center;gap:14px"><img src="'+A.btc+'" style="width:46px;height:46px"><span style="font:800 36px Inter Tight;color:#fff">BTCUSDT</span><span style="font:600 18px Inter Tight;color:#aeb4ba;background:#1e2329;padding:4px 10px;border-radius:6px">Perp</span><span class="mono" style="font-size:22px;color:'+(last>=44600?G:R)+'">'+((last/44600-1)*100>=0?'+':'')+((last/44600-1)*100).toFixed(2)+'%</span></div>';
+ h+='<div class="ab mono" style="left:36px;top:446px;font-size:52px;font-weight:700;color:'+(last>=44600?G:R)+'">'+last.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+'</div>';
+ h+='<div class="ab" style="left:36px;top:520px;display:flex;gap:26px;font:600 19px Inter Tight;color:#7d858d">'+['15m','1H','4H','1D'].map((x,i)=>'<span style="'+(i===0?'color:#fff;background:#1e2329;padding:2px 10px;border-radius:6px':'')+'">'+x+'</span>').join('')+'</div>';
+ h+='<div class="ab" style="right:36px;top:392px;text-align:right"><div style="font:600 18px Inter Tight;color:#7d858d;margin-bottom:6px">Cross · Long</div><div class="mono" style="display:inline-block;padding:8px 22px;border-radius:12px;background:'+col+'22;border:2px solid '+col+';font-size:'+(64+20*(1-pop))+'px;line-height:1;font-weight:700;color:'+col+'">'+lev+'x</div></div>';
+ h+='<svg class="ab" width="1080" height="1350" style="left:0;top:0">'+c+'</svg>';
+ h+=tag(Yv(last),fmt(last),touch?R:G,'#fff')+tag(lqY,'Liq. '+fmt(lq)+(below?' ↓':''),'#F0B90B','#0B0E11');
  return h}
 function endCard(f){const k=f-END;let h='<div class="ab" style="inset:0;background:#fff"></div><div class="ab" style="inset:0;background-image:radial-gradient(rgba(11,14,17,.08) 1.5px,transparent 1.8px);background-size:26px 26px;-webkit-mask:radial-gradient(circle at 50% 50%,transparent 30%,#000 80%)"></div><div class="ab" style="left:-200px;top:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(rgba(184,242,106,.22),transparent 65%)"></div><div class="ab" style="right:-220px;bottom:-220px;width:760px;height:760px;border-radius:50%;background:radial-gradient(rgba(126,194,90,.18),transparent 65%)"></div>';
  const words=["Should've",'trusted','<br>','your','bot.'];

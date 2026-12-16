@@ -31,8 +31,7 @@ while t < BOOM - 0.05:
     m = int(0.01 * SR); add(np.sin(2 * np.pi * 1800 * np.arange(m) / SR) * env(m, 0.0005, 0.004) * 0.1, t, pan=0.25)
     t += 0.36 * (1 - t / BOOM) + 0.07
 # leverage step blips (match nuke.mjs steps)
-for f0, fr in [(440, 40), (494, 70), (554, 100), (622, 130), (698, 170), (784, 205)]:
-    add(tone(f0, 0.18, 0.09, d=0.06), fr / 30, pan=-0.2)
+# leverage presses get uisfx clicks in mix-nuke.py
 # impact
 n = int(2.0 * SR); tt = np.arange(n) / SR
 boom = np.tanh(1.4 * np.sin(2 * np.pi * (34 + 50 * np.exp(-tt / 0.09)) * tt) * np.exp(-tt / 0.6)) * 0.7
