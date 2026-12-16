@@ -82,7 +82,7 @@ const W = (seg: Seg, word: string, after = 0) => {
 
 // ---------- shots ----------
 const XF = 0.35; // seconds of cross-dissolve into each shot
-type Shot = {a: number; b: number; src: string; vid?: boolean; from?: number; vol?: number; rate?: number; vert?: 'full' | 'top'; hard?: boolean; pos?: string; zoom?: [number, number]; pan?: [number, number]; dim?: number; fit?: 'cover' | 'contain'; bg?: string};
+type Shot = {a: number; b: number; src: string; vid?: boolean; from?: number; vol?: number; rate?: number; vert?: 'full' | 'top'; hard?: boolean; card?: 'left' | 'right'; blur?: number; cw?: number; ch?: number; pos?: string; zoom?: [number, number]; pan?: [number, number]; dim?: number; fit?: 'cover' | 'contain'; bg?: string};
 const img = (a: number, b: number, file: string, o: Partial<Shot> = {}): Shot => ({a, b, src: `intro/img/${file}`, ...o});
 const clip = (a: number, b: number, key: string, o: Partial<Shot> = {}): Shot | null => {
   const c = FOOTAGE.clips[key];
@@ -97,49 +97,54 @@ const pick = (...s: (Shot | null)[]) => s.find(Boolean) as Shot; // first availa
 const joeShots = (j: NonNullable<typeof FOOTAGE.joe>): Shot[] => {
   const out: Shot[] = [];
   const at = (src: number) => T.joe + src - j.from;
-  const broll = ['phone-hand.jpg', 'web_trade.jpg'];
+  const broll = ['app-04.jpg', 'app-05.jpg'];
   let cur = j.from;
   (j.cut ?? []).forEach(([c0, c1], i) => {
     out.push({a: at(cur), b: at(c0), src: `intro/footage/${j.file}`, vid: true, from: cur - XF, vol: 0, vert: 'full', zoom: [1, 1], hard: i === 0});
-    out.push(img(at(c0), at(c1), broll[i % broll.length], {zoom: [1.0, 1.08], dim: 0.1, pos: '30% 40%'}));
+    out.push(img(at(c0), at(c1), broll[i % broll.length], {card: 'right', cw: 760, ch: 690, pos: '50% 30%', zoom: [1.0, 1.05]}));
     cur = c1;
   });
   out.push({a: at(cur), b: at(j.from + j.dur) + 0.2, src: `intro/footage/${j.file}`, vid: true, from: cur - XF, vol: 0, vert: 'full', zoom: [1, 1]});
   return out;
 };
 
+// Alex's screen recording of hotcoin.com (Dec 16, 2026), 1920x1150: clean stretches [from, usable seconds]
+const WEB = {home: [0, 1.3], trade: [6.0, 3.3], anniv: [9.6, 1.8], challenge: [16.2, 1.6], pool: [23.5, 1.8], shoot: [32.5, 10.6], futures: [64.5, 5.5], chart: [70.6, 7.8]} as const;
+const web = (a: number, b: number, k: keyof typeof WEB, o: Partial<Shot> = {}): Shot => {
+  const [from, max] = WEB[k];
+  const rate = Math.min(1, max / (b - a + 2 * XF)); // slow it down rather than run past the clean stretch
+  return {a, b, src: 'intro/footage/web.mp4', vid: true, from: from + (o.from ?? 0), rate, vol: 0, pos: '50% 100%', zoom: [1.0, 1.04], ...o, ...(o.from !== undefined ? {from: from + o.from} : {})};
+};
+const app = (a: number, b: number, n: string, o: Partial<Shot> = {}): Shot => img(a, b, `app-${n}.jpg`, {card: 'right', cw: 760, ch: 690, pos: '50% 30%', zoom: [1.0, 1.04], ...o});
+
 const SHOTS: Shot[] = [
   // HOOK
-  pick(clip(0, W('hook', 'Nine'), 'booth-wide'), img(0, W('hook', 'Nine'), 'coin-ledge.jpg', {zoom: [1.0, 1.08], pos: '50% 60%'})),
+  img(0, W('hook', 'Nine'), 'coin-ledge.jpg', {zoom: [1.0, 1.08], pos: '50% 60%'}),
   pick(clip(W('hook', 'Nine'), W('hook', 'hundred'), 'crowd-1'), img(W('hook', 'Nine'), W('hook', 'hundred'), 'ev-050.jpg', {dim: 0.35})),
-  pick(clip(W('hook', 'hundred'), W('hook', 'And', 8), 'crowd-2'), img(W('hook', 'hundred'), W('hook', 'And', 8), 'ev-056.jpg', {dim: 0.35})),
-  pick(clip(W('hook', 'And', 8), W('hook', 'This', 11), 'r10-1'), img(W('hook', 'And', 8), W('hook', 'This', 11), 'r10-deck-hero.jpg', {zoom: [1.06, 1.0], pos: '70% 40%'})),
+  web(W('hook', 'hundred'), W('hook', 'And', 8), 'chart', {dim: 0.3}),
+  web(W('hook', 'And', 8), W('hook', 'This', 11), 'home', {zoom: [1.12, 1.02], pos: '70% 60%', dim: 0.25}),
   // CH1 what
   img(T.c1, W('what', 'You'), 'phone-hand.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.06]}),
-  img(W('what', 'You'), W('what', 'And', 12), 'web_trade.jpg', {zoom: [1.12, 1.02], pos: '30% 40%', dim: 0.15}),
-  img(W('what', 'And', 12), W('what', 'Crypto', 26) - 0.0, 'coins-ring.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.1], pan: [300, 40], dim: 0.2}),
+  web(W('what', 'You'), W('what', 'And', 12), 'futures', {dim: 0.2, zoom: [1.1, 1.0], pos: '40% 100%'}),
+  app(W('what', 'And', 12), W('what', 'Crypto', 26), '02', {zoom: [1.0, 1.08]}),
   img(W('what', 'Crypto', 26), W('what', 'Around', 32), 'coins-row.jpg', {zoom: [1.02, 1.1], dim: 0.2}),
-  img(W('what', 'Around', 32), T.c2, 'coins-wave.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.06], pan: [380, 0], dim: 0.15}),
+  app(W('what', 'Around', 32), W('what', 'Hotcoin', 39), '07'),
+  app(W('what', 'Hotcoin', 39), T.c2, '06'),
   // CH2 history
-  img(T.c2, W('history', 'From'), 'coin-ledge.jpg', {zoom: [1.1, 1.0], pos: '50% 60%', dim: 0.25}),
+  img(T.c2, W('history', 'From'), 'coins-trio.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.08], pan: [420, 0], dim: 0.2}),
   img(W('history', 'From'), W('history', 'Between'), 'coins-btc-eth.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.08], pan: [360, 0], dim: 0.2}),
-  pick(clip(W('history', 'Between'), W('history', '2024'), 'hk-1'), img(W('history', 'Between'), W('history', '2024'), 'ev-052.jpg', {dim: 0.35})),
-  pick(clip(W('history', '2024'), W('history', 'In', 24), 'hk-2'), img(W('history', '2024'), W('history', 'In', 24), 'ev-044.jpg', {dim: 0.35, zoom: [1.12, 1.02]})),
-  img(W('history', 'In', 24), W('history', 'And', 32), 'coins-row.jpg', {dim: 0.3, zoom: [1.1, 1.0]}),
-  img(W('history', 'And', 32), T.c3, 'r10-deck-black.jpg', {zoom: [1.0, 1.06], pos: '50% 40%'}),
+  img(W('history', 'Between'), W('history', '2024'), 'ev-052.jpg', {dim: 0.35}),
+  img(W('history', '2024'), W('history', 'In', 24), 'ev-046.jpg', {dim: 0.3, zoom: [1.12, 1.02]}),
+  app(W('history', 'In', 24), W('history', 'And', 32), '01', {pos: '50% 20%'}),
+  img(W('history', 'And', 32), T.c3, 'r10_homepage_hero_3poses.jpg', {zoom: [1.0, 1.08], pos: '100% 40%', dim: 0.3}),
   // CH3 events
-  pick(clip(T.c3, W('events', 'Since'), 't49-1'), img(T.c3, W('events', 'Since'), 'ev-050.jpg', {dim: 0.3})),
-  pick(clip(W('events', 'Since'), W('events', 'Hong'), 't49-2'), img(W('events', 'Since'), W('events', 'Hong'), 'ev-054.jpg', {dim: 0.3})),
-  pick(clip(W('events', 'Hong'), W('events', 'TOKEN2049'), 'hk-1'), img(W('events', 'Hong'), W('events', 'TOKEN2049'), 'ev-046.jpg', {dim: 0.3})),
-  pick(clip(W('events', 'TOKEN2049'), W('events', 'Consensus'), 't49-3'), img(W('events', 'TOKEN2049'), W('events', 'Consensus'), 'ev-056.jpg', {dim: 0.3})),
-  pick(clip(W('events', 'Consensus'), W('events', 'Blockchain'), 'crowd-2'), img(W('events', 'Consensus'), W('events', 'Blockchain'), 'ev-044.jpg', {dim: 0.3})),
-  pick(clip(W('events', 'Blockchain'), W('events', 'Plus'), 'crowd-1'), img(W('events', 'Blockchain'), W('events', 'Plus'), 'ev-052.jpg', {dim: 0.3})),
-  pick(clip(W('events', 'Plus'), W('events', 'This'), 'party'), img(W('events', 'Plus'), W('events', 'This'), 'ev-048.jpg', {dim: 0.3})),
-  pick(clip(W('events', 'This'), W('events', 'had'), 't49-4'), img(W('events', 'This'), W('events', 'had'), 'ev-056.jpg', {dim: 0.2, zoom: [1.15, 1.03]})),
-  pick(clip(W('events', 'had'), T.film || T.c4, 't49-5'), img(W('events', 'had'), T.film || T.c4, 'ev-050.jpg', {dim: 0.2, zoom: [1.0, 1.12]})),
+  img(T.c3, W('events', 'Hong'), 'ev-050.jpg', {dim: 0.3, zoom: [1.0, 1.1]}),
+  img(W('events', 'Hong'), W('events', 'Blockchain'), 'ev-044.jpg', {dim: 0.45, zoom: [1.1, 1.0]}),
+  img(W('events', 'Blockchain'), W('events', 'This'), 'ev-054.jpg', {dim: 0.45, zoom: [1.0, 1.1]}),
+  img(W('events', 'This'), T.film || T.c4, 'ev-056.jpg', {dim: 0.2, zoom: [1.02, 1.14]}),
   ...(FOOTAGE.film ? [{a: T.film, b: T.c4, src: `intro/footage/${FOOTAGE.film.file}`, vid: true, from: FOOTAGE.film.from - XF, vol: 0, zoom: [1, 1]} as Shot] : []),
   // CH4 people
-  img(T.c4, W('people', 'Like'), 'ev-042.jpg', {dim: 0.3}),
+  img(T.c4, W('people', 'Like'), 'ev-042.jpg', {card: 'right', cw: 720, ch: 686, zoom: [1.0, 1.05]}),
   ...(FOOTAGE.joe ? [
     {a: W('people', 'Like'), b: T.joe, src: `intro/footage/${FOOTAGE.joe.file}`, vid: true, from: 28.0, vol: 0, vert: 'top', zoom: [1, 1]} as Shot,
     ...joeShots(FOOTAGE.joe),
@@ -149,18 +154,23 @@ const SHOTS: Shot[] = [
     img(W('people', 'It\'s'), T.c5, 'ev-048.jpg', {dim: 0.3}),
   ]),
   // CH5 ronaldinho
-  img(T.c5, W('ronaldinho', 'In'), 'r10-deck-black.jpg', {zoom: [1.0, 1.08], pos: '50% 40%'}),
-  img(W('ronaldinho', 'In'), T.r10, 'r10-deck-hero.jpg', {zoom: [1.1, 1.0], pos: '75% 40%'}),
+  img(T.c5, W('ronaldinho', 'In'), 'landing_hero_poster.png', {zoom: [1.0, 1.08], dim: 0.15}),
+  img(W('ronaldinho', 'In'), T.r10, 'r10_playyourway_16x9.png', {zoom: [1.06, 1.0]}),
   ...(FOOTAGE.r10 ? [{a: T.r10, b: T.r10 + R10 + 0.2, src: `intro/footage/${FOOTAGE.r10.file}`, vid: true, from: FOOTAGE.r10.from - XF, vol: 0, vert: 'full', zoom: [1, 1]} as Shot] : []),
-  img(T.r10 + R10 + 0.2, W('ronaldinho', 'six') - 0.15, 'r10_playyourway_16x9.png', {zoom: [1.0, 1.05]}),
-  img(W('ronaldinho', 'six') - 0.15, T.c6, 'landing_hero_poster.png', {zoom: [1.06, 1.0], dim: 0.3}),
+  web(T.r10 + R10 + 0.2, W('ronaldinho', 'six') - 0.15, 'anniv', {zoom: [1.0, 1.06]}),
+  web(W('ronaldinho', 'six') - 0.15, W('ronaldinho', 'trading'), 'pool', {dim: 0.55, blur: 8}),
+  web(W('ronaldinho', 'trading'), W('ronaldinho', 'limited-edition'), 'challenge', {dim: 0.5, blur: 8}),
+  web(W('ronaldinho', 'limited-edition'), T.c6, 'shoot', {zoom: [1.0, 1.08]}),
   // CH6 security
-  img(T.c6, W('security', 'Proof'), 'sec-bank.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.08], pan: [560, 0], dim: 0.1}),
+  img(T.c6, W('security', 'Real-time'), 'sec-bank.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.08], pan: [560, 0], dim: 0.1}),
+  app(W('security', 'Real-time'), W('security', 'Proof'), '08', {pos: '50% 40%'}),
   img(W('security', 'Proof'), W('security', 'On'), 'coins-wave.jpg', {fit: 'contain', bg: '#000', zoom: [1.04, 1.0], pan: [480, 0], dim: 0.3}),
-  img(W('security', 'On'), T.cta, 'coin-ledge.jpg', {zoom: [1.0, 1.08], pos: '50% 60%', dim: 0.5}),
-  // CTA
-  pick(clip(T.cta, W('cta', 'If'), 't49-1'), img(T.cta, W('cta', 'If'), 'ev-056.jpg', {dim: 0.3})),
-  pick(clip(W('cta', 'If'), W('cta', 'This'), 'crowd-1'), img(W('cta', 'If'), W('cta', 'This'), 'web_trade.jpg', {dim: 0.25, zoom: [1.0, 1.1]})),
+  web(W('security', 'On'), W('security', 'Global'), 'chart', {from: 3.0, dim: 0.4, zoom: [1.12, 1.0]}),
+  app(W('security', 'Global'), T.cta, '03'),
+  // CTA: bookend on the opening shot, then the site
+  img(T.cta, W('cta', 'If'), 'coin-ledge.jpg', {zoom: [1.06, 1.0], pos: '50% 60%', pan: [420, 0], dim: 0.15}),
+  web(W('cta', 'If'), W('cta', 'This'), 'trade', {dim: 0.25}),
+  web(W('cta', 'This'), T.total, 'shoot', {from: 4.0, dim: 0.62, zoom: [1.1, 1.1]}),
 ];
 
 SHOTS.forEach((x, i) => { if (x.b <= x.a) throw new Error(`shot ${i} ${x.src} ${x.a} ${x.b}`); });
@@ -182,6 +192,19 @@ const Vertical: React.FC<{s: Shot}> = ({s}) => {
   );
 };
 
+// a still as a floating card (team graphics, portrait photos) over ink with a soft lime glow
+const Card: React.FC<{s: Shot; z: number}> = ({s, z}) => {
+  const w = s.cw ?? 760, h = s.ch ?? 690;
+  const left = s.card === 'left' ? 150 : 1920 - 150 - w;
+  return (
+    <AbsoluteFill style={{background: `radial-gradient(60% 70% at ${s.card === 'left' ? 25 : 72}% 55%, rgba(126,194,90,0.20), rgba(7,9,10,0) 70%), ${INK}`}}>
+      <div style={{position: 'absolute', left, top: (1080 - h) / 2, width: w, height: h, borderRadius: 24, overflow: 'hidden', boxShadow: '0 40px 100px rgba(0,0,0,0.6)', transform: `scale(${z})`}}>
+        <Img src={staticFile(s.src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.pos ?? '50% 50%'}} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const Plate: React.FC<{s: Shot; first?: boolean}> = ({s, first}) => {
   const fr = useCurrentFrame();
   const len = f(s.b - s.a) + f(XF);
@@ -190,10 +213,10 @@ const Plate: React.FC<{s: Shot; first?: boolean}> = ({s, first}) => {
   const px = s.pan ? s.pan[0] : 0;
   const py = s.pan ? s.pan[1] : 0;
   const op = first ? 1 : s.hard ? (fr >= f(XF) ? 1 : 0) : interpolate(fr, [0, f(XF)], [0, 1], cl); // hard = straight cut on the beat
-  const style: React.CSSProperties = {width: '100%', height: '100%', objectFit: s.fit ?? 'cover', objectPosition: s.pos ?? '50% 50%', transform: `translate(${px}px, ${py}px) scale(${z})`};
+  const style: React.CSSProperties = {filter: s.blur ? `blur(${s.blur}px)` : undefined, width: '100%', height: '100%', objectFit: s.fit ?? 'cover', objectPosition: s.pos ?? '50% 50%', transform: `translate(${px}px, ${py}px) scale(${z})`};
   return (
     <AbsoluteFill style={{opacity: op, background: s.bg ?? INK}}>
-      {s.vert ? <Vertical s={s} /> : s.vid ? <OffthreadVideo src={staticFile(s.src)} startFrom={f(s.from ?? 0)} playbackRate={s.rate ?? 1} volume={s.vol ?? 0} style={style} /> : <Img src={staticFile(s.src)} style={style} />}
+      {s.card ? <Card s={s} z={z} /> : s.vert ? <Vertical s={s} /> : s.vid ? <OffthreadVideo src={staticFile(s.src)} startFrom={f(s.from ?? 0)} playbackRate={s.rate ?? 1} volume={s.vol ?? 0} style={style} /> : <Img src={staticFile(s.src)} style={style} />}
       {s.dim ? <AbsoluteFill style={{background: `rgba(7,9,10,${s.dim})`}} /> : null}
     </AbsoluteFill>
   );
@@ -273,8 +296,8 @@ const Swap: React.FC<{items: [number, string][]; dur: number; kicker: string}> =
   return (
     <AbsoluteFill style={{justifyContent: 'center', padding: '0 120px', opacity: op}}>
       <Kicker>{kicker}</Kicker>
-      <div style={{height: 210, overflow: 'hidden', marginTop: 18}}>
-        <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 180, lineHeight: '210px', color: WHITE, letterSpacing: -5, transform: `translateY(${(1 - k) * 60}px)`, opacity: k}}>{word}</div>
+      <div style={{height: 170, overflow: 'hidden', marginTop: 18}}>
+        <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 140, lineHeight: '170px', color: WHITE, letterSpacing: -4, transform: `translateY(${(1 - k) * 60}px)`, opacity: k}}>{word}</div>
       </div>
     </AbsoluteFill>
   );
@@ -290,7 +313,7 @@ const Build: React.FC<{rows: [number, string, string?][]; dur: number; kicker?: 
     <AbsoluteFill style={{opacity: op}}>
     <Scrim side={right ? 'right' : 'left'} />
     <AbsoluteFill style={{justifyContent: 'center', alignItems: right ? 'flex-end' : 'flex-start', padding: '0 120px'}}>
-      <div style={{width: right ? 760 : 1100}}>
+      <div style={{width: right ? 760 : 880}}>
         {kicker ? <div style={{marginBottom: 30}}><Kicker>{kicker}</Kicker></div> : null}
         {rows.map(([s, a, b], i) => {
           const k = easeOut((t - s) / 0.35);
@@ -392,9 +415,10 @@ const EndCard: React.FC<{dur: number}> = ({dur}) => {
   const k = easeOut(t / 0.8);
   const out = interpolate(t, [dur - 0.6, dur], [1, 0], cl);
   return (
-    <AbsoluteFill style={{background: INK, opacity: out}}>
+    <AbsoluteFill>
+      <AbsoluteFill style={{background: `linear-gradient(90deg, rgba(7,9,10,0.92) 0%, rgba(7,9,10,0.75) 45%, rgba(7,9,10,0.35) 100%)`, opacity: k}} />
       {/* left column; the right half stays clear for YouTube end screen elements */}
-      <AbsoluteFill style={{justifyContent: 'center', padding: '0 120px', opacity: k}}>
+      <AbsoluteFill style={{justifyContent: 'center', padding: '0 120px', opacity: k * out}}>
         <Img src={staticFile('brand/logo-official-white.png')} style={{width: 520}} />
         <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 84, color: WHITE, marginTop: 70, letterSpacing: -2, lineHeight: 1.02}}>Play your way.<br /><Em>Make it magic.</Em></div>
         <div style={{marginTop: 60, display: 'flex', gap: 22, alignItems: 'center'}}>
@@ -402,6 +426,7 @@ const EndCard: React.FC<{dur: number}> = ({dur}) => {
           <div style={{fontFamily: MONO, fontWeight: 500, fontSize: 24, color: GREY, letterSpacing: 2}}>@HOTCOINGLOBAL</div>
         </div>
       </AbsoluteFill>
+      <AbsoluteFill style={{background: '#000', opacity: 1 - out}} />
     </AbsoluteFill>
   );
 };
@@ -487,7 +512,7 @@ const OV: Ov[] = [
   {a: W('security', 'On') - 0.1, b: T.cta - 0.2, el: (d) => (
     <Build kicker="Registrations and licences" size={50} dur={d} rows={([['FinCEN', 'FinCEN MSB registration', 'United States'], ['AUSTRAC', 'AUSTRAC registration', 'Australia'], ['Global', 'FSC Global Business Licence', 'Mauritius'], ['CODE', 'CODE VASP Alliance member', 'South Korea']] as [string, string, string][]).map(([w, l, s]) => [W('security', w) - (W('security', 'On') - 0.1), l, s] as [number, string, string])} />
   )},
-  {a: W('cta', 'Built') - 0.1, b: W('cta', 'If') - 0.1, el: (d) => <Line pos="center" size={120} text={<>Built for <Em>traders.</Em></>} dur={d} />},
+  {a: W('cta', 'Built') - 0.1, b: W('cta', 'If') - 0.1, el: (d) => <Line pos="left" size={120} text={<>Built for<br /><Em>traders.</Em></>} dur={d} />},
   {a: W('cta', 'This'), b: T.total, el: (d) => <EndCard dur={d} />},
 ];
 
