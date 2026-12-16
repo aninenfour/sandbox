@@ -1289,7 +1289,7 @@
   "hook": "Micron is up 169% in 2026. $BTC is down 49%",
   "status": "scheduled",
   "note": "scheduled 08:32 Dec 17 (photo, tt/01-04)",
-  "doc_row": false,
+  "doc_row": true,
   "media_commit": "329ef18e2436089559ffcf0e4107fed3bf5d41d7",
   "publer_id": "6b22bb39c7a4f7333aacbb76"
  }
