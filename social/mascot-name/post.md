@@ -4,19 +4,15 @@ Video: out/hotcoin-name-our-mascot-16x9.mp4 (track cleared for the IG fun accoun
 ## X
 He's been dancing in the snow all month and still has no name 🎄
 
-Help us name our mascot and share 200 $USDT 👇
-
-🅰️ Pip
-🅱️ Dot
-➕ Or drop a better one
+Help us name our mascot and share 200 $USDT.
 
 How to join:
-1️⃣ Follow @HotcoinGlobal
-2️⃣ Reply with your pick
-3️⃣ Repost this
+1. Follow @HotcoinGlobal
+2. Reply with your name idea
+3. Repost this
 
-🏆 Best new name: 100 USDT
-🎁 10 random entries: 10 USDT each
+5 best names we pick: 20 USDT each
+10 random entries: 10 USDT each
 
 Entries close Dec 23. Name reveal on Christmas Day.
 
@@ -28,14 +24,14 @@ Futures trading is high risk. Not financial advice.
 
 ## Telegram
 🎄 Our mascot needs a name!
-Pip, Dot, or something better? Reply on X and share 200 USDT in futures trial funds.
+Reply on X with your name idea and share 200 USDT in futures trial funds.
 👉 [X post link]
 Entries close Dec 23. Reveal on Christmas Day.
 
 ## Instagram
 He's been dancing in the snow all month and still has no name 🎄
-Pip, Dot, or something better? Drop your pick in the comments 👇
-Best new name wins 100 USDT, plus 10 random commenters get 10 USDT each (futures trial funds).
+Drop your name idea in the comments.
+5 best names we pick get 20 USDT each, plus 10 random commenters get 10 USDT each (futures trial funds).
 Entries close Dec 23. Reveal on Christmas Day.
 Futures trading is high risk. Not financial advice.
 #hotcoin #crypto #christmas #mascot
