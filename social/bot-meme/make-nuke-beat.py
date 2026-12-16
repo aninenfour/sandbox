@@ -1,9 +1,9 @@
-# Original score for the "bot trying to stop me" meme (12.4 s): soft tense pulse + rising ticks while leverage climbs,
+# Original score for the "bot trying to stop me" meme (15.5 s): soft tense pulse + rising ticks while leverage climbs,
 # impact on the explosion (8.13 s), a falling "liquidated" tone, then a clean chime on the white end card (9.4 s).
 # Kept quiet on purpose (peaks about -4 dBFS). Usage: make-nuke-beat.py <out.wav>
 import sys, numpy as np, soundfile as sf
-SR = 48000; DUR = 12.4; N = int(SR * DUR); L = np.zeros(N); R = np.zeros(N); rng = np.random.default_rng(11)
-BOOM, LIQ, END = 244 / 30, 257 / 30, 281 / 30
+SR = 48000; DUR = 464 / 30; N = int(SR * DUR); L = np.zeros(N); R = np.zeros(N); rng = np.random.default_rng(11)
+BOOM, LIQ, END = 244 / 30, 284 / 30, 314 / 30
 
 def add(sig, at, pan=0.0, gain=1.0):
     i = int(at * SR); sig = sig[: max(0, N - i)] * gain
@@ -33,9 +33,9 @@ while t < BOOM - 0.05:
 # leverage step blips (match nuke.mjs steps)
 # leverage presses get uisfx clicks in mix-nuke.py
 # impact
-n = int(2.0 * SR); tt = np.arange(n) / SR
-boom = np.tanh(1.4 * np.sin(2 * np.pi * (34 + 50 * np.exp(-tt / 0.09)) * tt) * np.exp(-tt / 0.6)) * 0.7
-noise = np.convolve(rng.standard_normal(n), np.ones(40) / 40, 'same') * np.exp(-tt / 0.35) * 0.5
+n = int(3.0 * SR); tt = np.arange(n) / SR
+boom = np.tanh(1.4 * np.sin(2 * np.pi * (34 + 50 * np.exp(-tt / 0.09)) * tt) * np.exp(-tt / 1.1)) * 0.75
+noise = np.convolve(rng.standard_normal(n), np.ones(60) / 60, 'same') * np.exp(-tt / 0.8) * 0.55
 add(boom + noise, BOOM)
 # liquidated: falling tone
 n = int(0.8 * SR); tt = np.arange(n) / SR
@@ -46,6 +46,6 @@ for f0, dt in [(523.25, 0), (659.25, 0.07), (783.99, 0.14), (1046.5, 0.21)]:
 n = int((DUR - END) * SR); tt = np.arange(n) / SR
 pad = sum(np.sin(2 * np.pi * f * tt) for f in (261.63, 329.63, 392.0)) / 3 * np.minimum(1, tt / 0.5) * np.minimum(1, (DUR - END - tt) / 0.8) * 0.07
 add(pad, END)
-add(tone(1568, 1.2, 0.05, d=0.5), END + 1.6 + 0.4)  # second phrase sparkle
+add(tone(1568, 1.2, 0.05, d=0.5), END + 2.7)  # second phrase sparkle
 st = np.stack([L, R], 1); st *= 10 ** (-4 / 20) / np.max(np.abs(st))
 sf.write(sys.argv[1], st.astype(np.float32), SR); print('beat ok')
