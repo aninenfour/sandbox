@@ -55,12 +55,13 @@ def save(img, name):
     print('ok', name)
 
 
-IN = os.path.join(GM, 'inbox/dec16-brand')
-# flat black card (x 1236-1879, y ~1201-1843): full wordmark, like a business card
-save(print_on(Image.open(f'{IN}/flatlay.jpg').convert('RGB'), WORD, 1558, 1525, 470), 'flatlay')
-# coffee sleeve (x ~660-1395, y ~838-1410, centre x ~1027): wordmark wrapped round the cup
-save(print_on(Image.open(f'{IN}/cup.jpg').convert('RGB'), WORD, 1027, 1118, 440, radius=360), 'cup')
-# cap front panel (centre ~1025, 455): symbol only, curved
-save(print_on(Image.open(f'{IN}/cap.jpg').convert('RGB'), SYM, 1025, 452, 150, radius=260), 'cap')
-# cat hoodie, chest right of the drawstrings (viewer's view), above the paw: symbol only
-save(print_on(Image.open(os.path.join(GM, 'inbox/dec15-meme/cat.jpg')).convert('RGB'), SYM, 1255, 1090, 100, radius=420, opacity=.9), 'cat')
+if __name__ == '__main__':
+  IN = os.path.join(GM, 'inbox/dec16-brand')
+  # flat black card (x 1236-1879, y ~1201-1843): full wordmark, like a business card
+  save(print_on(Image.open(f'{IN}/flatlay.jpg').convert('RGB'), WORD, 1558, 1525, 470), 'flatlay')
+  # coffee sleeve (x ~660-1395, y ~838-1410, centre x ~1027): wordmark wrapped round the cup
+  save(print_on(Image.open(f'{IN}/cup.jpg').convert('RGB'), WORD, 1027, 1118, 440, radius=360), 'cup')
+  # cap front panel (centre ~1025, 455): symbol only, curved
+  save(print_on(Image.open(f'{IN}/cap.jpg').convert('RGB'), SYM, 1025, 452, 150, radius=260), 'cap')
+  # cat hoodie, chest right of the drawstrings (viewer's view), above the paw: symbol only
+  save(print_on(Image.open(os.path.join(GM, 'inbox/dec15-meme/cat.jpg')).convert('RGB'), SYM, 1255, 1090, 100, radius=420, opacity=.9), 'cat')
