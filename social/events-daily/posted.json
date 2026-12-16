@@ -369,5 +369,21 @@
    "Telegram"
   ],
   "note": "render.mjs now parses '(UTC)' campaign periods (pages switched from UTC+8 in Dec); new events.json entries with kv blocks (official Stardrop banner shows Ronaldinho); pose 08 rejected (photo border cuts torso, shirt reads 'Hotcoi'); FB closing line no longer says first come, first served"
+ },
+ {
+  "date": "2026-12-16",
+  "time": "15:39 UTC+8 (posted now; missed 13:40-14:25 window), Telegram 15:40",
+  "slugs": [
+   "stardrop-predict",
+   "tradfi-0-fee-carnival-round-2"
+  ],
+  "layout": "kv-lime (stardrop win, tradfi win)",
+  "pose": "02 (stardrop), 07 (tradfi)",
+  "channels": [
+   "X main",
+   "Facebook",
+   "Telegram"
+  ],
+  "note": "late: posters were ready and uploaded by 13:25, but the session worker restarted while the Publer submits were pending approval; posted with when=now at 15:39 after verifying nothing had been created"
  }
 ]
