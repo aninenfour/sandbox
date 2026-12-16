@@ -4,6 +4,7 @@
 // Claim on the banner: "Crypto, stocks and gold" = Hotcoin spot/futures + TradFi (tokenized stocks, gold), per the
 // Hotcoin Deck 2026 and the channel's own About text (Dec 2026). Upload promise: Shorts daily, long video every Friday.
 // Safe area (visible on every device): 1546x423 centred. Desktop shows the full-width 2560x423 strip; TV shows all.
+// No italics anywhere (Alex, Dec 17 2026): accent words use lime colour, not a serif italic.
 // Run: PW_PATH=$(npm root -g)/playwright node social/youtube-channel/render.mjs
 import {createRequire} from 'module';
 import fs from 'fs';
@@ -16,7 +17,7 @@ const WORDMARK = 'data:image/png;base64,' + fs.readFileSync(DIR + '../../brand-k
 const P1 = 'M2.28588 5.14427L5.12855 2.3016C6.54988 3.24916 7.97122 5.14427 12.5906 5.49962C16.842 5.82668 19.3419 3.24917 21.1186 1.94628L24.3166 5.14429L5.12855 24.3323L1.93054 21.1343L13.3012 9.76362C7.97121 10.119 4.41787 7.2763 2.28588 5.14427Z';
 const P2 = 'M23.6 19.7892C23.6 22.0094 21.8001 23.8093 19.5798 23.8093C17.3595 23.8093 15.5597 22.0094 15.5597 19.7892C15.5597 17.5689 17.3595 15.769 19.5798 15.769C21.8001 15.769 23.6 17.5689 23.6 19.7892Z';
 const DOT = '#7EC25A', LIME = '#B8F26A', INK = '#07090A';
-const FONTS = `<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">`;
+const FONTS = `<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">`;
 const MARK = (s, dot = DOT) => `<svg width="${s}" height="${s}" viewBox="1.2 1.2 23.8 23.8"><path d="${P1}" fill="#fff"/><path d="${P2}" fill="${dot}"/></svg>`;
 
 const banner = `<!doctype html><html><head>${FONTS}<style>
@@ -27,7 +28,7 @@ canvas{position:absolute;inset:0}
 .left{display:flex;flex-direction:column;gap:22px;width:1150px}
 .wm{height:48px;width:auto;align-self:flex-start}
 h1{font-weight:700;font-size:88px;line-height:1.0;letter-spacing:-2.5px}
-h1 em{font-family:'Instrument Serif';font-style:italic;font-weight:400;color:${LIME};letter-spacing:-1px;font-size:100px}
+h1 em{font-style:normal;color:${LIME}}
 .row{display:flex;white-space:nowrap;gap:18px;align-items:center;font-family:'JetBrains Mono';font-weight:700;font-size:23px;letter-spacing:1.2px;text-transform:uppercase}
 .chip{padding:11px 20px;border-radius:999px;border:2px solid rgba(184,242,106,.55);color:${LIME}}
 .chip.solid{background:${LIME};color:${INK};border-color:${LIME}}
