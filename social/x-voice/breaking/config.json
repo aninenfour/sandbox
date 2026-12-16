@@ -1,6 +1,6 @@
 {
-  "_note": "Read by every hourly BREAKING run (RUNBOOK.md). mode: off = check and log only, draft = save to Publer as a draft for a human to publish, publish = post now. Alex must approve before mode leaves off.",
-  "mode": "off",
+  "_note": "Read by every hourly BREAKING run (RUNBOOK.md). mode: off = check and log only, draft = save to Publer as a draft for a human to publish, publish = post now. Alex chose Dec 17: drafts on Thu Dec 17, auto-post (publish) from Fri Dec 18 if the Thursday drafts look right.",
+  "mode": "draft",
   "publer_workspace": "hotcoin",
   "x_account_id": "6a72f2aa4bc9fe4b339c4e09",
   "x_account_label": "Hotcoin 🟩 (X main, @HotcoinGlobal)",
