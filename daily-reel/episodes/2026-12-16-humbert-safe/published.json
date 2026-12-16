@@ -1,0 +1,17 @@
+{
+ "instagram": {
+  "state": "published",
+  "link": "https://www.instagram.com/reel/Dg-lx5LCSha/",
+  "error": null
+ },
+ "tiktok": {
+  "state": "published",
+  "link": "https://www.tiktok.com/@hotcoin.com/video/7719587471318617351",
+  "error": null
+ },
+ "facebook": {
+  "state": "skipped",
+  "link": null,
+  "error": "6 h gap not clear before 02:30"
+ }
+}
