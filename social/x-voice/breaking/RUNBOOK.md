@@ -62,7 +62,7 @@ and maintenance: skip (the team covers them).
 - `mode` = `demo`: write exactly ONE row per run to the Google Doc `demo_doc_id`, POST or SKIP alike. Columns, in
   order: checked (e.g. "Dec 17, 14:37"), verdict (POST / JUST IN / SKIP), top story + when the first outlet
   published it (Beijing time), the exact post we would send (for SKIP: "Nothing." plus, if useful, what it would
-  have looked like), source links (real article URLs from check.py `links`, max 3), reaction time ("would have been
+  have looked like), source links (max 3, short and readable: the outlet's own article URL; a `news.google.com/rss/articles/...` link is not readable, so find the article's own URL with one web search, or write the outlet name and headline instead), reaction time ("would have been
   about N min after it broke" = run time + 3 min minus first publish time), why (one or two sentences).
   How (Google Docs connector, 2 guarded writes; load the google-workspace skill if unsure):
   1. `read_doc`, save the JSON to a file, `python3 -I social/x-voice/breaking/gdoc_row.py add-row FILE`, send its
