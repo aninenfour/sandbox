@@ -37,6 +37,11 @@ One run = one finished news-clip reel posted to Instagram (Reel), TikTok and Fac
 - Footage access from the cloud: archive.org works (search with advancedsearch.php; `youtube-<id>` mirrors, conference
   uploads). YouTube itself is blocked (bot wall). Do NOT use TV News Archive items (access-restricted) and do not try to
   get around a blocked or denied source.
+- US Senate hearings work (found Dec 16) and are public domain, often same-week: open the hearing page on banking.senate.gov, take the
+  `filename` from its senate.gov/isvp player link; the player's own HLS stream is
+  `https://www-senate-gov-media-srs.akamaized.net/hls/live/<committee id>/<comm>/<filename>/master.m3u8` (banking = 2036799). It has a
+  caption track (`master/text_1.m3u8`): search that first, then fetch only the 12 s video pieces you need.
+- make.py drops a word that starts just before a segment's in-point: check the subtitles, and put hand-fixed lines in clip.json "subs".
 - Never name competitors (Binance, OKX...) on screen or in the caption.
 - Rotate: alternate a this-week-news tie-in and a pure archive story where possible.
 

@@ -420,3 +420,10 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
   Credit in the first comment; the clip is shared under CC BY-SA 4.0.
 - Rejected the same day: "Jack Mallers Explains Proof of Work vs Proof of Stake" (archive.org youtube-61qcknj6ItU). Labelled
   CC BY by the uploader, but it is Bloomberg event footage (Bloomberg backdrop + lower third), so the licence isn't the uploader's to give.
+
+## News clip with live ticker: Nvidia lost half its value (news-clip/clips/nvidia-half-huang-senate, Dec 16, 2026)
+- "Protecting America's AI Advantage: Oversight of U.S. Export Controls", US Senate Committee on Banking, Housing, and Urban Affairs,
+  Dec 3, 2026, official Senate webcast (US government recording, public domain).
+  https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls/
+  Used: about 38:30 (Jensen Huang), 1:58:24 (Sen. Raphael Warnock, Huang) and 2:02:28 (Huang), cropped to the speakers.
+  News clip, no endorsement implied. NVDAB token logo from CoinGecko (nvidia-bstocks).

@@ -1,0 +1,249 @@
+{
+ "src": "src/nvda.mp4",
+ "segments": [
+  [
+   30.1,
+   37.55
+  ],
+  [
+   131.95,
+   141.28
+  ],
+  [
+   141.28,
+   143.4
+  ],
+  [
+   219.75,
+   242.75
+  ]
+ ],
+ "seg_crops": [
+  "560:640:327:0",
+  "560:640:440:40",
+  "560:640:333:20",
+  "560:640:380:60"
+ ],
+ "transcript": "src/nvda.txt.json",
+ "sub_fix": {
+  "need it to have": "needed to have",
+  "Wong": "Huang"
+ },
+ "kicker": "",
+ "headline": "Nvidia stock lost half its value since October. Watch what its CEO told the Senate",
+ "hi": [
+  "half its value",
+  "the Senate"
+ ],
+ "ticker": {
+  "pair": "nvdab",
+  "cashtag": "$NVDAB",
+  "logo": "https://coin-images.coingecko.com/coins/images/102173743/large/nvidia-tokenized-bStocks-nvdab.png",
+  "window_min": 240
+ },
+ "names": [
+  [
+   "Jensen Huang",
+   "CEO, NVIDIA"
+  ],
+  [
+   "Raphael Warnock",
+   "US SENATOR, GEORGIA"
+  ],
+  [
+   "Jensen Huang",
+   "CEO, NVIDIA"
+  ],
+  [
+   "Jensen Huang",
+   "CEO, NVIDIA"
+  ]
+ ],
+ "subs": [
+  [
+   0.0,
+   1.52,
+   "Regretfully,"
+  ],
+  [
+   1.55,
+   2.85,
+   "I do believe that"
+  ],
+  [
+   2.85,
+   5.15,
+   "computers are being smuggled"
+  ],
+  [
+   5.15,
+   7.4,
+   "with our chips in it."
+  ],
+  [
+   7.59,
+   8.17,
+   "Did you ever think"
+  ],
+  [
+   8.17,
+   9.21,
+   "that maybe you were"
+  ],
+  [
+   9.21,
+   10.37,
+   "the right CEO a"
+  ],
+  [
+   10.37,
+   11.13,
+   "few years ago,"
+  ],
+  [
+   11.13,
+   11.97,
+   "but not the right"
+  ],
+  [
+   11.97,
+   12.89,
+   "CEO now?"
+  ],
+  [
+   12.89,
+   13.51,
+   "Do you think you're"
+  ],
+  [
+   13.51,
+   14.35,
+   "irreplaceable,"
+  ],
+  [
+   14.35,
+   15.4,
+   "Mr. Huang?"
+  ],
+  [
+   16.0,
+   16.72,
+   "I do not."
+  ],
+  [
+   16.74,
+   17.65,
+   "I'm very proud of the"
+  ],
+  [
+   17.65,
+   18.85,
+   "organization we've built."
+  ],
+  [
+   19.0,
+   19.95,
+   "I need to,"
+  ],
+  [
+   19.95,
+   20.65,
+   "I needed to have been"
+  ],
+  [
+   20.65,
+   21.57,
+   "more careful."
+  ],
+  [
+   21.57,
+   22.53,
+   "It is exactly and"
+  ],
+  [
+   22.53,
+   23.77,
+   "recognizing that NVIDIA"
+  ],
+  [
+   23.77,
+   25.01,
+   "at the time that"
+  ],
+  [
+   25.01,
+   25.73,
+   "I built it,"
+  ],
+  [
+   25.73,
+   27.27,
+   "a video game chips"
+  ],
+  [
+   27.27,
+   28.81,
+   "company and the company"
+  ],
+  [
+   28.81,
+   30.45,
+   "that we've become at"
+  ],
+  [
+   30.45,
+   31.79,
+   "the center of geopolitics"
+  ],
+  [
+   31.79,
+   33.07,
+   "so important to our"
+  ],
+  [
+   33.07,
+   34.11,
+   "nation,"
+  ],
+  [
+   34.19,
+   35.23,
+   "obviously important to the"
+  ],
+  [
+   35.23,
+   36.41,
+   "stock market,"
+  ],
+  [
+   36.41,
+   37.43,
+   "obviously important to the"
+  ],
+  [
+   37.43,
+   38.05,
+   "industry,"
+  ],
+  [
+   38.05,
+   39.03,
+   "that I have to"
+  ],
+  [
+   39.03,
+   40.01,
+   "take it more seriously"
+  ],
+  [
+   40.01,
+   40.97,
+   "and I should have"
+  ],
+  [
+   40.97,
+   41.73,
+   "been more careful."
+  ]
+ ]
+}
