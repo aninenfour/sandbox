@@ -182,5 +182,5 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
 - Mon Dec 21: weekly review, Moledao rescan, roles carousel 13:00 only if roles changed (new cover again).
 - No native polls and no promo posts of our own unless a new campaign launches.
 - Owner items: follower count from the LinkedIn admin, fal credits, Google Sheets connector (not installed; Docs + Drive only), parked old Publer videos
-- Google Sheet snapshot Dec 16 (36 rows, made with Drive, static): https://docs.google.com/spreadsheets/d/1zNNj7gVdCsosygzI95AX0RpXdaYxMI9c6zTE_0Yuv9g. The Claude Sheet stays the live tracker until the Sheets connector is on.
   (never delete without a yes).
+- Google Sheet snapshot Dec 16 (36 rows, made with Drive, static): https://docs.google.com/spreadsheets/d/1zNNj7gVdCsosygzI95AX0RpXdaYxMI9c6zTE_0Yuv9g. The Claude Sheet stays the live tracker until the Sheets connector is on.
