@@ -4955,7 +4955,7 @@
   "type": "academy",
   "slot": "2026-12-16T08:30:00+08:00",
   "title": "Trading 101: What is a limit order? It buys only at your price or lower. nchart $BTC hourly closes Dec 14 00:00 $47.7K -> Dec 15 14:00 $43.7K under a $44K buy limit (Hotcoin price); nmath $10,000 / $44,369 (market, Dec 15 15:41) = 0.2254 BTC vs $10,000 / $44,000 (limit) = 0.2273 BTC.",
-  "status": "scheduled",
+  "status": "published",
   "variant": "a",
   "layouts": [
    "nhero-q",
@@ -4983,7 +4983,8 @@
    "ig_story": "6b21c490d045bb007aebb603",
    "x_research": "6b21c498d045bb007aebb63e"
   },
-  "note_dec16": "Dec 16 06:50 run: Publer back. The IG 08:30 carousel had been created by the Dec 15 15:40 submit despite the dropped connection (kept, no duplicate). No drafts or failed posts on Dec 15-16. Scheduled FB 08:30, TikTok photo 08:32 (tt/01-04), IG Story 08:35, Research X 10:00 (tt/01-04), one submit per account, each answered at once; one post per account confirmed by listing. Captions and first comment exactly as post.json."
+  "note_dec16": "Dec 16 06:50 run: Publer back. The IG 08:30 carousel had been created by the Dec 15 15:40 submit despite the dropped connection (kept, no duplicate). No drafts or failed posts on Dec 15-16. Scheduled FB 08:30, TikTok photo 08:32 (tt/01-04), IG Story 08:35, Research X 10:00 (tt/01-04), one submit per account, each answered at once; one post per account confirmed by listing. Captions and first comment exactly as post.json.",
+  "ig_url": "https://www.instagram.com/p/Dg_UjyligIk/"
  },
  {
   "id": "2026-12-15-reel-skip",
@@ -5000,7 +5001,7 @@
   "score": 11,
   "score_detail": "Hook 3, Relevance 3, Freshness 3, Visual 2 (no named face fits market-wide data: real Unsplash photos of a worried trader, head in hands)",
   "candidates": "K33 supply at a loss 11/12 (picked: crash-day stat, broad, two sources); WisdomTree SEC no-action letter for tokenized ETF shares 9/12 (no face, technical); Nvidia halts China shipments 9/12 (Nvidia ran Dec 8, second big-tech stock after Oracle); Anthropic stock high on $1.9B Sydney deal 8/12 (AI stock two days running); Strategy admits STRC overissue 8/12 (niche); dormant 15-year coins move (Galaxy) 8/12 (team Reel Dec 14 on 2009 coins + quantum/key theme paused); CertiK record $9.6B hacks 2026 (security theme paused, yearly recap); Coinbase stock perps (competitor promo); BoE stablecoin cap (stablecoins ran Dec 14).",
-  "status": "scheduled",
+  "status": "published",
   "layouts": [
    "nhero",
    "ntrack",
@@ -5029,7 +5030,8 @@
    "Realized price cross-check: CryptoQuant quicktake ~$51,571 on Dec 8 (34 straight daily declines); FXStreet $51,760 (Dec 9); The Block ~$51,000 (Dec 15)",
    "$BTC daily closes Aug 24 2025 - Dec 15 2026 + live last: Hotcoin btc_usdt 1d klines (bars open 00:00 UTC+8); top close Oct 6 2025 $125,000.01; live Dec 16 07:41 UTC+8 $44,357.19 (-64.5%; $1,000 -> $355). Internal check: Yahoo BTC-USD Oct 6 2025 close ~$124.8K (UTC day); Decrypt Dec 15 'Bitcoin is now down 64% from its peak'"
   ],
-  "note": "07:40 run Dec 16. ntrack experiment: news post 2 of 7 this week (Dec 14 A7, Dec 16), dated by month with the year printed (2015 / 2019 / 2026; node days set mid-month for spacing only, labels show the month); undated 2022 peak kept in the text line. No exchange named anywhere public (Glassnode's order-book detail with exchange names not used). Live price fetched 07:41, posted 10:00 same day ('this morning'). render.py: no warnings after shortening the track dates. Lint PASS."
+  "note": "07:40 run Dec 16. ntrack experiment: news post 2 of 7 this week (Dec 14 A7, Dec 16), dated by month with the year printed (2015 / 2019 / 2026; node days set mid-month for spacing only, labels show the month); undated 2022 peak kept in the text line. No exchange named anywhere public (Glassnode's order-book detail with exchange names not used). Live price fetched 07:41, posted 10:00 same day ('this morning'). render.py: no warnings after shortening the track dates. Lint PASS.",
+  "ig_url": "https://www.instagram.com/p/Dg_e3MmihYD/"
  },
  {
   "id": "2026-12-16-memereact-btc-underwater",

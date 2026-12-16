@@ -1252,10 +1252,11 @@
   "format": "photo",
   "topic": "Trading 101: what a limit order is",
   "hook": "A limit order buys only at your price",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b21c48bd045bb007aebb5fa",
   "doc_row": true,
-  "media_commit": "6e77ebedddcafd79ed246b136d7a1532787d3cac"
+  "media_commit": "6e77ebedddcafd79ed246b136d7a1532787d3cac",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7719693184531516693"
  },
  {
   "id": "2026-12-16-bitcoin-held-at-loss",
@@ -1263,10 +1264,11 @@
   "format": "photo",
   "topic": "News: 60.7% of Bitcoin held at a loss, worst since 2015",
   "hook": "60.7% of all $BTC is held at a loss. Worst since 2015",
-  "status": "scheduled",
+  "status": "published",
   "publer_id": "6b21d16fd045bb007aebcfd1",
   "doc_row": true,
-  "media_commit": "0695595a1c403fec1b3c0dc1177c49c21b002136"
+  "media_commit": "0695595a1c403fec1b3c0dc1177c49c21b002136",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7719716453729193268"
  },
  {
   "id": "2026-12-16-whatif-dorsey-tweet-nvda",
