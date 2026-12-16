@@ -16,6 +16,8 @@ is short. Being right beats being first. Most hours post nothing.
      a top-10 coin moving 8%+, an ETF approval). Otherwise stop.
    - Publer down: retry twice over ~3 minutes. Still down: stop and log `publer down`. Never post blind.
 
+In demo mode every "stop" above and every skip below still ends with the one SKIP row in the Google Doc (step 4).
+
 ## 1. Find candidates
 `python3 -I social/x-voice/breaking/check.py --pretty` (takes about 20 s). It prints ranked candidates with outlets,
 age in minutes, flags and Hotcoin prices. Also run one web search for "breaking crypto news" restricted to the last
