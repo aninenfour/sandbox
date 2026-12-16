@@ -100,7 +100,13 @@ def subs_from_transcript(tr, segments, fixes):
     words = []
     for s in tr:
         for w0, w1, w in s["words"]:
-            words.append((w0, w1, w.strip()))
+            w = w.strip()
+            # whisper splits hyphenated words ("fly", "-by", "-night"): keep them as one word on screen
+            if w.startswith("-") and words and not w.startswith("--"):
+                p0, _, pw = words.pop()
+                words.append((p0, w1, pw + w))
+            else:
+                words.append((w0, w1, w))
     chunks, offset = [], 0.0
     for a, b in segments:
         seg = [(w0 - a + offset, w1 - a + offset, w) for w0, w1, w in words if w0 >= a - 0.05 and w1 <= b + 0.15]
@@ -108,7 +114,7 @@ def subs_from_transcript(tr, segments, fixes):
         for item in seg:
             cur.append(item)
             txt = " ".join(x[2] for x in cur)
-            if len(cur) >= 4 or len(txt) > 22 or re.search(r"[.,?!;]$", item[2]):
+            if len(cur) >= 4 or len(txt) > 22 or (re.search(r"[.,?!;]$", item[2]) and item[2] not in ("Mr.", "Mrs.", "Dr.", "Ms.")):
                 chunks.append([cur[0][0], cur[-1][1], txt]); cur = []
         if cur:
             chunks.append([cur[0][0], cur[-1][1], " ".join(x[2] for x in cur)])

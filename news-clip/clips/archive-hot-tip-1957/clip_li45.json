@@ -1,0 +1,13 @@
+{
+ "src": "/home/user/sandbox/linkedin/videos/src/pd/WorkingD1957.mp4",
+ "segments": [[257.25, 258.75], [260.7, 266.55], [273.1, 280.3], [302.8, 309.95], [489.4, 508.75]],
+ "transcript": "/home/user/sandbox/linkedin/videos/src/pd/WorkingD1957.txt.json",
+ "crop": "ih*1.2:ih:(iw-ow)/2:0",
+ "kicker": "1957 · STOCK EXCHANGE FILM",
+ "headline": "Skip the hot tip. Buy a little every month. Advice from 1957",
+ "hi": ["hot tip", "every month"],
+ "sub_fix": {"grows": "glows", "unlimited.": "Unlimited."},
+ "hl_size": 56,
+ "name": "archive-hot-tip-1957-li45",
+ "format": "li45"
+}
