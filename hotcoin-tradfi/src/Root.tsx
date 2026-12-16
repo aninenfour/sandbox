@@ -70,6 +70,7 @@ import {SnapFilm, SNAP_DURATION, SNAP_FPS} from './ascii/Snap';
 import {FeaturesFilm, FEATURES_DURATION} from './ascii/Features';
 import {AsciiFilm, ASCII_DURATION, ASCII_FPS} from './ascii/AsciiFilm';
 import {MemeSeason, MemeHotList} from './memes26/MemePulse';
+import {Intro, INTRO_DURATION, FPS as INTRO_FPS} from './intro/Intro';
 import {FigQueue, FigBagTweets, FigMatryoshka, FigBalloon, FigMaterials, FigVizor, FigUS, FigFaces, FigTeamPhotos, FigAdvocacy, FigSideEvents, FIG_W} from './review/Figures';
 
 export const Root: React.FC = () => (
@@ -218,5 +219,6 @@ export const Root: React.FC = () => (
     <Composition id="BtcLesson" component={BtcLesson} durationInFrames={LESSON_DURATION} fps={LESSON_FPS} width={1080} height={1350} />
     <Composition id="BtcCycle" component={BtcCycle} durationInFrames={BTC_DURATION} fps={BTC_FPS} width={1080} height={1350} />
     <Composition id="Meme-4x5" component={Meme} durationInFrames={MEME_DURATION} fps={60} width={1080} height={1350} />
-  </>
+      <Composition id="HotcoinIntro" component={Intro} durationInFrames={INTRO_DURATION} fps={INTRO_FPS} width={1920} height={1080} />
+    </>
 );

@@ -1,0 +1,468 @@
+// "What is Hotcoin": 16:9 YouTube introduction (about 4.5 min, 30 fps).
+// Sources (checked Dec 16, 2026):
+//  - Hotcoin Deck 2026 (EN), supplied by Alex: founded 2017; 8.1M+ users; 120+ countries and regions; 300+ spot and
+//    500+ futures assets; 12 languages; TradFi (U.S., HK, Japanese, Korean stocks, precious metals, commodities, forex,
+//    indices, ETFs); journey 2017 to 2026; security (hot/cold wallets, multi-sig, risk monitoring, audits, bug bounties,
+//    PoR with Merkle tree, Hotcoin Protection Fund); FinCEN MSB (US), AUSTRAC (AU), FSC GBL (Mauritius), CODE VASP
+//    Alliance member (KR); events 2023 to 2026 (15 key events, 4 consecutive years); Ronaldinho, brand ambassador Brazil.
+//  - Instagram @hotcoinex captions via Publer: TOKEN2049 Singapore Oct 7 to 8 2026, Level 5 booth, football challenge,
+//    jerseys; Ronaldinho partnership Nov 18 2026; 9th anniversary 6,000,000 USDT rewards (Nov 30 2026);
+//    Why Scripted interview: Joe, SE Asia representative, Hotcoin Live, HK Web3 Festival 2026.
+//  - hotcoin.com spot trading page (screen capture Dec 16, 2026).
+// Voiceover: ElevenLabs (voice "Eric"), script in script.json, polished by scripts/make-intro-vo.py.
+// Music: Mixkit Stock Music Free License (Deep Techno Ambience, Hazy After Hours, Curiosity by A.M. / Diego Nava).
+import React, {useEffect, useState} from 'react';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import '@fontsource/inter-tight/500.css';
+import '@fontsource/inter-tight/600.css';
+import '@fontsource/inter-tight/700.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import words from './words.json';
+import {FOOTAGE} from './footage';
+
+export const FPS = 30;
+const INK = '#07090A', LIME = '#B8F26A', WHITE = '#F4F5F2', GREY = '#9BA19C';
+const SANS = '"Inter Tight", sans-serif', MONO = '"JetBrains Mono", monospace', SERIF = '"Instrument Serif", serif';
+const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+const easeOut = (x: number) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+const f = (sec: number) => Math.round(sec * FPS);
+
+// ---------- timeline ----------
+type Seg = 'hook' | 'what' | 'history' | 'events' | 'people' | 'ronaldinho' | 'security' | 'cta';
+const VO: Record<Seg, number> = {hook: 12.68, what: 43.19, history: 40.36, events: 37.52, people: 19.13, ronaldinho: 20.71, security: 41.24, cta: 13.42};
+const JOE = FOOTAGE.joe ? FOOTAGE.joe.dur : 0; // Joe's own words, after the people VO
+const AURA = FOOTAGE.aura ? FOOTAGE.aura.dur : 0; // Ronaldinho film with its own sound
+const T = (() => {
+  const t: Record<string, number> = {};
+  let x = 0.8;
+  t.hook = x; x += VO.hook + 0.4; t.sting = x; x += 2.6;
+  t.c1 = x; t.what = x + 1.0; x = t.what + VO.what + 1.2;
+  t.c2 = x; t.history = x + 1.0; x = t.history + VO.history + 1.2;
+  t.c3 = x; t.events = x + 1.0; x = t.events + VO.events + 1.4;
+  t.c4 = x; t.people = x + 1.0; x = t.people + VO.people + 0.5; t.joe = x; x += JOE + (JOE ? 0.6 : 0.8);
+  t.c5 = x; t.ronaldinho = x + 1.0; x = t.ronaldinho + VO.ronaldinho + 0.6; t.aura = x; x += AURA + (AURA ? 0.6 : 0.8);
+  t.c6 = x; t.security = x + 1.0; x = t.security + VO.security + 1.4;
+  t.cta = x; x += VO.cta; t.end = x + 0.6; x = t.end + 7;
+  t.total = x;
+  return t;
+})();
+export const TL = T;
+export const INTRO_DURATION = f(T.total);
+
+// absolute time of the first occurrence of a word in a VO segment at or after `after` seconds (punctuation ignored)
+const W = (seg: Seg, word: string, after = 0) => {
+  const list = (words as unknown as Record<string, [string, number, number][]>)[seg];
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9$]/g, '');
+  const hit = list.find(([w, st]) => norm(w) === norm(word) && st >= after);
+  if (!hit) throw new Error(`word ${word} not in ${seg} after ${after}`);
+  return T[seg] + hit[1];
+};
+
+// ---------- shots ----------
+type Shot = {a: number; b: number; src: string; vid?: boolean; from?: number; vol?: number; pos?: string; zoom?: [number, number]; pan?: [number, number]; dim?: number; fit?: 'cover' | 'contain'; bg?: string};
+const img = (a: number, b: number, file: string, o: Partial<Shot> = {}): Shot => ({a, b, src: `intro/img/${file}`, ...o});
+const clip = (a: number, b: number, key: string, o: Partial<Shot> = {}): Shot | null => {
+  const c = FOOTAGE.clips[key];
+  return c ? {a, b, src: `intro/footage/${c.file}`, vid: true, from: c.from, vol: 0, ...o} : null;
+};
+const pick = (...s: (Shot | null)[]) => s.find(Boolean) as Shot; // first available (footage first, still as fallback)
+
+const SHOTS: Shot[] = [
+  // HOOK
+  pick(clip(0, W('hook', 'Nine'), 'booth-wide'), img(0, W('hook', 'Nine'), 'coin-ledge.jpg', {zoom: [1.0, 1.08], pos: '50% 60%'})),
+  pick(clip(W('hook', 'Nine'), W('hook', 'hundred'), 'crowd-1'), img(W('hook', 'Nine'), W('hook', 'hundred'), 'ev-050.jpg', {dim: 0.35})),
+  pick(clip(W('hook', 'hundred'), W('hook', 'And', 8), 'crowd-2'), img(W('hook', 'hundred'), W('hook', 'And', 8), 'ev-056.jpg', {dim: 0.35})),
+  pick(clip(W('hook', 'And', 8), W('hook', 'This', 11), 'r10-1'), img(W('hook', 'And', 8), W('hook', 'This', 11), 'r10-deck-hero.jpg', {zoom: [1.06, 1.0], pos: '70% 40%'})),
+  // CH1 what
+  img(T.c1, W('what', 'You'), 'phone-hand.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.06]}),
+  img(W('what', 'You'), W('what', 'And', 12), 'web_trade.jpg', {zoom: [1.12, 1.02], pos: '30% 40%', dim: 0.15}),
+  img(W('what', 'And', 12), W('what', 'Crypto', 26) - 0.0, 'coins-ring.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.1], pan: [300, 40], dim: 0.2}),
+  img(W('what', 'Crypto', 26), W('what', 'Around', 32), 'coins-row.jpg', {zoom: [1.02, 1.1], dim: 0.2}),
+  img(W('what', 'Around', 32), T.c2, 'coins-wave.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.06], pan: [380, 0], dim: 0.15}),
+  // CH2 history
+  img(T.c2, W('history', 'From'), 'coin-ledge.jpg', {zoom: [1.1, 1.0], pos: '50% 60%', dim: 0.25}),
+  img(W('history', 'From'), W('history', 'Between'), 'coins-btc-eth.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.08], pan: [360, 0], dim: 0.2}),
+  pick(clip(W('history', 'Between'), W('history', '2024'), 'hk-1'), img(W('history', 'Between'), W('history', '2024'), 'ev-052.jpg', {dim: 0.35})),
+  pick(clip(W('history', '2024'), W('history', 'In', 24), 'hk-2'), img(W('history', '2024'), W('history', 'In', 24), 'ev-044.jpg', {dim: 0.35, zoom: [1.12, 1.02]})),
+  img(W('history', 'In', 24), W('history', 'And', 32), 'coins-row.jpg', {dim: 0.3, zoom: [1.1, 1.0]}),
+  img(W('history', 'And', 32), T.c3, 'r10-deck-black.jpg', {zoom: [1.0, 1.06], pos: '50% 40%'}),
+  // CH3 events
+  pick(clip(T.c3, W('events', 'Since'), 't49-1'), img(T.c3, W('events', 'Since'), 'ev-050.jpg', {dim: 0.3})),
+  pick(clip(W('events', 'Since'), W('events', 'Hong'), 't49-2'), img(W('events', 'Since'), W('events', 'Hong'), 'ev-054.jpg', {dim: 0.3})),
+  pick(clip(W('events', 'Hong'), W('events', 'TOKEN2049'), 'hk-1'), img(W('events', 'Hong'), W('events', 'TOKEN2049'), 'ev-046.jpg', {dim: 0.3})),
+  pick(clip(W('events', 'TOKEN2049'), W('events', 'Consensus'), 't49-3'), img(W('events', 'TOKEN2049'), W('events', 'Consensus'), 'ev-056.jpg', {dim: 0.3})),
+  pick(clip(W('events', 'Consensus'), W('events', 'Blockchain'), 'crowd-2'), img(W('events', 'Consensus'), W('events', 'Blockchain'), 'ev-044.jpg', {dim: 0.3})),
+  pick(clip(W('events', 'Blockchain'), W('events', 'Plus'), 'crowd-1'), img(W('events', 'Blockchain'), W('events', 'Plus'), 'ev-052.jpg', {dim: 0.3})),
+  pick(clip(W('events', 'Plus'), W('events', 'This'), 'party'), img(W('events', 'Plus'), W('events', 'This'), 'ev-048.jpg', {dim: 0.3})),
+  pick(clip(W('events', 'This'), W('events', 'had'), 't49-4'), img(W('events', 'This'), W('events', 'had'), 'ev-056.jpg', {dim: 0.2, zoom: [1.15, 1.03]})),
+  pick(clip(W('events', 'had'), T.c4, 't49-5'), img(W('events', 'had'), T.c4, 'ev-050.jpg', {dim: 0.2, zoom: [1.0, 1.12]})),
+  // CH4 people
+  pick(clip(T.c4, W('people', 'Like'), 't49-6'), img(T.c4, W('people', 'Like'), 'ev-042.jpg', {dim: 0.3})),
+  pick(clip(W('people', 'Like'), W('people', 'It\'s'), 'joe-broll'), img(W('people', 'Like'), W('people', 'It\'s'), 'ev-054.jpg', {dim: 0.3})),
+  pick(clip(W('people', 'It\'s'), T.joe, 'team'), img(W('people', 'It\'s'), T.joe, 'ev-048.jpg', {dim: 0.3})),
+  ...(FOOTAGE.joe ? [{a: T.joe, b: T.c5, src: `intro/footage/${FOOTAGE.joe.file}`, vid: true, from: FOOTAGE.joe.from, vol: 1, fit: FOOTAGE.joe.fit} as Shot] : []),
+  // CH5 ronaldinho
+  pick(clip(T.c5, W('ronaldinho', 'In'), 'r10-2'), img(T.c5, W('ronaldinho', 'In'), 'r10-deck-black.jpg', {zoom: [1.0, 1.08], pos: '50% 40%'})),
+  pick(clip(W('ronaldinho', 'In'), W('ronaldinho', 'Play'), 'r10-3'), img(W('ronaldinho', 'In'), W('ronaldinho', 'Play'), 'r10-deck-hero.jpg', {zoom: [1.1, 1.0], pos: '75% 40%'})),
+  img(W('ronaldinho', 'Play'), W('ronaldinho', 'The', 12), 'r10_playyourway_16x9.png', {zoom: [1.0, 1.05]}),
+  pick(clip(W('ronaldinho', 'The', 12), T.aura, 'anniv'), img(W('ronaldinho', 'The', 12), T.aura, 'landing_hero_poster.png', {zoom: [1.06, 1.0], dim: 0.3})),
+  ...(FOOTAGE.aura ? [{a: T.aura, b: T.c6, src: `intro/footage/${FOOTAGE.aura.file}`, vid: true, from: FOOTAGE.aura.from, vol: 1} as Shot] : []),
+  // CH6 security
+  img(T.c6, W('security', 'Proof'), 'sec-bank.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.08], pan: [560, 0], dim: 0.1}),
+  img(W('security', 'Proof'), W('security', 'On'), 'coins-wave.jpg', {fit: 'contain', bg: '#000', zoom: [1.04, 1.0], pan: [480, 0], dim: 0.3}),
+  img(W('security', 'On'), T.cta, 'coin-ledge.jpg', {zoom: [1.0, 1.08], pos: '50% 60%', dim: 0.5}),
+  // CTA
+  pick(clip(T.cta, W('cta', 'If'), 't49-1'), img(T.cta, W('cta', 'If'), 'ev-056.jpg', {dim: 0.3})),
+  pick(clip(W('cta', 'If'), W('cta', 'This'), 'crowd-1'), img(W('cta', 'If'), W('cta', 'This'), 'web_trade.jpg', {dim: 0.25, zoom: [1.0, 1.1]})),
+];
+
+SHOTS.forEach((x, i) => { if (x.b <= x.a) throw new Error(`shot ${i} ${x.src} ${x.a} ${x.b}`); });
+const XF = 0.35; // seconds of cross-dissolve into each shot
+
+const Plate: React.FC<{s: Shot; first?: boolean}> = ({s, first}) => {
+  const fr = useCurrentFrame();
+  const len = f(s.b - s.a) + f(XF);
+  const p = fr / Math.max(1, len);
+  const z = s.zoom ? interpolate(p, [0, 1], s.zoom) : interpolate(p, [0, 1], [1.02, 1.07]);
+  const px = s.pan ? s.pan[0] : 0;
+  const py = s.pan ? s.pan[1] : 0;
+  const op = first ? 1 : interpolate(fr, [0, f(XF)], [0, 1], cl);
+  const style: React.CSSProperties = {width: '100%', height: '100%', objectFit: s.fit ?? 'cover', objectPosition: s.pos ?? '50% 50%', transform: `translate(${px}px, ${py}px) scale(${z})`};
+  return (
+    <AbsoluteFill style={{opacity: op, background: s.bg ?? INK}}>
+      {s.vid ? <OffthreadVideo src={staticFile(s.src)} startFrom={f(s.from ?? 0)} volume={s.vol ?? 0} style={style} /> : <Img src={staticFile(s.src)} style={style} />}
+      {s.dim ? <AbsoluteFill style={{background: `rgba(7,9,10,${s.dim})`}} /> : null}
+    </AbsoluteFill>
+  );
+};
+
+// ---------- type ----------
+const Scrim: React.FC<{side: 'left' | 'right' | 'bottom'; k?: number}> = ({side, k = 0.78}) => (
+  <AbsoluteFill style={{background: side === 'bottom' ? `linear-gradient(0deg, rgba(7,9,10,${k}) 0%, rgba(7,9,10,0) 55%)` : `linear-gradient(${side === 'left' ? 90 : 270}deg, rgba(7,9,10,${k}) 0%, rgba(7,9,10,${k * 0.7}) 35%, rgba(7,9,10,0) 70%)`}} />
+);
+const Kicker: React.FC<{children: React.ReactNode; color?: string}> = ({children, color = LIME}) => (
+  <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 24, letterSpacing: 4, color, textTransform: 'uppercase'}}>{children}</div>
+);
+
+// fade/slide in at `a`, out at `b` (local seconds handled by Sequence)
+const useInOut = (dur: number, inS = 0.45, outS = 0.35) => {
+  const fr = useCurrentFrame();
+  const t = fr / FPS;
+  const i = easeOut(t / inS);
+  const o = 1 - easeOut((t - (dur - outS)) / outS);
+  return {op: Math.min(i, o), y: (1 - i) * 26, t};
+};
+
+const ChapterCard: React.FC<{n: string; title: string; accent: string; dur: number}> = ({n, title, accent, dur}) => {
+  const {op, y, t} = useInOut(dur, 0.5, 0.5);
+  const line = easeOut((t - 0.15) / 0.7);
+  return (
+    <AbsoluteFill style={{justifyContent: 'flex-end', padding: '0 120px 120px', opacity: op}}>
+      <div style={{transform: `translateY(${y}px)`}}>
+        <Kicker>{`Chapter ${n}`}</Kicker>
+        <div style={{height: 3, width: 160 * line, background: LIME, margin: '22px 0 26px'}} />
+        <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 104, lineHeight: 1.0, color: WHITE, letterSpacing: -2}}>
+          {title} <span style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 400, color: LIME, letterSpacing: 0}}>{accent}</span>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const Stat: React.FC<{value: string; label: string; dur: number; align?: 'left' | 'right'}> = ({value, label, dur, align = 'left'}) => {
+  const {op, y} = useInOut(dur);
+  return (
+    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: align === 'left' ? 'flex-start' : 'flex-end', padding: '0 120px 110px', opacity: op}}>
+      <div style={{transform: `translateY(${y}px)`, textAlign: align}}>
+        <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 220, lineHeight: 0.9, color: WHITE, letterSpacing: -6, fontVariantNumeric: 'tabular-nums'}}>{value}</div>
+        <div style={{marginTop: 18}}><Kicker>{label}</Kicker></div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const Line: React.FC<{text: React.ReactNode; dur: number; kicker?: string; size?: number; pos?: 'bl' | 'center' | 'left'}> = ({text, dur, kicker, size = 92, pos = 'bl'}) => {
+  const {op, y} = useInOut(dur);
+  const place: React.CSSProperties = pos === 'center' ? {justifyContent: 'center', alignItems: 'center', textAlign: 'center'} : pos === 'left' ? {justifyContent: 'center', padding: '0 120px'} : {justifyContent: 'flex-end', padding: '0 120px 120px'};
+  return (
+    <AbsoluteFill style={{opacity: op}}>
+    {pos === 'left' ? <Scrim side="left" /> : null}
+    <AbsoluteFill style={place}>
+      <div style={{transform: `translateY(${y}px)`, maxWidth: 1500}}>
+        {kicker ? <div style={{marginBottom: 22}}><Kicker>{kicker}</Kicker></div> : null}
+        <div style={{fontFamily: SANS, fontWeight: 700, fontSize: size, lineHeight: 1.04, color: WHITE, letterSpacing: -1.5}}>{text}</div>
+      </div>
+    </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+const Em: React.FC<{children: React.ReactNode}> = ({children}) => <span style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 400, color: LIME, letterSpacing: 0}}>{children}</span>;
+
+// words that swap in place, each starting at its own time (seconds from sequence start)
+const Swap: React.FC<{items: [number, string][]; dur: number; kicker: string}> = ({items, dur, kicker}) => {
+  const fr = useCurrentFrame();
+  const t = fr / FPS;
+  const {op} = useInOut(dur);
+  let idx = 0;
+  items.forEach(([s], i) => { if (t >= s) idx = i; });
+  const [s0, word] = items[idx];
+  const k = easeOut((t - s0) / 0.28);
+  return (
+    <AbsoluteFill style={{justifyContent: 'center', padding: '0 120px', opacity: op}}>
+      <Kicker>{kicker}</Kicker>
+      <div style={{height: 210, overflow: 'hidden', marginTop: 18}}>
+        <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 180, lineHeight: '210px', color: WHITE, letterSpacing: -5, transform: `translateY(${(1 - k) * 60}px)`, opacity: k}}>{word}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// a list that builds one row at a time; the newest row is white, older rows dim
+const Build: React.FC<{rows: [number, string, string?][]; dur: number; kicker?: string; right?: boolean; size?: number}> = ({rows, dur, kicker, right, size = 58}) => {
+  const fr = useCurrentFrame();
+  const t = fr / FPS;
+  const {op} = useInOut(dur);
+  const cur = rows.filter(([s]) => t >= s).length - 1;
+  return (
+    <AbsoluteFill style={{opacity: op}}>
+    <Scrim side={right ? 'right' : 'left'} />
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: right ? 'flex-end' : 'flex-start', padding: '0 120px'}}>
+      <div style={{width: right ? 760 : 1100}}>
+        {kicker ? <div style={{marginBottom: 30}}><Kicker>{kicker}</Kicker></div> : null}
+        {rows.map(([s, a, b], i) => {
+          const k = easeOut((t - s) / 0.35);
+          return (
+            <div key={i} style={{opacity: k * (i === cur ? 1 : 0.42), transform: `translateX(${(1 - k) * 30}px)`, padding: '16px 0', borderTop: `1px solid rgba(244,245,242,${0.22 * k})`, display: 'flex', alignItems: 'baseline', gap: 28}}>
+              <div style={{fontFamily: SANS, fontWeight: 600, fontSize: size, color: WHITE, letterSpacing: -1}}>{a}</div>
+              {b ? <div style={{fontFamily: MONO, fontWeight: 500, fontSize: 22, color: i === cur ? LIME : GREY, letterSpacing: 1, textTransform: 'uppercase'}}>{b}</div> : null}
+            </div>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+// history rail: years along the bottom, current year large on the left
+const YEARS: [Seg, string, number, string, string][] = [
+  ['history', 'started', 0, '2017', 'Where it began'],
+  ['history', 'From', 0, '2018 to 2020', 'Laying the foundation'],
+  ['history', 'Between', 0, '2021 to 2023', 'Ecosystem expansion'],
+  ['history', '2024', 0, '2024', 'Going international'],
+  ['history', 'In', 24, '2025', 'Brand evolution'],
+  ['history', 'And', 32, '2026', 'Crypto x TradFi'],
+];
+const Rail: React.FC<{start: number; dur: number}> = ({start, dur}) => {
+  const fr = useCurrentFrame();
+  const t = fr / FPS + start;
+  const {op} = useInOut(dur, 0.5, 0.5);
+  const times = YEARS.map(([s, w, n]) => W(s, w, n));
+  let cur = 0;
+  times.forEach((x, i) => { if (t >= x - 0.1) cur = i; });
+  const k = easeOut((t - times[cur] + 0.1) / 0.4);
+  const fill = interpolate(t, [times[0], times[times.length - 1] + 3], [0, 1], cl);
+  return (
+    <AbsoluteFill style={{opacity: op}}>
+      <AbsoluteFill style={{justifyContent: 'flex-end', padding: '0 120px 210px'}}>
+        <Kicker>{YEARS[cur][4]}</Kicker>
+        <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 190, lineHeight: 1, color: WHITE, letterSpacing: -6, marginTop: 14, opacity: k, transform: `translateY(${(1 - k) * 40}px)`}}>{YEARS[cur][3]}</div>
+      </AbsoluteFill>
+      <div style={{position: 'absolute', left: 120, right: 120, bottom: 120, height: 2, background: 'rgba(244,245,242,0.25)'}}>
+        <div style={{height: 2, width: `${fill * 100}%`, background: LIME}} />
+        {YEARS.map((y, i) => (
+          <div key={i} style={{position: 'absolute', left: `${(i / (YEARS.length - 1)) * 100}%`, top: -7, width: 16, height: 16, marginLeft: -8, borderRadius: 8, background: i <= cur ? LIME : INK, border: `2px solid ${i <= cur ? LIME : 'rgba(244,245,242,0.5)'}`}}>
+            <div style={{position: 'absolute', top: 28, left: '50%', transform: 'translateX(-50%)', whiteSpace: 'nowrap', fontFamily: MONO, fontSize: 20, fontWeight: 500, color: i === cur ? WHITE : GREY}}>{y[3].replace(' to ', '–').replace(/20(\d\d)–20(\d\d)/, '$1–$2').replace(/^(\d\d)–/, "'$1–'")}</div>
+          </div>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Merkle tree: leaves light up, hash up to a root
+const Merkle: React.FC<{dur: number}> = ({dur}) => {
+  const fr = useCurrentFrame();
+  const t = fr / FPS;
+  const {op} = useInOut(dur);
+  const X0 = 1100, Y0 = 250, w = 560, h = 520;
+  const levels = [[0.5], [0.25, 0.75], [0.125, 0.375, 0.625, 0.875]];
+  const nodeT = (lv: number) => [1.6, 0.9, 0.2][lv];
+  return (
+    <AbsoluteFill style={{opacity: op}}>
+      <svg width={1920} height={1080} style={{position: 'absolute'}}>
+        {levels.map((xs, lv) => xs.map((x, i) => {
+          if (lv === 0) return null;
+          const px = levels[lv - 1][Math.floor(i / 2)];
+          const k = easeOut((t - nodeT(lv) - 0.2) / 0.5);
+          const x1 = X0 + x * w, y1 = Y0 + (lv / 2) * h, x2 = X0 + px * w, y2 = Y0 + ((lv - 1) / 2) * h;
+          return <line key={`${lv}-${i}`} x1={x1} y1={y1} x2={x1 + (x2 - x1) * k} y2={y1 + (y2 - y1) * k} stroke={LIME} strokeWidth={2} opacity={0.8} />;
+        }))}
+        {levels.map((xs, lv) => xs.map((x, i) => {
+          const k = easeOut((t - nodeT(lv)) / 0.4);
+          const r = lv === 0 ? 22 : 14;
+          return <circle key={`n${lv}-${i}`} cx={X0 + x * w} cy={Y0 + (lv / 2) * h} r={r * k} fill={lv === 0 ? LIME : INK} stroke={LIME} strokeWidth={3} />;
+        }))}
+      </svg>
+      <div style={{position: 'absolute', left: X0 + w / 2 - 200, width: 400, top: Y0 - 80, textAlign: 'center', opacity: easeOut((t - 1.9) / 0.4)}}><Kicker>Merkle root</Kicker></div>
+      <div style={{position: 'absolute', left: X0 - 40, width: w + 80, top: Y0 + h + 40, textAlign: 'center', opacity: easeOut((t - 0.4) / 0.4)}}><Kicker color={GREY}>Your balance is a leaf</Kicker></div>
+    </AbsoluteFill>
+  );
+};
+
+const Sting: React.FC<{dur: number}> = ({dur}) => {
+  const fr = useCurrentFrame();
+  const t = fr / FPS;
+  const {op} = useInOut(dur, 0.3, 0.45);
+  const k = easeOut(t / 0.9);
+  return (
+    <AbsoluteFill style={{background: INK, justifyContent: 'center', alignItems: 'center', opacity: op}}>
+      <Img src={staticFile('brand/logo-official-white.png')} style={{width: 640, transform: `scale(${0.94 + 0.06 * k})`, opacity: k}} />
+      <div style={{marginTop: 46, opacity: easeOut((t - 0.5) / 0.5)}}><Kicker color={GREY}>Since 2017 · Built for traders</Kicker></div>
+    </AbsoluteFill>
+  );
+};
+
+const EndCard: React.FC<{dur: number}> = ({dur}) => {
+  const fr = useCurrentFrame();
+  const t = fr / FPS;
+  const k = easeOut(t / 0.8);
+  const out = interpolate(t, [dur - 0.6, dur], [1, 0], cl);
+  return (
+    <AbsoluteFill style={{background: INK, opacity: out}}>
+      {/* left column; the right half stays clear for YouTube end screen elements */}
+      <AbsoluteFill style={{justifyContent: 'center', padding: '0 120px', opacity: k}}>
+        <Img src={staticFile('brand/logo-official-white.png')} style={{width: 520}} />
+        <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 84, color: WHITE, marginTop: 70, letterSpacing: -2, lineHeight: 1.02}}>Play your way.<br /><Em>Make it magic.</Em></div>
+        <div style={{marginTop: 60, display: 'flex', gap: 22, alignItems: 'center'}}>
+          <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 34, color: INK, background: LIME, padding: '14px 26px', borderRadius: 10}}>hotcoin.com</div>
+          <div style={{fontFamily: MONO, fontWeight: 500, fontSize: 24, color: GREY, letterSpacing: 2}}>@HOTCOINGLOBAL</div>
+        </div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- overlay schedule ----------
+type Ov = {a: number; b: number; el: (dur: number) => React.ReactNode};
+const OV: Ov[] = [
+  {a: T.hook + 0.1, b: W('hook', 'Nine') - 0.1, el: (d) => <Line kicker="Est. 2017" text={<>A small team. <Em>One exchange.</Em></>} dur={d} />},
+  {a: W('hook', 'eight') - 0.15, b: W('hook', 'hundred') - 0.1, el: (d) => <Stat value="8.1M+" label="Users worldwide" dur={d} />},
+  {a: W('hook', 'hundred') - 0.1, b: W('hook', 'And', 8) - 0.1, el: (d) => <Stat value="120+" label="Countries and regions" dur={d} />},
+  {a: W('hook', 'World'), b: W('hook', 'This', 11) - 0.05, el: (d) => <Line kicker="Brand ambassador, Brazil" text={<>Ronaldinho <Em>joined.</Em></>} dur={d} />},
+  {a: T.sting, b: T.c1, el: (d) => <Sting dur={d} />},
+
+  {a: T.c1, b: T.what + 3.2, el: (d) => <ChapterCard n="01" title="What is" accent="Hotcoin?" dur={d} />},
+  {a: W('what', 'three') - 0.1, b: W('what', 'five', 10) - 0.1, el: (d) => <Stat value="300+" label="Spot assets" dur={d} align="right" />},
+  {a: W('what', 'five', 10) - 0.1, b: W('what', 'And', 12) - 0.1, el: (d) => <Stat value="500+" label="Futures markets" dur={d} align="right" />},
+  {a: W('what', 'U.S.') - 0.2, b: W('what', 'Crypto', 26) - 0.1, el: (d) => (
+    <Swap kicker="Same account" dur={d} items={([['U.S.', 'U.S. stocks'], ['Hong', 'HK stocks'], ['Japanese', 'Japan stocks'], ['Korean', 'Korea stocks'], ['Gold', 'Gold'], ['Commodities', 'Commodities'], ['forex', 'Forex'], ['indices', 'Indices'], ['ETFs', 'ETFs']] as [string, string][]).map(([w, l]) => [W('what', w) - (W('what', 'U.S.') - 0.2) - 0.05, l] as [number, string])} />
+  )},
+  {a: W('what', 'Crypto', 26), b: W('what', 'Around', 32) - 0.1, el: (d) => <Line pos="center" size={110} text={<>One login.<br /><Em>One wallet.</Em></>} dur={d} />},
+  {a: W('what', 'copy') - 0.2, b: W('what', 'All') - 0.1, el: (d) => (
+    <Build kicker="The toolkit" dur={d} rows={([['copy', 'Copy trading'], ['grid', 'Grid bots'], ['prediction', 'Prediction markets'], ['Earn', 'Earn'], ['Web3', 'Web3 wallet'], ['Hotcoin', 'Hotcoin Card']] as [string, string][]).map(([w, l]) => [W('what', w, w === 'Hotcoin' ? 39 : 0) - (W('what', 'copy') - 0.2), l] as [number, string])} />
+  )},
+  {a: W('what', 'All') - 0.1, b: T.c2 - 0.1, el: (d) => <Stat value="12" label="Languages" dur={d} />},
+
+  {a: T.c2, b: T.history + 0.6, el: (d) => <ChapterCard n="02" title="2017 to" accent="now" dur={d} />},
+  {a: T.history + 0.4, b: T.c3 - 0.2, el: (d) => <Rail start={T.history + 0.4} dur={d} />},
+
+  {a: T.c3, b: T.events + 3.6, el: (d) => <ChapterCard n="03" title="On the" accent="ground" dur={d} />},
+  {a: W('events', 'fifteen') - 0.1, b: W('events', 'Hong') - 0.2, el: (d) => <Stat value="15" label="Major events · 4 years running" dur={d} />},
+  {a: W('events', 'Hong') - 0.1, b: W('events', 'Plus') - 0.1, el: (d) => (
+    <Build kicker="Where we showed up" right size={46} dur={d} rows={([['Hong', 'Hong Kong Web3 Festival', 'Every April'], ['TOKEN2049', 'TOKEN2049', 'Singapore · Dubai'], ['Consensus', 'Consensus', 'Austin · Hong Kong'], ['Blockchain', 'Blockchain Life', 'Dubai'], ['Forum', 'Blockchain Forum', 'Moscow']] as [string, string, string][]).map(([w, l, s]) => [W('events', w) - (W('events', 'Hong') - 0.1), l, s] as [number, string, string])} />
+  )},
+  {a: W('events', 'This') - 0.1, b: W('events', 'had') - 0.1, el: (d) => <Line kicker="TOKEN2049 Singapore · Oct 2026" text={<>Level 5. <Em>The green booth.</Em></>} dur={d} />},
+
+  {a: T.c4, b: T.people + 2.0, el: (d) => <ChapterCard n="04" title="The" accent="people" dur={d} />},
+  ...(FOOTAGE.clips['joe-broll'] ? [{a: W('people', 'Joe'), b: W('people', 'Real') - 0.1, el: (d) => <Line kicker="Southeast Asia representative" text="Joe" size={110} dur={d} />} as Ov] : []),
+  {a: W('people', 'It\'s') - 0.1, b: T.joe - 0.1, el: (d) => <Line text={<>Hotcoin Academy.<br /><Em>Hotcoin Research.</Em></>} dur={d} />},
+
+  {a: T.c5, b: T.ronaldinho + 4.0, el: (d) => <ChapterCard n="05" title="Nine years," accent="one legend" dur={d} />},
+  {a: W('ronaldinho', 'Ronaldinho'), b: W('ronaldinho', 'Play') - 0.1, el: (d) => <Line kicker="Brand ambassador · Brazil · Nov 2026" text="Ronaldinho" size={130} dur={d} />},
+  {a: W('ronaldinho', 'six') - 0.15, b: W('ronaldinho', 'limited-edition') - 0.1, el: (d) => <Stat value="6,000,000" label="USDT · 9th anniversary rewards" dur={d} />},
+
+  {a: T.c6, b: T.security + 1.6, el: (d) => <ChapterCard n="06" title="Built on" accent="trust" dur={d} />},
+  {a: W('security', 'User'), b: W('security', 'Proof') - 0.1, el: (d) => (
+    <Build kicker="Security" dur={d} rows={([['User', 'Hot and cold wallets', 'Multi-sig'], ['Real-time', 'Real-time risk monitoring', '24/7'], ['Third-party', 'Audits and bug bounties', 'External']] as [string, string, string][]).map(([w, l, s]) => [W('security', w) - W('security', 'User'), l, s] as [number, string, string])} />
+  )},
+  {a: W('security', 'Proof') - 0.1, b: W('security', 'On') - 0.2, el: (d) => (
+    <>
+      <Line pos="left" kicker="Proof of Reserves" size={84} text={<>Check that your<br />balance is <Em>backed.</Em></>} dur={d} />
+      <Merkle dur={d} />
+    </>
+  )},
+  {a: W('security', 'On') - 0.1, b: T.cta - 0.2, el: (d) => (
+    <Build kicker="Registrations and licences" size={50} dur={d} rows={([['FinCEN', 'FinCEN MSB registration', 'United States'], ['AUSTRAC', 'AUSTRAC registration', 'Australia'], ['Global', 'FSC Global Business Licence', 'Mauritius'], ['CODE', 'CODE VASP Alliance member', 'South Korea']] as [string, string, string][]).map(([w, l, s]) => [W('security', w) - (W('security', 'On') - 0.1), l, s] as [number, string, string])} />
+  )},
+  {a: W('cta', 'Built') - 0.1, b: W('cta', 'If') - 0.1, el: (d) => <Line pos="center" size={120} text={<>Built for <Em>traders.</Em></>} dur={d} />},
+  {a: W('cta', 'This'), b: T.total, el: (d) => <EndCard dur={d} />},
+];
+
+OV.forEach((x, i) => { if (x.b <= x.a) throw new Error(`overlay ${i} ${x.a} ${x.b}`); });
+// ---------- audio ----------
+// music gains: bed = about -35 LUFS under the voice (-18 LUFS), open = about -23 LUFS in the gaps (tracks measured: 134 -7.3, 132 -8.4, 480 -11.2 LUFS)
+const MUSIC: {file: string; a: number; b: number; from: number; bed: number; open: number}[] = [
+  {file: 'intro/music/134.mp3', a: 0, b: T.c3 + 0.6, from: 0, bed: 0.041, open: 0.164},
+  {file: 'intro/music/132.mp3', a: T.c3, b: T.c5 + 0.6, from: 0, bed: 0.047, open: 0.186},
+  {file: 'intro/music/480.mp3', a: T.c5, b: T.total, from: 0, bed: 0.065, open: 0.257},
+];
+// VO windows (absolute seconds) for ducking
+const VOWIN: [number, number][] = (Object.keys(VO) as Seg[]).map((s) => [T[s], T[s] + VO[s]]);
+const DUCKWIN: [number, number][] = [...VOWIN, ...(JOE ? [[T.joe, T.joe + JOE] as [number, number]] : []), ...(AURA ? [[T.aura - 0.3, T.aura + AURA + 0.3] as [number, number]] : [])];
+const duck = (t: number) => {
+  // 0 = open, 1 = fully ducked; 0.5 s ramps
+  let d = 0;
+  for (const [a, b] of DUCKWIN) d = Math.max(d, Math.min(interpolate(t, [a - 0.5, a], [0, 1], cl), interpolate(t, [b, b + 0.7], [1, 0], cl)));
+  return d;
+};
+
+const useFonts = () => {
+  const [h] = useState(() => delayRender('fonts'));
+  useEffect(() => {
+    Promise.all(['700 80px "Inter Tight"', '600 80px "Inter Tight"', '700 30px "JetBrains Mono"', '500 30px "JetBrains Mono"', 'italic 400 80px "Instrument Serif"'].map((s) => document.fonts.load(s)))
+      .then(() => continueRender(h));
+  }, [h]);
+};
+
+export const Intro: React.FC = () => {
+  useFonts();
+  const fr = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{background: INK}}>
+      {SHOTS.map((s, i) => (
+        <Sequence key={i} from={Math.max(0, f(s.a) - (i ? f(XF) : 0))} durationInFrames={f(s.b - s.a) + f(XF) * 2} layout="none">
+          <Plate s={s} first={i === 0} />
+        </Sequence>
+      ))}
+      {/* legibility gradient + vignette + grain */}
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(7,9,10,0) 45%, rgba(7,9,10,0.55) 100%)'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%)'}} />
+      <AbsoluteFill style={{backgroundImage: `url(${staticFile('grain.png')})`, opacity: 0.05, backgroundPosition: `${(fr * 37) % 200}px ${(fr * 53) % 200}px`, mixBlendMode: 'overlay'}} />
+      {OV.map((o, i) => (
+        <Sequence key={`o${i}`} from={f(o.a)} durationInFrames={Math.max(1, f(o.b - o.a))} layout="none">
+          {o.el(o.b - o.a)}
+        </Sequence>
+      ))}
+      {(Object.keys(VO) as Seg[]).map((s) => (
+        <Sequence key={`vo-${s}`} from={f(T[s])} durationInFrames={f(VO[s]) + 15} layout="none">
+          <Audio src={staticFile(`intro/vo/${s}.wav`)} />
+        </Sequence>
+      ))}
+      {MUSIC.map((m, i) => (
+        <Sequence key={`m${i}`} from={f(m.a)} durationInFrames={f(m.b - m.a)} layout="none">
+          <Audio src={staticFile(m.file)} startFrom={f(m.from)} volume={(lf) => {
+            const t = m.a + lf / FPS;
+            const fade = Math.min(interpolate(lf, [0, f(1.2)], [0, 1], cl), interpolate(lf, [f(m.b - m.a) - f(1.6), f(m.b - m.a)], [1, 0], cl));
+            const fadeEnd = i === MUSIC.length - 1 ? interpolate(t, [T.total - 3, T.total - 0.2], [1, 0], cl) : 1;
+            const lvl = m.open + (m.bed - m.open) * duck(t);
+            return lvl * fade * fadeEnd * (AURA && t > T.aura - 0.3 && t < T.aura + AURA + 0.3 ? 0 : 1);
+          }} />
+        </Sequence>
+      ))}
+      <Audio src={staticFile('intro/vo/roomtone.wav')} volume={2.5} />
+    </AbsoluteFill>
+  );
+};
