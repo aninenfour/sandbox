@@ -17,7 +17,7 @@ const { chromium } = require(process.env.PW_PATH || 'playwright');
 const SRC = join(ROOT, 'social/rat-winter/out/hotcoin-dot-winter-dance.mp4');
 const LOGO = readFileSync(join(ROOT, 'brand-kit/logo/hotcoin-logo-white.svg'), 'utf8').replace(/fill="#ffffff"/gi, 'fill="currentColor"').replace('<svg', '<svg style="height:36px;width:auto"');
 const lime = '#B8F26A', ink = '#07090A', FPS = 30, DUR = 15, FOOT = 150, TOP = 1080 - FOOT;
-const FONTS = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=JetBrains+Mono:wght@700&family=Instrument+Serif:ital@1&display=block">`;
+const FONTS = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=JetBrains+Mono:wght@700&display=block">`;
 
 let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
 const snow = Array.from({ length: 60 }, () => `<i style="left:${(rnd() * 960).toFixed(0)}px;top:${(rnd() * TOP).toFixed(0)}px;width:${(2 + rnd() * 5).toFixed(1)}px;height:${(2 + rnd() * 5).toFixed(1)}px;opacity:${(0.15 + rnd() * 0.35).toFixed(2)}"></i>`).join('');
@@ -29,7 +29,9 @@ i{position:absolute;border-radius:50%;background:#fff} .ab{position:absolute}
 .pill{display:inline-block;font:700 20px 'JetBrains Mono';letter-spacing:2px;background:${lime};color:${ink};padding:10px 16px;border-radius:999px}
 h1{font-weight:900;font-size:104px;line-height:.92;letter-spacing:-3px}
 .share{font-weight:800;font-size:56px;letter-spacing:-1px;margin-top:34px;color:#fff} .share b{color:${lime};font-weight:900}
-.opts{font-family:'Instrument Serif';font-style:italic;font-size:44px;color:rgba(255,255,255,.72);margin-top:40px} .opts span{color:${lime}}
+.btns{display:flex;gap:16px;margin-top:44px}
+.btn{font-weight:800;font-size:38px;padding:20px 38px;border-radius:999px;background:linear-gradient(180deg,#2a2f36,#1a1e23);border:2px solid rgba(255,255,255,.28);box-shadow:0 6px 0 #000,0 10px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2);color:#fff}
+.btn.new{background:linear-gradient(180deg,#cdf88f,${lime});color:${ink};border-color:${lime};box-shadow:0 6px 0 #6f9a3c,0 10px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.6)} .btn.new span{margin-right:10px;font-weight:900}}
 .cards{display:flex;gap:14px;margin-top:48px;width:600px}
 .card{flex:1;height:120px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25)}
 .card b{font-weight:900;font-size:52px;line-height:1} .card span{font-weight:700;font-size:20px;color:rgba(255,255,255,.65);margin-top:6px}
@@ -42,7 +44,7 @@ h1{font-weight:900;font-size:104px;line-height:.92;letter-spacing:-3px}
 <div class="ab" style="left:72px;top:330px">
  <h1>Name our<br>mascot</h1>
  <div class="share">Share <b>200 USDT</b></div>
- <div class="opts">Pip? Dot? <span>Or something better?</span></div>
+ <div class="btns"><div class="btn">Pip</div><div class="btn">Dot</div><div class="btn new"><span>+</span>Your idea</div></div>
 </div></div></body></html>`;
 
 // Hand-drawn arrow over the full 1920x1080 frame: from the end of "name" across the split to the dancer.
