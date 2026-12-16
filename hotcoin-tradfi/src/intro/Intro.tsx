@@ -97,11 +97,11 @@ const pick = (...s: (Shot | null)[]) => s.find(Boolean) as Shot; // first availa
 const joeShots = (j: NonNullable<typeof FOOTAGE.joe>): Shot[] => {
   const out: Shot[] = [];
   const at = (src: number) => T.joe + src - j.from;
-  const broll = ['app-04.jpg', 'app-05.jpg'];
   let cur = j.from;
   (j.cut ?? []).forEach(([c0, c1], i) => {
     out.push({a: at(cur), b: at(c0), src: `intro/footage/${j.file}`, vid: true, from: cur - XF, vol: 0, vert: 'full', zoom: [1, 1], hard: i === 0});
-    out.push(img(at(c0), at(c1), broll[i % broll.length], {card: 'right', cw: 760, ch: 690, pos: '50% 30%', zoom: [1.0, 1.05]}));
+    // live trading on hotcoin.com, then a Hotcoin 101 lesson ("educating all our users")
+    out.push(i === 0 ? web(at(c0), at(c1), 'futures', {dim: 0.15, zoom: [1.1, 1.0], pos: '40% 100%'}) : reel(at(c0), at(c1), 'ep23.mp4', 19.0, 23.6));
     cur = c1;
   });
   out.push({a: at(cur), b: at(j.from + j.dur) + 0.2, src: `intro/footage/${j.file}`, vid: true, from: cur - XF, vol: 0, vert: 'full', zoom: [1, 1]});
@@ -109,13 +109,21 @@ const joeShots = (j: NonNullable<typeof FOOTAGE.joe>): Shot[] => {
 };
 
 // Alex's screen recording of hotcoin.com (Dec 16, 2026), 1920x1150: clean stretches [from, usable seconds]
-const WEB = {home: [0, 1.3], trade: [6.0, 3.3], anniv: [9.6, 1.8], challenge: [16.2, 1.6], pool: [23.5, 1.8], shoot: [32.5, 10.6], futures: [64.5, 5.5], chart: [70.6, 7.8]} as const;
+const WEB = {home: [0, 1.3], trade: [6.0, 3.3], anniv: [9.6, 1.8], challenge: [16.2, 1.6], pool: [23.5, 1.8], shoot: [32.5, 10.6], futures: [64.5, 5.5], chart: [70.6, 7.8], menu: [49.9, 6.6]} as const;
 const web = (a: number, b: number, k: keyof typeof WEB, o: Partial<Shot> = {}): Shot => {
   const [from, max] = WEB[k];
   const rate = Math.min(1, max / (b - a + 2 * XF)); // slow it down rather than run past the clean stretch
   return {a, b, src: 'intro/footage/web.mp4', vid: true, from: from + (o.from ?? 0), rate, vol: 0, pos: '50% 100%', zoom: [1.0, 1.04], ...o, ...(o.from !== undefined ? {from: from + o.from} : {})};
 };
 const app = (a: number, b: number, n: string, o: Partial<Shot> = {}): Shot => img(a, b, `app-${n}.jpg`, {card: 'right', cw: 760, ch: 690, pos: '50% 30%', zoom: [1.0, 1.04], ...o});
+
+// a stretch [s0, s1] of a team clip laid over [a, b], slowed if the slot is longer than the stretch
+const reel = (a: number, b: number, file: string, s0: number, s1: number, o: Partial<Shot> = {}): Shot => {
+  const rate = Math.min(1, (s1 - s0) / (b - a + 2 * XF));
+  return {a, b, src: `intro/footage/${file}`, vid: true, from: s0, rate, vol: 0, zoom: [1, 1], ...o};
+};
+const V = {vert: 'full'} as Partial<Shot>; // 9:16 reel as a card on the right
+const C = (cw: number, ch: number) => ({card: 'right', cw, ch} as Partial<Shot>);
 
 const SHOTS: Shot[] = [
   // HOOK
@@ -126,17 +134,19 @@ const SHOTS: Shot[] = [
   // CH1 what
   img(T.c1, W('what', 'You'), 'phone-hand.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.06]}),
   web(W('what', 'You'), W('what', 'And', 12), 'futures', {dim: 0.2, zoom: [1.1, 1.0], pos: '40% 100%'}),
-  app(W('what', 'And', 12), W('what', 'Crypto', 26), '02', {zoom: [1.0, 1.08]}),
+  reel(W('what', 'And', 12), W('what', 'Crypto', 26), 'oneacc.mp4', 0.0, 15.6, C(720, 720)),
   img(W('what', 'Crypto', 26), W('what', 'Around', 32), 'coins-row.jpg', {zoom: [1.02, 1.1], dim: 0.2}),
-  app(W('what', 'Around', 32), W('what', 'Hotcoin', 39), '07'),
+  web(W('what', 'Around', 32), W('what', 'Hotcoin', 39), 'menu', {card: 'right', cw: 900, ch: 539, pos: '50% 0%', zoom: [1.0, 1.04]}),
   app(W('what', 'Hotcoin', 39), T.c2, '06'),
-  // CH2 history
-  img(T.c2, W('history', 'From'), 'coins-trio.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.08], pan: [420, 0], dim: 0.2}),
-  img(W('history', 'From'), W('history', 'Between'), 'coins-btc-eth.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.08], pan: [360, 0], dim: 0.2}),
-  img(W('history', 'Between'), W('history', '2024'), 'ev-052.jpg', {dim: 0.35}),
-  img(W('history', '2024'), W('history', 'In', 24), 'ev-046.jpg', {dim: 0.3, zoom: [1.12, 1.02]}),
-  app(W('history', 'In', 24), W('history', 'And', 32), '01', {pos: '50% 20%'}),
-  img(W('history', 'And', 32), T.c3, 'r10_homepage_hero_3poses.jpg', {zoom: [1.0, 1.08], pos: '100% 40%', dim: 0.3}),
+  // CH2 history: the team's own history reel
+  reel(T.c2, W('history', 'From'), 'history.mp4', 0.0, 3.95, V),
+  reel(W('history', 'From'), W('history', 'Between'), 'history.mp4', 4.0, 11.9, V),
+  img(W('history', 'Between'), W('history', 'More'), 'ev-052.jpg', {dim: 0.35}),
+  reel(W('history', 'More'), W('history', '2024'), 'history.mp4', 19.0, 22.9, V),
+  reel(W('history', '2024'), W('history', 'In', 24), 'history.mp4', 31.0, 34.9, V),
+  reel(W('history', 'In', 24), W('history', 'And', 32), 'history.mp4', 26.8, 30.9, V),
+  reel(W('history', 'And', 32), W('history', 'Hotcoin', 37), 'history.mp4', 23.4, 26.8, V),
+  img(W('history', 'Hotcoin', 37), T.c3, 'r10_homepage_hero_3poses.jpg', {zoom: [1.0, 1.08], pos: '100% 40%', dim: 0.3}),
   // CH3 events
   img(T.c3, W('events', 'Hong'), 'ev-050.jpg', {dim: 0.3, zoom: [1.0, 1.1]}),
   img(W('events', 'Hong'), W('events', 'Blockchain'), 'ev-044.jpg', {dim: 0.45, zoom: [1.1, 1.0]}),
@@ -148,7 +158,8 @@ const SHOTS: Shot[] = [
   ...(FOOTAGE.joe ? [
     {a: W('people', 'Like'), b: T.joe, src: `intro/footage/${FOOTAGE.joe.file}`, vid: true, from: 28.0, vol: 0, vert: 'top', zoom: [1, 1]} as Shot,
     ...joeShots(FOOTAGE.joe),
-    img(T.joe + JOE, T.c5, 'ev-048.jpg', {dim: 0.3}),
+    reel(T.joe + JOE, W('people', 'Research'), 'ep22.mp4', 0.2, 4.0, {dim: 0.35}),
+    reel(W('people', 'Research'), T.c5, 'ep18.mp4', 59.5, 63.9, {dim: 0.35}),
   ] : [
     img(W('people', 'Like'), W('people', 'It\'s'), 'ev-054.jpg', {dim: 0.3}),
     img(W('people', 'It\'s'), T.c5, 'ev-048.jpg', {dim: 0.3}),
@@ -163,10 +174,10 @@ const SHOTS: Shot[] = [
   web(W('ronaldinho', 'limited-edition'), T.c6, 'shoot', {zoom: [1.0, 1.08]}),
   // CH6 security
   img(T.c6, W('security', 'Real-time'), 'sec-bank.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.08], pan: [560, 0], dim: 0.1}),
-  app(W('security', 'Real-time'), W('security', 'Proof'), '08', {pos: '50% 40%'}),
+  web(W('security', 'Real-time'), W('security', 'Proof'), 'chart', {dim: 0.5, zoom: [1.0, 1.1]}),
   img(W('security', 'Proof'), W('security', 'On'), 'coins-wave.jpg', {fit: 'contain', bg: '#000', zoom: [1.04, 1.0], pan: [480, 0], dim: 0.3}),
-  web(W('security', 'On'), W('security', 'Global'), 'chart', {from: 3.0, dim: 0.4, zoom: [1.12, 1.0]}),
-  app(W('security', 'Global'), T.cta, '03'),
+  img(W('security', 'On'), W('security', 'Global'), 'coins-btc-eth.jpg', {fit: 'contain', bg: '#000', zoom: [1.0, 1.08], pan: [420, 0], dim: 0.25}),
+  img(W('security', 'Global'), T.cta, 'coins-trio.jpg', {fit: 'contain', bg: '#000', zoom: [1.06, 1.0], pan: [460, 0], dim: 0.2}),
   // CTA: bookend on the opening shot, then the site
   img(T.cta, W('cta', 'If'), 'coin-ledge.jpg', {zoom: [1.06, 1.0], pos: '50% 60%', pan: [420, 0], dim: 0.15}),
   web(W('cta', 'If'), W('cta', 'This'), 'trade', {dim: 0.25}),
@@ -184,9 +195,9 @@ const Vertical: React.FC<{s: Shot}> = ({s}) => {
   const h = top ? 740 : 960, w = top ? 816 : 540;
   return (
     <AbsoluteFill>
-      <OffthreadVideo src={src} startFrom={from} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(48px) brightness(0.32) saturate(0.8)', transform: 'scale(1.2)'}} />
+      <OffthreadVideo src={src} startFrom={from} playbackRate={s.rate ?? 1} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(48px) brightness(0.32) saturate(0.8)', transform: 'scale(1.2)'}} />
       <div style={{position: 'absolute', left: 1920 - 150 - w, top: (1080 - h) / 2, width: w, height: h, borderRadius: 20, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,0.55)', outline: '1px solid rgba(244,245,242,0.14)'}}>
-        <OffthreadVideo src={src} startFrom={from} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: top ? '50% 4%' : '50% 50%'}} />
+        <OffthreadVideo src={src} startFrom={from} playbackRate={s.rate ?? 1} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: top ? '50% 4%' : '50% 50%'}} />
       </div>
     </AbsoluteFill>
   );
@@ -199,7 +210,7 @@ const Card: React.FC<{s: Shot; z: number}> = ({s, z}) => {
   return (
     <AbsoluteFill style={{background: `radial-gradient(60% 70% at ${s.card === 'left' ? 25 : 72}% 55%, rgba(126,194,90,0.20), rgba(7,9,10,0) 70%), ${INK}`}}>
       <div style={{position: 'absolute', left, top: (1080 - h) / 2, width: w, height: h, borderRadius: 24, overflow: 'hidden', boxShadow: '0 40px 100px rgba(0,0,0,0.6)', transform: `scale(${z})`}}>
-        <Img src={staticFile(s.src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.pos ?? '50% 50%'}} />
+        {s.vid ? <OffthreadVideo src={staticFile(s.src)} startFrom={f(s.from ?? 0)} playbackRate={s.rate ?? 1} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.pos ?? '50% 50%'}} /> : <Img src={staticFile(s.src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.pos ?? '50% 50%'}} />}
       </div>
     </AbsoluteFill>
   );
