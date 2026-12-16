@@ -1,0 +1,6 @@
+{"_src":"Hotcoin ticker 16/12 13:18 Brasília (24h change, USDT pairs with amount >200k, stock tokens and ambiguous tickers O/UP/MANTRA/YATE skipped): BARD +23.22, FF +21.71, APEPE +17.95, ZBCN +12.3; AIA -13.82, STRK -10.4, STX -7.9, KITE -7.0; BTC -4.87 (42,823.81). CoinGecko 13:19: lombard-protocol +22.66, falcon-finance-ff +21.33, ape-and-pepe +19.36, zebec-network +12.04, aia -13.45, starknet -10.89, blockstack -8.27, kite-2 -7.11, bitcoin -4.95. Logos: CoinGecko images.",
+"stamp":"16/12 · 13:18 BRASÍLIA","btc":"−4,9","btcUp":false,
+"head":"O BTC caiu, mas nem tudo foi junto.","sub":"Maiores altas e quedas cripto da Hotcoin em 24h.",
+"up":[{"t":"BARD","n":"Lombard","p":"23,2","logo":"bard.png"},{"t":"FF","n":"Falcon Finance","p":"21,7","logo":"ff.png"},{"t":"APEPE","n":"Ape and Pepe","p":"18,0","logo":"apepe.png"},{"t":"ZBCN","n":"Zebec Network","p":"12,3","logo":"zbcn.png"}],
+"down":[{"t":"AIA","n":"DeAgentAI","p":"13,8","logo":"aia.png"},{"t":"STRK","n":"Starknet","p":"10,4","logo":"strk.png"},{"t":"STX","n":"Stacks","p":"7,9","logo":"stx.png"},{"t":"KITE","n":"Kite","p":"7,0","logo":"kite.png"}],
+"out":"/home/user/sandbox/social/pt/day-2026-12-16-br/termometro.png"}
