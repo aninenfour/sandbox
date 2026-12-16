@@ -50,36 +50,68 @@ const arrow = `<!doctype html><html><body style="margin:0;background:transparent
 <path d="M1140 522 L1178 528 L1168 490" fill="none" stroke="${lime}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></body></html>`;
 
-// The 101 dot, ported from Dot.tsx (brow in paper white here, since the footer is ink, not the 101 paper): green disc, ink pupil, ink brow, darker-green blink lid, arc eye when pleased.
+// The current 101 narrator ("Companion", hotcoin-101/src/companion/Companion.tsx + moods.ts, branch claude/sharp-mendel-q4wxik,
+// as used in FILE 023), ported to plain SVG: glossy green body, one eye with real lids, brow, pupil with catch-lights,
+// blinks, mood blends, hop squash. Moods cycle while it hops back and forth along the footer.
 const MOODS = {
-  neutral: { brow: 0, lift: 0, look: [0, 0], pupil: 0.35 }, curious: { brow: -14, lift: -0.05, look: [0.1, -0.11], pupil: 0.38 },
-  thinking: { brow: -9, lift: -0.02, look: [-0.13, -0.13], pupil: 0.33 }, alert: { brow: 16, lift: 0.03, look: [0, 0.05], pupil: 0.28 },
-  pleased: { brow: -8, lift: -0.07, look: [0, 0], pupil: 0.35, arc: true }, aside: { brow: 3, lift: 0, look: [-0.22, 0.03], pupil: 0.35 },
+  happy: {upper: 0.96, upperTilt: 0, lower: 0.36, lowerCurve: 0.9, pupil: 1.08, sclera: 1, browL: 0.08, browR: 0.08, browArch: 0.12, tilt: -4, tremble: 0, squint: 0},
+  delight: {upper: 0.9, upperTilt: 0, lower: 0.62, lowerCurve: 1.5, pupil: 1, sclera: 1, browL: 0.14, browR: 0.14, browArch: 0.16, tilt: -6, tremble: 0, squint: 0},
+  curious: {upper: 1, upperTilt: -0.12, lower: 0.06, lowerCurve: 0.1, pupil: 1.18, sclera: 1.04, browL: 0.02, browR: 0.22, browArch: 0.1, tilt: 9, tremble: 0, squint: 0},
+  skeptical: {upper: 0.56, upperTilt: 0.28, lower: 0.2, lowerCurve: -0.1, pupil: 0.9, sclera: 1, browL: -0.1, browR: 0.14, browArch: -0.02, tilt: -5, tremble: 0, squint: 0.04},
+  surprised: {upper: 1.08, upperTilt: 0, lower: 0, lowerCurve: 0, pupil: 0.68, sclera: 1.1, browL: 0.26, browR: 0.26, browArch: 0.18, tilt: 0, tremble: 0, squint: -0.04},
+  worried: {upper: 0.84, upperTilt: -0.22, lower: 0.12, lowerCurve: -0.2, pupil: 1.12, sclera: 1.02, browL: 0.2, browR: -0.04, browArch: -0.1, tilt: 4, tremble: 1, squint: 0},
+  focused: {upper: 0.58, upperTilt: 0, lower: 0.22, lowerCurve: 0.05, pupil: 0.84, sclera: 0.98, browL: -0.1, browR: -0.1, browArch: -0.04, tilt: 0, tremble: 0, squint: 0.06},
+  excited: {upper: 1.02, upperTilt: 0, lower: 0.28, lowerCurve: 1, pupil: 1.32, sclera: 1.06, browL: 0.2, browR: 0.2, browArch: 0.16, tilt: -3, tremble: 0, squint: 0},
 };
-const SEQ = ['curious', 'pleased', 'thinking', 'alert', 'aside', 'pleased', 'curious', 'thinking', 'pleased', 'alert'];
+const SEQ = ['happy', 'curious', 'excited', 'skeptical', 'surprised', 'delight', 'focused', 'worried', 'happy', 'excited'];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, smooth = (t) => { const c = clamp(t); return c * c * (3 - 2 * c); };
+const blend = (A, B, t) => Object.fromEntries(Object.keys(A).map(k => [k, A[k] + (B[k] - A[k]) * t]));
+const BLINKS = [20, 95, 103, 180, 260, 335, 343, 410];
+const blinkAmt = (dt) => dt < 0 || dt > 7 ? 0 : dt < 2 ? smooth(dt / 2) : dt < 3 ? 1 : 1 - smooth((dt - 3) / 3.5);
 function dotSVG(f) {
-  const t = f / FPS, seg = DUR / SEQ.length, i = Math.min(SEQ.length - 1, Math.floor(t / seg)), m = MOODS[SEQ[i]];
-  const R = 44, travel = 960 - 2 * 90;                                 // rolls left and right across the footer
-  const ph = (t / 7.5) * Math.PI;                                     // one round trip every 15 s
-  const x = 90 + travel * (0.5 - 0.5 * Math.cos(ph));
-  const moving = Math.abs(Math.sin(ph));
-  const hop = Math.abs(Math.sin(t * Math.PI * 2.2)) * 12 * moving;    // little hops while moving
-  const y = FOOT - 22 - R - hop;
+  const G = '#7EC25A', GD = '#4E8A33', INK = '#15171A', SCL = '#FBFBF7';
+  const seg = (FPS * DUR) / SEQ.length, i = Math.min(SEQ.length - 1, Math.floor(f / seg));
+  const face = blend(MOODS[SEQ[Math.max(0, i - 1)]], MOODS[SEQ[i]], smooth((f - i * seg) / 7));
+  const R = 44, t = f / FPS, ph = (t / 7.5) * Math.PI, moving = Math.abs(Math.sin(ph));
+  const x = 90 + (960 - 180) * (0.5 - 0.5 * Math.cos(ph));
+  const hp = (t * 2.2) % 1, hop = 4 * hp * (1 - hp) * 16 * moving;           // parabolic hops
+  const land = hp < 0.12 ? (1 - hp / 0.12) * 0.12 * moving : 0;            // squash right after touch-down
+  const sqY = 1 - land, sqX = 1 + land * 0.85;
+  const floorY = FOOT - 18, y = floorY - R - hop;
   const dir = Math.sin(ph) >= 0 ? 1 : -1;
-  const look = [m.look[0] + 0.12 * dir * moving, m.look[1]];
-  const bp = f % 104, blink = m.arc ? 0 : bp < 7 ? Math.sin((bp / 7) * Math.PI) : 0, lidY = -104 + blink * 208;
-  const squash = hop < 2 && moving > 0.3 ? 0.06 : 0;
-  const k = R / 100;
-  const eye = m.arc ? `<path d="M-52 22 q52 -62 104 0" stroke="#0B0E11" stroke-width="20" stroke-linecap="round" fill="none"/>`
-    : `<circle cx="${look[0] * 100}" cy="${look[1] * 100}" r="${m.pupil * 100}" fill="#0B0E11"/>`;
-  const dots = SEQ[i] === 'thinking' ? [0, 1, 2].map(j => { const p = ((f - j * 9) % 54 + 54) % 54; const o = p < 8 ? p / 8 : p < 26 ? 1 : p < 34 ? 1 - (p - 26) / 8 : 0; return `<circle cx="${118 + j * 22}" cy="${-40 - j * 22}" r="${9 + j * 4}" fill="#7EC25A" opacity="${(o * 0.75).toFixed(2)}"/>`; }).join('') : '';
-  return `<svg width="960" height="${FOOT}" viewBox="0 0 960 ${FOOT}"><rect width="960" height="${FOOT}" fill="${ink}"/>
-<line x1="0" y1="0.5" x2="960" y2="0.5" stroke="rgba(255,255,255,.12)"/>
-<ellipse cx="${x}" cy="${FOOT - 20}" rx="${R * (0.9 - hop / 60)}" ry="5" fill="rgba(126,194,90,.25)"/>
-<g transform="translate(${x} ${y}) scale(${k * (1 + squash)} ${k * (1 - squash)})">
-<circle r="100" fill="#7EC25A"/>${eye}
-<clipPath id="cl"><circle r="101"/></clipPath><g clip-path="url(#cl)"><rect x="-104" y="-104" width="208" height="${Math.max(0, lidY + 104)}" fill="#63A344"/>${blink > 0.06 ? `<line x1="-104" y1="${lidY}" x2="104" y2="${lidY}" stroke="#0B0E11" stroke-width="11" stroke-linecap="round" opacity=".85"/>` : ''}</g>
-<g transform="rotate(${m.brow} 0 -124)"><path d="M-72 ${-124 + m.lift * 100} q72 -30 144 0" stroke="#F2F0E8" stroke-width="15" stroke-linecap="round" fill="none"/></g>${dots}</g></svg>`;
+  const blink = Math.max(...BLINKS.map(b => blinkAmt(f - b)));
+  const lx = clamp(0.55 * dir * moving + face.tremble * 0.05 * Math.sin(f * 2.3), -1, 1), ly = clamp(-0.1 + face.tremble * 0.04 * Math.cos(f * 3.1), -1, 1);
+  const Wx = R * 0.5 * face.sclera * (1 + face.squint), Hy = R * 0.54 * face.sclera * (1 - face.squint);
+  const ex = lx * R * 0.1, ey = ly * R * 0.08 - R * 0.02, pr = R * 0.25 * face.pupil, px = lx * (Wx - pr * 1.05), py = ly * (Hy - pr * 1.1);
+  const lr = clamp(face.lower);
+  const lowerMid = lerp(Hy, -Hy * 0.05, lr) - face.lowerCurve * Hy * 0.3 * (0.3 + lr), lowerEnd = lerp(Hy, -Hy * 0.05, lr) + Hy * 0.1;
+  const open = clamp(face.upper * (1 - blink), 0, 1.2), upperMid = lerp(lowerMid + Hy * 0.04, -Hy * 1.02, open);
+  const tiltY = face.upperTilt * Hy * 0.4 * open, bulge = Hy * 0.18, uL = upperMid - tiltY - bulge, uR = upperMid + tiltY - bulge, uC = 2 * upperMid - (uL + uR) / 2, lC = 2 * lowerMid - lowerEnd, pad = R * 0.2;
+  const upperPath = `M ${-Wx - pad} ${-Hy - pad} L ${-Wx - pad} ${uL} Q 0 ${uC} ${Wx + pad} ${uR} L ${Wx + pad} ${-Hy - pad} Z`, upperEdge = `M ${-Wx - pad} ${uL} Q 0 ${uC} ${Wx + pad} ${uR}`;
+  const lowerPath = `M ${-Wx - pad} ${Hy + pad} L ${-Wx - pad} ${lowerEnd} Q 0 ${lC} ${Wx + pad} ${lowerEnd} L ${Wx + pad} ${Hy + pad} Z`, lowerEdge = `M ${-Wx - pad} ${lowerEnd} Q 0 ${lC} ${Wx + pad} ${lowerEnd}`;
+  const by = -R * 0.76 + blink * R * 0.04, bL = by - face.browL * R, bR = by - face.browR * R, bC = 2 * ((bL + bR) / 2 - face.browArch * R) - (bL + bR) / 2, bx = lx * R * 0.12;
+  const browPath = `M ${bx - R * 0.3} ${bL} Q ${bx} ${bC} ${bx + R * 0.3} ${bR}`;
+  const shadowK = 1 - clamp(hop / (R * 7));
+  return `<svg width="960" height="${FOOT}" viewBox="0 0 960 ${FOOT}"><defs>
+<radialGradient id="bd" gradientUnits="userSpaceOnUse" cx="${-R * 0.28}" cy="${-R * 0.4}" r="${R * 1.5}"><stop offset="0%" stop-color="#A6DA86"/><stop offset="45%" stop-color="${G}"/><stop offset="100%" stop-color="#62A542"/></radialGradient>
+<linearGradient id="wh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D9DCD2"/><stop offset="32%" stop-color="${SCL}"/><stop offset="100%" stop-color="${SCL}"/></linearGradient>
+<clipPath id="ey"><ellipse rx="${Wx}" ry="${Hy}"/></clipPath></defs>
+<rect width="960" height="${FOOT}" fill="${ink}"/><line x1="0" y1="0.5" x2="960" y2="0.5" stroke="rgba(255,255,255,.12)"/>
+<ellipse cx="${x}" cy="${floorY + 3}" rx="${R * (0.35 + 0.6 * shadowK) * sqX}" ry="${R * 0.1}" fill="#7EC25A" opacity="${0.22 * shadowK}"/>
+<g transform="translate(${x} ${y + R * (1 - sqY)}) scale(${sqX} ${sqY})">
+<circle r="${R}" fill="url(#bd)"/>
+<g transform="rotate(${face.tilt})">
+<path d="${browPath}" stroke="${GD}" stroke-width="${R * 0.1}" stroke-linecap="round" fill="none"/>
+<g transform="translate(${ex} ${ey})"><g clip-path="url(#ey)">
+<rect x="${-Wx}" y="${-Hy}" width="${Wx * 2}" height="${Hy * 2}" fill="url(#wh)"/>
+<g transform="translate(${px} ${py})"><circle r="${pr + R * 0.055}" fill="${GD}"/><circle r="${pr}" fill="${INK}"/><circle cx="${-pr * 0.36}" cy="${-pr * 0.4}" r="${R * 0.075}" fill="#fff"/><circle cx="${pr * 0.34}" cy="${pr * 0.32}" r="${R * 0.032}" fill="#fff" opacity=".85"/></g>
+<path d="${upperEdge}" transform="translate(0 ${R * 0.05})" stroke="#000" stroke-opacity=".13" stroke-width="${R * 0.09}" fill="none"/>
+<path d="${lowerPath}" fill="url(#bd)"/><path d="${upperPath}" fill="url(#bd)"/>
+<path d="${upperEdge}" stroke="${GD}" stroke-width="${R * 0.05}" fill="none" stroke-linecap="round"/>
+<path d="${lowerEdge}" stroke="${GD}" stroke-width="${R * (0.03 + 0.03 * lr)}" fill="none" stroke-linecap="round" opacity="${clamp(lr * 4) * 0.85}"/>
+</g><ellipse rx="${Wx}" ry="${Hy}" fill="none" stroke="${GD}" stroke-width="${R * 0.03}" opacity=".55"/></g></g>
+<path d="M ${-R * 0.72} ${-R * 0.34} A ${R * 0.8} ${R * 0.8} 0 0 1 ${-R * 0.3} ${-R * 0.74}" stroke="#fff" stroke-opacity=".4" stroke-width="${R * 0.07}" stroke-linecap="round" fill="none"/>
+</g></svg>`;
 }
 
 mkdirSync(OUT, { recursive: true }); rmSync(FR, { recursive: true, force: true }); mkdirSync(FR);
