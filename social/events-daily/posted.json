@@ -385,5 +385,17 @@
    "Telegram"
   ],
   "note": "late: posters were ready and uploaded by 13:25, but the session worker restarted while the Publer submits were pending approval; posted with when=now at 15:39 after verifying nothing had been created"
+ },
+ {
+  "date": "2026-12-17",
+  "time": "NOT POSTED",
+  "slugs": [
+   "stardrop-predict",
+   "tradfi-0-fee-carnival-round-2"
+  ],
+  "layout": "kv-dark (stardrop win, tradfi amount)",
+  "pose": "09 (stardrop), 02 (tradfi)",
+  "channels": [],
+  "note": "posters ready and uploaded by 13:25 (posted-img/2026-12-17-*), but the worker restarted twice while Publer submits waited for approval; the 14:28 when=now attempt was interrupted. Nothing created in Publer (checked 16:09). Next run: lime."
  }
 ]
