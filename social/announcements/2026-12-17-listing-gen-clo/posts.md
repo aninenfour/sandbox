@@ -2,7 +2,7 @@
 
 Update 15:38: the GEN/USDT perpetual row is greyed out in the listing sheet → GEN perp dropped. Futures post is CLO only.
 
-Status: NOT SCHEDULED yet (first Publer call was denied at the prompt). Proposed: spot GEN 16:00, perp CLO 16:30 (UTC+8). VI given in chat.
+Status: RELEASED (see log at the end). VI given in chat.
 
 Images
 - Spot GEN: design team's final design → spot-gen-design.jpg (2000x2000, used as is)
@@ -132,3 +132,20 @@ A Hotcoin vai lançar o contrato futuro perpétuo USDT-M CLOUSDT em 17/12, às 2
 ⚠️ Futuros envolvem alto risco. Negocie com responsabilidade.
 
 Comemore 9 anos com a Hotcoin: https://www.hotcoin.com/pt_PT/campaign/anniversary9/
+
+---
+
+## Released 2026-12-17 (UTC+8), spaced from the 15:06 anniversary video release
+
+Spot GEN, 17:25:
+- EN X (Hotcoin 🟩): https://x.com/1065817584396713984/status/2133493692941902105
+- EN Facebook: https://www.facebook.com/107965200554050_1702504775001623
+- EN Telegram: https://t.me/c/2399913285/6255
+- PT X (Hotcoin Português): https://x.com/1895401255163576320/status/2133493693596266653
+
+Perp CLO, 17:55:
+- EN X (Hotcoin 🟩): https://x.com/1065817584396713984/status/2133501243502825667
+- EN Facebook: https://www.facebook.com/107965200554050_1702533144998786
+- EN Telegram: https://t.me/c/2399913285/6258
+- PT X (Hotcoin Português), posted 18:04 (its 17:55 slot was missed after a session restart): https://x.com/1895401255163576320/status/2133503530329587909
+- VI: text given in chat (no Vietnamese account in Publer)
