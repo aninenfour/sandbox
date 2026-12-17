@@ -48,6 +48,10 @@ above the Reels caption zone, no em dashes.
   are involved, 4 to 5 hashtags. Never name the account handle. X version in caption.md (not posted by this run).
 - Check Publer for anything posted or scheduled on the Hotcoin IG/TikTok/FB within ±2 h (and the story reel within ±6 h);
   move your post time if needed.
+- Calendar guard, shadow week (Alex, Dec 17): right before publish.py, run the hook in `../calendar/ROUTINES.md`
+  (steps A to D) with `--pipeline news-clip --accounts instagram,tiktok,facebook --at <publish time, UTC+8>`.
+  Append the `[guard-shadow]` lines to `news-clip/guard-shadow.log` and commit it with the clip. This only logs:
+  whatever it prints, publish exactly as below. If the hook fails, log the error and publish anyway.
 - Post now: `PUBLER_API_KEY=<from the task prompt> python3 ../daily-reel/scripts/publish.py out/<slug>.mp4 clips/<slug>/caption.txt out/<slug>-thumb.jpg`
   (publish.py runs longer than the 2-minute shell limit: start it with nohup in the background and read its log, or it is killed after the first network, as on Dec 8. `--at <ISO time>` schedules instead; it uses Publer's /posts/schedule; check the queue afterwards.)
 

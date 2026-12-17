@@ -53,6 +53,11 @@ Check: make a contact sheet with ffmpeg (`fps=14/<dur>,scale=300:-1,tile=7x2`) a
 
 ## 6. Publish
 Before posting, check Publer for scheduled posts (`list_publer_posts` with state "scheduled", days 1) on the Hotcoin Instagram, TikTok and Facebook accounts. If anything is due within about 15 minutes of now, wait until it has gone out (plus a few minutes) before running publish.py, so the reel never lands on top of another post.
+
+**Calendar guard, shadow week (Alex, Dec 17):** right before publish.py, run the hook in `calendar/ROUTINES.md`
+(steps A to D) with `--pipeline daily-reel --accounts instagram,tiktok,facebook --at <publish time, UTC+8>`.
+Append the `[guard-shadow]` lines to `daily-reel/guard-shadow.log` and commit it with the episode. This only logs:
+whatever it prints, publish exactly as below. If the hook fails, log the error and publish anyway.
 ```bash
 PUBLER_API_KEY=<from the task prompt> python3 scripts/publish.py out/<slug>.mp4 episodes/<dir>/caption.md out/<slug>-thumb.jpg
 ```
