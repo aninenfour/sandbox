@@ -1,6 +1,6 @@
 # New listings Dec 17: GEN/USDT spot (19:00 UTC+8) + GEN, CLO perpetual futures (20:00 UTC+8)
 
-Status: EN + PT scheduled via Publer (spot first, perps 30 min later). VI given in chat.
+Status: NOT SCHEDULED. The Publer scheduling call was denied at the approval prompt. Plan: spot 15:45, perps 16:15 (UTC+8). Images are uploaded to Publer. VI given in chat.
 
 Images
 - Spot GEN: design team's final design → spot-gen-design.jpg (2000x2000, used as is)
