@@ -1,0 +1,79 @@
+{
+ "date": "DEC 17",
+ "dow": "THU",
+ "template": "gallery",
+ "window": "Prices at Dec 17 11:56 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "US spot ETFs saw $250.8M net outflow Dec 15",
+   "last": 45090.88,
+   "ch": 0.61,
+   "vol": 891916494.71,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "AAVE",
+   "name": "Aave",
+   "kind": "crypto",
+   "handle": "@aave",
+   "why": "Dec 16 SEC staff statement on onchain lending pools",
+   "last": 89.98,
+   "ch": 3.27,
+   "vol": 3579269.25,
+   "logo": "aave",
+   "bg": "#9391f7",
+   "glow": "#9391f7"
+  },
+  {
+   "sym": "MUB",
+   "name": "Micron",
+   "kind": "tradfi",
+   "handle": "@MicronTech",
+   "why": "Fiscal Q1 results due after today's US close",
+   "last": 813.15,
+   "ch": 6.21,
+   "vol": 698217.12,
+   "logo": "mub",
+   "bg": "#63027b",
+   "glow": "#6d0288"
+  },
+  {
+   "sym": "AMDB",
+   "name": "AMD",
+   "kind": "tradfi",
+   "handle": "@AMD",
+   "why": "Closed up 9.3% Dec 16 in chip stock rebound",
+   "last": 462.71,
+   "ch": 8.27,
+   "vol": 691478.14,
+   "logo": "amdb",
+   "bg": "#111111",
+   "glow": "#fdd984"
+  },
+  {
+   "sym": "XAUT",
+   "name": "Tether Gold",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "ECB rate decision lands today at 21:15 UTC+8",
+   "last": 3663.9,
+   "ch": -0.39,
+   "vol": 9914588.34,
+   "logo": "xaut",
+   "bg": "#ffffff",
+   "glow": "#d3b25b"
+  }
+ ],
+ "bg": {
+  "id": "14",
+  "side": "l",
+  "x": 0,
+  "layout": "split"
+ }
+}

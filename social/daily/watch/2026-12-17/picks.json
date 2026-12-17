@@ -1,0 +1,9 @@
+{
+ "items": [
+  {"sym": "BTC", "kind": "crypto", "handle": "", "why": "US spot ETFs saw $250.8M net outflow Dec 15"},
+  {"sym": "AAVE", "kind": "crypto", "why": "Dec 16 SEC staff statement on onchain lending pools"},
+  {"sym": "MUB", "kind": "tradfi", "why": "Fiscal Q1 results due after today's US close"},
+  {"sym": "AMDB", "kind": "tradfi", "why": "Closed up 9.3% Dec 16 in chip stock rebound"},
+  {"sym": "XAUT", "kind": "tradfi", "why": "ECB rate decision lands today at 21:15 UTC+8"}
+ ]
+}
