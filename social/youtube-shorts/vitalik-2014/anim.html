@@ -1,0 +1,45 @@
+<!doctype html><html><head><style>
+@font-face{font-family:'Inter Tight';src:url(it.woff2);font-weight:100 900}
+html,body{margin:0;background:transparent;width:1080px;height:1180px;overflow:hidden;font-family:'Inter Tight',sans-serif}
+.card{position:absolute;left:50%;transform:translateX(-50%);background:rgba(7,9,10,.92);border-radius:28px;border:2px solid rgba(184,242,106,.5);padding:26px 44px 30px;text-align:center;min-width:620px}
+.lab{font:700 30px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#B8F26A}
+.num{font-weight:900;font-size:150px;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;margin-top:8px;background:#B8F26A;color:#07090A;font:800 38px 'Inter Tight';padding:8px 24px;border-radius:999px}
+#c2{width:900px;text-align:left;padding:28px 34px}
+.hd{font:800 34px 'Inter Tight';color:#fff;margin-bottom:18px}
+.row{display:flex;align-items:center;gap:20px}
+.av{width:72px;height:72px;border-radius:50%;background:#B8F26A url(file:///home/user/sandbox/hotcoin-tradfi/public/brand/symbol-black.svg) center/58% no-repeat;flex:none}
+.inp{flex:1;border-bottom:3px solid #B8F26A;font:600 40px 'Inter Tight';color:#fff;padding:8px 0;min-height:52px;white-space:nowrap}
+.ph{color:#8a8f98}
+.cur{display:inline-block;width:4px;height:44px;background:#B8F26A;vertical-align:middle;margin-left:3px}
+.opts{display:flex;gap:20px;margin-top:24px}
+.o{flex:1;text-align:center;font:800 40px 'Inter Tight';padding:18px 0;border-radius:18px;border:3px solid #B8F26A;color:#B8F26A}
+.o.y{background:#B8F26A;color:#07090A}
+</style></head><body><div id="root"></div>
+<script>
+const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+const back=x=>{x=Math.min(Math.max(x,0),1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function fmt(v){return v<10?'$'+v.toFixed(2):'$'+Math.round(v).toLocaleString('en-US')}
+window.hook=t=>{ // intro seconds
+  const r=document.getElementById('root');
+  const inA=back(t/0.35), out=1-ease((t-5.0)/0.35);
+  const k=ease((t-3.05)/0.9); const v=0.31*Math.pow(1436.67/0.31,k);
+  const lab=t<3.05?'1 ETH · JULY 2014':'1 ETH · TODAY (DEC 17, 2026)';
+  const chipS=back((t-4.0)/0.35);
+  const col=k>0.02?'#B8F26A':'#fff';
+  r.innerHTML=`<div class="card" style="top:580px;opacity:${out};transform:translateX(-50%) scale(${0.6+0.4*inA})">
+   <div class="lab">${lab}</div><div class="num" style="color:${col}">${fmt(v)}</div>
+   <div class="chip" style="transform:scale(${chipS});opacity:${t>4?1:0}">about 4,600x</div></div>`;
+};
+window.end=t=>{ // seconds from card start
+  const r=document.getElementById('root');
+  const up=ease(t/0.4); const txt="He was right because";
+  const n=Math.max(0,Math.min(txt.length,Math.floor((t-0.6)*16)));
+  const blink=(Math.floor(t*3)%2)==0;
+  const o1=back((t-1.9)/0.35),o2=back((t-2.1)/0.35);
+  r.innerHTML=`<div class="card" id="c2" style="top:${560+120*(1-up)}px;opacity:${up}">
+   <div class="hd">Was he right? Comment below</div>
+   <div class="row"><div class="av"></div><div class="inp">${n?txt.slice(0,n):'<span class="ph">Add a comment...</span>'}<span class="cur" style="opacity:${blink?1:0}"></span></div></div>
+   <div class="opts"><div class="o y" style="transform:scale(${o1})">YES</div><div class="o" style="transform:scale(${o2})">NOT YET</div></div></div>`;
+};
+</script></body></html>

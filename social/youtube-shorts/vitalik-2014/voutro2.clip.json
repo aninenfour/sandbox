@@ -1,0 +1,21 @@
+{
+ "src": "src/voutro2d.mp4",
+ "segments": [
+  [
+   0,
+   8.0
+  ]
+ ],
+ "transcript": "src/voutro2.txt.json",
+ "kicker": "JULY 2014 \u00b7 VITALIK BUTERIN",
+ "headline": "A year before Ethereum went live, its creator said what it could do. Was he right?",
+ "hi": [
+  "Ethereum"
+ ],
+ "sub_fix": {
+  "$0 .31": "$0.31"
+ },
+ "names": [
+  null
+ ]
+}

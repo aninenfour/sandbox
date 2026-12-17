@@ -1,0 +1,58 @@
+{
+ "src": "src/vintro2d.mp4",
+ "segments": [
+  [
+   0,
+   10.3
+  ]
+ ],
+ "transcript": "src/vintro2.txt.json",
+ "kicker": "JULY 2014 \u00b7 VITALIK BUTERIN",
+ "headline": "A year before Ethereum went live, its creator said what it could do. Was he right?",
+ "hi": [
+  "Ethereum"
+ ],
+ "sub_fix": {
+  "$0 .31": "$0.31"
+ },
+ "names": [
+  null
+ ],
+ "subs": [
+  [
+   0.0,
+   1.0,
+   "In 2014,"
+  ],
+  [
+   1.0,
+   2.4,
+   "one ether cost $0.31."
+  ],
+  [
+   3.0,
+   4.6,
+   "Today, about $1,400."
+  ],
+  [
+   5.3,
+   6.2,
+   "This is what its"
+  ],
+  [
+   6.2,
+   7.2,
+   "20-year-old creator,"
+  ],
+  [
+   7.2,
+   8.7,
+   "Vitalik Buterin,"
+  ],
+  [
+   8.7,
+   10.0,
+   "said it would do."
+  ]
+ ]
+}
