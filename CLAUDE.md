@@ -25,7 +25,7 @@ plus ready-to-post copy for X, Instagram, LinkedIn, TikTok and Telegram. Read th
 - Colours: ink `#0B0E11` / `#07090A`, lime `#B8F26A`, green `#7EC25A`, up `#2DBD85`, down `#F6465D`.
   Data posts use red `#E5484D` for losses and green `#17A86B` for gains.
 - Logos: `hotcoin-tradfi/public/brand/logo-official-white.png`, `logo-official-black.png`, `symbol-official-white.png`.
-- Fonts: Inter Tight (headlines/body), JetBrains Mono (labels, kickers, numbers), Instrument Serif italic (accent words),
+- Fonts: Inter Tight (headlines/body), JetBrains Mono (labels, kickers, numbers), no italics ever (owner rule, Dec 17; accent words get colour, not a serif italic),
   Noto Sans SC for Chinese (`public/fonts/NotoSansSC-*.ttf` from Google Fonts).
 - Default sizes: carousels and X/IG feed 4:5 (1080x1350), banners/YouTube 16:9 (1920x1080), Reels/TikTok 9:16 only when asked.
   Render stills at 2x (deviceScaleFactor 2 / `--scale=2`).
@@ -37,7 +37,7 @@ plus ready-to-post copy for X, Instagram, LinkedIn, TikTok and Telegram. Read th
   clean line/step chart, hairline table, faint halftone background art (e.g. Capitol, USDT coin).
   Examples: `social/events/2026-11-anniv9/usdt-post.mjs`, `hotcoin-tradfi/src/politifi/Wiped.tsx`, `social/reserve-oct29/render.mjs`.
 - **Editorial carousel** with real-object photo cutouts (rembg) on warm off-white: `social/altseason/render.mjs`.
-- **Dots / particle style** (Dan Koe-like): black, one field of dots morphing into numbers and logo, serif italic copy:
+- **Dots / particle style** (Dan Koe-like): black, one field of dots morphing into numbers and logo (copy upright now, no italics):
   `hotcoin-tradfi/src/anniv9/Anniv9Dots.tsx`.
 - **3D coverflow** of glowing cards with a search-bar finale: `hotcoin-tradfi/src/sale/SaleFlow.tsx`.
 - **16:9 split screen**: text panel left, 3D animation right, merged full-frame ending: `hotcoin-tradfi/src/earn/EarnWide.tsx`.

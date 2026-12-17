@@ -59,9 +59,9 @@ const caps = [
 ];
 const styles = {
   a: `.cap{position:absolute;font:700 40px/1 'Inter Tight';letter-spacing:-.8px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.6)}
-      .cap em{font:italic 400 50px/1 'Instrument Serif';letter-spacing:0}`,
+      .cap em{font-style:normal}`,
   b: `.cap{position:absolute;font:700 34px/1 'Inter Tight';letter-spacing:-.5px;color:#fff;background:#0B0E11;padding:12px 16px 13px;border-radius:2px}
-      .cap em{font:italic 400 42px/1 'Instrument Serif';letter-spacing:0}`,
+      .cap em{font-style:normal}`,
 };
 
 const browser = await chromium.launch();
@@ -70,7 +70,7 @@ for (const [v, css] of Object.entries(styles)) {
   const inset = v === 'a' ? [26, 22] : [22, 22];
   const capHtml = caps.map(([x, y, t]) => `<div class="cap" style="left:${x + inset[0]}px;top:${y + inset[1]}px">${t}</div>`).join('');
   await page.setContent(`<!doctype html><html><head><style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Instrument+Serif:ital@1&display=block');
+    @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&display=block');
     *{margin:0;padding:0}body{width:1080px;height:1080px;overflow:hidden;background:#000}
     .stage{position:absolute;left:0;top:0;width:1056px;height:1056px;transform:scale(${1080 / 1056});transform-origin:0 0}
     .stage img{position:absolute}${css}</style></head><body><div class="stage">
