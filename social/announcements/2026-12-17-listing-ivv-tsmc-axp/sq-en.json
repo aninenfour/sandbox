@@ -1,0 +1,28 @@
+{
+  "slug": "listing-ivv-tsmc-axp-en-1x1",
+  "tag": "New listing",
+  "title": "New perpetual<br><em>futures</em>",
+  "sub": "Stock & ETF-linked · USDT-M",
+  "footL": "hotcoin.com",
+  "risk": "Futures carry high risk. Trade responsibly.",
+  "items": [
+    {
+      "base": "IVV",
+      "logo": "logo-ivv.png",
+      "n": "iShares Core S&P 500 ETF",
+      "lev": "Up to 20x"
+    },
+    {
+      "base": "TSMC",
+      "logo": "logo-tsmc.png",
+      "n": "TSMC · Taiwan Semiconductor",
+      "lev": "Up to 20x"
+    },
+    {
+      "base": "AXP",
+      "logo": "logo-axp.png",
+      "n": "American Express",
+      "lev": "Up to 25x"
+    }
+  ]
+}

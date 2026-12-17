@@ -1,0 +1,28 @@
+{
+  "slug": "listing-ivv-tsmc-axp-pt-1x1",
+  "tag": "Nova listagem",
+  "title": "Novos contratos<br><em>perpétuos</em>",
+  "sub": "Ligados a ações e ETF · USDT-M",
+  "footL": "hotcoin.com",
+  "risk": "Futuros envolvem alto risco.",
+  "items": [
+    {
+      "base": "IVV",
+      "logo": "logo-ivv.png",
+      "n": "ETF iShares Core S&P 500",
+      "lev": "Até 20x"
+    },
+    {
+      "base": "TSMC",
+      "logo": "logo-tsmc.png",
+      "n": "TSMC · Taiwan Semiconductor",
+      "lev": "Até 20x"
+    },
+    {
+      "base": "AXP",
+      "logo": "logo-axp.png",
+      "n": "American Express",
+      "lev": "Até 25x"
+    }
+  ]
+}

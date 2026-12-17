@@ -1,0 +1,28 @@
+{
+  "slug": "listing-ivv-tsmc-axp-vi-1x1",
+  "tag": "Niêm yết mới",
+  "title": "Hợp đồng<br><em>vĩnh cửu mới</em>",
+  "sub": "Liên kết cổ phiếu & ETF · USDT-M",
+  "footL": "hotcoin.com",
+  "risk": "Hợp đồng tương lai có rủi ro cao.",
+  "items": [
+    {
+      "base": "IVV",
+      "logo": "logo-ivv.png",
+      "n": "Quỹ ETF iShares Core S&P 500",
+      "lev": "Tối đa 20x"
+    },
+    {
+      "base": "TSMC",
+      "logo": "logo-tsmc.png",
+      "n": "TSMC · Taiwan Semiconductor",
+      "lev": "Tối đa 20x"
+    },
+    {
+      "base": "AXP",
+      "logo": "logo-axp.png",
+      "n": "American Express",
+      "lev": "Tối đa 25x"
+    }
+  ]
+}

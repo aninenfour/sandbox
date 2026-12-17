@@ -1,6 +1,7 @@
 # New listing: IVVUSDT, TSMCUSDT, AXPUSDT perpetual futures (Dec 17, 21:00 UTC+8)
 
-Images: listing-ivv-tsmc-axp-en-noir.png, -vi-noir.png, -pt-noir.png
+Images (1:1, no dates): listing-ivv-tsmc-axp-en-1x1.png, -vi-1x1.png, -pt-1x1.png
+Logos cropped from the design team's listing creative (iShares, TSMC, American Express).
 Link: [ANNOUNCEMENT LINK] (official page not confirmed yet; hotcoin.com showed a bot check)
 Internal only, not in posts: competitor/source columns from the listing sheet (Binance, MEXC, Bybit).
 
