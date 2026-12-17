@@ -64,10 +64,10 @@ body{margin:0;width:1080px;height:1350px;background:#07090A;font-family:'Inter T
 <div style="position:absolute;left:0;right:0;top:400px;height:100px;background:linear-gradient(180deg,rgba(7,9,10,0),#07090A)"></div>
 <div style="position:absolute;left:0;right:0;top:500px;bottom:0;background:#07090A"></div>
 <div style="position:absolute;${right ? 'right' : 'left'}:64px;top:64px;width:900px;text-align:${right ? 'right' : 'left'}">
- <div class="m" style="font-size:18px;letter-spacing:3px;color:${G}">BTC PRICED IN GOLD</div>
- <div style="font-weight:800;font-size:150px;letter-spacing:-6px;line-height:.9;margin-top:18px;color:${LIME}">12 oz</div>
- <div style="font-weight:700;font-size:38px;letter-spacing:-.8px;margin-top:16px;line-height:1.15">One bitcoin buys 12 ounces of gold.<br>Two years ago today, it bought 40.</div>
- <div style="font-weight:600;font-size:30px;letter-spacing:-.4px;margin-top:10px;line-height:1.2;color:${DIM}">The Dec 5 low of 11.5 oz was the<br>lowest since March 2023.</div>
+ <div class="m" style="font-size:18px;letter-spacing:3px;color:${G}">BITCOIN VS GOLD</div>
+ <div style="font-weight:800;font-size:150px;letter-spacing:-6px;line-height:.9;margin-top:18px;color:${LIME}">40 → 12</div>
+ <div style="font-weight:700;font-size:38px;letter-spacing:-.8px;margin-top:16px;line-height:1.15">1 bitcoin buys a lot less gold now.</div>
+ <div style="font-weight:600;font-size:30px;letter-spacing:-.4px;margin-top:10px;line-height:1.2;color:${DIM}">Two years ago: 40 ounces of gold.<br>Today: just 12.</div>
 </div>
 <div style="position:absolute;left:40px;right:40px;top:520px;bottom:100px;border-radius:22px;background:rgba(11,14,17,.76);backdrop-filter:blur(14px);border:1px solid ${LINE};padding:24px 30px 0">
  <div class="m" style="display:flex;justify-content:space-between;font-size:14px;letter-spacing:2px;color:${DIM}">
