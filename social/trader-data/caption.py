@@ -39,7 +39,7 @@ def fear():
     s = d['extreme_fear_streak_days']
     head = f"{s} days of extreme fear." if s > 1 else "Extreme fear."
     x = f"{head}\n\nThe crypto Fear & Greed Index reads {d['now']} out of 100 today. 🟩"
-    note = (f"Fear & Greed Index (alternative.me), {when}. Below 25 counts as extreme fear; "
+    note = (f"Crypto Fear & Greed Index, {when}. Below 25 counts as extreme fear; "
             f"it has stayed there since {nice(d['series'][-s][0])}.")
     return x, note, 'Not financial advice.', 'https://www.hotcoin.com/'
 
@@ -49,12 +49,23 @@ def stables():
     verb = 'fell' if d['d30'] < 0 else 'grew'
     x = (f"Stablecoin supply {verb} {B(abs(d['d30']))} in a month.\n\n"
          f"Total USD stablecoin supply is now {B(d['now'])}. 🟩")
-    note = (f"Total supply of USD-pegged stablecoins (DefiLlama), {when}. "
+    note = (f"Total supply of USD-pegged stablecoins, {when}. "
             f"Peak: {B(d['peak'][1])} on {nice(d['peak'][0])}.")
     return x, note, 'Not financial advice.', 'https://www.hotcoin.com/'
 
 
-x, note, risk, link = {'funding': funding, 'fear': fear, 'stables': stables}[d['type']]()
+def trending():
+    rows = d['rows'][:5]
+    top = rows[0]
+    arrow = lambda v: f"{'▲' if v >= 0 else '▼'}{abs(v):.0f}%" if abs(v) >= 10 else f"{'▲' if v >= 0 else '▼'}{abs(v):.1f}%"
+    lst = '\n'.join(f"{r['rank']}. ${r['sym']} {arrow(r['chg24'])}" for r in rows)
+    x = (f"Everyone is watching ${top['sym']} today. 🟩\n\nMost watched coins right now:\n{lst}"
+         + (f"\n\n@{top['x']}" if top.get('x') else ''))
+    note = f"Ranked by how many people looked each coin up in the last 24 hours. Price change is 24h, {when}."
+    return x, note, 'Not financial advice.', 'https://www.hotcoin.com/'
+
+
+x, note, risk, link = {'funding': funding, 'fear': fear, 'stables': stables, 'trending': trending}[d['type']]()
 x = x.replace('—', ',')
 out = f"""# Trader data {d['date']} 18:30 · {d['type']}
 

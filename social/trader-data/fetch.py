@@ -2,7 +2,7 @@
 """Daily 18:30 trader data post: data fetcher.
 
 Usage: python3 social/trader-data/fetch.py <type> [--date YYYY-MM-DD]
-Types: funding | stables | fear | oi   (see rota.json for the weekday plan)
+Types: funding | stables | fear | oi | trending   (see rota.json for the weekday plan)
 Writes social/trader-data/data/<date>-<type>.json with every number, its source URL and the fetch time.
 Every run also saves an open interest snapshot (snapshots/<date>.json) so the "oi" type can compare days.
 
@@ -13,6 +13,8 @@ Sources (all free, no key, reachable from the cloud, checked 2026-12-17):
   summed per coin. Venues with self-reported, implausible OI are left out on purpose.
 - Stablecoins: DefiLlama stablecoins.llama.fi/stablecoincharts/all (total USD-pegged supply, daily).
 - Fear & Greed: api.alternative.me/fng (daily, 0 to 100).
+- Trending: CoinGecko /search/trending (most searched coins, last 24h) + /coins/markets for 24h % (never named on
+  the graphic or in the caption, Alex Dec 17).
 - Coin logos: CoinGecko /coins/markets image. X handles: CoinGecko /coins/<id> links.twitter_screen_name.
 """
 import json, os, sys, time, datetime as dt, urllib.request, urllib.error
@@ -184,6 +186,26 @@ def t_oi(date):
     return {'type': 'oi', 'date': date, 'fetched': now8().isoformat(), 'up': up, 'down': down,
             'total': tot, 'total_prev': totp, 'sources': [f'{CG}/derivatives/exchanges/{v}' for v in OI_VENUES]}
 
+# exchange / trading-venue tokens: CLAUDE.md never-name-competitors rule
+VENUE = {'BNB', 'OKB', 'BGB', 'CRO', 'GT', 'KCS', 'MX', 'LEO', 'HYPE', 'ASTER', 'LIT', 'WOO', 'HT'}
+STABLE = {'USDT', 'USDC', 'DAI', 'FDUSD', 'USDE', 'PYUSD', 'TUSD', 'USDS'}
+
+
+def t_trending(date):
+    tr = get(f'{CG}/search/trending')['coins']
+    items = [c['item'] for c in tr if c['item']['symbol'].upper() not in NO_TAG_OR_SHOW | STABLE | VENUE][:5]
+    ids = [i['id'] for i in items]
+    mk = {m['id']: m for m in get(f'{CG}/coins/markets?vs_currency=usd&ids={",".join(ids)}&price_change_percentage=24h')}
+    meta = coin_meta(ids)
+    rows = []
+    for rank, i in enumerate(items, 1):
+        m = mk.get(i['id'], {})
+        rows.append({'rank': rank, 'sym': i['symbol'].upper(), 'coin_id': i['id'], 'name': i['name'],
+                     'mcap_rank': i.get('market_cap_rank'), 'price': m.get('current_price'),
+                     'chg24': m.get('price_change_percentage_24h'), 'x': meta.get(i['id'], {}).get('x')})
+    return {'type': 'trending', 'date': date, 'fetched': now8().isoformat(), 'rows': rows,
+            'sources': [f'{CG}/search/trending', f'{CG}/coins/markets']}
+
 
 if __name__ == '__main__':
     kind = sys.argv[1]
@@ -191,7 +213,7 @@ if __name__ == '__main__':
     if kind in ('stables', 'fear'):   # keep the daily OI history going on days without a derivatives post
         try: save_snapshot(date, oi_by_coin())
         except Exception as e: print('snapshot skipped:', e)
-    res = {'funding': t_funding, 'stables': t_stables, 'fear': t_fear, 'oi': t_oi}[kind](date)
+    res = {'funding': t_funding, 'stables': t_stables, 'fear': t_fear, 'oi': t_oi, 'trending': t_trending}[kind](date)
     p = f'{DIR}/data/{date}-{kind}.json'
     json.dump(res, open(p, 'w'), indent=1, default=str)
     print(p)

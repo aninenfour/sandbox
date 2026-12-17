@@ -84,6 +84,40 @@ ${head(s > 1 ? `${s} days of<br>extreme fear.` : 'Extreme fear<br>today.')}`,
   };
 }
 
+// ---------- TRENDING: the 5 coins everyone is watching today, as newspaper clippings; binoculars scan them ----------
+// Alex, Dec 17: "tops / comparison / stats" posts on the coins people talk about ($PI, memes); never name the data source.
+function trending() {
+  const rows = d.rows.slice(0, 5), top = rows[0];
+  const pct = (v) => `${v >= 0 ? '▲' : '▼'} ${Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0)}%`;
+  const strip = (r, i) => {
+    const y = 470 + i * 150, first = i === 0;
+    return L('s' + i, 370, y + 60, `<div style="position:absolute;left:60px;top:${y}px;width:620px;height:120px;transform:rotate(${[-2, 1.5, -1, 2, -1.5][i]}deg)">
+      <svg width="620" height="120" style="position:absolute;inset:0;overflow:visible;filter:drop-shadow(0 16px 20px rgba(0,0,0,.4))"><path d="${tornRect(0, 0, 620, 120, 11 + i * 7, 'lr')}" fill="${first ? LIME : PAPER}"/></svg>
+      <div class="m" style="position:absolute;left:26px;top:36px;font-size:40px;font-weight:700;color:${INK}">${r.rank}</div>
+      <img src="${logo(r.coin_id)}" style="position:absolute;left:84px;top:22px;width:76px;height:76px;border-radius:50%;background:#fff">
+      <div style="position:absolute;left:180px;top:26px;font-size:60px;font-weight:800;letter-spacing:-2px;line-height:1;color:${INK}">$${r.sym}</div>
+      <div style="position:absolute;right:24px;top:32px;font-size:52px;font-weight:800;letter-spacing:-1px;line-height:1;color:${first ? INK : (r.chg24 >= 0 ? '#17A86B' : LOSS)}">${pct(r.chg24)}</div></div>`);
+  };
+  return {
+    html: `
+<svg width="1080" height="1350" style="position:absolute;inset:0"><circle cx="880" cy="930" r="210" fill="${LIME}"/></svg>
+${L('binos', 880, 940, `<img src="${art('binoculars')}" style="position:absolute;left:690px;top:810px;width:380px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))">`)}
+${rows.map(strip).join('')}
+${head(`Everyone is watching<br>$${top.sym} today.`, 150, 100)}`,
+    // binoculars scan up and down the list; each clipping gets "stamped" in turn, then #1 pops
+    frame: `
+      set('binos', -14 * Math.sin(TAU * t), 18 * Math.sin(TAU * 2 * t), 5 * Math.sin(TAU * t));
+      for (let i = 0; i < ${rows.length}; i++) {
+        const a = i * .13, u = (t - a) / .12;
+        const on = u >= 0 && u < 1, k = on ? Math.sin(Math.PI * u) : 0;
+        let sc = 1 + .06 * k, rx = 0;
+        if (i === 0 && t > .72) { const v = (t - .72) / .28; sc = 1 + .1 * Math.sin(Math.PI * Math.min(v * 2, 1)); }
+        if (on) rx = 14 * k;
+        set('s' + i, rx, 0, 1.5 * k * (i % 2 ? 1 : -1), sc);
+      }`
+  };
+}
+
 // ---------- FUNDING: bears pay bulls (or the other way round). Alex, Dec 17: "is this good or bad?" was unclear,
 // so the picture now shows who pays whom: coins with the project's logo fly from the paying animal to the paid one.
 function funding() {
@@ -160,7 +194,7 @@ ${head(txt, 150, 100)}`,
   };
 }
 
-const C = {fear, funding, stables}[d.type]();
+const C = {fear, funding, stables, trending}[d.type]();
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;700&display=block');
 *{margin:0;padding:0;box-sizing:border-box}

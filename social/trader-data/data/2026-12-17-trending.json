@@ -1,0 +1,61 @@
+{
+ "type": "trending",
+ "date": "2026-12-17",
+ "fetched": "2026-12-17T17:14:48.007073+08:00",
+ "rows": [
+  {
+   "rank": 1,
+   "sym": "NOT",
+   "coin_id": "notcoin",
+   "name": "Notcoin",
+   "mcap_rank": 467,
+   "price": 0.00034554,
+   "chg24": 56.25815,
+   "x": "thenotcoin"
+  },
+  {
+   "rank": 2,
+   "sym": "BTC",
+   "coin_id": "bitcoin",
+   "name": "Bitcoin",
+   "mcap_rank": 1,
+   "price": 44828,
+   "chg24": 1.56862,
+   "x": "bitcoin"
+  },
+  {
+   "rank": 3,
+   "sym": "GEN",
+   "coin_id": "genlayer",
+   "name": "GenLayer",
+   "mcap_rank": 658,
+   "price": 0.03252153,
+   "chg24": 13.87817,
+   "x": "GenLayer"
+  },
+  {
+   "rank": 4,
+   "sym": "SOL",
+   "coin_id": "solana",
+   "name": "Solana",
+   "mcap_rank": 7,
+   "price": 56.25,
+   "chg24": 1.46755,
+   "x": null
+  },
+  {
+   "rank": 5,
+   "sym": "TAO",
+   "coin_id": "bittensor",
+   "name": "Bittensor",
+   "mcap_rank": 42,
+   "price": 157.62,
+   "chg24": 4.16403,
+   "x": "opentensor"
+  }
+ ],
+ "sources": [
+  "https://api.coingecko.com/api/v3/search/trending",
+  "https://api.coingecko.com/api/v3/coins/markets"
+ ]
+}
