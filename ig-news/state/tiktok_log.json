@@ -1287,11 +1287,12 @@
   "format": "photo",
   "topic": "Academy: Who won 2026 so far?",
   "hook": "Micron is up 169% in 2026. $BTC is down 49%",
-  "status": "scheduled",
+  "status": "published",
   "note": "scheduled 08:32 Dec 17 (photo, tt/01-04)",
   "doc_row": true,
   "media_commit": "329ef18e2436089559ffcf0e4107fed3bf5d41d7",
-  "publer_id": "6b22bb39c7a4f7333aacbb76"
+  "publer_id": "6b22bb39c7a4f7333aacbb76",
+  "tiktok_url": "https://www.tiktok.com/@hotcoin.com/video/7720064188848033045"
  },
  {
   "id": "2026-12-17-chartlesson-btc-halving-cycle",

@@ -5096,7 +5096,7 @@
   "type": "academy",
   "slot": "2026-12-17T08:30:00+08:00",
   "title": "Data Day: Who won 2026 so far? Micron +169%, Bitcoin -49% (Dec 31 2025 close -> Hotcoin prices Dec 16 16:14). Bars: Micron +169, Apple +21, Amazon +9, S&P 500 +2, Gold -16, Nvidia -35, Bitcoin -49, Ethereum -53. ngrid $1,000 -> $2,690 / $1,211 / $842 / $505. nchart Micron +325% at the Jun 25 top ($1,213.56), -37% since; reports Dec 17 after the US close.",
-  "status": "scheduled",
+  "status": "published",
   "variant": "b",
   "layouts": [
    "nhero-q",
@@ -5123,7 +5123,8 @@
    "ig_story": "6b22bb6cc7a4f7333aacbc8e",
    "x_research": "6b22bb8282c03eb77a4b6443"
   },
-  "note_dec17": "Scheduled Dec 17 00:19-00:26 UTC+8 (catch-up run after Publer outage): one submit per account, captions and first comment exactly as post.json (lint PASS), media pinned at 329ef18. One listing confirmed exactly one post per channel. Channel set unchanged (proposed 'Grow IG and TikTok' changes not confirmed by owner)."
+  "note_dec17": "Scheduled Dec 17 00:19-00:26 UTC+8 (catch-up run after Publer outage): one submit per account, captions and first comment exactly as post.json (lint PASS), media pinned at 329ef18. One listing confirmed exactly one post per channel. Channel set unchanged (proposed 'Grow IG and TikTok' changes not confirmed by owner).",
+  "ig_url": "https://www.instagram.com/p/DhB5R9WirR0/"
  },
  {
   "id": "2026-12-17-gemini-28-to-1",
