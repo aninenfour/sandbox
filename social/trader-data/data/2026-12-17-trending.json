@@ -1,7 +1,7 @@
 {
  "type": "trending",
  "date": "2026-12-17",
- "fetched": "2026-12-17T17:14:48.007073+08:00",
+ "fetched": "2026-12-17T17:31:15.039547+08:00",
  "rows": [
   {
    "rank": 1,
@@ -9,29 +9,29 @@
    "coin_id": "notcoin",
    "name": "Notcoin",
    "mcap_rank": 467,
-   "price": 0.00034554,
-   "chg24": 56.25815,
+   "price": 0.00034627,
+   "chg24": 56.38925,
    "x": "thenotcoin"
   },
   {
    "rank": 2,
+   "sym": "GEN",
+   "coin_id": "genlayer",
+   "name": "GenLayer",
+   "mcap_rank": 642,
+   "price": 0.03303007,
+   "chg24": 14.62215,
+   "x": "GenLayer"
+  },
+  {
+   "rank": 3,
    "sym": "BTC",
    "coin_id": "bitcoin",
    "name": "Bitcoin",
    "mcap_rank": 1,
-   "price": 44828,
-   "chg24": 1.56862,
+   "price": 44890,
+   "chg24": 2.6485,
    "x": "bitcoin"
-  },
-  {
-   "rank": 3,
-   "sym": "GEN",
-   "coin_id": "genlayer",
-   "name": "GenLayer",
-   "mcap_rank": 658,
-   "price": 0.03252153,
-   "chg24": 13.87817,
-   "x": "GenLayer"
   },
   {
    "rank": 4,
@@ -39,8 +39,8 @@
    "coin_id": "solana",
    "name": "Solana",
    "mcap_rank": 7,
-   "price": 56.25,
-   "chg24": 1.46755,
+   "price": 56.34,
+   "chg24": 2.28662,
    "x": null
   },
   {
@@ -49,8 +49,8 @@
    "coin_id": "bittensor",
    "name": "Bittensor",
    "mcap_rank": 42,
-   "price": 157.62,
-   "chg24": 4.16403,
+   "price": 157.85,
+   "chg24": 5.48596,
    "x": "opentensor"
   }
  ],
