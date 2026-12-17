@@ -10,19 +10,19 @@
       56.1
     ],
     [
-      86.58,
-      99.93
-    ],
-    [
       140.22,
       151.62
+    ],
+    [
+      86.58,
+      99.93
     ]
   ],
   "seg_crops": [
     "902:860:509:165",
     "902:860:509:165",
-    "902:860:569:160",
-    "902:860:719:165"
+    "902:860:719:165",
+    "902:860:569:160"
   ],
   "transcript": "src/qday3.txt.json",
   "kicker": "",
@@ -35,28 +35,34 @@
     "pair": "btc",
     "cashtag": "$BTC",
     "logo": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png",
-    "window_min": 240
+    "speech": {
+      "start_utc": "2026-10-21T18:00:00Z",
+      "minutes": 46,
+      "seg_at": [
+        26.9,
+        49.9,
+        1987.5,
+        2386.5
+      ],
+      "note": "Global Encryption Day Summit 2026, session 5 Q-Day; start time approx (session last of 5, ~14:00 EDT). seg_at = session second where each segment starts."
+    }
   },
   "names": [
     [
       "Svea Windwehr",
-      "POLICY MANAGER, MOZILLA",
-      84530.89
+      "POLICY MANAGER, MOZILLA"
     ],
     [
       "Svea Windwehr",
-      "POLICY MANAGER, MOZILLA",
-      84530.89
-    ],
-    [
-      "Fabiana da Pieve",
-      "POST-QUANTUM TEAM LEADER, EU COMMISSION",
-      84530.89
+      "POLICY MANAGER, MOZILLA"
     ],
     [
       "Neha Kochar",
-      "DIRECTOR OF ENGINEERING, MOZILLA",
-      84530.89
+      "DIRECTOR OF ENGINEERING, MOZILLA"
+    ],
+    [
+      "Fabiana da Pieve",
+      "POST-QUANTUM TEAM LEADER, EU COMMISSION"
     ]
   ]
 }

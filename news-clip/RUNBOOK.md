@@ -22,12 +22,16 @@ One run = one finished news-clip reel posted to Instagram (Reel), TikTok and Fac
 - Layout (owner Dec 15 v3): no kicker/date line, no extra story row on the band; the headline sits on the bottom safe line
   (280 px reserve), the band and divider stack above it and the footage fills the rest. Put each speaker's name + role in
   clip.json "names" (one entry per segment): a name tag shows above the ticker for that segment.
-- Price when they said it (owner Dec 17): add the ticker asset's price at the moment of the speech as the 3rd item of each
-  "names" entry, e.g. ["Neha Kochar", "DIRECTOR OF ENGINEERING, MOZILLA", 84530.89]. The tag then shows
-  "$BTC WHEN SAID $84.5K -47% SINCE" next to the name. Use the Hotcoin 1h bar of the speech time when the date is within
-  ~21 days, else the daily close of that day (UTC+8); note which in caption.md. Old archive dates before Hotcoin's data
-  (2019) use CoinGecko history, checked against a second source.
-- The first build freezes the data in `clips/<slug>/ticker-data.json`; re-renders reuse it so numbers match the caption.
+- The graph IS the price during the speech (owner Dec 17: "btc during speech is the one and only animated graph"). No
+  "when said" chip, no last-4h graph. Add `"speech"` to the ticker block:
+  `{"start_utc": "2026-10-21T18:00:00Z", "minutes": 46, "seg_at": [26.9, 49.9, 1987.5, 2386.5]}` where start_utc = when the
+  talk/video started, minutes = its length, seg_at = second into the talk where each segment starts. The band replays the
+  real 1-minute price of the minute each person was speaking, fast-forwards at cuts, and the pill shows "33:07 INTO TALK".
+  Order segments chronologically so the line only moves forward. Kicker reads "$BTC · WHILE THEY SPOKE".
+  Data: Hotcoin 1m bars if the talk is within ~8 h, else public exchange 1m klines (internal only, never named on screen
+  or in copy). If the exact start time is unknown, use the best published schedule and say "approx" in caption.md.
+  Caption: "While they spoke, $BTC traded around $X to $Y. Today it's about $Z (Hotcoin price, <date, time> UTC+8)."
+- The first build freezes the data in `clips/<slug>/ticker-data.json` (speech mode: `ticker-speech.json`); re-renders reuse it so numbers match the caption.
   Build and post the same day; the caption says the time of the price ("Hotcoin $BTC, Dec 15, 14:00 UTC+8").
 - Footage priority: (1) same-week video of the person in the news under a free licence (government = public domain,
   CC BY / CC BY-SA conference uploads), (2) archive of a person this week's news makes relevant. Check the licence is the

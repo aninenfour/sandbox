@@ -2,7 +2,7 @@ Satoshi's ~1M $BTC is worth about $45B today. Should it be frozen before quantum
 
 🔐 Proposals to freeze old coins whose keys a future quantum computer could break are splitting bitcoiners. Critics say freezing anyone's coins breaks bitcoin's own property rules.
 🎙 Oct 21, 2026, Global Encryption Day Summit: Mozilla and European Commission experts on what quantum computers could break, and why signatures are the worry.
-📉 When they said it, $BTC was about $84.5K. Today it's about $44.7K (Hotcoin price, Dec 17).
+📉 While they spoke, $BTC traded around $84.6K to $84.8K. Today it's about $44.9K (Hotcoin price, Dec 17, 11:16 UTC+8).
 
 Freeze them or leave them? 🧊/🔓
 
