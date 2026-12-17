@@ -415,3 +415,8 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - Bot meme v2 (Dec 15, 2026): Prelinger Archives (public domain) "The Lady and the Stock Exchange" (1962, NYSE facade, trading floor, broker huddle) archive.org/details/rpladyandthestockexchangethe, and "Up and Down New York" (1930s, legs walking, skyscraper canyons, straw-hat crowd) archive.org/details/6115_Up_and_Down_New_York_01_33_43_00, graded green with code rain for the Matrix-style beat. Memes supplied by the user: T-1000 polaroid still (Terminator 2) with our ROI card in the photo, and the hiding-girl/endoskeleton meme relabelled. Rights for the user-supplied memes confirmed by the user.
 - "Bot vs me" nuke meme (Dec 15, 2026): template video supplied by the user (x.com/litteralyme0/status/2132776576467227034, livestream clip); people cut out with rembg and placed on our own trading-room scene, original template audio. Rights confirmed by the user.
   - v3 (Dec 16): template voice separated with demucs (htdemucs vocals stem) instead of the loud original mix; SFX from uisfx 0.4.0 (CC0: mechanical press, cinematic warning/error, soft hover, glass success); music original.
+
+## Daily 18:30 trader data post, editorial art (social/trader-data/art, Dec 17 2026), Unsplash License
+- Terrified stone mask: Massimo Virgilio, https://unsplash.com/photos/h9143TsQjHQ
+- Bronze bear statue: Bradley Andrews, https://unsplash.com/photos/nFRq9vuF2SY
+- Stacked coins: Ibrahim Rifath, https://unsplash.com/photos/OApHds2yEGQ
