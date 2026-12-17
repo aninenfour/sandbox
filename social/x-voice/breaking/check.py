@@ -41,7 +41,7 @@ FEEDS = {
     "SEC": "https://www.sec.gov/news/pressreleases.rss",
 }
 GNEWS_QUERIES = [
-    "bitcoin", "crypto", "ethereum", "Federal Reserve rate", "stablecoin",
+    "bitcoin", "crypto", "ethereum", "Federal Reserve rate", "Bank of England rates", "ECB rate decision", "Bank of Japan rate", "stablecoin",
     "SEC crypto", "crypto ETF", "Nvidia stock", "gold price record",
 ]
 WATCH = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT", "DOGEUSDT"]
