@@ -8,6 +8,7 @@
 // 686 x Welcome Skateboards (themanual.com). Supreme free box-logo sticker, Vans checkerboard, Arc'teryx / Carhartt WIP
 // icon-only branding are long-standing, well documented practices.
 // v2 renders (pattern refs = pat-ink/pat-white drawn from the same vector pattern): 20 to 33, about $0.56 more.
+// v3 (Alex, Dec 17 pm): bigger stickers, large-scale pattern refs (pat-*-L, cell 220px), fade-dot gaiter back, hip flask. Renders 40 to 48.
 // Run: PW_PATH=$(npm root -g)/playwright node social/merch-snow/render.mjs
 import {createRequire} from 'module';
 import fs from 'fs';
@@ -27,12 +28,12 @@ const sym = (x, y, s, hook = '#fff', dot = GREEN) =>
 
 // "Dot check": vans-style offset grid, symbol and plain dot alternating
 function pattern(w, h, bg = INK, hk = '#fff') {
-  const c = 74;
+  const c = 110;
   let s = '';
   for (let r = -1; r * c < h + c; r++)
     for (let k = -1; k * c < w + c; k++) {
       const x = k * c + (r % 2 ? c / 2 : 0), y = r * c;
-      s += (k + r) % 2 === 0 ? sym(x + 14, y + 14, 46, hk) : `<circle cx="${x + 37}" cy="${y + 37}" r="13" fill="${GREEN}"/>`;
+      s += (k + r) % 2 === 0 ? sym(x + 21, y + 21, 68, hk) : `<circle cx="${x + 55}" cy="${y + 55}" r="19" fill="${GREEN}"/>`;
     }
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${bg}"/>${s}</svg>`;
 }
@@ -44,24 +45,24 @@ const typeSticker = (word, en, bg, fg, rot) =>
 // smaller marks, no green hats (white instead), more Dot check pattern, + flask, washed cap, Taobao-ready items.
 const T = {give: ['送', 'GIVE'], sell: ['卖', 'SELL'], free: ['随单送', 'FREE'], nfs: ['非卖品', 'NOT FOR SALE']};
 const ITEMS = [
-  ['21.jpg', '雪板贴纸套装', 'Board sticker kit', 'free'],
+  ['40.jpg', '雪板贴纸套装', 'Board sticker kit', 'free'],
   ['01.jpg', '雪镜', 'Goggles', 'sell'],
   ['22.jpg', '毛线帽', 'Beanies', 'give'],
   ['25.jpg', '水洗棒球帽', 'Washed caps', 'sell'],
-  ['30.jpg', '印花脖套', 'Pattern gaiter', 'give'],
-  ['24.jpg', '保温杯', 'Flasks', 'sell'],
+  ['04.jpg', '渐变点脖套', 'Fade-dot gaiter', 'give'],
+  ['46.jpg', '随身酒壶', 'Hip flask', 'sell'],
   ['07.jpg', '小绿点解压球', 'Squish 101', 'give'],
   ['13.jpg', '小绿点贴纸', 'Squish stickers', 'free'],
   ['06.jpg', '止滑垫', 'Stomp pad', 'sell'],
   ['09.jpg', '雪卡套', 'Lift-pass clip', 'give'],
   ['23.jpg', '骑手头盔', 'Riders Only helmet', 'nfs'],
   ['02.jpg', '墨镜', 'Shades', 'sell'],
-  ['26.jpg', '滑雪袜', 'Snow socks', 'sell'],
+  ['42.jpg', '滑雪袜', 'Snow socks', 'sell'],
   ['27.jpg', '徽章', 'Enamel pins', 'give'],
-  ['28.jpg', '手机壳', 'Phone case', 'sell'],
-  ['33.jpg', '暖宝宝', 'Hand warmers', 'give'],
-  ['32.jpg', '挂绳', 'Lanyard', 'give'],
-  ['31.jpg', '雪板包', 'Board bag', 'sell'],
+  ['48.jpg', '手机壳', 'Phone case', 'sell'],
+  ['43.jpg', '暖宝宝', 'Hand warmers', 'give'],
+  ['44.jpg', '挂绳', 'Lanyard', 'give'],
+  ['47.jpg', '雪板包', 'Board bag', 'sell'],
 ];
 
 const tile = ([img, zh, en, t], i) => `

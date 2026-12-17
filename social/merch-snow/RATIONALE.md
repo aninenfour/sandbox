@@ -1,10 +1,16 @@
-# Hotcoin Snow 周边 Drop 01: rationale (v2, Dec 17 2026)
+# Hotcoin Snow 周边 Drop 01: rationale (v3, Dec 17 2026)
 
 Sheet: `hotcoin-snow-merch-sheet` (Chinese main, English sub, no body copy on the sheet; everything explanatory lives here).
 
 ## Idea
 一个点，就够了 / The dot is the logo. No product writes "Hotcoin". Each piece carries one of: the mark (small), the green dot, the 101 squish ball, or the 点格纹 Dot check pattern. Colours: ink, white, Hotcoin green #7EC25A.
 Tiers: 送 Give (events, sign-ups) · 卖 Sell (limited drops) · 非卖品 Riders Only (never sold).
+
+## v3 changes (Alex, Dec 17 pm)
+- Board stickers bigger (hand-size).
+- Pattern scale tripled on phone case, socks, hand warmers, lanyard, board bag, flask.
+- Gaiter back to the fade green-dot style (Alex: much cooler than the all-over pattern).
+- Drinking flask: 随身酒壶 hip flask (engraved steel + pattern leather) replaces the thermos tile. Thermos stays as an option, see below.
 
 ## v2 changes (Alex's notes)
 - Logos smaller: hero jacket now has a small chest/back dot; helmet uses a 4 cm sticker instead of a giant mark.
@@ -26,8 +32,8 @@ Tiers: 送 Give (events, sign-ups) · 卖 Sell (limited drops) · 非卖品 Ride
 2. 雪镜 Goggles (sell): strap jacquard repeat, green mirror lens, nothing on the frame. Strap is the one billboard worn all day.
 3. 毛线帽 Beanies (give): black with dot patch, off-white with mark patch. Cheapest item that reads as a brand.
 4. 水洗棒球帽 Washed caps (sell): faded charcoal and stone, small embroidered mark. City and après piece.
-5. 印花脖套 Pattern gaiter (give): full Dot check. Worn in every photo, best event giveaway.
-6. 保温杯 Flasks (sell): pattern wrap or white with a small mark. Daily-use item in China, long life on desks.
+5. 渐变点脖套 Fade-dot gaiter (give): halftone green dots fading up the face. Worn in every photo, best event giveaway.
+6. 随身酒壶 Hip flask (sell): brushed steel with an engraved mark, or pattern-wrapped. Après and lift-top piece. Option: 保温杯 thermos in the same two finishes (rendered in v2).
 7. 小绿点解压球 Squish 101 (give, hero): the 101 dot stress ball with goggles. The piece people film.
 8. 小绿点贴纸 Squish stickers (free): six moods. Final art must be redrawn from the 101 rig (two AI stickers grew a mouth and nubs).
 9. 止滑垫 Stomp pad (sell): snow-only object, in every POV clip.
@@ -50,4 +56,4 @@ Tiers: 送 Give (events, sign-ups) · 卖 Sell (limited drops) · 非卖品 Ride
 - IP: a one-eyed green ball with a brow is close to a famous studio monster. Ours has no mouth or limbs. Trademark search before selling the squish ball.
 - AI renders are concepts; marks are slightly off in places. Production files use the official SVG and the vector Dot check pattern only.
 
-Generation: fal-ai/nano-banana/edit, about 29 images at $0.0398, about $1.15 total.
+Generation: fal-ai/nano-banana/edit, about 38 images at $0.0398, about $1.50 total.
