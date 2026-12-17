@@ -23,7 +23,4 @@ end = HEADER_END + 1 + sum(2 + u16(t) for t in data)
 reqs.append({"updateTextStyle": {"range": {"startIndex": HEADER_END + 1, "endIndex": end, "tabId": TAB},
                                  "textStyle": {"bold": False, "fontSize": {"magnitude": 9, "unit": "PT"}},
                                  "fields": "bold,fontSize"}})
-reqs.append({"updateTableRowStyle": {"tableStartLocation": {"index": TABLE_START, "tabId": TAB},
-                                     "rowIndices": [1], "tableRowStyle": {"tableHeader": False},
-                                     "fields": "tableHeader"}})
 print(json.dumps({"requests": reqs}, ensure_ascii=False))
