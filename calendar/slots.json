@@ -327,10 +327,20 @@
    "owner": "ig-news",
    "pillar": "learn",
    "accounts": [
-    "facebook",
-    "telegram"
+    "facebook"
    ],
    "note": "Off the IG feed and no TikTok (Dec 15 slate): IG Story (free), FB, TG; Research X at 20:30. 08:30 during the Dec 14-20 test"
+  },
+  {
+   "id": "academy-tg",
+   "time": "19:30",
+   "days": "daily",
+   "owner": "ig-news",
+   "pillar": "learn",
+   "accounts": [
+    "telegram"
+   ],
+   "note": "Academy on Telegram, 30 min after the FB post so it clears the 60 min gap after trader data at 18:30"
   },
   {
    "id": "research-pm",
