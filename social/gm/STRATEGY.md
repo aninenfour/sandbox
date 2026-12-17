@@ -59,6 +59,9 @@ Writes `social/gm/out/<date>/plan.json`, `caption.txt` and, on photo days, `gm-<
 Photo inbox: `social/gm/inbox/<date>.jpg` (AI image from `prompts.json` or a team photo). Check every image for stray text, fake UI, extra fingers.
 No third-party brands or faces in the photo.
 
+## Calendar guard, shadow week (Alex, Dec 17)
+Right before the first `submit_publer_posts` call, run the hook in `calendar/ROUTINES.md` on the default branch (steps A to D; read it with `git fetch -q origin claude/pexels-pixabay-api-access-7iwjqa && git show FETCH_HEAD:calendar/ROUTINES.md`, or from branch claude/project-thread-plevpw until that PR merges) with `--pipeline gm --accounts x_main --at <the GM post time, UTC+8> --story "<2-3 key words>"` (add `--priority P1` for a campaign launch or last day). Append the `[guard-shadow]` lines to `social/gm/guard-shadow.log` and commit it with the run. This only logs: whatever it prints, post exactly as today. If the hook fails, log the error and post anyway.
+
 ## The v1 rendered cards (`render.mjs`)
 The report shows rendered/CGI GMs underperform real photos, so these are **not** the daily format any more. Keep them for one-off moments
 (GM streak milestones like day 100, Chinese account, event mornings).
