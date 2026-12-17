@@ -1,0 +1,46 @@
+{
+  "slug": "listing-ivv-tsmc-axp-en",
+  "tone": "new",
+  "tag": "New Listing",
+  "noirTitle": "3 new perpetuals<br><em>live Dec 17</em>",
+  "title": "",
+  "title2": "Stock & ETF-linked futures",
+  "sub": "All times UTC+8",
+  "risk": "Futures carry high risk. Trade responsibly.",
+  "i18n": {
+    "footL": "hotcoin.com · Announcements",
+    "unit": "contracts"
+  },
+  "cards": [
+    {
+      "head": "Perpetual futures",
+      "items": [
+        {
+          "t": "IVVUSDT",
+          "n": "iShares Core S&P 500 ETF",
+          "lev": "20x"
+        },
+        {
+          "t": "TSMCUSDT",
+          "n": "TSMC · Taiwan Semiconductor",
+          "lev": "20x"
+        },
+        {
+          "t": "AXPUSDT",
+          "n": "American Express",
+          "lev": "25x"
+        }
+      ],
+      "rows": [
+        [
+          "Trading opens",
+          "Dec 17 · 21:00"
+        ],
+        [
+          "Max leverage",
+          "Up to 25x"
+        ]
+      ]
+    }
+  ]
+}

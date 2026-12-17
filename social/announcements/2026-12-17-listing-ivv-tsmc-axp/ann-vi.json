@@ -1,0 +1,47 @@
+{
+  "slug": "listing-ivv-tsmc-axp-vi",
+  "tone": "new",
+  "tag": "Niêm yết mới",
+  "noirTitle": "3 hợp đồng mới<br><em>mở ngày 17/12</em>",
+  "title": "",
+  "title2": "Hợp đồng liên kết cổ phiếu & ETF",
+  "sub": "Giờ UTC+8",
+  "risk": "Hợp đồng tương lai có rủi ro cao. Hãy giao dịch có trách nhiệm.",
+  "i18n": {
+    "footL": "hotcoin.com · Thông báo",
+    "unit": "hợp đồng"
+  },
+  "cards": [
+    {
+      "head": "Hợp đồng vĩnh cửu",
+      "items": [
+        {
+          "t": "IVVUSDT",
+          "n": "Quỹ ETF iShares Core S&P 500",
+          "lev": "20x"
+        },
+        {
+          "t": "TSMCUSDT",
+          "n": "TSMC · Taiwan Semiconductor",
+          "lev": "20x"
+        },
+        {
+          "t": "AXPUSDT",
+          "n": "American Express",
+          "lev": "25x"
+        }
+      ],
+      "rows": [
+        [
+          "Mở giao dịch",
+          "17/12 · 21:00"
+        ],
+        [
+          "Đòn bẩy",
+          "Tối đa 25x"
+        ]
+      ]
+    }
+  ],
+  "h1Size": 70
+}

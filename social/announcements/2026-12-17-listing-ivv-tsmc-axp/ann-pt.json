@@ -1,0 +1,47 @@
+{
+  "slug": "listing-ivv-tsmc-axp-pt",
+  "tone": "new",
+  "tag": "Nova listagem",
+  "noirTitle": "3 novos perpétuos<br><em>em 17/12</em>",
+  "title": "",
+  "title2": "Futuros ligados a ações e ETF",
+  "sub": "Horário UTC+8",
+  "risk": "Futuros envolvem alto risco. Negocie com responsabilidade.",
+  "i18n": {
+    "footL": "hotcoin.com · Anúncios",
+    "unit": "contratos"
+  },
+  "cards": [
+    {
+      "head": "Contratos perpétuos",
+      "items": [
+        {
+          "t": "IVVUSDT",
+          "n": "ETF iShares Core S&P 500",
+          "lev": "20x"
+        },
+        {
+          "t": "TSMCUSDT",
+          "n": "TSMC · Taiwan Semiconductor",
+          "lev": "20x"
+        },
+        {
+          "t": "AXPUSDT",
+          "n": "American Express",
+          "lev": "25x"
+        }
+      ],
+      "rows": [
+        [
+          "Início das negociações",
+          "17/12 · 21:00"
+        ],
+        [
+          "Alavancagem",
+          "Até 25x"
+        ]
+      ]
+    }
+  ],
+  "h1Size": 70
+}
