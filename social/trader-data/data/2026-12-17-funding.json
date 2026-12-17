@@ -1,149 +1,122 @@
 {
  "type": "funding",
  "date": "2026-12-17",
- "fetched": "2026-12-17T10:26:02.795651+08:00",
+ "fetched": "2026-12-17T17:34:20.633220+08:00",
  "min_oi": 30000000.0,
  "base_apr": 10.95,
- "n_negative": 11,
+ "n_negative": 5,
  "n_crowded_long": 0,
- "markets_checked": 34,
+ "markets_checked": 35,
  "longs": [],
  "shorts": [
   {
    "sym": "STRK",
    "coin_id": "starknet",
-   "apr": -88.75918160000002,
-   "oi": 55180397.11784,
+   "apr": -123.074788,
+   "oi": 61585355.80658905,
    "venues": [
     {
-     "rate_pct": -0.034871,
+     "rate_pct": -0.055333,
      "interval_h": 4.0
     },
     {
-     "rate_pct": -0.01672748,
+     "rate_pct": -0.02034265,
      "interval_h": 1.0
     },
     {
-     "rate_pct": -0.019807,
+     "rate_pct": -0.031892,
      "interval_h": 4.0
     }
    ],
    "name": "Starknet",
    "image": "https://coin-images.coingecko.com/coins/images/26433/large/starknet.png?1696525507",
-   "price": 0.0381166,
+   "price": 0.03971075,
    "x": "Starknet",
    "hotcoin_url": "https://www.hotcoin.com/en_US/contract/exchange/trade/?tradeName=strkusdt"
   },
   {
+   "sym": "LTC",
+   "coin_id": "litecoin",
+   "apr": -8.7110608,
+   "oi": 101307183.93641923,
+   "venues": [
+    {
+     "rate_pct": -0.008155,
+     "interval_h": 8.0
+    },
+    {
+     "rate_pct": -3.3990000000000005e-05,
+     "interval_h": 1.0
+    },
+    {
+     "rate_pct": -0.015439,
+     "interval_h": 8.0
+    }
+   ],
+   "name": "Litecoin",
+   "image": "https://coin-images.coingecko.com/coins/images/2/large/litecoin.png?1696501400",
+   "price": 40.03,
+   "x": "LTCFoundation",
+   "hotcoin_url": "https://www.hotcoin.com/en_US/contract/exchange/trade/?tradeName=ltcusdt"
+  },
+  {
+   "sym": "TRX",
+   "coin_id": "tron",
+   "apr": -8.002449799999999,
+   "oi": 107192261.93044509,
+   "venues": [
+    {
+     "rate_pct": -0.003955,
+     "interval_h": 8.0
+    },
+    {
+     "rate_pct": -0.00065719,
+     "interval_h": 1.0
+    },
+    {
+     "rate_pct": -0.012712,
+     "interval_h": 8.0
+    }
+   ],
+   "name": "TRON",
+   "image": "https://coin-images.coingecko.com/coins/images/1094/large/photo_2026-04-13_09-59-16.png?1776048311",
+   "price": 0.278905,
+   "x": "trondao",
+   "hotcoin_url": "https://www.hotcoin.com/en_US/contract/exchange/trade/?tradeName=trxusdt"
+  },
+  {
+   "sym": "HBAR",
+   "coin_id": "hedera-hashgraph",
+   "apr": -4.6819134,
+   "oi": 32875411.91384045,
+   "venues": [
+    {
+     "rate_pct": -0.002144,
+     "interval_h": 8.0
+    },
+    {
+     "rate_pct": -0.00045227,
+     "interval_h": 1.0
+    },
+    {
+     "rate_pct": -0.007064999999999999,
+     "interval_h": 8.0
+    }
+   ],
+   "name": "Hedera",
+   "image": "https://coin-images.coingecko.com/coins/images/3688/large/hbar.png?1696504364",
+   "price": 0.04568018,
+   "x": "hedera",
+   "hotcoin_url": "https://www.hotcoin.com/en_US/contract/exchange/trade/?tradeName=hbarusdt"
+  },
+  {
    "sym": "WLD",
    "coin_id": "worldcoin-wld",
-   "apr": -51.004691199999996,
-   "oi": 80980484.48948354,
+   "apr": -0.7781799999999999,
+   "oi": 83447342.66735715,
    "venues": [
     {
-     "rate_pct": -0.049046,
-     "interval_h": 8.0
-    },
-    {
-     "rate_pct": -0.00463261,
-     "interval_h": 1.0
-    },
-    {
-     "rate_pct": -0.053632,
-     "interval_h": 8.0
-    }
-   ],
-   "name": "Worldcoin",
-   "image": "https://coin-images.coingecko.com/coins/images/31069/large/worldcoin.jpeg?1696529903",
-   "price": 0.194254,
-   "x": "worldcoin",
-   "hotcoin_url": "https://www.hotcoin.com/en_US/contract/exchange/trade/?tradeName=wldusdt"
-  },
-  {
-   "sym": "SUI",
-   "coin_id": "sui",
-   "apr": -18.755714799999996,
-   "oi": 95632181.01274382,
-   "venues": [
-    {
-     "rate_pct": -0.015286,
-     "interval_h": 8.0
-    },
-    {
-     "rate_pct": 8.981000000000001e-05,
-     "interval_h": 1.0
-    },
-    {
-     "rate_pct": -0.036818000000000004,
-     "interval_h": 8.0
-    }
-   ],
-   "name": "Sui",
-   "image": "https://coin-images.coingecko.com/coins/images/26375/large/sui-ocean-square.png?1727791290",
-   "price": 0.53375,
-   "x": "SuiNetwork",
-   "hotcoin_url": "https://www.hotcoin.com/en_US/contract/exchange/trade/?tradeName=suiusdt"
-  },
-  {
-   "sym": "BCH",
-   "coin_id": "bitcoin-cash",
-   "apr": -14.0412872,
-   "oi": 66447897.427285895,
-   "venues": [
-    {
-     "rate_pct": -0.012588,
-     "interval_h": 8.0
-    },
-    {
-     "rate_pct": -0.00175891,
-     "interval_h": 1.0
-    },
-    {
-     "rate_pct": -0.01181,
-     "interval_h": 8.0
-    }
-   ],
-   "name": "Bitcoin Cash",
-   "image": "https://coin-images.coingecko.com/coins/images/780/large/bitcoin-cash-circle.png?1696501932",
-   "price": 179.2,
-   "x": null,
-   "hotcoin_url": "https://www.hotcoin.com/en_US/contract/exchange/trade/?tradeName=bchusdt"
-  },
-  {
-   "sym": "XLM",
-   "coin_id": "stellar",
-   "apr": -9.510805,
-   "oi": 38812446.3169834,
-   "venues": [
-    {
-     "rate_pct": -0.007498,
-     "interval_h": 8.0
-    },
-    {
-     "rate_pct": -0.0007722499999999999,
-     "interval_h": 1.0
-    },
-    {
-     "rate_pct": -0.012381,
-     "interval_h": 8.0
-    }
-   ],
-   "name": "Stellar",
-   "image": "https://coin-images.coingecko.com/coins/images/100/large/fmpFRHHQ_400x400.jpg?1735231350",
-   "price": 0.114447,
-   "x": "stellarorg",
-   "hotcoin_url": "https://www.hotcoin.com/en_US/contract/exchange/trade/?tradeName=xlmusdt"
-  }
- ],
- "ref": {
-  "ETH": {
-   "sym": "ETH",
-   "coin_id": "ethereum",
-   "apr": 7.475930000000001,
-   "oi": 8563798572.195206,
-   "venues": [
-    {
-     "rate_pct": 0.003048,
+     "rate_pct": -0.017155999999999998,
      "interval_h": 8.0
     },
     {
@@ -151,20 +124,47 @@
      "interval_h": 1.0
     },
     {
-     "rate_pct": 0.007434,
+     "rate_pct": 0.005024,
      "interval_h": 8.0
     }
    ],
-   "hotcoin_url": "https://www.hotcoin.com/en_US/contract/exchange/trade/?tradeName=ethusdt"
-  },
+   "name": "Worldcoin",
+   "image": "https://coin-images.coingecko.com/coins/images/31069/large/worldcoin.jpeg?1696529903",
+   "price": 0.20046,
+   "x": "worldcoin",
+   "hotcoin_url": "https://www.hotcoin.com/en_US/contract/exchange/trade/?tradeName=wldusdt"
+  }
+ ],
+ "ref": {
   "BTC": {
    "sym": "BTC",
    "coin_id": "bitcoin",
-   "apr": 8.56071,
-   "oi": 12115224547.474144,
+   "apr": 7.2341978,
+   "oi": 12058380083.147459,
    "venues": [
     {
-     "rate_pct": 0.0034539999999999996,
+     "rate_pct": 0.006921,
+     "interval_h": 8.0
+    },
+    {
+     "rate_pct": 0.00044133999999999997,
+     "interval_h": 1.0
+    },
+    {
+     "rate_pct": 0.009368,
+     "interval_h": 8.0
+    }
+   ],
+   "hotcoin_url": "https://www.hotcoin.com/en_US/contract/exchange/trade/?tradeName=btcusdt"
+  },
+  "ETH": {
+   "sym": "ETH",
+   "coin_id": "ethereum",
+   "apr": 10.950000000000001,
+   "oi": 8688255674.335419,
+   "venues": [
+    {
+     "rate_pct": 0.01,
      "interval_h": 8.0
     },
     {
@@ -176,7 +176,7 @@
      "interval_h": 8.0
     }
    ],
-   "hotcoin_url": "https://www.hotcoin.com/en_US/contract/exchange/trade/?tradeName=btcusdt"
+   "hotcoin_url": "https://www.hotcoin.com/en_US/contract/exchange/trade/?tradeName=ethusdt"
   }
  },
  "sources": [
