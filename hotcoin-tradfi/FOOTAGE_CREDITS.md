@@ -419,3 +419,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - 2026-12-15 PT GM: "Cataratas do Iguaçu - Foz do Iguaçu - Brazil", photo by Douglas Lopez on Unsplash (IcQiQN_nYXw), Unsplash License. File: social/pt/art/foz.jpg
 - PT GM 16/12 (Olinda, colour postcard): same photo as 22/11, Edson Junior, Unsplash Mt1JYSpY35g, Unsplash License.
 - PT meme 16/12 (roller coaster lift hill): Anderson Schmig, Unsplash R4zbB0p8-v0, Unsplash License. No people, converted to mono.
+- PT GM 17/12 (Ponte Hercílio Luz, Florianópolis, colour postcard): same photo as 20/11, Jucélio Silva, Unsplash ozqrMP0y-zE, Unsplash License.
