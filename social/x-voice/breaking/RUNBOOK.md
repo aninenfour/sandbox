@@ -64,11 +64,10 @@ and maintenance: skip (the team covers them).
   published it (Beijing time), the exact post we would send (for SKIP: "Nothing." plus, if useful, what it would
   have looked like), source links (max 3, short and readable: the outlet's own article URL; a `news.google.com/rss/articles/...` link is not readable, so find the article's own URL with one web search, or write the outlet name and headline instead), reaction time ("would have been
   about N min after it broke" = run time + 3 min minus first publish time), why (one or two sentences).
-  How (Google Docs connector, 2 guarded writes; load the google-workspace skill if unsure):
-  1. `read_doc`, save the JSON to a file, `python3 -I social/x-voice/breaking/gdoc_row.py add-row FILE`, send its
-     output to `update_doc` (it inserts an empty row under the last one, guarded by the revisionId).
-  2. `read_doc` again, save it, write the 7 strings as a JSON list to row.json,
-     `python3 -I social/x-voice/breaking/gdoc_row.py fill-last FILE --data row.json`, send its output to `update_doc`.
+  How (Google Docs connector, one call, newest row on top): write the 7 strings as a JSON list to row.json, run
+  `python3 -I social/x-voice/breaking/gdoc_top.py row.json`, send its output to `update_doc`. It needs no read: the
+  header row ends at a fixed index (726). If the intro or header text is ever edited, re-measure with `read_doc`
+  and update HEADER_END. `gdoc_row.py` (append at the bottom, 2 guarded writes) is the fallback.
   On a revision mismatch, read again and redo that step. Never create a second doc. No em dashes in the row.
 - `mode` = `publish`: `submit_publer_posts` with `when: "now"`, `account: x_account_id`, `platform: "twitter"`,
   `labels: ["BREAKING"]`. One call. A timeout: check `get_publer_job_status` and the published list before trying
