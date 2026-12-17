@@ -2,7 +2,7 @@
 // Mark: official Hotcoin symbol paths (same as social/brand-avatars, from hotcoin-tradfi/public/brand/logo-v3.svg).
 // Wordmark: brand-kit/logo/logo-official-white.png. No other logos, no people, no outside imagery.
 // Claim on the banner: "Crypto, stocks and gold" = Hotcoin spot/futures + TradFi (tokenized stocks, gold), per the
-// Hotcoin Deck 2026 and the channel's own About text (Dec 2026). Upload promise: Shorts daily, long video every Friday.
+// Hotcoin Deck 2026 and the channel's own About text (Dec 2026). Upload promise: Shorts daily (Friday long-video chip removed by Alex, Dec 17).
 // Safe area (visible on every device): 1546x423 centred. Desktop shows the full-width 2560x423 strip; TV shows all.
 // No italics anywhere (Alex, Dec 17 2026): accent words use lime colour, not a serif italic.
 // Run: PW_PATH=$(npm root -g)/playwright node social/youtube-channel/render.mjs
@@ -38,7 +38,7 @@ h1 em{font-style:normal;color:${LIME}}
 <div class="safe"><div class="left">
   <img class="wm" src="${WORDMARK}">
   <h1>Crypto, stocks and gold,<br><em>explained in minutes.</em></h1>
-  <div class="row"><span class="chip solid">New Shorts daily</span><span class="chip">Long video every Friday</span></div>
+  <div class="row"><span class="chip solid">New Shorts daily</span></div>
 </div></div>
 <script>
 const c=document.getElementById('c'),x=c.getContext('2d');
