@@ -1,0 +1,4218 @@
+{
+ "scanned_at": "2026-12-17T02:48:36Z",
+ "stats": {
+  "open_jobs": 22360,
+  "new_jobs_7d": 1630
+ },
+ "agency_roles": 195,
+ "rival_roles": 124,
+ "roles": [
+  {
+   "code": "8jdzjf",
+   "title": "HR Specialist (Malaysia)",
+   "company": "botchain",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Malaysia",
+   "type": 3,
+   "experience": 5,
+   "languages": [
+    "zh",
+    "en",
+    "ms"
+   ],
+   "tags": [],
+   "published": "2026-12-15",
+   "url": "https://moledao.io/jobs/xiaomanjob/hr-specialist-malaysia/8jdzjf/"
+  },
+  {
+   "code": "e5uhbd",
+   "title": "Customer Service Quality Assurance Specialist",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 2000,
+   "pay_to": 4000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Data Analysis",
+    "Customer Success",
+    "User Operations",
+    "Excel"
+   ],
+   "published": "2026-12-16",
+   "url": "https://moledao.io/jobs/kcex-bf484d/customer-service-quality-assurance-specialist/e5uhbd/"
+  },
+  {
+   "code": "x6usjx",
+   "title": "Persian Social Media & Community Operations Specialist",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 800,
+   "pay_to": 1000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "fa",
+    "zh"
+   ],
+   "tags": [
+    "Events & AMA",
+    "Discord Community Management",
+    "Telegram Community Management",
+    "Community Management"
+   ],
+   "published": "2026-12-10",
+   "url": "https://moledao.io/jobs/kcex-bf484d/persian-social-media-community-operations-specialist/x6usjx/"
+  },
+  {
+   "code": "5pwdoq",
+   "title": "Wallet Product Manager (Overseas)",
+   "company": "上海翃图网络科技有限公司",
+   "rival": false,
+   "pay_from": 30000,
+   "pay_to": 40000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": 6,
+   "languages": [
+    "zh"
+   ],
+   "tags": [],
+   "published": "2026-12-16",
+   "url": "https://moledao.io/jobs/happy/wallet-product-manager-overseas/5pwdoq/"
+  },
+  {
+   "code": "bu5x3e",
+   "title": "Security Operations Engineer (Web3 Wallet)",
+   "company": "上海翃图网络科技有限公司",
+   "rival": false,
+   "pay_from": 30000,
+   "pay_to": 50000,
+   "currency": "CNY",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": 6,
+   "languages": [
+    "zh"
+   ],
+   "tags": [],
+   "published": "2026-12-16",
+   "url": "https://moledao.io/jobs/happy/security-operations-engineer-web3-wallet/bu5x3e/"
+  },
+  {
+   "code": "0iukcq",
+   "title": "AI Full-Stack Engineer (Web3 Wallet)",
+   "company": "上海翃图网络科技有限公司",
+   "rival": false,
+   "pay_from": 20000,
+   "pay_to": 40000,
+   "currency": "CNY",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": 6,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Web3 Wallet Integration"
+   ],
+   "published": "2026-12-16",
+   "url": "https://moledao.io/jobs/happy/ai-full-stack-engineer-web3-wallet/0iukcq/"
+  },
+  {
+   "code": "jz1h4m",
+   "title": "UI Designer (Web3 Wallet)",
+   "company": "上海翃图网络科技有限公司",
+   "rival": false,
+   "pay_from": 20000,
+   "pay_to": 30000,
+   "currency": "CNY",
+   "period": "month",
+   "scope": null,
+   "location": "Mainland China",
+   "type": 2,
+   "experience": 6,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "UI Design"
+   ],
+   "published": "2026-12-16",
+   "url": "https://moledao.io/jobs/happy/ui-designer-web3-wallet/jz1h4m/"
+  },
+  {
+   "code": "lcfy9j",
+   "title": "Senior Overseas Marketing Manager (Wallet/Payments)",
+   "company": "上海翃图网络科技有限公司",
+   "rival": false,
+   "pay_from": 20000,
+   "pay_to": 35000,
+   "currency": "CNY",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [],
+   "published": "2026-12-16",
+   "url": "https://moledao.io/jobs/happy/senior-overseas-marketing-manager-wallet-payments/lcfy9j/"
+  },
+  {
+   "code": "a1vi6m",
+   "title": "Chinese BD Intern (Class of 2025-2028)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 2,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "ChatGPT",
+    "Business Development"
+   ],
+   "published": "2026-12-16",
+   "url": "https://moledao.io/jobs/kcex-bf484d/chinese-bd-intern-class-of-2025-2028/a1vi6m/"
+  },
+  {
+   "code": "7qaobb",
+   "title": "Research Intern (Chinese)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 2,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Dune Analytics",
+    "On-chain Analytics",
+    "Competitive Analysis"
+   ],
+   "published": "2026-12-13",
+   "url": "https://moledao.io/jobs/kcex-bf484d/research-intern-chinese/7qaobb/"
+  },
+  {
+   "code": "hyhoz5",
+   "title": "Community Support (Remote)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 1600,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China · Taiwan · Malaysia · Vietnam · Japan",
+   "type": 3,
+   "experience": 3,
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "tags": [
+    "Telegram Community Management",
+    "Community Management"
+   ],
+   "published": "2026-12-04",
+   "url": "https://moledao.io/jobs/kcex-bf484d/community-support-remote/hyhoz5/"
+  },
+  {
+   "code": "owwuxx",
+   "title": "Customer Service Specialist (Ticketing)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 2000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China · Malaysia · Singapore · Hong Kong · Taiwan",
+   "type": 3,
+   "experience": 3,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Customer Success"
+   ],
+   "published": "2026-12-03",
+   "url": "https://moledao.io/jobs/kcex-bf484d/customer-service-specialist-ticketing/owwuxx/"
+  },
+  {
+   "code": "8e59e84e4d",
+   "title": "Turkish Community Specialist",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 1600,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "tr"
+   ],
+   "tags": [
+    "Discord",
+    "Telegram",
+    "Discord Community Management",
+    "Telegram Community Management",
+    "Community Management"
+   ],
+   "published": "2026-12-16",
+   "url": "https://moledao.io/jobs/kcex-bf484d/turkish-community-specialist/8e59e84e4d/"
+  },
+  {
+   "code": "37781cfeca",
+   "title": "Contract BD (Chinese)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 3000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "tags": [
+    "Business Development"
+   ],
+   "published": "2026-12-16",
+   "url": "https://moledao.io/jobs/kcex-bf484d/contract-bd-chinese/37781cfeca/"
+  },
+  {
+   "code": "55a1d49ade",
+   "title": "BD Intern (for 2025-2028 Graduates) - Chinese",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "KOL / Influencer Marketing",
+    "ChatGPT",
+    "Business Development"
+   ],
+   "published": "2026-12-16",
+   "url": "https://moledao.io/jobs/kcex-bf484d/bd-intern-for-2025-2028-graduates-chinese/55a1d49ade/"
+  },
+  {
+   "code": "que4r4",
+   "title": "trader",
+   "company": "pumpkinvine",
+   "rival": false,
+   "pay_from": 3000,
+   "pay_to": 5000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "en",
+    "vi",
+    "id",
+    "th",
+    "ar"
+   ],
+   "tags": [
+    "Python",
+    "Data Analysis",
+    "On-chain Analytics",
+    "Risk Management"
+   ],
+   "published": "2026-12-16",
+   "url": "https://moledao.io/jobs/pumpkinvine/trader/que4r4/"
+  },
+  {
+   "code": "0b9b7d8093",
+   "title": "Customer Service Specialist (Chinese)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1200,
+   "pay_to": 2000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Customer Success",
+    "ChatGPT"
+   ],
+   "published": "2026-12-16",
+   "url": "https://moledao.io/jobs/kcex-bf484d/customer-service-specialist-chinese/0b9b7d8093/"
+  },
+  {
+   "code": "szrzes",
+   "title": "Head of Customer Service Product",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Hong Kong",
+   "type": 3,
+   "experience": 5,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Customer Success",
+    "User Operations"
+   ],
+   "published": "2026-12-16",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/head-of-customer-service-product/szrzes/"
+  },
+  {
+   "code": "2iuu1a",
+   "title": "Senior UI Designer",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": 7000,
+   "pay_to": 10000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 6,
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "tags": [
+    "Motion Design",
+    "Figma",
+    "UI Design"
+   ],
+   "published": "2026-12-08",
+   "url": "https://moledao.io/jobs/moledao-0ca972/senior-ui-designer/2iuu1a/"
+  },
+  {
+   "code": "2f2gee",
+   "title": "Senior Visual Designer",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": 7000,
+   "pay_to": 10000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [
+    "Motion Design",
+    "Graphic Design",
+    "Visual Design"
+   ],
+   "published": "2026-12-08",
+   "url": "https://moledao.io/jobs/moledao-0ca972/senior-visual-designer/2f2gee/"
+  },
+  {
+   "code": "hekm7z",
+   "title": "Operations Engineer (Big Data Operations)",
+   "company": "OURBIT",
+   "rival": true,
+   "pay_from": 2000,
+   "pay_to": 3000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": 5,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "AWS"
+   ],
+   "published": "2026-12-15",
+   "url": "https://moledao.io/jobs/ourbit-30d98e/operations-engineer-big-data-operations/hekm7z/"
+  },
+  {
+   "code": "0jclzc",
+   "title": "EU BD",
+   "company": "OURBIT",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 4000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "France",
+   "type": 3,
+   "experience": 5,
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "tags": [
+    "Business Development",
+    "Futures BD"
+   ],
+   "published": "2026-12-15",
+   "url": "https://moledao.io/jobs/ourbit-30d98e/eu-bd/0jclzc/"
+  },
+  {
+   "code": "s8ez35",
+   "title": "BD Manager (Web3)",
+   "company": "KTX",
+   "rival": true,
+   "pay_from": 2500,
+   "pay_to": 4000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "ko"
+   ],
+   "tags": [
+    "Business Development",
+    "Futures BD"
+   ],
+   "published": "2026-12-15",
+   "url": "https://moledao.io/jobs/ktx/bd-manager-web3/s8ez35/"
+  },
+  {
+   "code": "oaypol",
+   "title": "API Product Manager",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": 10000,
+   "pay_to": 15000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 6,
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "tags": [
+    "REST",
+    "WebSocket",
+    "Swagger / OpenAPI",
+    "Web3 Product Design"
+   ],
+   "published": "2026-12-14",
+   "url": "https://moledao.io/jobs/moledao-0ca972/api-product-manager/oaypol/"
+  },
+  {
+   "code": "96qkpv",
+   "title": "Japan VIP Relationship Manager",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": 5200,
+   "pay_to": 8000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Japan",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "ja",
+    "en"
+   ],
+   "tags": [],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/moledao-0ca972/japan-vip-relationship-manager/96qkpv/"
+  },
+  {
+   "code": "202rbx",
+   "title": "Head of Local Payments, Asia",
+   "company": "starpago",
+   "rival": false,
+   "pay_from": 5000,
+   "pay_to": 8000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Malaysia · Philippines · India · Indonesia",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [],
+   "published": "2026-12-14",
+   "url": "https://moledao.io/jobs/starpago/head-of-local-payments-asia/202rbx/"
+  },
+  {
+   "code": "c310gu",
+   "title": "Business Development BD Intern (Chinese)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 2,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Exchange Listing BD",
+    "Business Development",
+    "Futures BD"
+   ],
+   "published": "2026-12-11",
+   "url": "https://moledao.io/jobs/kcex-bf484d/business-development-bd-intern-chinese/c310gu/"
+  },
+  {
+   "code": "ab3iad",
+   "title": "Administrative Intern (Singapore)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 3000,
+   "pay_to": 4000,
+   "currency": "SGD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 2,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Excel"
+   ],
+   "published": "2026-12-13",
+   "url": "https://moledao.io/jobs/kcex-bf484d/administrative-intern-singapore/ab3iad/"
+  },
+  {
+   "code": "bvmdfq",
+   "title": "Risk Control Reviewer (Internship, 2025-2026 Graduates Eligible)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 2000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": 3,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Risk Management",
+    "KYC/AML Compliance"
+   ],
+   "published": "2026-12-12",
+   "url": "https://moledao.io/jobs/kcex-bf484d/risk-control-reviewer-internship-2025-2026-graduates-eligible/bvmdfq/"
+  },
+  {
+   "code": "c59d74f0ce",
+   "title": "Customer Service Specialist (Chinese)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1200,
+   "pay_to": 2000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Customer Success",
+    "ChatGPT"
+   ],
+   "published": "2026-12-12",
+   "url": "https://moledao.io/jobs/kcex-bf484d/customer-service-specialist-chinese/c59d74f0ce/"
+  },
+  {
+   "code": "289a26153b",
+   "title": "Administrative Intern (Graduating Classes of 2026-2028)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 3000,
+   "pay_to": 4000,
+   "currency": "SGD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Singapore",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "ChatGPT",
+    "Claude",
+    "Excel"
+   ],
+   "published": "2026-12-12",
+   "url": "https://moledao.io/jobs/kcex-bf484d/administrative-intern-graduating-classes-of-2026-2028/289a26153b/"
+  },
+  {
+   "code": "ad4184396e",
+   "title": "BD Intern (for 2025-2028 Graduates) Chinese",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "KOL / Influencer Marketing",
+    "ChatGPT",
+    "Business Development"
+   ],
+   "published": "2026-12-12",
+   "url": "https://moledao.io/jobs/kcex-bf484d/bd-intern-for-2025-2028-graduates-chinese/ad4184396e/"
+  },
+  {
+   "code": "tg4119",
+   "title": "Graduate (Risk Control)",
+   "company": "UPay Technology LTD.",
+   "rival": false,
+   "pay_from": 3000,
+   "pay_to": 4000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 4,
+   "experience": 2,
+   "languages": [],
+   "tags": [
+    "Risk Management",
+    "ChatGPT",
+    "DocuSign",
+    "Contract Management",
+    "KYC/AML Compliance"
+   ],
+   "published": "2026-11-18",
+   "url": "https://moledao.io/jobs/upay-technology-ltd-5ceca7/graduate-risk-control/tg4119/"
+  },
+  {
+   "code": "gxz1ag",
+   "title": "TG Community Support",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1200,
+   "pay_to": 1700,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 3,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Events & AMA",
+    "Discord Community Management",
+    "Telegram Community Management",
+    "Community Management",
+    "DAO Governance"
+   ],
+   "published": "2026-12-11",
+   "url": "https://moledao.io/jobs/kcex-bf484d/tg-community-support/gxz1ag/"
+  },
+  {
+   "code": "5bn7ki",
+   "title": "Direct Client Community Conversion",
+   "company": "Fameex",
+   "rival": true,
+   "pay_from": 3000,
+   "pay_to": 6000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 2,
+   "experience": 4,
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "tags": [],
+   "published": "2026-12-11",
+   "url": "https://moledao.io/jobs/fameex-53b224/direct-client-community-conversion/5bn7ki/"
+  },
+  {
+   "code": "7epam0",
+   "title": "Channel Direct Client Conversion",
+   "company": "Fameex",
+   "rival": true,
+   "pay_from": 3000,
+   "pay_to": 6000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 2,
+   "experience": 4,
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "tags": [],
+   "published": "2026-12-11",
+   "url": "https://moledao.io/jobs/fameex-53b224/channel-direct-client-conversion/7epam0/"
+  },
+  {
+   "code": "n21i2k",
+   "title": "CFD (Contracts for Difference) Growth Operations",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": 3000,
+   "pay_to": 6000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "DeFi Product"
+   ],
+   "published": "2026-09-20",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/cfd-contracts-for-difference-growth-operations/n21i2k/"
+  },
+  {
+   "code": "0g2kep",
+   "title": "Head of Local Payments — Asia",
+   "company": "starpago",
+   "rival": false,
+   "pay_from": 4000,
+   "pay_to": 8000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [
+    "Project Management"
+   ],
+   "published": "2026-12-11",
+   "url": "https://moledao.io/jobs/starpago/head-of-local-payments-asia/0g2kep/"
+  },
+  {
+   "code": "6b03103f66",
+   "title": "BD Intern (for 2025-2028 Graduates) Chinese",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "KOL / Influencer Marketing",
+    "ChatGPT",
+    "Business Development"
+   ],
+   "published": "2026-12-11",
+   "url": "https://moledao.io/jobs/kcex-bf484d/bd-intern-for-2025-2028-graduates-chinese/6b03103f66/"
+  },
+  {
+   "code": "a7fda407a2",
+   "title": "Administrative Intern (Graduating 2026-2028)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 3000,
+   "pay_to": 4000,
+   "currency": "SGD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Singapore",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "ChatGPT",
+    "Claude",
+    "Excel"
+   ],
+   "published": "2026-12-11",
+   "url": "https://moledao.io/jobs/kcex-bf484d/administrative-intern-graduating-2026-2028/a7fda407a2/"
+  },
+  {
+   "code": "7fcfbff8ef",
+   "title": "Customer Service Specialist (Chinese)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1200,
+   "pay_to": 2000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Customer Success",
+    "ChatGPT"
+   ],
+   "published": "2026-12-11",
+   "url": "https://moledao.io/jobs/kcex-bf484d/customer-service-specialist-chinese/7fcfbff8ef/"
+  },
+  {
+   "code": "afa91fbbb7",
+   "title": "Contract BD (Chinese)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 3000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "tags": [
+    "Business Development"
+   ],
+   "published": "2026-12-11",
+   "url": "https://moledao.io/jobs/kcex-bf484d/contract-bd-chinese/afa91fbbb7/"
+  },
+  {
+   "code": "4y6kfe",
+   "title": "Contract BD (Chinese)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 3000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "tags": [
+    "Business Development"
+   ],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/kcex-bf484d/contract-bd-chinese/4y6kfe/"
+  },
+  {
+   "code": "suhhzg",
+   "title": "Contract BD (Chinese)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 3000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "tags": [
+    "Business Development"
+   ],
+   "published": "2026-12-08",
+   "url": "https://moledao.io/jobs/kcex-bf484d/contract-bd-chinese/suhhzg/"
+  },
+  {
+   "code": "171c454e5c",
+   "title": "Customer Service Specialist (Chinese)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1200,
+   "pay_to": 2000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Customer Success",
+    "ChatGPT"
+   ],
+   "published": "2026-12-08",
+   "url": "https://moledao.io/jobs/kcex-bf484d/customer-service-specialist-chinese/171c454e5c/"
+  },
+  {
+   "code": "476c6fc5e7",
+   "title": "Administrative Intern (Graduating 2026-2028)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 3000,
+   "pay_to": 4000,
+   "currency": "SGD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Singapore",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "ChatGPT",
+    "Claude",
+    "Excel"
+   ],
+   "published": "2026-12-08",
+   "url": "https://moledao.io/jobs/kcex-bf484d/administrative-intern-graduating-2026-2028/476c6fc5e7/"
+  },
+  {
+   "code": "0c00cb6918",
+   "title": "BD Intern (for 2025-2028 Graduates) Chinese",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "KOL / Influencer Marketing",
+    "ChatGPT",
+    "Business Development"
+   ],
+   "published": "2026-12-08",
+   "url": "https://moledao.io/jobs/kcex-bf484d/bd-intern-for-2025-2028-graduates-chinese/0c00cb6918/"
+  },
+  {
+   "code": "r0q52a",
+   "title": "Chinese BD Intern",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "ChatGPT",
+    "Business Development"
+   ],
+   "published": "2026-12-07",
+   "url": "https://moledao.io/jobs/kcex-bf484d/chinese-bd-intern/r0q52a/"
+  },
+  {
+   "code": "7974d8b17e",
+   "title": "Customer Service Specialist (Chinese)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1200,
+   "pay_to": 2000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Customer Success",
+    "ChatGPT"
+   ],
+   "published": "2026-12-07",
+   "url": "https://moledao.io/jobs/kcex-bf484d/customer-service-specialist-chinese/7974d8b17e/"
+  },
+  {
+   "code": "37d7b5fb98",
+   "title": "Administrative Intern (Graduates of 2026-2028)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 3000,
+   "pay_to": 4000,
+   "currency": "SGD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Singapore",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "ChatGPT",
+    "Claude",
+    "Excel"
+   ],
+   "published": "2026-12-07",
+   "url": "https://moledao.io/jobs/kcex-bf484d/administrative-intern-graduates-of-2026-2028/37d7b5fb98/"
+  },
+  {
+   "code": "bcbec711c8",
+   "title": "BD Intern (for 2025-2028 Graduates) Chinese",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "KOL / Influencer Marketing",
+    "ChatGPT",
+    "Business Development"
+   ],
+   "published": "2026-12-07",
+   "url": "https://moledao.io/jobs/kcex-bf484d/bd-intern-for-2025-2028-graduates-chinese/bcbec711c8/"
+  },
+  {
+   "code": "vt6ua1",
+   "title": "Risk Control Intern",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": 2,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-12-04",
+   "url": "https://moledao.io/jobs/kcex-bf484d/risk-control-intern/vt6ua1/"
+  },
+  {
+   "code": "6ce0a4930c",
+   "title": "BD Intern (for 2025-2028 Graduates) Chinese",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "KOL / Influencer Marketing",
+    "ChatGPT",
+    "Business Development"
+   ],
+   "published": "2026-12-04",
+   "url": "https://moledao.io/jobs/kcex-bf484d/bd-intern-for-2025-2028-graduates-chinese/6ce0a4930c/"
+  },
+  {
+   "code": "9ec89461d8",
+   "title": "Turkish Community Specialist",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "tr"
+   ],
+   "tags": [
+    "Discord",
+    "Telegram",
+    "Discord Community Management",
+    "Telegram Community Management",
+    "Community Management"
+   ],
+   "published": "2026-12-03",
+   "url": "https://moledao.io/jobs/kcex-bf484d/turkish-community-specialist/9ec89461d8/"
+  },
+  {
+   "code": "7ba641e4c7",
+   "title": "Customer Service Specialist (Chinese)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-12-03",
+   "url": "https://moledao.io/jobs/kcex-bf484d/customer-service-specialist-chinese/7ba641e4c7/"
+  },
+  {
+   "code": "f9802383cd",
+   "title": "BD Intern (for 2025-2028 Graduates) Chinese",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "KOL / Influencer Marketing",
+    "ChatGPT",
+    "Business Development"
+   ],
+   "published": "2026-12-03",
+   "url": "https://moledao.io/jobs/kcex-bf484d/bd-intern-for-2025-2028-graduates-chinese/f9802383cd/"
+  },
+  {
+   "code": "27k5mv",
+   "title": "Administrative Intern (Singapore)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 3000,
+   "pay_to": 4000,
+   "currency": "SGD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Singapore",
+   "type": 3,
+   "experience": 2,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/kcex-bf484d/administrative-intern-singapore-chinese-based-in-singapore/27k5mv/"
+  },
+  {
+   "code": "kdhxip",
+   "title": "BD Intern (Chinese)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 2,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "ChatGPT",
+    "Business Development"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/kcex-bf484d/bd-intern-chinese/kdhxip/"
+  },
+  {
+   "code": "ee3734211d",
+   "title": "Administrative Intern (Class of 2025-2027)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 3000,
+   "pay_to": 4000,
+   "currency": "SGD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Singapore",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "ChatGPT",
+    "Claude",
+    "Excel"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/kcex-bf484d/administrative-intern-class-of-2025-2027/ee3734211d/"
+  },
+  {
+   "code": "f6e6fb0b36",
+   "title": "Turkish Community Specialist",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "tr"
+   ],
+   "tags": [
+    "Discord",
+    "Telegram",
+    "Discord Community Management",
+    "Telegram Community Management",
+    "Community Management"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/kcex-bf484d/turkish-community-specialist/f6e6fb0b36/"
+  },
+  {
+   "code": "79d982e4e1",
+   "title": "Customer Service Specialist",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/kcex-bf484d/customer-service-specialist/79d982e4e1/"
+  },
+  {
+   "code": "cf2982fd41",
+   "title": "BD Intern (for 2025-2028 Graduates)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "KOL / Influencer Marketing",
+    "ChatGPT",
+    "Business Development"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/kcex-bf484d/bd-intern-for-2025-2028-graduates/cf2982fd41/"
+  },
+  {
+   "code": "ea5085e960",
+   "title": "English Community Support",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 1600,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/kcex-bf484d/english-community-support/ea5085e960/"
+  },
+  {
+   "code": "ttmosn",
+   "title": "Administrative Intern (Graduating 2025-2027), based in Singapore",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 2300,
+   "pay_to": 2400,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Singapore",
+   "type": 3,
+   "experience": 2,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Excel"
+   ],
+   "published": "2026-11-26",
+   "url": "https://moledao.io/jobs/kcex-bf484d/administrative-intern-graduating-2025-2027-based-in-singapore/ttmosn/"
+  },
+  {
+   "code": "0db7605f18",
+   "title": "BD Intern (for 2025-2028 Graduates)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "KOL / Influencer Marketing",
+    "ChatGPT",
+    "Business Development"
+   ],
+   "published": "2026-11-25",
+   "url": "https://moledao.io/jobs/kcex-bf484d/bd-intern-for-2025-2028-graduates/0db7605f18/"
+  },
+  {
+   "code": "6zl8mw",
+   "title": "Community Intern",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 2,
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "tags": [
+    "Ambassador Program",
+    "Discord Community Management",
+    "Telegram Community Management",
+    "Community Management"
+   ],
+   "published": "2026-11-25",
+   "url": "https://moledao.io/jobs/kcex-bf484d/community-intern/6zl8mw/"
+  },
+  {
+   "code": "5beeb361dd",
+   "title": "Community Support Intern (Class of 2025-2026 Graduates) with Strong English",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": 2,
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "tags": [
+    "Ambassador Program",
+    "Community Management",
+    "KOL / Influencer Marketing",
+    "ChatGPT",
+    "DAO Governance"
+   ],
+   "published": "2026-11-25",
+   "url": "https://moledao.io/jobs/kcex-bf484d/community-support-intern-class-of-2025-2026-graduates-with-strong-english/5beeb361dd/"
+  },
+  {
+   "code": "75dfc4518f",
+   "title": "Turkish Community Specialist",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 1600,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "tr"
+   ],
+   "tags": [
+    "Discord",
+    "Telegram",
+    "Discord Community Management",
+    "Telegram Community Management",
+    "Community Management"
+   ],
+   "published": "2026-11-25",
+   "url": "https://moledao.io/jobs/kcex-bf484d/turkish-community-specialist/75dfc4518f/"
+  },
+  {
+   "code": "5ehsp4",
+   "title": "Turkish Community Specialist",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "tr"
+   ],
+   "tags": [
+    "Discord",
+    "Telegram",
+    "Discord Community Management",
+    "Telegram Community Management",
+    "Community Management"
+   ],
+   "published": "2026-11-25",
+   "url": "https://moledao.io/jobs/kcex-bf484d/turkish-community-specialist/5ehsp4/"
+  },
+  {
+   "code": "4hsiyc",
+   "title": "Customer Service (Ticketing/Community)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1200,
+   "pay_to": 1800,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 3,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Discord Community Management",
+    "Community Management"
+   ],
+   "published": "2026-11-24",
+   "url": "https://moledao.io/jobs/kcex-bf484d/customer-service-ticketing-community/4hsiyc/"
+  },
+  {
+   "code": "8f537777f9",
+   "title": "Customer Service",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1200,
+   "pay_to": 2000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Customer Success",
+    "ChatGPT"
+   ],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/kcex-bf484d/customer-service/8f537777f9/"
+  },
+  {
+   "code": "euluca",
+   "title": "Customer Service Specialist",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1200,
+   "pay_to": 2000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "tags": [
+    "Customer Success",
+    "ChatGPT"
+   ],
+   "published": "2026-10-23",
+   "url": "https://moledao.io/jobs/kcex-bf484d/customer-service-specialist/euluca/"
+  },
+  {
+   "code": "x064zy",
+   "title": "Customer Service Specialist + Intern",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 2000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China · Hong Kong · Taiwan · Malaysia · Singapore",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "Discord Community Management",
+    "Community Management"
+   ],
+   "published": "2026-11-26",
+   "url": "https://moledao.io/jobs/kcex-bf484d/customer-service-specialist-intern/x064zy/"
+  },
+  {
+   "code": "leg041",
+   "title": "BD Intern (for 2025-2028 Graduates)",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "KOL / Influencer Marketing",
+    "ChatGPT",
+    "Business Development"
+   ],
+   "published": "2026-11-17",
+   "url": "https://moledao.io/jobs/kcex-bf484d/bd-intern-for-2025-2028-graduates/leg041/"
+  },
+  {
+   "code": "xarf7y",
+   "title": "AML Specialist",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": 3000,
+   "pay_to": 6000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Malaysia · Mainland China",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "On-chain Analytics",
+    "Risk Management",
+    "KYC/AML Compliance"
+   ],
+   "published": "2026-12-02",
+   "url": "https://moledao.io/jobs/moledao-0ca972/aml-specialist/xarf7y/"
+  },
+  {
+   "code": "f5ta43",
+   "title": "KYC Specialist",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": 3000,
+   "pay_to": 6000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Malaysia · Mainland China",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Risk Management",
+    "KYC/AML Compliance"
+   ],
+   "published": "2026-12-02",
+   "url": "https://moledao.io/jobs/moledao-0ca972/kyc-specialist/f5ta43/"
+  },
+  {
+   "code": "dcmjag",
+   "title": "AI Security Product Engineer",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Rust",
+    "Go",
+    "OWASP",
+    "Network Security"
+   ],
+   "published": "2026-11-11",
+   "url": "https://moledao.io/jobs/moledao-0ca972/ai-security-product-engineer/dcmjag/"
+  },
+  {
+   "code": "ff79ky",
+   "title": "AI Forecasting Research Scientist",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Singapore",
+   "type": 3,
+   "experience": 1,
+   "languages": [],
+   "tags": [
+    "Python",
+    "AI Agent Development",
+    "Data Analysis"
+   ],
+   "published": "2026-11-11",
+   "url": "https://moledao.io/jobs/moledao-0ca972/ai-forecasting-research-scientist/ff79ky/"
+  },
+  {
+   "code": "2471vt",
+   "title": "AI Agent Engineer, Forecasting",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Singapore",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Python",
+    "SQL",
+    "AI Agent Development"
+   ],
+   "published": "2026-11-11",
+   "url": "https://moledao.io/jobs/moledao-0ca972/ai-agent-engineer-forecasting/2471vt/"
+  },
+  {
+   "code": "u05bxe",
+   "title": "Card Payment Operations Specialist",
+   "company": "UPay Technology LTD.",
+   "rival": false,
+   "pay_from": 3000,
+   "pay_to": 4500,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 4,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Telegram Community Management",
+    "User Retention",
+    "Customer Success",
+    "User Operations",
+    "Excel"
+   ],
+   "published": "2026-12-10",
+   "url": "https://moledao.io/jobs/upay-technology-ltd-5ceca7/card-payment-operations-specialist/u05bxe/"
+  },
+  {
+   "code": "vixrst",
+   "title": "Institutional Business Development Manager (EU)",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": 7000,
+   "pay_to": 15000,
+   "currency": "EUR",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Germany · London, United Kingdom · Netherlands · France · Switzerland",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Business Development"
+   ],
+   "published": "2026-11-10",
+   "url": "https://moledao.io/jobs/moledao-0ca972/institutional-business-development-manager-eu/vixrst/"
+  },
+  {
+   "code": "s301g5",
+   "title": "Korea BD Manager",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": 4000,
+   "pay_to": 6500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "South Korea",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "KOL / Influencer Marketing",
+    "Business Development"
+   ],
+   "published": "2026-12-08",
+   "url": "https://moledao.io/jobs/moledao-0ca972/korea-bd-manager/s301g5/"
+  },
+  {
+   "code": "46bvos",
+   "title": "Remittance Product Manager",
+   "company": "UPay Technology LTD.",
+   "rival": false,
+   "pay_from": 4000,
+   "pay_to": 7000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 4,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "PRD Writing",
+    "Product Design",
+    "Project Management",
+    "Requirements Analysis"
+   ],
+   "published": "2026-11-16",
+   "url": "https://moledao.io/jobs/upay-technology-ltd-5ceca7/remittance-product-manager/46bvos/"
+  },
+  {
+   "code": "x5jnw5",
+   "title": "Korea VIP Relationship Manager",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": 4500,
+   "pay_to": 8000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "South Korea",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/moledao-0ca972/korea-vip-relationship-manager/x5jnw5/"
+  },
+  {
+   "code": "gjhxcl",
+   "title": "Community Growth & Engagement",
+   "company": "Bridge",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": null,
+   "languages": [],
+   "tags": [
+    "Telegram Community Management",
+    "Community Management",
+    "User Growth"
+   ],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/bridge/community-growth-engagement/gjhxcl/"
+  },
+  {
+   "code": "cfhkzr",
+   "title": "Korean Channel Contract BD Lead",
+   "company": "KTX",
+   "rival": true,
+   "pay_from": 5000,
+   "pay_to": 8000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Hong Kong",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Business Development",
+    "Futures BD"
+   ],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/ktx/korean-channel-contract-bd-lead/cfhkzr/"
+  },
+  {
+   "code": "zbm3o4",
+   "title": "Head of Contract Business Development",
+   "company": "KTX",
+   "rival": true,
+   "pay_from": 5000,
+   "pay_to": 8000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Telegram Community Management",
+    "ChatGPT",
+    "Exchange Listing BD",
+    "Business Development",
+    "Futures BD"
+   ],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/ktx/head-of-contract-business-development/zbm3o4/"
+  },
+  {
+   "code": "9d92bbba37",
+   "title": "SEO & Brand Content Operations Intern",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": 500,
+   "pay_to": 500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/seo-brand-content-operations-intern/9d92bbba37/"
+  },
+  {
+   "code": "wmmutb",
+   "title": "SEO & Brand Content Operations Intern",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": 500,
+   "pay_to": 500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-10-19",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/seo-brand-content-operations-intern/wmmutb/"
+  },
+  {
+   "code": "sa4x7c",
+   "title": "Retail User Engagement Specialist",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/retail-user-engagement-specialist/sa4x7c/"
+  },
+  {
+   "code": "uifxyn",
+   "title": "Wealth Management Operations Intern",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": 2,
+   "languages": [],
+   "tags": [
+    "User Operations"
+   ],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/wealth-management-operations-intern/uifxyn/"
+  },
+  {
+   "code": "dgho0o",
+   "title": "Remote Web3 Business Development",
+   "company": "KTX",
+   "rival": true,
+   "pay_from": 2000,
+   "pay_to": 4000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Exchange Listing BD",
+    "Business Development"
+   ],
+   "published": "2026-12-08",
+   "url": "https://moledao.io/jobs/ktx/remote-web3-business-development/dgho0o/"
+  },
+  {
+   "code": "9gxb5y",
+   "title": "Business Development (Web3) - Remote",
+   "company": "KTX",
+   "rival": true,
+   "pay_from": 2500,
+   "pay_to": 4000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Hong Kong",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Telegram",
+    "Business Development"
+   ],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/ktx/business-development-web3-remote/9gxb5y/"
+  },
+  {
+   "code": "itbz3f",
+   "title": "Alphio | Head of Business Development",
+   "company": "Alphio",
+   "rival": false,
+   "pay_from": 3000,
+   "pay_to": 5000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Singapore",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Ecosystem Development",
+    "Exchange Listing BD",
+    "Business Development",
+    "Futures BD"
+   ],
+   "published": "2026-11-16",
+   "url": "https://moledao.io/jobs/alphioai/alphio-head-of-business-development/itbz3f/"
+  },
+  {
+   "code": "by78pu",
+   "title": "US Stock Contract Operations",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China · Hong Kong · Taiwan · Singapore · Malaysia",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "User Operations"
+   ],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/us-stock-contract-operations/by78pu/"
+  },
+  {
+   "code": "es03s9",
+   "title": "Japan Business Development Manager",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Japan",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Business Development",
+    "Futures BD"
+   ],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/japan-business-development-manager/es03s9/"
+  },
+  {
+   "code": "62fc0bde7b",
+   "title": "Vietnam Business Development",
+   "company": "Fameex",
+   "rival": true,
+   "pay_from": 700,
+   "pay_to": 4500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Vietnam",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/fameex-53b224/vietnam-business-development/62fc0bde7b/"
+  },
+  {
+   "code": "cda3279ed4",
+   "title": "Brazil Business Development",
+   "company": "Fameex",
+   "rival": true,
+   "pay_from": 700,
+   "pay_to": 5000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Brazil",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/fameex-53b224/brazil-business-development/cda3279ed4/"
+  },
+  {
+   "code": "022f3fe390",
+   "title": "Business Development",
+   "company": "Fameex",
+   "rival": true,
+   "pay_from": 700,
+   "pay_to": 5000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/fameex-53b224/business-development/022f3fe390/"
+  },
+  {
+   "code": "mjw8ra",
+   "title": "Korea Country Manager",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": 230000,
+   "pay_to": 340000,
+   "currency": "USD",
+   "period": "year",
+   "scope": "RESTRICTED",
+   "location": "Seoul, South Korea",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "User Growth",
+    "Business Development"
+   ],
+   "published": "2026-12-09",
+   "url": "https://moledao.io/jobs/moledao-0ca972/korea-country-manager/mjw8ra/"
+  },
+  {
+   "code": "q4w424",
+   "title": "Financial Risk Product Manager",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Singapore · Hong Kong",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [
+    "Python",
+    "SQL",
+    "Risk Management"
+   ],
+   "published": "2026-11-27",
+   "url": "https://moledao.io/jobs/moledao-0ca972/financial-risk-product-manager/q4w424/"
+  },
+  {
+   "code": "n292k6",
+   "title": "Senior Wallet Security Expert",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Singapore · Hong Kong",
+   "type": 4,
+   "experience": 6,
+   "languages": [],
+   "tags": [
+    "Web3 Wallet Integration",
+    "Smart Contract Auditing",
+    "Network Security"
+   ],
+   "published": "2026-11-27",
+   "url": "https://moledao.io/jobs/moledao-0ca972/senior-wallet-security-expert/n292k6/"
+  },
+  {
+   "code": "d9n40u",
+   "title": "VIP Relationship Manager (Japan)",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": 4000,
+   "pay_to": 7000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "User Retention",
+    "Customer Success",
+    "Business Development"
+   ],
+   "published": "2026-12-08",
+   "url": "https://moledao.io/jobs/moledao-0ca972/vip-relationship-manager-japan/d9n40u/"
+  },
+  {
+   "code": "5qz5uu",
+   "title": "BD Assistan",
+   "company": "OURBIT",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 2000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Taiwan",
+   "type": 3,
+   "experience": 2,
+   "languages": [],
+   "tags": [
+    "KOL / Influencer Marketing"
+   ],
+   "published": "2026-12-08",
+   "url": "https://moledao.io/jobs/ourbit-30d98e/bd-assistan/5qz5uu/"
+  },
+  {
+   "code": "g35i6f",
+   "title": "SEA BD",
+   "company": "OURBIT",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 2000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Vietnam",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Business Development"
+   ],
+   "published": "2026-12-08",
+   "url": "https://moledao.io/jobs/ourbit-30d98e/sea-bd/g35i6f/"
+  },
+  {
+   "code": "2qkbil",
+   "title": "Contract BD",
+   "company": "OURBIT",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 3000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Taiwan",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Business Development"
+   ],
+   "published": "2026-12-08",
+   "url": "https://moledao.io/jobs/ourbit-30d98e/contract-bd/2qkbil/"
+  },
+  {
+   "code": "45p04w",
+   "title": "Java Developer (Stock Trading)",
+   "company": "Tapbit",
+   "rival": true,
+   "pay_from": 40000,
+   "pay_to": 60000,
+   "currency": "CNY",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [
+    "Java"
+   ],
+   "published": "2026-12-08",
+   "url": "https://moledao.io/jobs/tapbit/java-developer-stock-trading/45p04w/"
+  },
+  {
+   "code": "uty5vj",
+   "title": "Senior Go Backend Engineer (Web3 Data Products)",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": 5000,
+   "pay_to": 10000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Shenzhen, Mainland China",
+   "type": 4,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Go",
+    "Java",
+    "Python",
+    "Node.js"
+   ],
+   "published": "2026-12-07",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/senior-go-backend-engineer-web3-data-products/uty5vj/"
+  },
+  {
+   "code": "r44quz",
+   "title": "Senior On-chain Trading and Quantitative Backend Engineer (Perps)",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": 5000,
+   "pay_to": 10000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Shenzhen, Mainland China",
+   "type": 4,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-12-07",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/senior-on-chain-trading-and-quantitative-backend-engineer-perps/r44quz/"
+  },
+  {
+   "code": "pr516h",
+   "title": "Senior Data Platform Architect (Web3 / On-chain Data)",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": 5000,
+   "pay_to": 10000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Shenzhen, Mainland China",
+   "type": 4,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "SQL",
+    "Git",
+    "ChatGPT"
+   ],
+   "published": "2026-12-08",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/senior-data-platform-architect-web3-on-chain-data/pr516h/"
+  },
+  {
+   "code": "yc9zwp",
+   "title": "C2C BD",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-12-07",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/c2c-bd/yc9zwp/"
+  },
+  {
+   "code": "xxzyp0",
+   "title": "SEO Site Network Specialist",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": 2000,
+   "pay_to": 2500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-12-07",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/seo-site-network-specialist/xxzyp0/"
+  },
+  {
+   "code": "1jpejn",
+   "title": "Chief Marketing Officer(CMO)/Head of Marketing--crypto",
+   "company": "tovest.com",
+   "rival": true,
+   "pay_from": 1200,
+   "pay_to": 2000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Indonesia",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Telegram Community Management",
+    "KOL / Influencer Marketing",
+    "Brand Marketing",
+    "Growth Hacking"
+   ],
+   "published": "2026-12-07",
+   "url": "https://moledao.io/jobs/tovest/chief-marketing-officer-cmo-head-of-marketing-crypto/1jpejn/"
+  },
+  {
+   "code": "c7jexd",
+   "title": "Product Manager, AI Forecasting",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": 12000,
+   "pay_to": 16000,
+   "currency": "SGD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Singapore",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "OpenAI API",
+    "Data Analysis",
+    "PRD Writing",
+    "Product Design",
+    "Prompt Engineering"
+   ],
+   "published": "2026-12-01",
+   "url": "https://moledao.io/jobs/moledao-0ca972/product-manager-ai-forecasting/c7jexd/"
+  },
+  {
+   "code": "7i4o92",
+   "title": "VIP Operations",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "KOL / Influencer Marketing"
+   ],
+   "published": "2026-10-19",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/vip-operations/7i4o92/"
+  },
+  {
+   "code": "z0iyt6",
+   "title": "CFD Growth Operations",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China · Singapore · Hong Kong · Taiwan · Malaysia",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "User Operations"
+   ],
+   "published": "2026-12-04",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/cfd-growth-operations/z0iyt6/"
+  },
+  {
+   "code": "twy0qv",
+   "title": "Senior Golang Backend Engineer (Southeast Asia Payments)",
+   "company": "starpago",
+   "rival": false,
+   "pay_from": 3000,
+   "pay_to": 4500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Chengdu, Mainland China",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [
+    "Go"
+   ],
+   "published": "2026-12-04",
+   "url": "https://moledao.io/jobs/starpago/senior-golang-backend-engineer-southeast-asia-payments/twy0qv/"
+  },
+  {
+   "code": "9tf7z8",
+   "title": "Futures BD",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Futures BD"
+   ],
+   "published": "2026-10-29",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/futures-bd/9tf7z8/"
+  },
+  {
+   "code": "c4wmqd",
+   "title": "C2C Business Lead",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": 12000,
+   "pay_to": 30000,
+   "currency": "CNY",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-10-14",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/c2c-business-lead/c4wmqd/"
+  },
+  {
+   "code": "n7pkzl",
+   "title": "Spot BD (Listing BD)",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Exchange Listing BD"
+   ],
+   "published": "2026-10-12",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/spot-bd-listing-bd/n7pkzl/"
+  },
+  {
+   "code": "secxn8",
+   "title": "Chinese Region Contract BD",
+   "company": "Fameex",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 2500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-25",
+   "url": "https://moledao.io/jobs/fameex-53b224/chinese-speaking-contract-bd/secxn8/"
+  },
+  {
+   "code": "3rl5bi",
+   "title": "BDM (Korea/Taiwan/Australia)",
+   "company": "BTCC",
+   "rival": true,
+   "pay_from": 5000,
+   "pay_to": 10000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "South Korea · Taiwan · Australia",
+   "type": 3,
+   "experience": null,
+   "languages": [],
+   "tags": [],
+   "published": "2026-12-03",
+   "url": "https://moledao.io/jobs/btcc-224678/bdm-korea-taiwan-australia/3rl5bi/"
+  },
+  {
+   "code": "l6udn9",
+   "title": "Trader",
+   "company": "pumpkinvine",
+   "rival": false,
+   "pay_from": 5000,
+   "pay_to": 8000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "SQL",
+    "Data Analysis",
+    "On-chain Analytics",
+    "Risk Management",
+    "Financial Modeling (Excel)"
+   ],
+   "published": "2026-12-02",
+   "url": "https://moledao.io/jobs/pumpkinvine/trader/l6udn9/"
+  },
+  {
+   "code": "rkvuip",
+   "title": "US Stock Futures Operations",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "User Operations"
+   ],
+   "published": "2026-12-02",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/us-stock-futures-operations/rkvuip/"
+  },
+  {
+   "code": "8lhrdv",
+   "title": "IT Manager (Chinese National)",
+   "company": "Fameex",
+   "rival": true,
+   "pay_from": 25000,
+   "pay_to": 35000,
+   "currency": "CNY",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 4,
+   "experience": 5,
+   "languages": [],
+   "tags": [],
+   "published": "2026-12-01",
+   "url": "https://moledao.io/jobs/fameex-53b224/it-manager-chinese-national/8lhrdv/"
+  },
+  {
+   "code": "458ca4",
+   "title": "User Operations",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China · Hong Kong · Taiwan · Singapore · Malaysia",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "User Operations"
+   ],
+   "published": "2026-12-01",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/user-operations/458ca4/"
+  },
+  {
+   "code": "i2mxgn",
+   "title": "Group Marketing Manager | Marketing Manager – Brand & Global Events",
+   "company": "starpago",
+   "rival": false,
+   "pay_from": 3000,
+   "pay_to": 5000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Malaysia",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [
+    "Community Management",
+    "LinkedIn",
+    "Content Planning",
+    "Brand Marketing",
+    "ChatGPT"
+   ],
+   "published": "2026-12-01",
+   "url": "https://moledao.io/jobs/starpago/group-marketing-manager-marketing-manager-brand-global-events/i2mxgn/"
+  },
+  {
+   "code": "uh8k8n",
+   "title": "Talent Acquisition Consultant",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "United States",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "LinkedIn",
+    "LinkedIn Recruiter",
+    "Talent Sourcing",
+    "Full-cycle Recruiting"
+   ],
+   "published": "2026-12-01",
+   "url": "https://moledao.io/jobs/moledao-0ca972/talent-acquisition-consultant/uh8k8n/"
+  },
+  {
+   "code": "eeyda0",
+   "title": "Head of Customer Satisfaction",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China · Hong Kong · Taiwan · Singapore · Malaysia",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [
+    "User Retention",
+    "Customer Success"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/head-of-customer-satisfaction/eeyda0/"
+  },
+  {
+   "code": "t6xe2x",
+   "title": "Fiat Risk Control and AML Specialist",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China · Hong Kong · Taiwan · Singapore · Malaysia",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [
+    "KYC/AML Compliance"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/fiat-risk-control-and-aml-specialist/t6xe2x/"
+  },
+  {
+   "code": "sdvjtg",
+   "title": "AML Analyst",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China · Hong Kong · Taiwan · Singapore · Malaysia",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "KYC/AML Compliance"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/aml-analyst/sdvjtg/"
+  },
+  {
+   "code": "dpgkur",
+   "title": "KYC Specialist",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China · Hong Kong · Taichung, Taiwan · Singapore · Malaysia",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "KYC/AML Compliance"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/kyc-specialist/dpgkur/"
+  },
+  {
+   "code": "b8sl57",
+   "title": "Head of Crypto Payments – OTC & On-chain",
+   "company": "starpago",
+   "rival": false,
+   "pay_from": 8000,
+   "pay_to": 10000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Project Management",
+    "Requirement Prioritization",
+    "Requirements Analysis",
+    "Telegram"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/starpago/head-of-crypto-payments-otc-on-chain/b8sl57/"
+  },
+  {
+   "code": "wfk0lh",
+   "title": "Head of Forex & CFD Payments",
+   "company": "starpago",
+   "rival": false,
+   "pay_from": 6000,
+   "pay_to": 8000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Project Management",
+    "Requirement Prioritization",
+    "Requirements Analysis",
+    "Telegram"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/starpago/head-of-forex-cfd-payments/wfk0lh/"
+  },
+  {
+   "code": "t9a7hn",
+   "title": "VIP Customer Service",
+   "company": "Bitunix",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 2500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Data Analysis",
+    "User Retention",
+    "Customer Success",
+    "User Operations",
+    "Zendesk"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/bitunix-5a308a/vip-customer-service/t9a7hn/"
+  },
+  {
+   "code": "cfcp5y",
+   "title": "Head of Digital Entertainment | Head of Gaming & iGaming Payments",
+   "company": "starpago",
+   "rival": false,
+   "pay_from": 8000,
+   "pay_to": 10000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "PRD Writing",
+    "Project Management",
+    "Requirement Prioritization",
+    "Requirements Analysis",
+    "Telegram"
+   ],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/starpago/head-of-digital-entertainment-head-of-gaming-igaming-payments/cfcp5y/"
+  },
+  {
+   "code": "gg76sk",
+   "title": "TA (Taiwan)",
+   "company": "BTCC",
+   "rival": true,
+   "pay_from": 2000,
+   "pay_to": 4000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Taipei, Taiwan",
+   "type": 4,
+   "experience": null,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-30",
+   "url": "https://moledao.io/jobs/btcc-224678/ta-taiwan/gg76sk/"
+  },
+  {
+   "code": "z5rasj",
+   "title": "Customer Complaint Team Lead",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Customer Success",
+    "Zendesk"
+   ],
+   "published": "2026-11-28",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/customer-complaint-team-lead/z5rasj/"
+  },
+  {
+   "code": "9205bh",
+   "title": "AI Operations & Workflow Specialist",
+   "company": "XT Exchange",
+   "rival": true,
+   "pay_from": 4000,
+   "pay_to": 5000,
+   "currency": "SGD",
+   "period": "month",
+   "scope": null,
+   "location": "Singapore",
+   "type": 4,
+   "experience": null,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-28",
+   "url": "https://moledao.io/jobs/xt-exchange-c608ba/ai-operations-workflow-specialist/9205bh/"
+  },
+  {
+   "code": "qwd18j",
+   "title": "Web3 Trading instructor--South Korea",
+   "company": "tovest.com",
+   "rival": true,
+   "pay_from": 2000,
+   "pay_to": 4000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "South Korea",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Telegram Community Management",
+    "Community Management",
+    "KOL / Influencer Marketing"
+   ],
+   "published": "2026-11-27",
+   "url": "https://moledao.io/jobs/tovest/web3-trading-instructor-south-korea/qwd18j/"
+  },
+  {
+   "code": "url6fu",
+   "title": "Contract Copy Trading Operations",
+   "company": "Moledao",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 1,
+   "languages": [],
+   "tags": [
+    "Python",
+    "SQL",
+    "Data Analysis"
+   ],
+   "published": "2026-11-27",
+   "url": "https://moledao.io/jobs/moledao-0ca972/contract-copy-trading-operations/url6fu/"
+  },
+  {
+   "code": "2lxpy4",
+   "title": "Korean-Speaking Trading Analyst | Crypto & Web3",
+   "company": "tovest.com",
+   "rival": true,
+   "pay_from": 2000,
+   "pay_to": 4000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "South Korea",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Data Analysis",
+    "On-chain Analytics",
+    "Risk Management"
+   ],
+   "published": "2026-11-27",
+   "url": "https://moledao.io/jobs/tovest/korean-speaking-trading-analyst-crypto-web3/2lxpy4/"
+  },
+  {
+   "code": "1nvof4",
+   "title": "Merchant/KYB Risk Specialist",
+   "company": "starpago",
+   "rival": false,
+   "pay_from": 1300,
+   "pay_to": 1800,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Kuala Lumpur, Malaysia",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Telegram Community Management",
+    "ChatGPT"
+   ],
+   "published": "2026-11-04",
+   "url": "https://moledao.io/jobs/starpago/merchant-kyb-risk-specialist/1nvof4/"
+  },
+  {
+   "code": "gwrjba",
+   "title": "Entry-Level | Management Trainee (Operations)",
+   "company": "UPay Technology LTD.",
+   "rival": false,
+   "pay_from": 2500,
+   "pay_to": 3500,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 4,
+   "experience": 2,
+   "languages": [],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-09-22",
+   "url": "https://moledao.io/jobs/upay-technology-ltd-5ceca7/entry-level-management-trainee-operations/gwrjba/"
+  },
+  {
+   "code": "u6y46s",
+   "title": "Finance Manager",
+   "company": "UPay Technology LTD.",
+   "rival": false,
+   "pay_from": 4500,
+   "pay_to": 6500,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 4,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Excel"
+   ],
+   "published": "2026-10-02",
+   "url": "https://moledao.io/jobs/upay-technology-ltd-5ceca7/finance-manager/u6y46s/"
+  },
+  {
+   "code": "pblchg",
+   "title": "HR Graduate",
+   "company": "UPay Technology LTD.",
+   "rival": false,
+   "pay_from": 3000,
+   "pay_to": 4000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 4,
+   "experience": 2,
+   "languages": [],
+   "tags": [
+    "ATS (Greenhouse/Lever)",
+    "LinkedIn Recruiter",
+    "Excel",
+    "Talent Sourcing",
+    "Full-cycle Recruiting"
+   ],
+   "published": "2026-11-02",
+   "url": "https://moledao.io/jobs/upay-technology-ltd-5ceca7/hr-graduate/pblchg/"
+  },
+  {
+   "code": "4ze0ce",
+   "title": "Market Cap Specialist",
+   "company": "Fameex",
+   "rival": true,
+   "pay_from": 3500,
+   "pay_to": 4500,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 4,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Python",
+    "SQL"
+   ],
+   "published": "2026-11-25",
+   "url": "https://moledao.io/jobs/fameex-53b224/market-cap-specialist/4ze0ce/"
+  },
+  {
+   "code": "6budyi",
+   "title": "Head of Futures Market",
+   "company": "Fameex",
+   "rival": true,
+   "pay_from": 6000,
+   "pay_to": 12000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 4,
+   "experience": 5,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-25",
+   "url": "https://moledao.io/jobs/fameex-53b224/head-of-futures-market/6budyi/"
+  },
+  {
+   "code": "vn9z5k",
+   "title": "Head of Market Cap",
+   "company": "Fameex",
+   "rival": true,
+   "pay_from": 5000,
+   "pay_to": 7000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 4,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Python",
+    "SQL"
+   ],
+   "published": "2026-11-25",
+   "url": "https://moledao.io/jobs/fameex-53b224/head-of-market-cap/vn9z5k/"
+  },
+  {
+   "code": "f594z2",
+   "title": "Product Manager (Assets & Accounts)",
+   "company": "Fameex",
+   "rival": true,
+   "pay_from": 4000,
+   "pay_to": 6000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 4,
+   "experience": 5,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-25",
+   "url": "https://moledao.io/jobs/fameex-53b224/product-manager-assets-accounts/f594z2/"
+  },
+  {
+   "code": "i9l5j9",
+   "title": "Java Development Engineer",
+   "company": "Fameex",
+   "rival": true,
+   "pay_from": 5000,
+   "pay_to": 7500,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 4,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Go",
+    "Java"
+   ],
+   "published": "2026-11-25",
+   "url": "https://moledao.io/jobs/fameex-53b224/java-development-engineer/i9l5j9/"
+  },
+  {
+   "code": "0kk9vp",
+   "title": "SEO Content",
+   "company": "WEEX",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/weex-6368f9/seo-content/0kk9vp/"
+  },
+  {
+   "code": "s6otr3",
+   "title": "AML Analyst",
+   "company": "WEEX",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": null,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/weex-6368f9/aml-analyst/s6otr3/"
+  },
+  {
+   "code": "kjvn5j",
+   "title": "Overseas Channel Operations",
+   "company": "WEEX",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": null,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/weex-6368f9/overseas-channel-operations/kjvn5j/"
+  },
+  {
+   "code": "z3wrv5",
+   "title": "IT Support Engineer",
+   "company": "WEEX",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": null,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/weex-6368f9/it-support-engineer/z3wrv5/"
+  },
+  {
+   "code": "gkklf7",
+   "title": "Bilingual Customer Support Representative",
+   "company": "WEEX",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": null,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/weex-6368f9/bilingual-customer-support-representative/gkklf7/"
+  },
+  {
+   "code": "17hf1t",
+   "title": "IT Engineer",
+   "company": "WEEX",
+   "rival": true,
+   "pay_from": 3000,
+   "pay_to": 6000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Philippines · Taiwan · Dubai, United Arab Emirates",
+   "type": 4,
+   "experience": 6,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-24",
+   "url": "https://moledao.io/jobs/weex-6368f9/it-engineer/17hf1t/"
+  },
+  {
+   "code": "a9yuie",
+   "title": "Test Engineer",
+   "company": "WEEX",
+   "rival": true,
+   "pay_from": 4000,
+   "pay_to": 8000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-24",
+   "url": "https://moledao.io/jobs/weex-6368f9/test-engineer/a9yuie/"
+  },
+  {
+   "code": "9maczq",
+   "title": "International Channel Operations Lead",
+   "company": "WEEX",
+   "rival": true,
+   "pay_from": 4000,
+   "pay_to": 8000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-24",
+   "url": "https://moledao.io/jobs/weex-6368f9/international-channel-operations-lead/9maczq/"
+  },
+  {
+   "code": "awq5w9",
+   "title": "Persian Customer Service",
+   "company": "WEEX",
+   "rival": true,
+   "pay_from": 1000,
+   "pay_to": 2000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-24",
+   "url": "https://moledao.io/jobs/weex-6368f9/persian-customer-service/awq5w9/"
+  },
+  {
+   "code": "ffog87",
+   "title": "Senior Visual Designer",
+   "company": "WEEX",
+   "rival": true,
+   "pay_from": 4000,
+   "pay_to": 10000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-24",
+   "url": "https://moledao.io/jobs/weex-6368f9/senior-visual-designer/ffog87/"
+  },
+  {
+   "code": "1dy7or",
+   "title": "Senior UI Designer",
+   "company": "WEEX",
+   "rival": true,
+   "pay_from": 4000,
+   "pay_to": 10000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [
+    "Figma"
+   ],
+   "published": "2026-11-24",
+   "url": "https://moledao.io/jobs/weex-6368f9/senior-ui-designer/1dy7or/"
+  },
+  {
+   "code": "0ek05d",
+   "title": "User Growth Operations (Korea)",
+   "company": "BTCC",
+   "rival": true,
+   "pay_from": 3000,
+   "pay_to": 6000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Shenzhen, Mainland China · Hong Kong",
+   "type": 4,
+   "experience": null,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-24",
+   "url": "https://moledao.io/jobs/btcc-224678/user-growth-operations-korea/0ek05d/"
+  },
+  {
+   "code": "i8klf0",
+   "title": "Fiat Growth Business Operations",
+   "company": "BTCC",
+   "rival": true,
+   "pay_from": 2000,
+   "pay_to": 4000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Shenzhen, Mainland China · Hong Kong",
+   "type": 4,
+   "experience": null,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-24",
+   "url": "https://moledao.io/jobs/btcc-224678/fiat-growth-business-operations/i8klf0/"
+  },
+  {
+   "code": "iqyx3l",
+   "title": "VIP Operations Intern",
+   "company": "Bitunix",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Dubai, United Arab Emirates",
+   "type": 2,
+   "experience": 2,
+   "languages": [],
+   "tags": [
+    "Data Analysis",
+    "KOL / Influencer Marketing",
+    "Customer Success",
+    "User Operations",
+    "Excel"
+   ],
+   "published": "2026-11-24",
+   "url": "https://moledao.io/jobs/bitunix-5a308a/vip-operations-intern/iqyx3l/"
+  },
+  {
+   "code": "siath7",
+   "title": "Brand Design Lead",
+   "company": "BTCC",
+   "rival": true,
+   "pay_from": 3000,
+   "pay_to": 6000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Shenzhen, Mainland China",
+   "type": 4,
+   "experience": null,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-24",
+   "url": "https://moledao.io/jobs/btcc-224678/brand-design-lead/siath7/"
+  },
+  {
+   "code": "upfe4i",
+   "title": "Growth Operations Intern",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": 200,
+   "pay_to": 500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 2,
+   "languages": [],
+   "tags": [
+    "KOL / Influencer Marketing",
+    "Copywriting",
+    "Brand Marketing",
+    "ChatGPT"
+   ],
+   "published": "2026-11-24",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/growth-operations-intern/upfe4i/"
+  },
+  {
+   "code": "e7gzd5",
+   "title": "Payment Operations Manager",
+   "company": "starpago",
+   "rival": false,
+   "pay_from": 2250,
+   "pay_to": 4500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-11-24",
+   "url": "https://moledao.io/jobs/starpago/payment-operations-manager/e7gzd5/"
+  },
+  {
+   "code": "0xau0n",
+   "title": "CIS Operations Manager",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Kazakhstan · Russia · Azerbaijan · Uzbekistan · Ukraine",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Customer Success",
+    "User Operations"
+   ],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/cis-operations-manager/0xau0n/"
+  },
+  {
+   "code": "0a8dcv",
+   "title": "South Asia VIP Manager",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "India · Pakistan · Bangladesh · Sri Lanka · Nepal",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Customer Success"
+   ],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/south-asia-vip-manager/0a8dcv/"
+  },
+  {
+   "code": "cp6j57",
+   "title": "Turkish KOL BD",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Türkiye",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Business Development",
+    "Futures BD"
+   ],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/turkish-kol-bd/cp6j57/"
+  },
+  {
+   "code": "72nsvw",
+   "title": "Overseas/Multinational Finance Specialist",
+   "company": "WEEX",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": null,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/weex-6368f9/overseas-multinational-finance-specialist/72nsvw/"
+  },
+  {
+   "code": "b2v0yd",
+   "title": "Web3 Growth Operations",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": 3000,
+   "pay_to": 5000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Shenzhen, Mainland China",
+   "type": 4,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "ChatGPT",
+    "Claude"
+   ],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/web3-growth-operations/b2v0yd/"
+  },
+  {
+   "code": "rf96j0",
+   "title": "Web3 Product Manager",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": 3000,
+   "pay_to": 5000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Shenzhen, Mainland China",
+   "type": 4,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "PRD Writing",
+    "Product Design",
+    "Requirements Analysis",
+    "ChatGPT",
+    "Claude"
+   ],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/web3-product-manager/rf96j0/"
+  },
+  {
+   "code": "kao25q",
+   "title": "BD Leader",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": 3000,
+   "pay_to": 5000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Ecosystem Development",
+    "Business Development"
+   ],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/bd-leader/kao25q/"
+  },
+  {
+   "code": "98kgai",
+   "title": "RWA APAC Marketing & Operation",
+   "company": "Bridge",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": null,
+   "languages": [],
+   "tags": [
+    "Community Management",
+    "Airdrop Campaigns",
+    "ChatGPT",
+    "Claude"
+   ],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/bridge/rwa-apac-marketing-operation/98kgai/"
+  },
+  {
+   "code": "n6v4p6",
+   "title": "Overseas Contract BD - Europe & US Markets",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": 2000,
+   "pay_to": 5000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [
+    "Ecosystem Development",
+    "Business Development"
+   ],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/overseas-contract-bd-europe-us-markets/n6v4p6/"
+  },
+  {
+   "code": "o59xev",
+   "title": "Overseas Derivatives Operations",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": 5000,
+   "pay_to": 10000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [
+    "Data Analysis",
+    "Project Coordination",
+    "User Retention",
+    "Customer Success",
+    "User Operations"
+   ],
+   "published": "2026-11-23",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/overseas-derivatives-operations/o59xev/"
+  },
+  {
+   "code": "q0l60g",
+   "title": "HR Specialist",
+   "company": "starpago",
+   "rival": false,
+   "pay_from": 1200,
+   "pay_to": 1500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "ChatGPT",
+    "LinkedIn Recruiter",
+    "Full-cycle Recruiting"
+   ],
+   "published": "2026-10-28",
+   "url": "https://moledao.io/jobs/starpago/hr-specialist/q0l60g/"
+  },
+  {
+   "code": "izyga3",
+   "title": "VIP Operations",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China · Singapore · Hong Kong · Taiwan · Malaysia",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Customer Success",
+    "User Operations",
+    "Zendesk"
+   ],
+   "published": "2026-11-22",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/vip-operations/izyga3/"
+  },
+  {
+   "code": "uji7so",
+   "title": "Part-time BD (APAC/Global)",
+   "company": "Bridge",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "KOL / Influencer Marketing",
+    "Business Development"
+   ],
+   "published": "2026-11-22",
+   "url": "https://moledao.io/jobs/bridge/part-time-bd-apac-global/uji7so/"
+  },
+  {
+   "code": "z5zful",
+   "title": "Event Management Consultant",
+   "company": "CKBA",
+   "rival": false,
+   "pay_from": 20,
+   "pay_to": 30,
+   "currency": "USD",
+   "period": "hour",
+   "scope": "RESTRICTED",
+   "location": "Asia, Philippines",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Project Management"
+   ],
+   "published": "2026-11-20",
+   "url": "https://moledao.io/jobs/ckba-build/event-management-consultant/z5zful/"
+  },
+  {
+   "code": "rvinli",
+   "title": "Payment Channel Team Lead",
+   "company": "CKBA",
+   "rival": false,
+   "pay_from": 140000,
+   "pay_to": 180000,
+   "currency": "USD",
+   "period": "year",
+   "scope": "RESTRICTED",
+   "location": "Asia, Philippines",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-20",
+   "url": "https://moledao.io/jobs/ckba-build/payment-channel-team-lead/rvinli/"
+  },
+  {
+   "code": "7d9azq",
+   "title": "People Operations Partner",
+   "company": "CKBA",
+   "rival": false,
+   "pay_from": 3000,
+   "pay_to": 6000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Asia, Philippines",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-20",
+   "url": "https://moledao.io/jobs/ckba-build/people-operations-partner/7d9azq/"
+  },
+  {
+   "code": "qulpt0",
+   "title": "Product Manager - Base Shenzhen",
+   "company": "CPT Markets",
+   "rival": true,
+   "pay_from": 3000,
+   "pay_to": 5000,
+   "currency": "USD",
+   "period": "month",
+   "scope": null,
+   "location": "Shenzhen, Mainland China",
+   "type": 4,
+   "experience": 6,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-19",
+   "url": "https://moledao.io/jobs/cptmarkets/product-manager-base-shenzhen/qulpt0/"
+  },
+  {
+   "code": "izm5cu",
+   "title": "AI Video Production Designer",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Adobe Photoshop",
+    "Visual Design"
+   ],
+   "published": "2026-11-18",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/ai-video-production-designer/izm5cu/"
+  },
+  {
+   "code": "0x708v",
+   "title": "Online Customer Service",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Malaysia · Vietnam",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Customer Success",
+    "Zendesk"
+   ],
+   "published": "2026-11-18",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/online-customer-service/0x708v/"
+  },
+  {
+   "code": "7a1la7",
+   "title": "Regional Social Media Growth Strategist",
+   "company": "Mexc",
+   "rival": true,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "Google Analytics",
+    "KOL / Influencer Marketing",
+    "Growth Hacking"
+   ],
+   "published": "2026-11-18",
+   "url": "https://moledao.io/jobs/mexc-2cec5c/regional-social-media-growth-strategist/7a1la7/"
+  },
+  {
+   "code": "regj1g",
+   "title": "Overseas Futures Operations",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": null,
+   "pay_to": null,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-11-17",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/overseas-futures-operations/regj1g/"
+  },
+  {
+   "code": "fgje23",
+   "title": "BD Leader",
+   "company": "Hotcoin",
+   "rival": false,
+   "pay_from": 3000,
+   "pay_to": 5000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 6,
+   "languages": [],
+   "tags": [
+    "ChatGPT"
+   ],
+   "published": "2026-11-17",
+   "url": "https://moledao.io/jobs/hotcoin-d7a665/bd-leader/fgje23/"
+  },
+  {
+   "code": "gk6zde",
+   "title": "Growth Product Manager",
+   "company": "MSX",
+   "rival": true,
+   "pay_from": 4000,
+   "pay_to": 8000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": null,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-17",
+   "url": "https://moledao.io/jobs/msx/growth-product-manager/gk6zde/"
+  },
+  {
+   "code": "r8eouc",
+   "title": "Java Developer (Spot/Futures/Trading Pipeline)",
+   "company": "MSX",
+   "rival": true,
+   "pay_from": 4000,
+   "pay_to": 10000,
+   "currency": "USD",
+   "period": "month",
+   "scope": "RESTRICTED",
+   "location": "Mainland China",
+   "type": 3,
+   "experience": null,
+   "languages": [],
+   "tags": [],
+   "published": "2026-11-17",
+   "url": "https://moledao.io/jobs/msx/java-developer-spot-futures-trading-pipeline/r8eouc/"
+  },
+  {
+   "code": "9zs0zf",
+   "title": "DevOps / Operations Engineer",
+   "company": "Manta Network",
+   "rival": false,
+   "pay_from": 230,
+   "pay_to": 365,
+   "currency": "USD",
+   "period": "day",
+   "scope": null,
+   "location": "Remote (SG / HK / China time zones preferred)",
+   "type": 1,
+   "experience": 5,
+   "languages": [],
+   "tags": [
+    "DevOps"
+   ],
+   "published": "2026-08-26",
+   "url": "https://moledao.io/jobs/manta-network-21a940/devops-operations-engineer/9zs0zf/"
+  },
+  {
+   "code": "l8jbhk",
+   "title": "AI Application Sales Partner — Agentese Project",
+   "company": "Manta Network",
+   "rival": false,
+   "pay_from": 150000,
+   "pay_to": 200000,
+   "currency": "USD",
+   "period": "year",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Sales"
+   ],
+   "published": "2026-08-26",
+   "url": "https://moledao.io/jobs/manta-network-21a940/ai-application-sales-partner-agentese-project/l8jbhk/"
+  },
+  {
+   "code": "hp43by",
+   "title": "Türkçe Sosyal Medya ve Topluluk Yöneticisi",
+   "company": "KCEX",
+   "rival": true,
+   "pay_from": 1500,
+   "pay_to": 2500,
+   "currency": "USD",
+   "period": "month",
+   "scope": "WORLDWIDE",
+   "location": "",
+   "type": 3,
+   "experience": 4,
+   "languages": [],
+   "tags": [
+    "Social media"
+   ],
+   "published": "2026-10-23",
+   "url": "https://moledao.io/jobs/kcex-bf484d/turkce-sosyal-medya-ve-topluluk-yoneticisi/hp43by/"
+  }
+ ]
+}

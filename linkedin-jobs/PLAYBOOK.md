@@ -1,4 +1,22 @@
-# LinkedIn lead generation: Web3 Jobs Weekly (proposal, Dec 15, 2026)
+# LinkedIn careers posts: Hotcoin Careers (Hotcoin roles only)
+
+**Owner rule (Alex, Dec 17, 2026): we post Hotcoin's own jobs as we find them on Moledao, not all Moledao jobs.**
+The all-jobs "Web3 Jobs Weekly" idea below (Dec 15) is dropped; ignore the rival/confidential and HIRE parts.
+
+## Weekly run (Monday)
+1. python3 linkedin-jobs/hotcoin_scan.py --issue N
+   - pulls every live Hotcoin listing (Moledao API, Hotcoin org id), merges duplicate listings,
+   - prints NEW / CLOSED / PAY changes against the last data/hotcoin-*.json,
+   - writes a draft issues/<date>-hotcoin.json: up to 12 roles with pay, highest first, titles shortened,
+     pay strings and currency taken from the data (never typed by hand).
+2. No NEW or CLOSED roles: skip the post that week. Otherwise review the draft (titles, cover lines).
+3. PW_PATH=$(npm root -g)/playwright node linkedin-jobs/render.mjs issues/<date>-hotcoin.json, open every page.
+4. Copy: hook = new roles + top pay; 4 arrow lines; "Comment the code"; link only in the first comment:
+   https://moledao.io/companies/hotcoin/jobs/ (opens Hotcoin's role list, checked Dec 17).
+5. Draft in Publer only after Alex's OK. Someone (Moledao recruiter or page admin) answers code comments the same day.
+
+---
+# (Superseded) LinkedIn lead generation: Web3 Jobs Weekly (proposal, Dec 15, 2026)
 
 Owner brief (Alex, Dec 15): stop the "how to interview" posts; post web3 jobs from Moledao (our recruiting agency) on the
 Hotcoin page as lead generation, and work in documents.
