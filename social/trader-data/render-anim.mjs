@@ -84,35 +84,40 @@ ${head(s > 1 ? `${s} days of<br>extreme fear.` : 'Extreme fear<br>today.')}`,
   };
 }
 
-// ---------- FUNDING: the bear keeps feeding the parking meter with the project's coin ----------
+// ---------- FUNDING: bears pay bulls (or the other way round). Alex, Dec 17: "is this good or bad?" was unclear,
+// so the picture now shows who pays whom: coins with the project's logo fly from the paying animal to the paid one.
 function funding() {
   const rows = [...d.longs, ...d.shorts].sort((a, b) => Math.abs(b.apr) - Math.abs(a.apr));
-  const t = rows[0];
-  const txt = t.apr < 0 ? `Betting against<br>$${t.sym} costs<br>${Math.abs(t.apr).toFixed(0)}% a year.` : `Betting on<br>$${t.sym} costs<br>${t.apr.toFixed(0)}% a year.`;
-  const mW = 330, mH = Math.round(mW * 3200 / 1191), mX = 640, mY = 1350 - mH + 150;
-  const cX = mX + 40, cY = mY + 455;
+  const t = rows[0], apr = Math.abs(t.apr).toFixed(0), bearsPay = t.apr < 0;
+  const txt = bearsPay ? `$${t.sym} bears are<br>paying bulls<br>${apr}% a year.` : `$${t.sym} bulls are<br>paying bears<br>${apr}% a year.`;
+  // bear (mirrored, facing right) bottom-left, bull (facing left) bottom-right; coins arc from payer to payee
+  const from = bearsPay ? [400, 1000] : [700, 1040], to = bearsPay ? [700, 1040] : [400, 1000];
+  const apex = [550, 640];
+  const tag = (txt, x, y, rot, bg) => `<div class="m" style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${rot}deg);background:${bg};color:#fff;font-weight:700;font-size:34px;letter-spacing:1px;padding:10px 18px;box-shadow:0 12px 20px rgba(0,0,0,.35)">${txt}</div>`;
+  const coins = [0, 1, 2].map((i) => `<div id="c${i}" class="L" style="left:${-50}px;top:${-50}px;width:100px;height:100px;right:auto;bottom:auto;transform-origin:50% 50%">${badgeImg(t.coin_id, 100)}</div>`).join('');
   return {
     html: `
-<svg width="1080" height="1350" style="position:absolute;inset:0"><circle cx="790" cy="840" r="300" fill="${LIME}"/></svg>
-${L('meter', mX + mW / 2, 1350, `<img src="${art('meter')}" style="position:absolute;left:${mX}px;top:${mY}px;width:${mW}px;filter:drop-shadow(0 34px 44px rgba(0,0,0,.5))">`)}
-${L('sticker', mX + 150, mY + 325, `<div class="m" style="position:absolute;left:${mX + 70}px;top:${mY + 300}px;transform:rotate(-4deg);background:${LOSS};color:#fff;font-weight:700;font-size:30px;padding:8px 14px;box-shadow:0 10px 18px rgba(0,0,0,.35)">${Math.abs(t.apr).toFixed(0)}%/YR</div>`)}
-${L('bear', 320, 1250, `<img src="${art('bear')}" style="position:absolute;left:40px;top:910px;width:560px;transform:scaleX(-1);filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))">`)}
-${L('coin', cX + 60, cY + 60, `<div style="position:absolute;left:${cX}px;top:${cY}px">${badgeImg(t.coin_id, 120)}</div>`)}
-${L('lines', mX, cY + 60, `<svg width="1080" height="1350" style="position:absolute;inset:0"><g stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9">
-  <path d="M${mX + 20} ${mY + 470} l-46 -30"/><path d="M${mX + 10} ${mY + 520} l-56 0"/><path d="M${mX + 20} ${mY + 570} l-46 30"/></g></svg>`)}
+<svg width="1080" height="1350" style="position:absolute;inset:0"><circle cx="560" cy="930" r="330" fill="${LIME}"/>
+  <path d="M${from[0]} ${from[1]} Q ${apex[0]} ${apex[1] - 160} ${to[0]} ${to[1]}" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 22" stroke-linecap="round" opacity=".9"/></svg>
+${L('bear', 260, 1250, `<img src="${art('bear')}" style="position:absolute;left:0px;top:900px;width:520px;transform:scaleX(-1);filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))">`)}
+${L('bull', 820, 1230, `<img src="${art('bull')}" style="position:absolute;left:490px;top:1010px;width:610px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))">`)}
+${L('tagA', 150, 860, tag(bearsPay ? 'BEARS PAY' : 'BEARS GET PAID', 50, 830, -5, bearsPay ? LOSS : '#17A86B'))}
+${L('tagB', 880, 980, tag(bearsPay ? 'BULLS GET PAID' : 'BULLS PAY', 700, 950, 4, bearsPay ? '#17A86B' : LOSS))}
+${coins}
 ${head(txt, 150, 100)}`,
-    // coin slides from the bear's paw into the slot (0 to .45), clunk (meter jolts, sticker pops), short pause, repeat
+    // three coins fly payer -> payee along the arc, staggered; payer flinches, payee bobs happily
     frame: `
-      let cx = 0, cs = 1, co = 1, sp = 1;
-      if (t < .45) { const k = t / .45; cx = -260 * (1 - k); cs = .9 + .1 * k; sp = Math.cos(TAU * 2 * k); }
-      else if (t < .55) { const k = (t - .45) / .1; cs = 1 - .8 * k; co = 1 - k; }
-      else co = 0;
-      set('coin', cx, 0, 0, cs, co, Math.abs(sp) < .25 ? .25 : Math.abs(sp));
-      const hit = t >= .45 && t < .7;
-      set('lines', 0, 0, 0, hit ? 1.15 : 1, (t < .45 || hit) ? 1 : 0);
-      set('meter', hit ? 4 * Math.sin(TAU * 10 * t) : 0, 0, hit ? 1.2 * Math.sin(TAU * 10 * t) : 0);
-      set('sticker', 0, 0, 0, hit ? 1.18 : 1);
-      set('bear', t < .45 ? 30 * Math.sin(Math.PI * t / .45) : 0, 0, t < .45 ? 1.5 * Math.sin(Math.PI * t / .45) : 0);`
+      const P0 = [${from}], P1 = [${apex[0]}, ${apex[1] - 160}], P2 = [${to}];
+      for (let i = 0; i < 3; i++) {
+        const u = (t + i / 3) % 1, q = 1 - u;
+        const x = q * q * P0[0] + 2 * q * u * P1[0] + u * u * P2[0], y = q * q * P0[1] + 2 * q * u * P1[1] + u * u * P2[1];
+        set('c' + i, x, y, 0, .75 + .35 * Math.sin(Math.PI * u), u < .06 ? u / .06 : (u > .94 ? (1 - u) / .06 : 1), Math.max(.2, Math.abs(Math.cos(TAU * 2 * u))));
+      }
+      const w = Math.sin(TAU * 3 * t);
+      set('bear', -6 * Math.abs(w), 0, -1.2 * w);
+      set('bull', 0, -10 * Math.abs(w), 1.5 * w);
+      set('tagA', 0, 0, 0, 1 + .05 * Math.abs(w));
+      set('tagB', 0, 0, 0, 1 + .07 * Math.abs(Math.sin(TAU * 3 * t + 1)));`
   };
 }
 

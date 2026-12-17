@@ -426,3 +426,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - Brown bear face (bearhead.png): Peter Neumann, https://unsplash.com/photos/5gqxvFCRXWk
 - Wide-eyed tabby cat (cat.png): Anton Darius, https://unsplash.com/photos/fP3NaY3VUPM
 - Deflated smiley balloon (balloon.png): Nathan Dumlao, https://unsplash.com/photos/qDbnNDF2jZ4
+- Bronze bull sculpture (social/trader-data/art/bull.png): Олександр К (gidlark), https://unsplash.com/photos/AOmz1Bb2gSo

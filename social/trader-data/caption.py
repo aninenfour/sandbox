@@ -21,11 +21,12 @@ def funding():
     top = rows[0]
     side = 'shorts' if top['apr'] < 0 else 'longs'
     bet = 'against' if top['apr'] < 0 else 'on'
-    x = (f"Betting {bet} ${top['sym']} costs {abs(top['apr']):.0f}% a year at today's funding rate.\n\n"
-         f"{d['n_negative']} of {d['markets_checked']} big perp markets have negative funding today. 🟩"
+    payer, payee = ('bears', 'bulls') if top['apr'] < 0 else ('bulls', 'bears')
+    x = (f"${top['sym']} {payer} are paying {payee} {abs(top['apr']):.0f}% a year.\n\n"
+         f"So many traders bet ${top['sym']} will {'fall' if top['apr'] < 0 else 'rise'} that they now pay the other side just to keep the bet open. 🟩"
          + (f"\n\n@{top['x']}" if top.get('x') else ''))
     others = ', '.join(f"${r['sym']} {pct(r['apr'])}" for r in rows[1:4])
-    note = (f"Funding is what one side of a perp pays the other. Below zero, shorts pay longs.\n"
+    note = (f"Funding is what one side of a perp pays the other. Below zero, shorts (bears) pay longs (bulls).\n"
             f"Next most extreme: {others}. Average of three large perp venues, per year, {when}. "
             f"Only markets with $30M+ open interest.")
     link = top.get('hotcoin_url') or 'https://www.hotcoin.com/en_US/contract/exchange/trade/'
