@@ -1,0 +1,200 @@
+{
+  "id": "2026-12-17-chartlesson-btc-halving-cycle",
+  "episode": 6,
+  "topic": "Bitcoin's [halving cycle] on one chart",
+  "asset": {
+    "symbol": "BTCUSDT",
+    "pair": "BTC/USDT",
+    "name": "Bitcoin",
+    "ticker": "BTC",
+    "logo": "BTC.svg",
+    "yahoo": "BTC-USD",
+    "coingecko": "bitcoin",
+    "hotcoin": "btc_usdt"
+  },
+  "interval": "1M",
+  "start": "2017-08",
+  "scale": "log",
+  "indicators": [],
+  "steps": [
+    {
+      "title": "$BTC peaked [18 months] after halvings",
+      "note": [
+        "Green bands: the 2020 and 2024 halvings.",
+        "Both tops came about 18 months later."
+      ],
+      "marks": [
+        {
+          "type": "vband",
+          "t": "2020-05",
+          "color": "green",
+          "text": "",
+          "at": 0
+        },
+        {
+          "type": "vband",
+          "t": "2024-04",
+          "color": "green",
+          "text": "",
+          "at": 0
+        },
+        {
+          "type": "ring",
+          "t": "2021-11",
+          "on": "high",
+          "color": "red",
+          "text": "top",
+          "sub": "Nov 2021",
+          "at": 0
+        },
+        {
+          "type": "ring",
+          "t": "2025-10",
+          "on": "high",
+          "color": "red",
+          "text": "top",
+          "sub": "Oct 2025",
+          "at": 0
+        }
+      ],
+      "dur": 3.8
+    },
+    {
+      "title": "A halving cuts the new supply in half",
+      "note": [
+        "About every 4 years, miners get half",
+        "as many new $BTC for each block."
+      ],
+      "marks": [
+        {
+          "type": "vband",
+          "t": "2020-05",
+          "color": "green",
+          "text": "12.5 to 6.25 BTC",
+          "at": 0.5
+        },
+        {
+          "type": "vband",
+          "t": "2024-04",
+          "color": "green",
+          "text": "6.25 to 3.125 BTC",
+          "at": 2.2
+        }
+      ],
+      "dur": 7.5
+    },
+    {
+      "title": "2020 halving, then the 2021 top",
+      "focus": [
+        "2019-06",
+        "2023-03"
+      ],
+      "note": [
+        "May 2020 closed at {close@2020-05:k}.",
+        "18 months later the high hit {high@2021-11:k}."
+      ],
+      "marks": [
+        {
+          "type": "vband",
+          "t": "2020-05",
+          "color": "green",
+          "text": "halving",
+          "at": 0.3
+        },
+        {
+          "type": "ring",
+          "t": "2020-05",
+          "on": "close",
+          "color": "green",
+          "text": "May 2020",
+          "sub": "{close:k}",
+          "at": 0.6
+        },
+        {
+          "type": "ring",
+          "t": "2021-11",
+          "on": "high",
+          "color": "red",
+          "text": "top",
+          "sub": "{high:k}",
+          "at": 2.4
+        },
+        {
+          "type": "ring",
+          "t": "2022-11",
+          "on": "low",
+          "color": "red",
+          "text": "low a year later",
+          "sub": "{low:k}",
+          "at": 4.2
+        }
+      ],
+      "dur": 9.0
+    },
+    {
+      "title": "2024 halving, then the 2025 top",
+      "focus": [
+        "2023-06",
+        null
+      ],
+      "note": [
+        "April 2024 closed at {close@2024-04:k}.",
+        "18 months later the high hit {high@2025-10:k}."
+      ],
+      "marks": [
+        {
+          "type": "vband",
+          "t": "2024-04",
+          "color": "green",
+          "text": "halving",
+          "at": 0.3
+        },
+        {
+          "type": "ring",
+          "t": "2024-04",
+          "on": "close",
+          "color": "green",
+          "text": "Apr 2024",
+          "sub": "{close:k}",
+          "at": 0.6
+        },
+        {
+          "type": "ring",
+          "t": "2025-10",
+          "on": "high",
+          "color": "red",
+          "text": "top",
+          "sub": "{high:k}",
+          "at": 2.4
+        },
+        {
+          "type": "ring",
+          "t": "2026-12",
+          "on": "close",
+          "color": "red",
+          "text": "now",
+          "sub": "{close:k}",
+          "at": 4.2
+        }
+      ],
+      "dur": 9.0
+    }
+  ],
+  "sowhat": {
+    "title": "Does the 4-year cycle still hold?",
+    "points": [
+      "A halving cuts new supply. It [sets no date].",
+      "Both tops came [about 18 months] later.",
+      "Two cycles is a small sample, not a promise."
+    ],
+    "footer": "Not a prediction. Just what the chart shows."
+  },
+  "cta": "Track $BTC live on Hotcoin",
+  "captions": {
+    "ig": "$BTC peaked 18 months after each of the last two halvings 👇\n\n⛏ The 2020 halving came in May. The top came in Nov 2021, near $69K.\n⛏ The 2024 halving came in April. The top came in Oct 2025, near $126.2K.\n\nDoes the 4-year cycle still work? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Bitcoin #Halving #ChartLesson #CryptoTrading #Hotcoin",
+    "tiktok": "$BTC peaked 18 months after each of the last two halvings 👇 The 2020 halving led to a top in Nov 2021, and the 2024 halving to a top in Oct 2025. Does the 4-year cycle still work? Yes/No Not financial advice. #bitcoin #halving #crypto #chartlesson #fintok",
+    "x_research": "$BTC peaked about 18 months after each of the last two halvings.\n\nThe 2020 halving was followed by a top in Nov 2021.\nThe 2024 one was followed by a top in Oct 2025.\n\nDoes the 4-year cycle still work? 👇\n\n#Bitcoin #ChartLesson",
+    "tg": "$BTC peaked about 18 months after each of the last two halvings ⛏\nChart lesson #6: Bitcoin's halving cycle on one chart. Does the 4-year cycle still work? 👇 Not financial advice.",
+    "first_comment": "Data: $BTC monthly candles since 2017, this month so far (Dec 17). Halvings: May 2020 and April 2024. Cross-checked with Yahoo Finance and CoinGecko.\nMusic: \"New York\" by Arulo (Mixkit).\nNot financial advice."
+  }
+}

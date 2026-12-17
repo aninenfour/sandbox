@@ -1,0 +1,80 @@
+{
+ "id": "2026-12-17-chartlesson-btc-halving-cycle",
+ "topic": "Bitcoin's [halving cycle] on one chart",
+ "duration_s": 39.8,
+ "music": {
+  "mixkit_id": "427",
+  "credit": "Music: \"New York\" by Arulo (Mixkit)",
+  "start": 0.0,
+  "lufs": -21.9
+ },
+ "data_source": "Binance BTCUSDT 1M (data-api.binance.vision; INTERNAL ONLY, public text names no source); before 2017-08: BTCUSDT_1M_pre.json",
+ "fetched": "2026-12-17T06:29:41+00:00",
+ "check": {
+  "bar": "2026-11",
+  "source": "Binance BTCUSDT 1M",
+  "src_close": 59612.76,
+  "yahoo_close": 59535.66,
+  "coingecko_close": 59551.73,
+  "flags": []
+ },
+ "copy": {
+  "steps": [
+   {
+    "title": "$BTC peaked [18 months] after halvings",
+    "note": [
+     "Green bands: the 2020 and 2024 halvings.",
+     "Both tops came about 18 months later."
+    ],
+    "marks": [
+     " ",
+     " ",
+     "top Nov 2021",
+     "top Oct 2025"
+    ]
+   },
+   {
+    "title": "A halving cuts the new supply in half",
+    "note": [
+     "About every 4 years, miners get half",
+     "as many new $BTC for each block."
+    ],
+    "marks": [
+     "12.5 to 6.25 BTC ",
+     "6.25 to 3.125 BTC "
+    ]
+   },
+   {
+    "title": "2020 halving, then the 2021 top",
+    "note": [
+     "May 2020 closed at $9.4K.",
+     "18 months later the high hit $69K."
+    ],
+    "marks": [
+     "halving ",
+     "May 2020 $9.4K",
+     "top $69K",
+     "low a year later $15.5K"
+    ]
+   },
+   {
+    "title": "2024 halving, then the 2025 top",
+    "note": [
+     "April 2024 closed at $60.7K.",
+     "18 months later the high hit $126.2K."
+    ],
+    "marks": [
+     "halving ",
+     "Apr 2024 $60.7K",
+     "top $126.2K",
+     "now $45K"
+    ]
+   }
+  ],
+  "sowhat": [
+   "A halving cuts new supply. It [sets no date].",
+   "Both tops came [about 18 months] later.",
+   "Two cycles is a small sample, not a promise."
+  ]
+ }
+}
