@@ -38,11 +38,20 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#D8FF9C,#8EE04E);-webki
 .nm em{display:block;font-style:normal;font-size:19px;color:#9AA49E;margin-top:4px;font-weight:500}
 .lev{font-family:'JetBrains Mono';font-weight:700;font-size:21px;color:#0B0E11;background:linear-gradient(90deg,#D8FF9C,#8EE04E);border-radius:10px;padding:8px 14px;white-space:nowrap}
 .foot{display:flex;justify-content:space-between;font-size:15px;color:#6F7A74}
+/* single item: hero card */
+.hero .row{padding:44px 48px;border-radius:28px}
+.hero .row img{width:180px;height:180px;box-shadow:0 0 0 4px rgba(255,255,255,.14),0 0 80px rgba(90,200,210,.35),0 18px 40px rgba(0,0,0,.55)}
+.hero .hr{display:flex;align-items:center;gap:36px;width:100%}
+.hero .nm b{font-size:96px;letter-spacing:-3px;line-height:1}
+.hero .nm b small{font-size:44px;margin-left:6px}
+.hero .nm em{font-size:28px;margin-top:12px}
+.hero .lev{display:inline-block;font-size:28px;padding:10px 20px;border-radius:14px;margin-top:24px}
 </style></head><body><div class="s"><div class="lines"></div><div class="grain"></div>
 <img class="sym" src="${f(ROOT + '/hotcoin-tradfi/public/brand/symbol-official-white.png')}">
 <div class="top"><img class="logo" src="${f(ROOT + '/hotcoin-tradfi/public/brand/logo-official-white.png')}"><span class="tag">${A.tag}</span></div>
 <div class="title"><h1>${A.title}</h1><div class="sub">${A.sub}</div></div>
-<div class="list">${A.items.map((o) => `<div class="row"><img src="${f(DIR + '/' + o.logo)}"><div class="nm"><b>${o.base}<small>/USDT</small></b><em>${o.n}</em></div><span class="lev">${o.lev}</span></div>`).join('')}</div>
+${A.items.length === 1 ? (() => { const o = A.items[0]; return `<div class="list hero"><div class="row"><div class="hr"><img src="${f(DIR + '/' + o.logo)}"><div class="nm"><b>${o.base}<small>/USDT</small></b><em>${o.n}</em><span class="lev">${o.lev}</span></div></div></div></div>`; })()
+ : `<div class="list">${A.items.map((o) => `<div class="row"><img src="${f(DIR + '/' + o.logo)}"><div class="nm"><b>${o.base}<small>/USDT</small></b><em>${o.n}</em></div><span class="lev">${o.lev}</span></div>`).join('')}</div>`}
 <div class="foot"><span>${A.footL}</span><span>${A.risk}</span></div>
 </div></body></html>`;
 const out = `${SCR}/${A.slug}.html`; fs.writeFileSync(out, html);
