@@ -10,6 +10,12 @@ review step, owner Nov 25).
 Owner decisions (Nov 25): bot numbers from public data only (no internal stats); archive videos must end on a finished
 thought (the Kahle payroll reel was cut before the payoff).
 
+Owner decision (Dec 16, relayed Dec 17; overrides everything below): the "Hiring, then and now" series is CUT. No ep 8 or
+later, never bring a drafted episode back (ep 7 was in Draft on purpose). Public-domain archive film clips are paused
+with it until the owner says otherwise. Careers stays a pillar through the roles carousel (Moledao rescan, Mondays)
+and static posts. Free slots go to Data Desk, Hotcoin 101 and Why Hotcoin singles. If a post sits in Draft in Publer,
+treat it as the owner's choice: never reschedule or release it without asking.
+
 Owner decisions (Nov 26, these override older rules here and in CLAUDE.md where they conflict):
 - MAIN GOAL: more followers. Every format, time and theme is judged by followers gained and reach.
 - Faces are allowed: staff, booth and team photos, real people in stories and archive clips. Logos are allowed in
@@ -161,7 +167,7 @@ Publer free plan allows up to 12 LinkedIn page posts per day, so all options fit
   every 5 to 8 s with constant motion, 35 to 45 s total. Pixels only as an accent (transitions, the 100-square grid).
 - Template: linkedin/videos/onepct-v3.mjs + onepct-v3.page.js. Check contact sheets of every scene before sending.
 
-## 7d. Careers video series: "Hiring, then and now" (Nov 28)
+## 7d. Careers video series: "Hiring, then and now" (Nov 28; CUT by the owner Dec 16, kept here for history)
 - Why: the hiring carousel reached 160 (19% reach rate, 228 clicks), about 8x any other post in week 1, and the owner
   liked a funny but realistic interview skit from a recruiter page. We don't repost other people's videos; we use
   public-domain 1940s/50s workplace films (Prelinger Archives) and add our own scorecard, advice and open roles.

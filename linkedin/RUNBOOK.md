@@ -10,7 +10,8 @@ Publer: workspace "hotcoin", LinkedIn account "Hotcoin (LinkedIn)". All times Be
    comments, reposts). Update the tracker: Status (Published / Failed), Link, metrics, notes.
 2. Plan today from the weekly calendar in STRATEGY.md section 4 and the "Next up" list in LOG.md: 2 posts on weekdays
    (13:00 Asia, 21:00 Europe/US since Nov 30), max one event post a week at 18:00 (week 2 rules in STRATEGY.md), 1 light post Saturday, rest Sunday, videos
-   Mon/Wed/Fri alternating how-to and archive, plus a "Hiring, then and now" episode every 3 days (owner, Nov 28).
+   only when the plan asks for one. The "Hiring, then and now" series is CUT (owner, Dec 16) and archive film clips are
+   paused: never make, schedule or re-release them. A post the owner left in Draft stays in Draft unless they say so.
    Never repeat a layout or theme used in the last 7 days.
 3. Events: pull live campaigns from our own recent Publer posts (exact reward names, end dates, links). Chinese links
    use hotcoinv5.com, English hotcoin.com.
@@ -19,13 +20,7 @@ Publer: workspace "hotcoin", LinkedIn account "Hotcoin (LinkedIn)". All times Be
    - Carousels: linkedin/carousels/slides.mjs (add a deck), 1080x1350, export JPG pages.
    - Videos: how-to in the mixed style (linkedin/videos/onepct-v3.mjs as template), archive via news-clip (layout
      "li45"). Check contact sheets of every scene and the last frame before scheduling.
-   - "Hiring, then and now" episode every 3 days (next dates in LOG.md "Next up"): pick a scene from a public-domain
-     film in linkedin/videos/src/pd (Prelinger, CC public domain mark; download + transcribe with
-     news-clip/transcribe.py if missing), write linkedin/videos/episodes/epN.json (segments, 3 red flags, 3 tips,
-     end.bgAt = a strong still of the main character; end card is title + 3 checks only, no hiring panel), run node linkedin/videos/thennow.mjs <ep.json>, check stills, credit the
-     film in FOOTAGE_CREDITS.md. Caption: hook, the 3 flags, 3 tips, roles + Moledao link + "DM us", question,
-     film credit, 10 to 12 hashtags. Slot: 21:00 by default; if the day already has a post within 3 h, use 18:00
-     or 13:00 and drop that day's static post (max 3 LinkedIn posts a day, at least 3 h apart).
+   - (Cut Dec 16: the "Hiring, then and now" episode step. Do not run linkedin/videos/thennow.mjs.)
    - Verify every number with a source and date; note sources in the render script.
 5. Host media publicly so Publer can fetch it (fallback since Dec 2, when fal ran out of credits: copy the JPG/MP4 to
    linkedin/published/<date>/, commit, push, and use

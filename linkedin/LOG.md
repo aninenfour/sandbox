@@ -187,8 +187,13 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   Micron results call Dec 17 2:30 pm MT = Dec 18 05:30 UTC+8. Both checked as Scheduled. Tracker rows 38 to 39.
   New source: api.hotcoinfin.com/v1/common/symbols has assetCategory and listTime per market.
 
+- Dec 17 owner note (via the morning brief): the "Hiring, then and now" series was cut. Ep 7 had been put in Draft on purpose;
+  the daily run took it for the Dec 14 edit bug and released it (live Dec 16 00:13). Ep 8 dropped, archive clips paused,
+  RUNBOOK and STRATEGY updated, daily scheduled task prompt rewritten. Rule: a Draft in Publer is the owner's choice.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
-- Fri Dec 18: optional 13:00 follow-up on Micron results (only with verified numbers). 21:00 ep 8. Needs a new PD film (candidate: Finding Your Life's Work 1940, archive.org; green-flags format).
+- Fri Dec 18: 13:00 Micron results follow-up single (verified numbers only); 21:00 Hotcoin 101 or Why Hotcoin single.
+  No ep 8: the owner cut "Hiring, then and now" (Dec 16) and archive clips are paused.
 - Sat Dec 19: one post only, 21:00. Sun rest.
 - Mon Dec 21: weekly review, Moledao rescan, roles carousel 13:00 only if roles changed (new cover again).
 - No native polls and no promo posts of our own unless a new campaign launches.
