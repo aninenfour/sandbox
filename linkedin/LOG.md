@@ -175,9 +175,20 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   Scheduled in Publer after submit. Tracker rows 36 to 37.
   news-clip/make.py now joins whisper's split hyphen words ("fly", "-by", "-night") and does not break a subtitle after "Mr.".
 
+- Dec 16 results (as of Dec 17 08:35): DCA single reach 15, 1 like. Ep 7 reach 16, 2 likes, 7 views. 1957 clip not synced yet.
+  -$84B single now reach 17, 2 likes, 2 clicks. Followers about 893 (reach_rate). Other people also posted on the page:
+  Dec 14 20:09 top 20 Jan vs now, Dec 15 19:34 "devs, this message is for you" reshare, Dec 16 16:56 BTC volatility stripes.
+  Not in the tracker (not ours); avoid those themes for a week. Other channels today: YTD ranking ($MU +169%, $BTC -49%) on IG/X.
+- Dec 17: 13:00 Data Desk single "Stablecoins shrank $15.4B in November" (linkedin/singles/thu-stable.mjs, monthly-change
+  bars 2022 to 2026, USDT halftone art): biggest monthly drop since May 2022 (-$27.8B), record $312.3B May 17, $280.5B Dec 16,
+  -$21.2B in 2026 (first yearly drop since 2023). DefiLlama, CoinGecko cross-check $277.7B. 21:00 Why Hotcoin single
+  "Micron reports tonight. Storage stocks moved first." (linkedin/singles/thu-memory.mjs, dark table): Hotcoin 24h MU +9.1%,
+  SNDK +14.7%, STX +12.7%, WDC +12.6%; Hotcoin API /v1/common/symbols shows 358 markets: 282 crypto, 73 us_stock, 3 metal.
+  Micron results call Dec 17 2:30 pm MT = Dec 18 05:30 UTC+8. Both checked as Scheduled. Tracker rows 38 to 39.
+  New source: api.hotcoinfin.com/v1/common/symbols has assetCategory and listTime per market.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
-- Thu Dec 17: Data Desk single 13:00; careers or Why Hotcoin 21:00.
-- Fri Dec 18 21:00: ep 8. Needs a new PD film (candidate: Finding Your Life's Work 1940, archive.org; green-flags format).
+- Fri Dec 18: optional 13:00 follow-up on Micron results (only with verified numbers). 21:00 ep 8. Needs a new PD film (candidate: Finding Your Life's Work 1940, archive.org; green-flags format).
 - Sat Dec 19: one post only, 21:00. Sun rest.
 - Mon Dec 21: weekly review, Moledao rescan, roles carousel 13:00 only if roles changed (new cover again).
 - No native polls and no promo posts of our own unless a new campaign launches.
