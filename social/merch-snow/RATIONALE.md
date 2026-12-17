@@ -1,31 +1,53 @@
-# Hotcoin Snow, merch drop 01 (concept, Dec 17 2026)
+# Hotcoin Snow 周边 Drop 01: rationale (v2, Dec 17 2026)
 
-Idea: "The dot is the logo." No product writes Hotcoin. Each piece carries the mark, the green dot, or the 101 squish ball. Ink, white, Hotcoin green #7EC25A, lime accent only.
-Tiers: Give (events, sign-ups), Sell (limited drops), Riders Only (never sold).
+Sheet: `hotcoin-snow-merch-sheet` (Chinese main, English sub, no body copy on the sheet; everything explanatory lives here).
+
+## Idea
+一个点，就够了 / The dot is the logo. No product writes "Hotcoin". Each piece carries one of: the mark (small), the green dot, the 101 squish ball, or the 点格纹 Dot check pattern. Colours: ink, white, Hotcoin green #7EC25A.
+Tiers: 送 Give (events, sign-ups) · 卖 Sell (limited drops) · 非卖品 Riders Only (never sold).
+
+## v2 changes (Alex's notes)
+- Logos smaller: hero jacket now has a small chest/back dot; helmet uses a 4 cm sticker instead of a giant mark.
+- Full custom board dropped (hard to produce). Replaced with a board sticker kit: riders put our stickers on their own board.
+- No green hats (绿帽子). Beanies are black + off-white; washed caps are charcoal + stone.
+- More Dot check pattern: gaiter, flask, socks, phone case, hand warmers, lanyard, board bag. Ink and white versions.
+- Added: 保温杯 flask, 水洗棒球帽 washed cap, and Taobao-ready items (socks, pins, phone case, hand warmers, lanyard, board bag).
+- Full-stop stickers now in Chinese: 冲 / 上车 / 稳住 / 别慌, with the green dot as the 句号. Works for snow and for trading.
 
 ## What the industry does, and what we take
-- Red Bull: athlete-only helmets and caps can't be bought, so the logo becomes status. We take: Riders Only helmet.
-- Supreme: the free sticker in every bag is the most-seen brand object. We take: free sticker pack in every order.
-- Vans: the checkerboard is recognised without a word. We take: Dot check pattern.
-- Arc'teryx, Carhartt WIP: icon only, small, well placed. We take: no wordmark on product.
-- Burton x Zeb Powell, Burton x UNDEFEATED, 686 x Welcome (2025/26): drops are rider and artist collabs. We take: drop 02 as a local rider collab.
+- Red Bull: athlete-only helmets and caps can't be bought, so the logo becomes status. → 骑手头盔 Riders Only.
+- Supreme: the free sticker in every order is the most-seen brand object. → 随单送 sticker kit in every order.
+- Vans checkerboard: a pattern people know without a word. → 点格纹 Dot check.
+- Arc'teryx, Carhartt WIP: icon only, small, well placed. → no wordmark on product.
+- Burton x Zeb Powell, Burton x UNDEFEATED, 686 x Welcome (2025/26): drops are rider and artist collabs. → Drop 02 = local rider collab.
 
 ## Pieces
-1. The Line board (Sell, 50 numbered): one giant mark nose to tail, dot at the tail; pure green base for the chairlift view.
-2. Mirror Dot goggles (Sell): strap jacquard symbol repeat, green mirror lens, nothing on the frame.
-3. Patch beanies (Give + Sell): square patch, black wears the dot, green wears the mark. Cheapest item that still reads as a brand.
-4. Fade gaiter (Give): halftone dots fading up the face. Reads from 50 m, best event giveaway.
-5. Squish 101 (Give, hero): the 101 dot stress ball with goggles. "Squeeze it, don't sell it."
-6. Squish sticker pack (free in every order): six moods. Final art must be redrawn from the 101 rig (two AI stickers grew a mouth and nubs).
-7. Squish stomp pad (Sell): snow-only object, sits in every POV clip.
-8. Lift-pass clip (Give): mini squish on a pass reel, seen in every lift queue.
-9. Riders Only helmet (not for sale): big green dot on the shell.
-10. Dot shades (Sell): one inlaid dot on the temple, quietest piece.
-System: Dot check pattern and full-stop stickers (SEND IT. / DROP IN. / NO BAILS. / HOLD. with the green dot as the full stop), drawn from the official vector.
+1. 雪板贴纸套装 Board sticker kit (free): mark, dot, pattern square, squish. Riders brand their own boards.
+2. 雪镜 Goggles (sell): strap jacquard repeat, green mirror lens, nothing on the frame. Strap is the one billboard worn all day.
+3. 毛线帽 Beanies (give): black with dot patch, off-white with mark patch. Cheapest item that reads as a brand.
+4. 水洗棒球帽 Washed caps (sell): faded charcoal and stone, small embroidered mark. City and après piece.
+5. 印花脖套 Pattern gaiter (give): full Dot check. Worn in every photo, best event giveaway.
+6. 保温杯 Flasks (sell): pattern wrap or white with a small mark. Daily-use item in China, long life on desks.
+7. 小绿点解压球 Squish 101 (give, hero): the 101 dot stress ball with goggles. The piece people film.
+8. 小绿点贴纸 Squish stickers (free): six moods. Final art must be redrawn from the 101 rig (two AI stickers grew a mouth and nubs).
+9. 止滑垫 Stomp pad (sell): snow-only object, in every POV clip.
+10. 雪卡套 Lift-pass clip (give): mini squish on a pass reel, seen in every lift queue.
+11. 骑手头盔 Riders Only helmet (not for sale): small mark + dot stickers.
+12. 墨镜 Shades (sell): one inlaid dot on the temple.
+13. 滑雪袜 Snow socks (sell): knitted Dot check.
+14. 徽章 Enamel pins (give): mark, squish, dot.
+15. 手机壳 Phone case (sell): white Dot check.
+16. 暖宝宝 Hand warmers (give): pattern-printed heat packs, perfect lift-line giveaway.
+17. 挂绳 Lanyard (give): pattern strap + squish charm.
+18. 雪板包 Board bag (sell): full Dot check, seen at every airport and resort.
 
-## Risks before production
+## Production notes
+- Standard Taobao / 1688 custom categories: stickers, beanies, washed caps, gaiters, flasks, socks, enamel pins, phone cases, hand-warmer packs, lanyards, PU stress balls, board bags, pass holders. MOQs and prices not checked yet; get quotes before committing.
+- Harder (OEM needed): goggles, helmet, stomp pad, shades.
+- First batch suggestion: gaiter, beanies, sticker kit, squish ball, hand warmers.
+
+## Risks
 - IP: a one-eyed green ball with a brow is close to a famous studio monster. Ours has no mouth or limbs. Trademark search before selling the squish ball.
-- AI renders are concepts; the mark is slightly off on the helmet and board. Production files use the official SVG only.
-- First four to make: gaiter, beanies, stickers, squish ball.
+- AI renders are concepts; marks are slightly off in places. Production files use the official SVG and the vector Dot check pattern only.
 
-Generation: fal-ai/nano-banana/edit, 15 images at $0.0398, about $0.60.
+Generation: fal-ai/nano-banana/edit, about 29 images at $0.0398, about $1.15 total.

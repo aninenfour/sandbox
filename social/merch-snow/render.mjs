@@ -7,6 +7,7 @@
 // essentiallysports.com); Burton x Zeb Powell capsule and Burton x UNDEFEATED (hypebeast.com, Jan 2026);
 // 686 x Welcome Skateboards (themanual.com). Supreme free box-logo sticker, Vans checkerboard, Arc'teryx / Carhartt WIP
 // icon-only branding are long-standing, well documented practices.
+// v2 renders (pattern refs = pat-ink/pat-white drawn from the same vector pattern): 20 to 33, about $0.56 more.
 // Run: PW_PATH=$(npm root -g)/playwright node social/merch-snow/render.mjs
 import {createRequire} from 'module';
 import fs from 'fs';
@@ -25,142 +26,121 @@ const sym = (x, y, s, hook = '#fff', dot = GREEN) =>
   `<g transform="translate(${x},${y}) scale(${s / 23.8}) translate(-1.2,-1.2)"><path d="${HOOK}" fill="${hook}"/><circle cx="${DOT.cx}" cy="${DOT.cy}" r="${DOT.r}" fill="${dot}"/></g>`;
 
 // "Dot check": vans-style offset grid, symbol and plain dot alternating
-function pattern(w, h) {
+function pattern(w, h, bg = INK, hk = '#fff') {
   const c = 74;
   let s = '';
   for (let r = -1; r * c < h + c; r++)
     for (let k = -1; k * c < w + c; k++) {
       const x = k * c + (r % 2 ? c / 2 : 0), y = r * c;
-      s += (k + r) % 2 === 0 ? sym(x + 14, y + 14, 46) : `<circle cx="${x + 37}" cy="${y + 37}" r="13" fill="${GREEN}"/>`;
+      s += (k + r) % 2 === 0 ? sym(x + 14, y + 14, 46, hk) : `<circle cx="${x + 37}" cy="${y + 37}" r="13" fill="${GREEN}"/>`;
     }
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${INK}"/>${s}</svg>`;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${bg}"/>${s}</svg>`;
 }
 
-const typeSticker = (word, bg, fg, rot) =>
-  `<div class="ts" style="background:${bg};color:${fg};transform:rotate(${rot}deg)">${word}<span class="tsdot"></span></div>`;
+const typeSticker = (word, en, bg, fg, rot) =>
+  `<div class="tsw" style="transform:rotate(${rot}deg)"><div class="ts" style="background:${bg};color:${fg}">${word}<span class="tsdot"></span></div><span class="tsen mono">${en}</span></div>`;
 
+// v2 (Alex, Dec 17): Chinese main / English sub, no body copy on the sheet (rationale lives in RATIONALE.md),
+// smaller marks, no green hats (white instead), more Dot check pattern, + flask, washed cap, Taobao-ready items.
+const T = {give: ['送', 'GIVE'], sell: ['卖', 'SELL'], free: ['随单送', 'FREE'], nfs: ['非卖品', 'NOT FOR SALE']};
 const ITEMS = [
-  {img: '11.jpg', n: '01', name: 'The Line board', tier: 'SELL · 50 numbered',
-    why: 'One giant mark, nothing else. The hook runs nose to tail, the dot sits at the tail like a full stop. Base is pure green: it is what people see on the chairlift.'},
-  {img: '01.jpg', n: '02', name: 'Mirror Dot goggles', tier: 'SELL',
-    why: 'The strap is the only billboard a rider wears all day. Jacquard symbol repeat, green mirror lens. No name on the frame.'},
-  {img: '12.jpg', n: '03', name: 'Patch beanies', tier: 'GIVE + SELL',
-    why: 'Carhartt-style square patch. Black wears the dot alone, green wears the mark. Cheapest item that still reads as a brand.'},
-  {img: '04.jpg', n: '04', name: 'Fade gaiter', tier: 'GIVE',
-    why: 'Halftone dots fading up the face. Recognisable from 50 m without a single letter. Best event giveaway: cheap, worn in every photo.'},
-  {img: '07.jpg', n: '05', name: 'Squish 101', tier: 'GIVE · hero',
-    why: 'The 101 dot as a real stress ball, now with goggles. Line: "squeeze it, don\u2019t sell it." The piece people film and post.'},
-  {img: '13.jpg', n: '06', name: 'Squish sticker pack', tier: 'FREE in every order',
-    why: 'Supreme rule: the free sticker travels furthest. Six moods of the dot for boards, helmets, laptops. Mouth and nubs to be cleaned in final art.'},
-  {img: '06.jpg', n: '07', name: 'Squish stomp pad', tier: 'SELL',
-    why: 'Snow-only object nobody else in crypto makes. Domed grip pad shaped like the dot, sits between the bindings, in every POV clip.'},
-  {img: '09.jpg', n: '08', name: 'Lift-pass clip', tier: 'GIVE',
-    why: 'Mini squish on a pass reel. Riders scan it 20 times a day, so the dot gets seen in every lift queue.'},
-  {img: '08.jpg', n: '09', name: 'Riders Only helmet', tier: 'NOT FOR SALE',
-    why: 'The Red Bull move: our team riders get it, nobody can buy it. Big green dot on the shell is the status symbol.'},
-  {img: '02.jpg', n: '10', name: 'Dot shades', tier: 'SELL',
-    why: 'Apr\u00e8s and city piece. One inlaid green dot on the temple, green mirror lens. The quietest branding in the line on purpose.'},
+  ['21.jpg', '雪板贴纸套装', 'Board sticker kit', 'free'],
+  ['01.jpg', '雪镜', 'Goggles', 'sell'],
+  ['22.jpg', '毛线帽', 'Beanies', 'give'],
+  ['25.jpg', '水洗棒球帽', 'Washed caps', 'sell'],
+  ['30.jpg', '印花脖套', 'Pattern gaiter', 'give'],
+  ['24.jpg', '保温杯', 'Flasks', 'sell'],
+  ['07.jpg', '小绿点解压球', 'Squish 101', 'give'],
+  ['13.jpg', '小绿点贴纸', 'Squish stickers', 'free'],
+  ['06.jpg', '止滑垫', 'Stomp pad', 'sell'],
+  ['09.jpg', '雪卡套', 'Lift-pass clip', 'give'],
+  ['23.jpg', '骑手头盔', 'Riders Only helmet', 'nfs'],
+  ['02.jpg', '墨镜', 'Shades', 'sell'],
+  ['26.jpg', '滑雪袜', 'Snow socks', 'sell'],
+  ['27.jpg', '徽章', 'Enamel pins', 'give'],
+  ['28.jpg', '手机壳', 'Phone case', 'sell'],
+  ['33.jpg', '暖宝宝', 'Hand warmers', 'give'],
+  ['32.jpg', '挂绳', 'Lanyard', 'give'],
+  ['31.jpg', '雪板包', 'Board bag', 'sell'],
 ];
 
-const tile = (it) => `
+const tile = ([img, zh, en, t], i) => `
   <div class="tile">
-    <div class="ph"><img src="${G(it.img)}"><span class="num">${it.n}</span></div>
-    <div class="meta"><div class="row"><b>${it.name}</b><span class="tier ${it.tier.startsWith('NOT') ? 'red' : ''}">${it.tier}</span></div>
-    <p>${it.why}</p></div>
+    <div class="ph"><img src="${G(img)}"><span class="num">${String(i + 1).padStart(2, '0')}</span></div>
+    <div class="meta"><b>${zh}</b><span class="en">${en}</span>
+    <span class="tier ${t === 'nfs' ? 'dark' : ''}">${T[t][0]} <i class="mono">${T[t][1]}</i></span></div>
   </div>`;
 
-const RULES = [
-  ['Red Bull', 'The best gear can\u2019t be bought. Athlete-only helmets turn a logo into status.', 'Riders Only tier'],
-  ['Supreme', 'The free sticker in every bag is the most-seen thing the brand makes.', 'Free pack, every order'],
-  ['Vans', 'A pattern people know without reading a word.', 'Dot check pattern'],
-  ['Arc\u2019teryx · Carhartt WIP', 'Icon only, small, perfectly placed. The name never shows.', 'No wordmark anywhere'],
-  ['Burton · 686', '2025/26 drops are rider and artist collabs, not logo tees.', 'Drop 02 = rider collab'],
-];
-
 const html = `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700;900&display=block" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{width:1600px;background:${PAPER};font-family:'Inter Tight',sans-serif;color:${INK};font-style:normal}
-.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+*{box-sizing:border-box;margin:0;padding:0;font-style:normal}
+body{width:1600px;background:${PAPER};font-family:'Inter Tight','Noto Sans SC',sans-serif;color:${INK}}
+.zh{font-family:'Noto Sans SC',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;font-style:normal}
 header{display:flex;justify-content:space-between;align-items:flex-end;padding:56px 64px 28px}
 header img{height:38px}
 .kick{font-size:15px;color:${GREY}}
-.top{display:grid;grid-template-columns:1fr 640px;gap:40px;padding:0 64px}
-h1{font-size:118px;line-height:.92;font-weight:900;letter-spacing:-.035em}
-h1 .g{color:${GREEN}}
-.lede{font-size:25px;line-height:1.38;margin-top:28px;max-width:780px;font-weight:500}
-.lede b{font-weight:800}
-.hero{position:relative;border-radius:22px;overflow:hidden;height:560px}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero .cap{position:absolute;left:20px;bottom:18px;background:${INK};color:#fff;font-size:13px;padding:8px 12px;border-radius:8px}
-.rules{margin:44px 64px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.rule{background:#fff;border-radius:16px;padding:20px 20px 18px;border:1px solid #E3E3DE;display:flex;flex-direction:column}
-.rule .who{font-size:13px;color:${GREY}}
-.rule p{font-size:18px;line-height:1.3;font-weight:600;margin:10px 0 14px;flex:1}
-.rule .so{font-size:13px;font-weight:700;background:${INK};color:${LIME};padding:7px 10px;border-radius:7px;align-self:flex-start}
-.sec{display:flex;align-items:baseline;gap:18px;margin:52px 64px 20px}
-.sec h2{font-size:40px;font-weight:800;letter-spacing:-.02em}
-.sec span{font-size:14px;color:${GREY}}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:0 64px}
-.tile{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #E3E3DE}
+.top{display:grid;grid-template-columns:1fr 600px;gap:40px;padding:0 64px;align-items:center}
+h1{font-family:'Noto Sans SC';font-size:150px;line-height:1.02;font-weight:900;letter-spacing:-.02em}
+h1 .d{display:inline-block;width:.24em;height:.24em;border-radius:50%;background:${GREEN};margin-left:.04em}
+.h1en{font-size:34px;font-weight:700;margin-top:18px;letter-spacing:-.01em;color:${GREY}}
+.h1en .g{color:${GREEN}}
+.tiers{display:flex;gap:12px;margin-top:40px}
+.tiers span{font-family:'Noto Sans SC';font-weight:700;font-size:22px;background:#fff;border:1px solid #E3E3DE;border-radius:12px;padding:12px 18px}
+.tiers span i{font-family:'JetBrains Mono';font-size:12px;color:${GREY};margin-left:8px;letter-spacing:.06em}
+.hero{border-radius:22px;overflow:hidden;height:600px}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.sec{display:flex;align-items:baseline;gap:16px;margin:56px 64px 20px}
+.sec h2{font-family:'Noto Sans SC';font-size:44px;font-weight:900}
+.sec span{font-size:22px;font-weight:700;color:${GREY}}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:0 64px}
+.tile{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #E3E3DE}
 .ph{position:relative;aspect-ratio:1/1;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.num{position:absolute;top:12px;left:12px;font-family:'JetBrains Mono';font-weight:700;font-size:14px;background:${INK};color:#fff;padding:5px 8px;border-radius:6px}
-.meta{padding:14px 16px 18px}
-.row{display:flex;flex-direction:column;gap:6px}
-.row b{font-size:21px;font-weight:800;letter-spacing:-.01em}
-.tier{font-family:'JetBrains Mono';font-size:11.5px;font-weight:700;color:#2F6B12;background:#E6F5DA;align-self:flex-start;padding:4px 7px;border-radius:5px}
-.tier.red{color:#fff;background:${INK}}
-.meta p{font-size:15.5px;line-height:1.36;margin-top:10px;color:#2A2E33}
-.sys{display:grid;grid-template-columns:1fr 1fr 520px;gap:16px;padding:0 64px}
+.num{position:absolute;top:10px;left:10px;font-family:'JetBrains Mono';font-weight:700;font-size:13px;background:${INK};color:#fff;padding:4px 7px;border-radius:6px}
+.meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.meta b{font-family:'Noto Sans SC';font-size:22px;font-weight:900}
+.meta .en{font-size:14px;font-weight:600;color:${GREY}}
+.tier{font-family:'Noto Sans SC';font-size:13px;font-weight:700;color:#2F6B12;background:#E6F5DA;align-self:flex-start;padding:3px 8px;border-radius:5px;margin-top:6px}
+.tier i{font-size:10px;margin-left:4px}
+.tier.dark{color:#fff;background:${INK}}
+.sys{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:0 64px}
 .card{border-radius:16px;overflow:hidden;background:#fff;border:1px solid #E3E3DE}
-.card .body{padding:16px 18px 20px}
-.card .body b{font-size:21px;font-weight:800}
-.card .body p{font-size:15.5px;line-height:1.36;margin-top:8px;color:#2A2E33}
-.sw{height:330px;overflow:hidden}
-.stk{height:330px;background:${INK};display:grid;grid-template-columns:auto auto;align-content:center;justify-content:center;justify-items:center;gap:26px 22px;padding:20px;overflow:hidden}
-.ts{font-weight:900;font-size:31px;letter-spacing:-.03em;padding:12px 20px 14px;border-radius:16px;border:5px solid #fff;display:inline-flex;align-items:baseline;line-height:1;white-space:nowrap}
-.tsdot{display:inline-block;width:.27em;height:.27em;border-radius:50%;background:${GREEN};margin-left:.07em}
-.flags{background:${INK};color:#fff;border-radius:16px;padding:24px 26px}
-.flags h3{font-size:14px;color:${LIME};margin-bottom:14px}
-.flags li{list-style:none;font-size:16px;line-height:1.38;margin-bottom:12px;padding-left:22px;position:relative}
-.flags li:before{content:'';position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;background:${GREEN}}
-.flags li b{color:${LIME}}
+.card .body{padding:16px 18px 18px;display:flex;align-items:baseline;gap:12px}
+.card .body b{font-family:'Noto Sans SC';font-size:24px;font-weight:900}
+.card .body span{font-size:15px;font-weight:600;color:${GREY}}
+.sw{height:340px;overflow:hidden}
+.stk{height:340px;background:${INK};display:grid;grid-template-columns:auto auto;align-content:center;justify-content:center;justify-items:center;gap:26px 30px;padding:20px;overflow:hidden}
+.tsw{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ts{font-family:'Noto Sans SC';font-weight:900;font-size:46px;padding:10px 22px 12px;border-radius:16px;border:5px solid #fff;display:inline-flex;align-items:baseline;line-height:1.1;white-space:nowrap}
+.tsdot{display:inline-block;width:.3em;height:.3em;border-radius:50%;background:${GREEN};margin-left:.08em}
+.tsen{font-size:11px;color:#9AA0A6}
 footer{display:flex;justify-content:space-between;align-items:center;padding:40px 64px 52px;font-size:14px;color:${GREY}}
 .pal{display:flex;gap:10px;align-items:center}
 .pal .c{width:26px;height:26px;border-radius:50%;display:inline-block;border:1px solid #ccc}
 </style></head><body>
-<header><img src="${LOGO}"><div class="kick mono">Hotcoin Snow · Merch drop 01 · Concept sheet · Dec 2026</div></header>
+<header><img src="${LOGO}"><div class="kick mono">Hotcoin Snow · 周边 Drop 01 · Dec 2026</div></header>
 <section class="top">
   <div>
-    <h1>The dot<br>is the logo<span class="g">.</span></h1>
-    <p class="lede">A snow line that never writes <b>Hotcoin</b>. Every piece carries one of three things: <b>the mark</b>, <b>the green dot</b>, or <b>the 101 squish ball</b>. If you know, you know. Black, white and Hotcoin green only.</p>
-    <p class="lede" style="font-size:20px;color:${GREY};margin-top:18px">Three tiers: <b style="color:${INK}">Give</b> (events, sign-ups), <b style="color:${INK}">Sell</b> (limited drops), <b style="color:${INK}">Riders Only</b> (never sold).</p>
+    <h1>一个点<br>就够了<span class="d"></span></h1>
+    <p class="h1en">The dot is the logo<span class="g">.</span></p>
+    <div class="tiers"><span>送<i>GIVE</i></span><span>卖<i>SELL</i></span><span>非卖品<i>RIDERS ONLY</i></span></div>
   </div>
-  <div class="hero"><img src="${G('14.jpg')}"><span class="cap mono">Full kit on the hill</span></div>
+  <div class="hero"><img src="${G('20.jpg')}"></div>
 </section>
-<section class="rules">
-  ${RULES.map(([w, p, s]) => `<div class="rule"><span class="who mono">${w}</span><p>${p}</p><span class="so mono">\u2192 ${s}</span></div>`).join('')}
-</section>
-<div class="sec"><h2>The line</h2><span class="mono">10 pieces · concept renders</span></div>
+<div class="sec"><h2>单品</h2><span>The line · 18</span></div>
 <section class="grid">${ITEMS.map(tile).join('')}</section>
-<div class="sec"><h2>The system</h2><span class="mono">drawn from the official vector mark</span></div>
+<div class="sec"><h2>图案与贴纸</h2><span>Pattern & stickers</span></div>
 <section class="sys">
-  <div class="card"><div class="sw">${pattern(560, 330)}</div><div class="body"><b>Dot check pattern</b><p>Our checkerboard. Mark and dot on an offset grid for board bases, gaiters, linings, packaging. Owns a look without a word.</p></div></div>
+  <div class="card"><div class="sw">${pattern(500, 340)}</div><div class="body"><b>点格纹 · 黑</b><span>Dot check, ink</span></div></div>
+  <div class="card"><div class="sw">${pattern(500, 340, '#fff', INK)}</div><div class="body"><b>点格纹 · 白</b><span>Dot check, white</span></div></div>
   <div class="card"><div class="stk">
-    ${typeSticker('SEND IT', '#fff', INK, -3)}${typeSticker('DROP IN', INK, '#fff', 2)}${typeSticker('NO BAILS', '#fff', INK, -1)}${typeSticker('HOLD', INK, '#fff', 3)}
-  </div><div class="body"><b>Full-stop stickers</b><p>Snow slang that works for traders too, and the full stop is our green dot. The dot signs it, so the name never has to.</p></div></div>
-  <div class="flags"><h3 class="mono">Before anything gets made</h3><ul>
-    <li><b>IP check on the squish ball.</b> A one-eyed green ball with a brow sits close to a famous studio monster. Ours has no mouth or limbs. Get a trademark search before we sell it.</li>
-    <li><b>Renders are concepts.</b> AI redraws the mark slightly wrong (helmet, board). Production files use the official vector only.</li>
-    <li><b>Sticker pack needs final art.</b> Two stickers grew a mouth and nubs. Redraw from the 101 rig, not AI.</li>
-    <li><b>Pick 4 to make first:</b> gaiter, beanies, stickers, squish ball. Cheapest, most photographed.</li>
-    <li><b>Drop 02 idea:</b> co-sign one local rider for a pro-model board in the dot check pattern.</li>
-  </ul></div>
+    ${typeSticker('冲', 'Send it', '#fff', INK, -3)}${typeSticker('上车', 'Get on', INK, '#fff', 2)}${typeSticker('稳住', 'Hold', INK, '#fff', -1)}${typeSticker('别慌', 'No panic', '#fff', INK, 3)}
+  </div><div class="body"><b>句号贴纸</b><span>Full-stop stickers</span></div></div>
 </section>
-<footer><div class="pal"><span class="c" style="background:${INK}"></span><span class="c" style="background:#fff"></span><span class="c" style="background:${GREEN}"></span><span class="c" style="background:${LIME}"></span><span class="mono" style="margin-left:8px">Ink · White · Green #7EC25A · Lime accent</span></div>
-<span class="mono">No wordmark on product · Mark, dot or squish only</span></footer>
+<footer><div class="pal"><span class="c" style="background:${INK}"></span><span class="c" style="background:#fff"></span><span class="c" style="background:${GREEN}"></span><span class="mono" style="margin-left:8px">Ink · White · Green #7EC25A</span></div>
+<span class="mono">无字标 · No wordmark on product</span></footer>
 </body></html>`;
 
 fs.writeFileSync(OUT + '/sheet.html', html);
