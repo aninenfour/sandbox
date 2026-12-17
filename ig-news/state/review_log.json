@@ -1123,5 +1123,42 @@
   "changes": [],
   "owner_decision": "Grow IG and TikTok channel changes still unconfirmed, not applied. Dorsey remaining channels: owner deciding.",
   "skipped": true
+ },
+ {
+  "date": "2026-12-18",
+  "time_utc": "2026-12-17T22:50Z",
+  "mode": "LIGHT review (owner's review of the desk still pending): check and report; no template, STYLE_NOTES or REVIEW changes. One allowed reliability edit to PLAYBOOK §8 (Publer times and hangs).",
+  "looked_at": "Publer scheduled Dec 17-19, published + failed Dec 17 (none failed), query 'halving'; IG/FB/TikTok post insights Dec 11-18. Renders: 2026-12-18-academy-santa-rally (01-04, tt/01-04, story) as contact sheets; chart lesson #6 contact.jpg. lint_public_text.py PASS on santa-rally post.json, academy-2026-ranked post.json and the halving-cycle lesson spec. Transcript of the Dec 17 07:40 run for the time-passed error.",
+  "academy_dec18_status": "All 5 still Scheduled, exactly one per channel, none failed: IG 08:30 6b23a2d0cbc7a95b0c4077ac, FB 08:30 6b23a2da3d9636b7e5d4709f, TikTok 08:32 6b23a375cbc7a95b0c407a9d, IG Story 08:35 6b23a3a83d9636b7e5d47410, Research X 10:00 6b23a841defd637bfdbc8216.",
+  "dec17_check": "08:30 'Who won 2026' Academy published on all 5 channels (links already logged). 10:00 Gemini news never posted (built_not_scheduled, no Publer post on any channel). CHART LESSON #6 published on all 4: IG https://www.instagram.com/reel/DhC3ElQR1PS/ (17:30), TikTok https://www.tiktok.com/@hotcoin.com/video/7720203396023667986 (17:37), Research X https://x.com/1505774883288068098/status/2133495033215004720, Telegram https://t.me/c/2399913285/0 (Publer gives message id 0, looks like a placeholder; check by hand). Links added to log.json / tiktok_log.json.",
+  "tz_bug": "Not a time-zone bug. The Dec 17 07:40 run sent submit_publer_posts at 23:49:04Z (07:49 UTC+8) with scheduled_for '2026-12-17T10:00:00+08:00' (correct offset). The call hung and only returned at 06:28:39Z (14:28 UTC+8) with 'That time has already passed'; Publer checks the time when the hung call lands. Same pattern as Dec 16 (FB Reel for 21:30 sent 19:32, answer 00:18 'time passed'). Latent risk found too: this container's clock is UTC (date shows Dec 17 22:54 UTC at 06:54 UTC+8), so a date taken from plain `date` before 08:00 UTC+8 would be yesterday. PLAYBOOK §8 got one rule: explicit +08:00 with the date from TZ=Asia/Shanghai, how to read 'time has already passed', list before retry, and write the manual-post kit (media URLs + captions) before any submit within 60 min of a slot and report it at once if Publer hangs or fails.",
+  "metrics_summary": "Academy 08:30 test vs evening baseline IG 37.7 / FB 16.6 / TikTok 236: Dec 14 ETF (~94 h) IG 40 / FB 26 / TikTok 720; Dec 15 Apple (~70 h) IG 31 / FB 18 / TikTok 382; Dec 16 limit order (~46 h) IG 16 / FB 8 / TikTok 188; Dec 17 '2026 ranked' (~22 h) IG 18 / FB 5 / TikTok 142. Mean of 4 so far: IG 26 (-30%), FB 14 (-14%), TikTok 358 (+52%); the first two days carry it and the trend is falling. Final judgement Dec 21. Reels keep leading: team Nvidia Reel FB 45,256 reach / TikTok 3,195; Satoshi quantum Reel IG 572, FB 195. Desk photo posts on FB 5-8 reach since Dec 16. Chart lesson #6 not in Publer insights yet (~13 h).",
+  "public_text": {
+   "checked": 14,
+   "competitor_hits": 0,
+   "missing_cashtags": 0,
+   "fixed": 0,
+   "detail": "Published in last 24 h: Dec 17 Academy x5, chart lesson #6 x4. Scheduled next 36 h: Dec 18 Santa rally Academy x5. No exchange named anywhere; prices are 'Hotcoin closes' or unsourced; chart lesson shows 'BTC/USDT' with no venue (Binance fallback internal only). $BTC on every Santa and chart lesson caption, X post, Story and TG post; S&P 500 is an index (no cashtag, same precedent as Dec 17). Hooks under 70 chars with a number. Team posts out of scope."
+  },
+  "findings": [
+   "Dec 18 Santa rally slides and TikTok cuts: no clipped text, no covered face, numbers match post.json (58 of 76, +1.3%, -0.11%, $87.4K -> $94.0K +7.5%). Slide 2 bar label rounds 2025 to -0.1% while slide 3 says -0.11%: consistent, not an error.",
+   "Chart lesson #6 contact sheet clean; frame 0 is the finished hook.",
+   "Hook ideas (proposal only): Santa 'The Santa rally skipped stocks 3 years in a row' is good; a sharper variant is 'Santa skipped stocks 3 Christmases in a row. $BTC didn't'.",
+   "Telegram published_url for chart lesson #6 ends in /0; earlier TG posts had real ids. Check by hand that it really posted.",
+   "Gemini news: media and captions still in the repo (c43613c); its hook 'It just closed at $1' is dated Dec 16, so reuse needs fresh numbers."
+  ],
+  "proposals_for_owner": [
+   "Academy 08:30 test so far: TikTok +52%, IG -30%, FB -14% vs evening, falling day by day. If Dec 18-20 follow the trend, consider 08:30 for TikTok only and back to 19:00 for IG/FB (decide Dec 21).",
+   "FB desk photo posts reach 5-8 while Reels reach 200+: post the Academy to FB as a short slideshow Reel (proposal repeated from Dec 17).",
+   "Publer reliability: try wait_for_completion:false on submit_publer_posts and poll get_publer_job_status, so a stuck Publer call cannot freeze a run for hours (needs a supervised test; not tried today).",
+   "Dorsey WHAT IF FB/TikTok/X/Story still unposted: owner deciding."
+  ],
+  "changes": [
+   "PLAYBOOK §8: one rule 'Publer times and hangs' (allowed reliability fix).",
+   "Logs: chart lesson #6 status published + links (log.json, tiktok_log.json).",
+   "TikTok doc: Scheduled -> TikTok link for Dec 16 limit order, Dec 16 held-at-loss news, Dec 17 2026-ranked Academy, Dec 17 chart lesson #6 (re-read, links correct). Tracker doc: chart lesson #6 Scheduled -> IG link (tracker.py rows)."
+  ],
+  "owner_decision": "Grow IG and TikTok channel changes still unconfirmed, not applied. Dorsey remaining channels: owner deciding. Gemini news: not rescheduled.",
+  "skipped": false
  }
 ]

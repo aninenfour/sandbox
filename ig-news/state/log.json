@@ -5156,7 +5156,7 @@
   "type": "reel-chartlesson",
   "slot": "2026-12-17T17:30:00+08:00",
   "title": "CHART LESSON #6: Bitcoin's halving cycle on one chart. Frame 0 result line '$BTC peaked 18 months after halvings'; monthly log chart since 2017 with vbands at May 2020 and Apr 2024 halvings; May 2020 close $9.4K -> Nov 2021 high $69K -> low a year later $15.5K; Apr 2024 close $60.7K -> Oct 2025 high $126.2K -> now ~$45K. Ends on 'Does the 4-year cycle still hold?'",
-  "status": "scheduled",
+  "status": "published",
   "topic": "Bitcoin's halving cycle on one chart",
   "music": "New York (Arulo, Mixkit) #427, -21.9 LUFS",
   "numbers_check": "Data: Binance BTCUSDT 1M (internal only; Hotcoin 1M history starts 2019-05). Build check Nov 2026 bar close 59,613 vs Yahoo 59,536 / CoinGecko 59,552, no flags. Halving dates May 11 2020 and Apr 20 2024 (public record).",
@@ -5173,7 +5173,14 @@
    "telegram": "6b23a2df3d9636b7e5d470b3"
   },
   "spec": "ig-news/chartlesson/lessons/2026-12-17-btc-halving-cycle.json",
-  "media_commit": "a1f7894ad8f16b6ba6320f9065bb9c64b2fb522f"
+  "media_commit": "a1f7894ad8f16b6ba6320f9065bb9c64b2fb522f",
+  "ig_url": "https://www.instagram.com/reel/DhC3ElQR1PS/",
+  "published_urls": {
+   "tiktok": "https://www.tiktok.com/@hotcoin.com/video/7720203396023667986",
+   "x_research": "https://x.com/1505774883288068098/status/2133495033215004720",
+   "telegram": "https://t.me/c/2399913285/0"
+  },
+  "note_dec18_review": "Dec 18 06:50 review: all 4 channels published Dec 17 (IG Reel 17:30, TikTok 17:37, Research X 17:30, Telegram 17:30). Publer gives the Telegram link as message 0 (t.me/c/2399913285/0), which looks like a placeholder; check by hand. IG/TikTok insights not in Publer yet at ~13 h."
  },
  {
   "id": "2026-12-17-memereact-skip",
