@@ -4,7 +4,6 @@ Sources (checked Dec 15, 2026, 14:00 UTC+8):
   https://www.theblock.co/news/ecosystems/2026-12-14-jack-mallers-pushes-back-against-freezing-satoshi-bitcoin-we-do-not-confiscate-peoples-property-455324
   and The Block Daily, Dec 15 2026 ("Satoshi's $47 billion stash"); Decrypt, Dec 14 2026, dormant wallets waking on AI/quantum worries
   https://decrypt.co/385053/bitcoin-whale-moves-186-million-six-years-dormant-wallets
-- Price: Hotcoin btc_usdt, last $44,726.54 at 10:54 UTC+8 Dec 17 (frozen in ticker-data.json). 1M x $44.7K = ~$45B.
 - Ticker graph (owner Dec 17): BTCUSDT 1-minute closes Oct 21 2026 18:00 to 18:46 UTC (data-api.binance.vision, internal only,
   frozen in ticker-speech.json): $84,639 to $84,840. Session start APPROX: summit schedule puts the Q-Day panel (last of 5)
   around 14:00 EDT; exact start not published. Cross-check: Hotcoin Oct 21 daily close $84,531.
