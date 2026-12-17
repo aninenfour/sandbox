@@ -195,6 +195,10 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   loaded at 13:38; owner asked to check the page. Google Sheets connector is now on: the Google Sheet tracker
   (1dGU2jU4gf2qj_nj6FBQnxk7synCvXcq_A9LUnrpwk3s, tab "Untitled") is current through row 39; keep both sheets in sync.
 
+- Dec 17 22:47: both singles live (13:00 stablecoins, 21:00 Micron). Other people also posted on the page today: 16:45 "Hotcoin in
+  5 minutes" (YouTube link), 16:56 BTC priced in gold (12 oz), 20:34 Ronaldinho anniversary video (26 min before our 21:00).
+  Not ours, not in the tracker; avoid BTC/gold for a week. Ep 7 still showed on LinkedIn at 18:15 (owner asked to delete it by hand).
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - Fri Dec 18: 13:00 Micron results follow-up single (verified numbers only); 21:00 Hotcoin 101 or Why Hotcoin single.
   No ep 8: the owner cut "Hiring, then and now" (Dec 16) and archive clips are paused.
