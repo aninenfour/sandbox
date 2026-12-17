@@ -1,8 +1,10 @@
-// Daily 18:30 trader data post, v2 "editorial art" look (Alex, Dec 17: ForkLog art is the reference; their blue,
-// our green, every day, so the series reads as Hotcoin). One grainy black-and-white cutout object on a flat lime
-// circle, deep Hotcoin green field, torn paper edge, one plain fact as the headline. No italics, no em dashes.
+// Daily 18:30 trader data post, v3 "editorial art" look.
+// Alex, Dec 17: ForkLog art is the reference (their objects on blue, ours on green, every day). v2 feedback: no
+// repeated background furniture, real film grain, readable objects, a chart when the story is a trend, no grey
+// subline, titles an 8th grader gets at a glance. So: each type has its own composition, one grainy B&W cutout,
+// a film-grain pass over the whole frame, one plain sentence. No italics, no em dashes.
 // Objects: Unsplash photos cut out with rembg (cutout.py), credited in hotcoin-tradfi/FOOTAGE_CREDITS.md.
-// Coin logos: CoinGecko only (logos/). Numbers come from data/<date>-<type>.json (fetch.py), sources in the caption.
+// Coin logos: CoinGecko only (logos/). Numbers come from data/<date>-<type>.json (fetch.py); sources go in the caption.
 // Run: node social/trader-data/render-art.mjs data/2026-12-17-fear.json
 import {createRequire} from 'module';
 import fs from 'fs';
@@ -12,89 +14,101 @@ const {chromium} = require(process.env.PW_PATH || '/opt/node22/lib/node_modules/
 const DIR = path.dirname(new URL(import.meta.url).pathname);
 const ROOT = path.resolve(DIR, '../..');
 const LOGO = `file://${ROOT}/hotcoin-tradfi/public/brand/logo-official-white.png`;
-const FIELD = '#14532D', FIELD2 = '#0F4024', LIME = '#B8F26A', INK = '#0B0E11', PAPER = '#F4F2EC';
+const FIELD = '#14532D', FIELD2 = '#0D3B20', LIME = '#B8F26A', INK = '#0B0E11', PAPER = '#F2EFE6', LOSS = '#E5484D';
 
 const d = JSON.parse(fs.readFileSync(path.resolve(process.argv[2]), 'utf8'));
 const B = (v) => `$${(v / 1e9).toFixed(1)}B`;
+const art = (n) => `file://${DIR}/art/${n}.png`;
+const logo = (id) => `file://${DIR}/logos/${id}.png`;
 
-// torn paper edge: a jagged band, seeded so the same day renders the same
-function torn(y, seed = 3) {
+// jagged paper edge along a rectangle, seeded so a type always tears the same way
+function tornRect(x, y, w, h, seed, edges = 'tb') {
   let s = seed; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-  let p = `M0 ${y}`;
-  for (let x = 0; x <= 1080; x += 18) p += ` L${x} ${y + (r() - .5) * 22}`;
-  return `${p} L1080 1350 L0 1350 Z`;
+  const j = (a) => (r() - .5) * a;
+  let p = `M${x} ${y}`;
+  for (let i = 0; i <= w; i += 16) p += ` L${x + i} ${y + (edges.includes('t') ? j(18) : 0)}`;
+  for (let i = 0; i <= h; i += 16) p += ` L${x + w + (edges.includes('r') ? j(14) : 0)} ${y + i}`;
+  for (let i = w; i >= 0; i -= 16) p += ` L${x + i} ${y + h + (edges.includes('b') ? j(18) : 0)}`;
+  for (let i = h; i >= 0; i -= 16) p += ` L${x + (edges.includes('l') ? j(14) : 0)} ${y + i}`;
+  return p + ' Z';
+}
+const badge = (id, x, y, s) => `<img src="${logo(id)}" style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:99px;border:${Math.round(s / 18)}px solid #fff;background:#fff;box-shadow:0 20px 34px rgba(0,0,0,.38)">`;
+const head = (txt, top = 150, size = 112) => `<div style="position:absolute;left:72px;right:64px;top:${top}px;font-weight:800;font-size:${size}px;line-height:.98;letter-spacing:-4px;color:#fff">${txt}</div>`;
+
+// ---------- FEAR: one huge face on a big lime circle, nothing else ----------
+function fear() {
+  const s = d.extreme_fear_streak_days;
+  return `
+<svg width="1080" height="1350" style="position:absolute;inset:0"><circle cx="610" cy="930" r="400" fill="${LIME}"/></svg>
+<img src="${art('mask')}" style="position:absolute;left:300px;top:520px;width:560px;filter:drop-shadow(0 34px 44px rgba(0,0,0,.45))">
+${head(s > 1 ? `${s} days of<br>extreme fear.` : 'Extreme fear<br>today.')}`;
 }
 
-function stories() {
-  if (d.type === 'fear') {
-    const s = d.extreme_fear_streak_days;
-    return {
-      head: s > 1 ? `${s} days of<br>extreme fear.` : `Extreme fear.`,
-      sub: `FEAR &amp; GREED INDEX TODAY: ${d.now} / 100`,
-      art: 'mask', artW: 500, artX: 290, artY: 470, circle: [540, 860, 330],
-      badges: [],
-    };
-  }
-  if (d.type === 'funding') {
-    const rows = [...d.longs, ...d.shorts].sort((a, b) => Math.abs(b.apr) - Math.abs(a.apr));
-    const t = rows[0], side = t.apr < 0 ? 'Shorts' : 'Longs';
-    return {
-      head: `$${t.sym} ${side.toLowerCase()} pay<br>${Math.abs(t.apr).toFixed(0)}% a year.`,
-      sub: `FUNDING RATE, PER YEAR · ${d.n_negative} OF ${d.markets_checked} BIG MARKETS BELOW ZERO`,
-      art: 'bear', artW: 440, artX: 340, artY: 560, circle: [560, 880, 320], crop: .78,
-      badges: [{img: `logos/${t.coin_id}.png`, x: 720, y: 640, s: 170}],
-    };
-  }
-  if (d.type === 'stables') {
-    const out = d.d30 < 0;
-    return {
-      head: out ? `Stablecoins shrank<br>by ${B(-d.d30)} in 30 days.` : `Stablecoins grew<br>by ${B(d.d30)} in 30 days.`,
-      sub: `TOTAL USD STABLECOIN SUPPLY NOW: ${B(d.now)}`,
-      art: 'coins', artW: 820, artX: 130, artY: 880, circle: [540, 900, 320],
-      badges: [{img: 'logos/tether.png', x: 300, y: 650, s: 170}, {img: 'logos/usd-coin.png', x: 620, y: 600, s: 150}],
-    };
-  }
+// ---------- FUNDING: a roaring bear on a lime half-sun, coin logo beside it ----------
+function funding() {
+  const rows = [...d.longs, ...d.shorts].sort((a, b) => Math.abs(b.apr) - Math.abs(a.apr));
+  const t = rows[0];
+  const txt = t.apr < 0 ? `Betting against<br>$${t.sym} costs<br>${Math.abs(t.apr).toFixed(0)}% a year.` : `Betting on<br>$${t.sym} costs<br>${t.apr.toFixed(0)}% a year.`;
+  return `
+<svg width="1080" height="1350" style="position:absolute;inset:0">
+  <circle cx="540" cy="1250" r="470" fill="${LIME}"/>
+  <path d="${tornRect(-20, 1170, 1120, 220, 11, 't')}" fill="${PAPER}"/>
+</svg>
+<img src="${art('bear')}" style="position:absolute;left:150px;top:700px;width:700px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))">
+${badge(t.coin_id, 790, 560, 200)}
+${head(txt, 150, 100)}`;
 }
 
-const st = stories();
-const [cx, cy, cr] = st.circle;
-const artImg = `file://${DIR}/art/${st.art}.png`;
+// ---------- STABLES: a torn newspaper clipping with the 90-day line, logos stuck on like stickers ----------
+function stables() {
+  const s = d.series.slice(-90), W = 820, H = 420;
+  const v = s.map((q) => q[1]), lo = Math.min(...v), hi = Math.max(...v), pad = (hi - lo) * .12;
+  const x = (i) => i * W / (s.length - 1), y = (val) => H - (val - (lo - pad)) / ((hi + pad) - (lo - pad)) * H;
+  const i30 = s.length - 31;
+  const pts = (a, b) => s.slice(a, b).map((q, k) => `${x(a + k).toFixed(1)},${y(q[1]).toFixed(1)}`).join(' ');
+  const out = d.d30 < 0;
+  const txt = out ? `Stablecoin supply fell<br>${B(-d.d30)} in a month.` : `Stablecoin supply grew<br>${B(d.d30)} in a month.`;
+  const mn = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const months = s.map((q, i) => [q[0], i]).filter(([dd]) => dd.endsWith('-01'));
+  return `
+<div style="position:absolute;left:70px;top:470px;width:940px;height:720px;transform:rotate(-2deg)">
+  <svg width="940" height="720" style="position:absolute;inset:0;overflow:visible;filter:drop-shadow(0 26px 36px rgba(0,0,0,.4))"><path d="${tornRect(0, 0, 940, 720, 5, 'tblr')}" fill="${PAPER}"/></svg>
+  <div class="m" style="position:absolute;left:60px;top:54px;font-size:24px;letter-spacing:3px;color:${INK}">ALL USD STABLECOINS · 90 DAYS</div>
+  <div style="position:absolute;left:60px;top:92px;font-weight:800;font-size:64px;letter-spacing:-2px;color:${INK}">${B(d.now)}</div>
+  <svg width="${W}" height="${H + 50}" style="position:absolute;left:60px;top:200px;overflow:visible">
+    <line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="${INK}" stroke-width="3"/>
+    <polyline points="${pts(0, i30 + 1)}" fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="${pts(i30, s.length)}" fill="none" stroke="${out ? LOSS : '#17A86B'}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(s.length - 1)}" cy="${y(d.now)}" r="14" fill="${out ? LOSS : '#17A86B'}" stroke="${PAPER}" stroke-width="5"/>
+    ${months.map(([dd, i]) => `<text x="${x(i)}" y="${H + 40}" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="${INK}">${mn[+dd.slice(5, 7) - 1]}</text>`).join('')}
+  </svg>
+</div>
+${badge('tether', 790, 400, 170)}
+${badge('usd-coin', 880, 530, 130)}
+${head(txt, 150, 100)}`;
+}
+
+const body = {fear, funding, stables}[d.type]();
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=block');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;700&display=block');
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'Inter Tight',sans-serif;
-  background:radial-gradient(120% 90% at 50% 60%, ${FIELD} 0%, ${FIELD2} 100%)}
+  background:radial-gradient(110% 85% at 55% 65%, ${FIELD} 0%, ${FIELD2} 100%)}
 .m{font-family:'JetBrains Mono',monospace}
+#grain{position:absolute;inset:0;width:1080px;height:1350px;mix-blend-mode:overlay;opacity:.55;pointer-events:none}
 </style></head><body>
-<svg width="1080" height="1350" style="position:absolute;inset:0">
-  <defs>
-    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter>
-    <pattern id="dg" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="4.5" fill="${LIME}"/></pattern>
-  </defs>
-  <rect width="1080" height="1350" filter="url(#grain)" opacity=".10"/>
-  <circle cx="${cx}" cy="${cy}" r="${cr}" fill="${LIME}"/>
-  <g fill="${LIME}">${[0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => `<circle cx="${cx + cr - 30 + i * 34}" cy="${cy - cr + j * 34}" r="4.5"/>`).join('')).join('')}</g>
-  <g stroke="${LIME}" stroke-width="5" stroke-linecap="round" opacity=".9">
-    ${[0, 1, 2].map((i) => [0, 1, 2].map((j) => { const x = 90 + i * 40, y = cy + 120 + j * 40; return `<path d="M${x - 9} ${y} H${x + 9} M${x} ${y - 9} V${y + 9}"/>`; }).join('')).join('')}
-  </g>
-</svg>
-<div style="position:absolute;left:${st.artX}px;top:${st.artY}px;width:${st.artW}px;${st.crop ? `height:${Math.round(st.artW * 1433 / 666 * st.crop)}px;overflow:hidden` : ''}">
-  <img src="${artImg}" style="width:100%;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))">
-</div>
-${st.badges.map((b) => `<img src="file://${DIR}/${b.img}" style="position:absolute;left:${b.x}px;top:${b.y}px;width:${b.s}px;height:${b.s}px;border-radius:99px;border:8px solid #fff;box-shadow:0 18px 30px rgba(0,0,0,.35);background:#fff">`).join('')}
-<svg width="1080" height="1350" style="position:absolute;inset:0"><path d="${torn(1205)}" fill="${PAPER}"/></svg>
-<div style="position:absolute;left:72px;right:72px;top:64px;display:flex;justify-content:space-between;align-items:center">
-  <img src="${LOGO}" style="height:40px">
-  <div class="m" style="font-size:18px;letter-spacing:2.5px;color:${LIME};border:1.5px solid ${LIME};border-radius:999px;padding:9px 18px">DATA · 18:30</div>
-</div>
-<div style="position:absolute;left:72px;right:60px;top:160px">
-  <div style="font-weight:800;font-size:104px;line-height:.98;letter-spacing:-4px;color:#fff">${st.head}</div>
-  <div class="m" style="margin-top:28px;font-size:22px;letter-spacing:2px;color:${LIME};line-height:1.4">${st.sub}</div>
-</div>
-<div style="position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:space-between;align-items:center">
-  <div class="m" style="font-size:19px;letter-spacing:2px;color:${INK}">HOTCOIN DATA DESK</div>
-  <div class="m" style="font-size:19px;font-weight:700;letter-spacing:1px;color:${INK}">hotcoin.com</div>
-</div>
+${body}
+<img src="${LOGO}" style="position:absolute;left:72px;top:64px;height:40px">
+<canvas id="grain" width="1080" height="1350"></canvas>
+<script>
+// film grain over the whole frame: clumpy luminance noise (drawn at half size, scaled up), like scanned film
+const c = document.getElementById('grain'), g = c.getContext('2d');
+const t = document.createElement('canvas'); t.width = 540; t.height = 675;
+const tg = t.getContext('2d'), im = tg.createImageData(540, 675);
+let s = 12345; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < im.data.length; i += 4) { const n = 128 + (r() + r() + r() - 1.5) * 150; im.data[i] = im.data[i + 1] = im.data[i + 2] = n; im.data[i + 3] = 255; }
+tg.putImageData(im, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(t, 0, 0, 1080, 1350);
+</script>
 </body></html>`;
 
 const out = `${DIR}/out/${d.date}-${d.type}-art.png`;

@@ -20,7 +20,8 @@ def funding():
     rows = sorted(d['longs'] + d['shorts'], key=lambda r: -abs(r['apr']))
     top = rows[0]
     side = 'shorts' if top['apr'] < 0 else 'longs'
-    x = (f"${top['sym']} {side} pay {abs(top['apr']):.0f}% a year to hold their position.\n\n"
+    bet = 'against' if top['apr'] < 0 else 'on'
+    x = (f"Betting {bet} ${top['sym']} costs {abs(top['apr']):.0f}% a year at today's funding rate.\n\n"
          f"{d['n_negative']} of {d['markets_checked']} big perp markets have negative funding today. 🟩"
          + (f"\n\n@{top['x']}" if top.get('x') else ''))
     others = ', '.join(f"${r['sym']} {pct(r['apr'])}" for r in rows[1:4])
@@ -44,7 +45,8 @@ def fear():
 
 def stables():
     verb = 'shrank' if d['d30'] < 0 else 'grew'
-    x = (f"Stablecoins {verb} by {B(abs(d['d30']))} in 30 days.\n\n"
+    verb = 'fell' if d['d30'] < 0 else 'grew'
+    x = (f"Stablecoin supply {verb} {B(abs(d['d30']))} in a month.\n\n"
          f"Total USD stablecoin supply is now {B(d['now'])}. 🟩")
     note = (f"Total supply of USD-pegged stablecoins (DefiLlama), {when}. "
             f"Peak: {B(d['peak'][1])} on {nice(d['peak'][0])}.")

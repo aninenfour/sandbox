@@ -418,5 +418,4 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 
 ## Daily 18:30 trader data post, editorial art (social/trader-data/art, Dec 17 2026), Unsplash License
 - Terrified stone mask: Massimo Virgilio, https://unsplash.com/photos/h9143TsQjHQ
-- Bronze bear statue: Bradley Andrews, https://unsplash.com/photos/nFRq9vuF2SY
-- Stacked coins: Ibrahim Rifath, https://unsplash.com/photos/OApHds2yEGQ
+- Bear figurine (v3): Zhao Yangjun, https://unsplash.com/photos/LW4ZCjgIw5c
