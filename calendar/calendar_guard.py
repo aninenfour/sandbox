@@ -49,13 +49,17 @@ def load_posts(path, accounts):
             continue
         seen.add(sig)
         is_story = (p.get("format") or p.get("type") or "").lower() == "story" or cap.startswith(("New post:", "New Reel:"))
-        out.append({"account": key, "at": when, "caption": cap, "story": is_story})
+        kind = " ".join(str(p.get(k) or "") for k in ("format", "type", "post_type")).lower()
+        is_video = any(w in kind for w in ("video", "reel")) or str(p.get("media_type") or "").lower() == "video"
+        out.append({"account": key, "at": when, "caption": cap, "story": is_story, "video": is_video})
     return out
 
 
 def lane_owner(lane, day, at):
     if "rota" in lane:
         return lane["rota"].get(day)
+    if "dates" in lane:
+        return lane["owner"] if at.strftime("%Y-%m-%d") in lane["dates"] else None
     if lane.get("from") and at.date() < datetime.fromisoformat(lane["from"]).date():
         return None
     days = lane["days"]
@@ -96,13 +100,19 @@ def check(slots, posts, pipeline, account, at, priority="P3", story=None):
         return True, f"{priority}: lane and gap rules skipped, counts toward the cap"
     lanes = owned_lanes(slots, pipeline, account, at)
     hhmm = at.strftime("%H:%M")
-    if not any(l["time"] == hhmm for l in lanes):
+    here = [l for l in lanes if l["time"] == hhmm]
+    if not here:
         free = ", ".join(sorted(l["time"] for l in lanes)) or "none"
         return False, f"{pipeline} owns no {account} lane at {hhmm} on {DAYS[at.weekday()]} (owned today: {free})"
     gap = timedelta(minutes=acc["min_gap_min"])
     for p in posts:
         if p["account"] == account and not p["story"] and abs(p["at"] - at) < gap:
             return False, f"{account} has a post at {p['at']:%m-%d %H:%M} ({p['caption'][:40]!r}), min gap {acc['min_gap_min']} min"
+    if acc.get("min_gap_video_min") and any(l.get("format") == "video" for l in here):
+        vgap = timedelta(minutes=acc["min_gap_video_min"])
+        for p in posts:
+            if p["account"] == account and p.get("video") and not p["story"] and abs(p["at"] - at) < vgap:
+                return False, f"{account} has a video at {p['at']:%m-%d %H:%M} ({p['caption'][:40]!r}), min gap between videos {acc['min_gap_video_min']} min"
     if story:
         words = [w for w in re.findall(r"\$?\w{3,}", story.lower())]
         horizon = timedelta(hours=slots["global_rules"]["same_story_hours"])

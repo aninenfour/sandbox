@@ -1,5 +1,5 @@
 {
- "version": "2026-12-17.planA.v1",
+ "version": "2026-12-17.planA.v2",
  "status": "Plan A, approved by Alex on Dec 17 2026. SHADOW MODE: run the guard with --shadow, log the verdict, post as usual. Enforcement starts only after Alex reviews the shadow-week log.",
  "timezone": "UTC+8 (Beijing). Hotcoin Portugues lane is planned in Brasilia time by its own scheduler.",
  "how_it_works": [
@@ -22,7 +22,8 @@
    "2026-12-25",
    "2027-01-01"
   ],
-  "holiday_mode": "Caps halved (rounded up). Only P0/P1, the Reel lane and culture lanes run."
+  "holiday_mode": "Caps halved (rounded up). Only P0/P1, the Reel lane and culture lanes run.",
+  "gap_rule": "Alex, Dec 15 slate: IG/TikTok 6 h between two videos, 2 h between a photo post and a video; FB 1 h. Same rule as daily-reel/scripts/publish.py (PR 2)."
  },
  "accounts": {
   "x_main": {
@@ -56,28 +57,30 @@
    "min_gap_min": 120,
    "stories_count": false,
    "publer_name": "Hotcoin Exchange",
-   "channel": "Instagram"
+   "channel": "Instagram",
+   "min_gap_video_min": 360
   },
   "tiktok": {
    "publer_id": "6adffa89cedef2e3f1877ef6",
    "label": "Hotcoin Exchange (TikTok)",
    "cap_per_day": 3,
-   "min_gap_min": 300,
+   "min_gap_min": 120,
    "publer_name": "Hotcoin Exchange",
-   "channel": "TikTok"
+   "channel": "TikTok",
+   "min_gap_video_min": 360
   },
   "facebook": {
    "publer_id": "6a72f281aed075b6f35a33c0",
    "label": "Hotcoin (Facebook)",
-   "cap_per_day": 5,
-   "min_gap_min": 90,
+   "cap_per_day": 7,
+   "min_gap_min": 60,
    "publer_name": "Hotcoin",
    "channel": "Facebook"
   },
   "telegram": {
    "publer_id": "6b06a3329879bc40ec04e64e",
    "label": "Hotcoin Announcements (TG)",
-   "cap_per_day": 5,
+   "cap_per_day": 7,
    "min_gap_min": 60,
    "publer_name": "Hotcoin Announcements",
    "channel": "Telegram"
@@ -93,9 +96,9 @@
   }
  },
  "pipelines": {
-  "ig-news": "branch claude/ig-news-automation (IG news desk, Academy, WHAT IF, tier list, chart lesson, DOT MATRIX)",
-  "daily-reel": "default branch, daily-reel/ (story reels)",
-  "news-clip": "default branch, news-clip/ (archive footage clips)",
+  "ig-news": "branch claude/ig-news-automation (news, Academy, weekly WHAT IF Sun, weekly chart lesson Wed). Tier list and DOT MATRIX cut (Dec 15 slate)",
+  "daily-reel": "default branch, daily-reel/ (story reels, 4 a week at ~00:40)",
+  "news-clip": "news-clip/ with live ticker (PR 2 branch until merged), 5 a week at ~12:40",
   "gm": "branch claude/beautiful-noether-8uelys, social/gm",
   "events": "branch claude/beautiful-noether-8uelys, social/events-daily",
   "data-post": "branch claude/beautiful-noether-8uelys, social/viral-tests (daily industry data post)",
@@ -109,6 +112,35 @@
   "trader-data": "Daily 18:30 trader-data post (owner to be assigned; replaces Top 5 Gainers, stopped Dec 17)"
  },
  "lanes": [
+  {
+   "id": "story-reel",
+   "time": "00:40",
+   "days": [
+    "Tue",
+    "Wed",
+    "Fri",
+    "Sat"
+   ],
+   "owner": "daily-reel",
+   "pillar": "stories",
+   "format": "video",
+   "accounts": [
+    "instagram",
+    "tiktok",
+    "facebook"
+   ],
+   "note": "Finance story reel, 4 a week, late Mon/Tue/Thu/Fri nights (task runs 00:10)"
+  },
+  {
+   "id": "guides",
+   "time": "03:30",
+   "days": "daily",
+   "owner": "guides",
+   "pillar": "learn",
+   "accounts": [
+    "x_research"
+   ]
+  },
   {
    "id": "gm",
    "time": "10:00",
@@ -126,13 +158,14 @@
    "owner": "ig-news",
    "pillar": "pulse",
    "accounts": [
-    "instagram",
     "facebook",
-    "tiktok"
+    "tiktok",
+    "telegram"
    ],
    "offsets_min": {
     "tiktok": 5
-   }
+   },
+   "note": "Off the IG feed (Dec 15 slate): IG Story (free), FB, TikTok photo, TG; Research X at 11:00"
   },
   {
    "id": "news-research",
@@ -154,6 +187,42 @@
     "x_main",
     "telegram"
    ]
+  },
+  {
+   "id": "clip",
+   "time": "12:40",
+   "days": [
+    "Sun",
+    "Mon",
+    "Wed",
+    "Fri",
+    "Sat"
+   ],
+   "owner": "news-clip",
+   "pillar": "pulse",
+   "format": "video",
+   "accounts": [
+    "instagram",
+    "tiktok",
+    "facebook"
+   ],
+   "note": "News-clip reel with live Hotcoin ticker, 5 a week (Alex, Dec 15). Task runs 11:37"
+  },
+  {
+   "id": "clip-extra",
+   "time": "12:40",
+   "dates": [
+    "2026-12-17"
+   ],
+   "owner": "news-clip",
+   "pillar": "pulse",
+   "format": "video",
+   "accounts": [
+    "instagram",
+    "tiktok",
+    "facebook"
+   ],
+   "note": "One-off Thu Dec 17: Satoshi x quantum clip, already in Publer"
   },
   {
    "id": "manual-noon",
@@ -211,29 +280,20 @@
    "note": "FB and TG only on a launch or last day"
   },
   {
-   "id": "dotmatrix",
-   "time": "15:30",
+   "id": "lesson",
+   "time": "15:00",
    "days": [
-    "Fri"
+    "Thu"
    ],
-   "owner": "ig-news",
-   "pillar": "stories",
-   "accounts": [
-    "x_main",
-    "telegram"
-   ],
-   "note": "Proposal: off IG/TikTok/FB (IG reach 19-29 vs 100-230 for other Reels)"
-  },
-  {
-   "id": "lesson-tt",
-   "time": "16:30",
-   "days": "daily",
    "owner": "ig-news",
    "pillar": "learn",
    "accounts": [
-    "tiktok"
+    "tiktok",
+    "x_research",
+    "telegram"
    ],
-   "note": "chart lesson on lesson days, else the Academy"
+   "format": "video",
+   "note": "Chart lesson, weekly. Dec 15 slate said Wed; moved to Thu so it clears the 12:40 news clip (6 h video gap, TikTok cap 3)"
   },
   {
    "id": "data",
@@ -247,17 +307,6 @@
     "telegram"
    ],
    "note": "LinkedIn only via li-noon Wed"
-  },
-  {
-   "id": "lesson",
-   "time": "17:30",
-   "days": "every 3 days from 2026-12-17",
-   "owner": "ig-news",
-   "pillar": "learn",
-   "accounts": [
-    "instagram",
-    "x_research"
-   ]
   },
   {
    "id": "trader-data",
@@ -278,10 +327,20 @@
    "owner": "ig-news",
    "pillar": "learn",
    "accounts": [
-    "instagram",
     "facebook"
    ],
-   "note": "08:30 during the Dec 14-20 test; skipped on IG on lesson days"
+   "note": "Off the IG feed and no TikTok (Dec 15 slate): IG Story (free), FB, TG; Research X at 20:30. 08:30 during the Dec 14-20 test"
+  },
+  {
+   "id": "academy-tg",
+   "time": "19:30",
+   "days": "daily",
+   "owner": "ig-news",
+   "pillar": "learn",
+   "accounts": [
+    "telegram"
+   ],
+   "note": "Academy on Telegram, 30 min after the FB post so it clears the 60 min gap after trader data at 18:30"
   },
   {
    "id": "research-pm",
@@ -292,17 +351,6 @@
    "accounts": [
     "x_research"
    ]
-  },
-  {
-   "id": "video-x",
-   "time": "21:00",
-   "days": "daily",
-   "owner": "see reel",
-   "pillar": "stories",
-   "accounts": [
-    "x_main"
-   ],
-   "note": "X cut of the day's Reel, 60+ min before Top Gainers"
   },
   {
    "id": "li-film",
@@ -318,34 +366,20 @@
    ]
   },
   {
-   "id": "reel",
+   "id": "whatif",
    "time": "21:30",
-   "days": "rota",
-   "owner": "rota",
-   "pillar": "stories",
-   "accounts": [
-    "instagram",
-    "facebook"
+   "days": [
+    "Sun"
    ],
-   "rota": {
-    "Mon": "daily-reel",
-    "Tue": "news-clip",
-    "Wed": "ig-news:whatif",
-    "Thu": "daily-reel",
-    "Fri": "news-clip",
-    "Sat": "ig-news:tierlist",
-    "Sun": "ig-news:whatif"
-   }
-  },
-  {
-   "id": "reel-tt",
-   "time": "22:30",
-   "days": "rota",
-   "owner": "same as reel",
+   "owner": "ig-news",
    "pillar": "stories",
+   "format": "video",
    "accounts": [
-    "tiktok"
-   ]
+    "tiktok",
+    "facebook",
+    "x_main"
+   ],
+   "note": "WHAT IF, weekly (Dec 15 slate). Tier list and DOT MATRIX cut"
   },
   {
    "id": "late",
@@ -355,16 +389,6 @@
    "pillar": "culture",
    "accounts": [
     "x_main"
-   ]
-  },
-  {
-   "id": "guides",
-   "time": "03:30",
-   "days": "daily",
-   "owner": "guides",
-   "pillar": "learn",
-   "accounts": [
-    "x_research"
    ]
   },
   {
