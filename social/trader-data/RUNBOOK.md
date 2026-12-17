@@ -1,7 +1,7 @@
 # Daily 18:30 trader data post (X main + Telegram)
 
-Replaces the stopped Top 5 Gainers. One clean white data post a day, a real number traders can use.
-Calendar lane: 18:30 UTC+8, X main + Telegram (calendar/ in PR #3). Mode lives in `rota.json` (`demo` until Alex OKs).
+Replaces the stopped Top 5 Gainers. One animated data GIF a day, a real number traders can use.
+Calendar lane: 18:30 UTC+8, X main + Telegram (calendar/ in PR #3). Live since Dec 17 2026 (Alex: "ensure we have a daily post in this style").
 
 ## Formats (rota.json picks one per weekday)
 | type | hero | source (free, no key) |
@@ -9,25 +9,28 @@ Calendar lane: 18:30 UTC+8, X main + Telegram (calendar/ in PR #3). Mode lives i
 | funding | most extreme annualized funding, 4 markets + $BTC board, tags projects | Hyperliquid info API `predictedFundings` (rate + interval for 3 large venues), CoinGecko derivatives OI |
 | stables | total USD stablecoin supply, 90-day line, 30-day change | DefiLlama stablecoins |
 | fear | Fear & Greed today, 90-day step chart, streak | alternative.me |
+| trending | 5 most watched coins today, 24h change, tags #1 | CoinGecko trending + markets (never named publicly) |
 | oi (to build) | biggest 24h open interest jumps and drops | CoinGecko derivatives OI, daily snapshots in /mnt/project-files/trader-data/snapshots |
 
 Not possible free from the cloud (checked Dec 17 2026): ETF flows (Farside 403, SoSoValue needs key),
 liquidations (CoinGlass needs key). A CoinGlass API key would unlock both.
 
-## Steps (run at 18:05 UTC+8, post by 18:30)
-1. `type=$(python3 -c "import json,datetime as d;r=json.load(open('social/trader-data/rota.json'));t=r[d.datetime.utcnow().__add__(d.timedelta(hours=8)).strftime('%a').lower()];print(r['fallback'].get(t,t) if t=='oi' else t)")`
-2. `python3 social/trader-data/fetch.py $type` (CoinGecko throttles: it retries on 429 by itself).
-3. `node social/trader-data/render-art.mjs` (v2 editorial art, default since Alex's Dec 17 feedback; `render.mjs` is the old white chart look) ` social/trader-data/data/<date>-$type.json` then LOOK at the PNG: no overlap,
-   nothing cut, logos present. A missing logo means drop that row (re-run is fine), never draw one.
-4. `python3 social/trader-data/caption.py social/trader-data/data/<date>-$type.json` gives X post, X reply, TG caption.
-5. Sanity checks before posting: funding hero within ±500%/yr, stablecoin total $150B to $500B, F&G 0 to 100,
-   data fetched under 60 min ago. If a check fails, skip the day and say why.
-6. Run the calendar guard (calendar/README.md) for lane 18:30 on X main and TG.
-7. mode `demo`: copy PNG + .md to /mnt/project-files/trader-data/<date>/ and stop. mode `live`: Publer, X main
-   (id 6a72f2aa4bc9fe4b339c4e09) image post at 18:30 with the reply as a thread comment; Telegram with the TG caption.
+## Steps (daily scheduled task, 17:41 UTC+8, post at 18:30)
+1. Check Publer: if X main already has a post scheduled 18:15 to 18:45 today, stop (no duplicates).
+2. `bash social/trader-data/daily.sh` picks today's type from rota.json, fetches, runs sanity.py (falls back to
+   `trending` if the day's data fails), renders the animated GIF + MP4 (render-anim.mjs), writes captions (caption.py),
+   commits the GIF to `posts/` (public raw URL) and copies everything to /mnt/project-files/trader-data/<date>/.
+   It prints DATE, TYPE, GIF_URL, CAPTIONS, FRAME.
+3. LOOK at FRAME: no overlap, nothing cut, logos present.
+4. Publer, scheduled 18:30 +08:00: X main (6a72f2aa4bc9fe4b339c4e09) GIF with the X post, the X reply as a follow-up
+   comment; Telegram Hotcoin Announcements (6b06a3329879bc40ec04e64e) GIF with the TG caption.
 
-## Look (v2, Dec 17)
-ForkLog-style editorial art in Hotcoin green: grainy B&W cutout object (art/, made by cutout.py from Unsplash) on a flat lime circle, deep green field, torn paper foot, one plain fact as the headline. Objects per type: fear = terrified mask, funding = bear (shorts) / bull later (longs), stables = coin stacks + USDT/USDC logos. Copy: one plain fact, no riddles, no extra comparisons.
+## Look (Dec 17, approved: "better much better")
+Animated cut-out collage (render-anim.mjs): grainy B&W Unsplash cutouts on a lime circle, 12 fps stop motion with a
+small per-frame boil, headline + logo still, 3 s loop. Backgrounds rotate by day (classic, gradient, sunburst,
+halftone, ink). Per type: trending = ranked torn clippings + binoculars ("Everyone is watching $X today.");
+funding = bear pays bull, coins fly ("$X bears are paying bulls N% a year."); fear = trembling mask, day page torn off;
+stables = drain swirls, USDT/USDC spiral in. Never name where stats come from (graphic or caption).
 
 ## Rules
 No competitor names (venues are "three large perp venues"). No political tokens (TRUMP, MELANIA, WLFI, USD1 are
