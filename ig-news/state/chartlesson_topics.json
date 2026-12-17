@@ -88,16 +88,27 @@
     "telegram": "6b1f33cca9707cfc321673ee"
    },
    "music": "Mixkit #331 The Hamptons"
-  }
- ],
- "queue": [
+  },
   {
    "date": "2026-12-17",
+   "slot": "17:30",
+   "id": "2026-12-17-chartlesson-btc-halving-cycle",
    "topic": "Bitcoin's halving cycle on one chart",
    "asset": "BTC/USDT",
    "interval": "1M",
-   "idea": "vband at the 2020 and 2024 halvings, months to each top"
-  },
+   "idea": "vband at the 2020 and 2024 halvings, months to each top; built as vbands May 2020 / Apr 2024, tops Nov 2021 and Oct 2025 (~18 months each)",
+   "spec": "ig-news/chartlesson/lessons/2026-12-17-btc-halving-cycle.json",
+   "status": "scheduled",
+   "publer": {
+    "ig_reel": "6b238360defd637bfdbc07eb",
+    "tiktok": "6b23899ddefd637bfdbc15c3",
+    "x_research": "6b23a2d4cbc7a95b0c4077c1",
+    "telegram": "6b23a2df3d9636b7e5d470b3"
+   },
+   "music": "Mixkit #427 New York"
+  }
+ ],
+ "queue": [
   {
    "date": "2026-12-20",
    "topic": "What volume spikes tell you",
@@ -125,6 +136,13 @@
    "asset": "BTC/USDT",
    "interval": "1w",
    "idea": "MACD lower panel (needs an ema-based panel type: check build.py first, else swap with another topic)"
+  },
+  {
+   "date": "2027-01-01",
+   "topic": "How to read a higher low",
+   "asset": "BTC/USDT",
+   "interval": "1d",
+   "idea": "rings on swing lows: a trend turns only when lows stop falling; count from data"
   }
  ]
 }

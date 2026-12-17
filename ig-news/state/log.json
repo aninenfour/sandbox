@@ -5124,5 +5124,61 @@
    "x_research": "6b22bb8282c03eb77a4b6443"
   },
   "note_dec17": "Scheduled Dec 17 00:19-00:26 UTC+8 (catch-up run after Publer outage): one submit per account, captions and first comment exactly as post.json (lint PASS), media pinned at 329ef18. One listing confirmed exactly one post per channel. Channel set unchanged (proposed 'Grow IG and TikTok' changes not confirmed by owner)."
+ },
+ {
+  "id": "2026-12-17-gemini-28-to-1",
+  "type": "news",
+  "slot": "2026-12-17T10:00:00+08:00",
+  "title": "Gemini stock went from $28 to $1: $GEMI IPO $28 (Sep 11 2025), first close $32, Dec 31 2025 $9.92, Dec 16 2026 close $1.00 (-96% vs IPO, -90% YTD; $1,000 at IPO -> ~$36). Winklevoss Capital bought 7,142,857 shares at $14 = $100M paid in BTC on May 14 2026 (market close $5.26) -> worth $7.14M at $1.00 (-$92.9M). S-3/A Dec 14 2026: up to $50M Premium Yield Notes, $1,000 minimum, no FDIC, no maturity, may sell unencumbered digital assets such as bitcoin to meet redemptions.",
+  "score": 11,
+  "score_detail": "hook 3, relevance 2, freshness 3, visual 3",
+  "layouts": [
+   "nhero",
+   "nchart",
+   "nmath",
+   "nphoto"
+  ],
+  "sources": [
+   "Gemini IPO pricing release Sep 11 2025 (Nasdaq) + Reuters/Renaissance Capital",
+   "SEC S-3/A Dec 14 2026 (file 333-300291)",
+   "Cointelegraph Dec 16 2026",
+   "The Next Web + Decrypt May 14/15 2026",
+   "Yahoo Finance GEMI daily closes; StockAnalysis Dec 16 close $1.00"
+  ],
+  "status": "built_not_scheduled",
+  "note": "Built, checked (contact sheet, no render warnings, lint PASS with Gemini-as-subject WARNINGs) and committed (media c43613cd7a0a7d164c5c552bd3d6598701ee6b7e); media uploaded to Publer (ids 6b23235bcbc7a95b0c3f2750, ...751, ...275e, ...275f, ...2766, story ...2770). The IG submit at ~07:47 was refused as 'time already passed' (Publer/session clock mismatch), then the session stalled until 14:28; the 10:00 slot was missed. Not rescheduled today per main session: hook says 'It just closed at $1' (Dec 16 close). Reuse needs the numbers refreshed with dates. No IG/FB/TikTok/Story/X posts exist for it.",
+  "media_commit": "c43613cd7a0a7d164c5c552bd3d6598701ee6b7e",
+  "post": "ig-news/posts/2026-12-17-gemini-28-to-1/post.json"
+ },
+ {
+  "id": "2026-12-17-chartlesson-btc-halving-cycle",
+  "type": "reel-chartlesson",
+  "slot": "2026-12-17T17:30:00+08:00",
+  "title": "CHART LESSON #6: Bitcoin's halving cycle on one chart. Frame 0 result line '$BTC peaked 18 months after halvings'; monthly log chart since 2017 with vbands at May 2020 and Apr 2024 halvings; May 2020 close $9.4K -> Nov 2021 high $69K -> low a year later $15.5K; Apr 2024 close $60.7K -> Oct 2025 high $126.2K -> now ~$45K. Ends on 'Does the 4-year cycle still hold?'",
+  "status": "scheduled",
+  "topic": "Bitcoin's halving cycle on one chart",
+  "music": "New York (Arulo, Mixkit) #427, -21.9 LUFS",
+  "numbers_check": "Data: Binance BTCUSDT 1M (internal only; Hotcoin 1M history starts 2019-05). Build check Nov 2026 bar close 59,613 vs Yahoo 59,536 / CoinGecko 59,552, no flags. Halving dates May 11 2020 and Apr 20 2024 (public record).",
+  "platforms": [
+   "ig_reel 17:30 (v916.mp4)",
+   "tiktok 17:32 (v916_tiktok.mp4)",
+   "x_research 17:30 (v45_tiktok.mp4)",
+   "telegram 17:30 (v45.mp4)"
+  ],
+  "publer_ids": {
+   "ig_reel": "6b238360defd637bfdbc07eb",
+   "tiktok": "6b23899ddefd637bfdbc15c3",
+   "x_research": "6b23a2d4cbc7a95b0c4077c1",
+   "telegram": "6b23a2df3d9636b7e5d470b3"
+  },
+  "spec": "ig-news/chartlesson/lessons/2026-12-17-btc-halving-cycle.json",
+  "media_commit": "a1f7894ad8f16b6ba6320f9065bb9c64b2fb522f"
+ },
+ {
+  "id": "2026-12-17-memereact-skip",
+  "type": "reel-memereact",
+  "slot": "2026-12-17T12:30:00+08:00",
+  "status": "skipped",
+  "note": "No MEME REACT: run stalled; one was sent Dec 16."
  }
 ]
