@@ -5229,5 +5229,68 @@
   "title": null,
   "status": "skipped",
   "note": "Thursday: no 21:30 story Reel (owner Nov 30). Dec 17 15:40 run."
+ },
+ {
+  "id": "2026-12-18-micron-record-stock-falls",
+  "type": "news",
+  "slot": "2026-12-18T10:00:00+08:00",
+  "title": "Micron earned $47B in 3 months, the stock still fell: fiscal Q1 2027 (quarter to Dec 3, reported Dec 17 after the US close) revenue $63.61B (+366% vs $13.64B; +17% q/q) vs $62.12B expected, GAAP net income $47.21B (EPS $41.19, adj $39.93 vs $38.34), Q2 guide $68B (~+7%), buyback +$36B; CEO flagged export control licensing, data center rules/financing, weak consumer markets; $MUB on Hotcoin $860 at the US close -> $788 Dec 18 07:44 UTC+8 (-8.4%).",
+  "score": 11,
+  "score_detail": "Hook 3 (absurd $47B quarterly profit vs falling stock), Relevance 2 (AI / Wall Street, Micron is the 2026 top performer in our Dec 17 ranking), Freshness 3 (reported 05:00 UTC+8 today), Visual 3 (CEO Sanjay Mehrotra face, public domain)",
+  "candidates": "Micron Q1 FY27 11/12 (picked); Block ~$1B Cash App AML settlement 10/12 (Dorsey face, but Dorsey WHAT IF ran Dec 16 and its channels are off-limits today); Gemini $28 -> $1 (built Dec 17, not scheduled) 8/12 (one day staler, needs refreshed price, competitor exchange as subject); Chainalysis record $10B crypto theft (security theme paused to Dec 20); JPMorgan 'extremely bearish' BTC positioning 8/12; Japan megabanks stablecoin 7/12.",
+  "status": "building",
+  "layouts": [
+   "nhero",
+   "nbars",
+   "nchart",
+   "nmath"
+  ],
+  "media_commit": "4d8411f308789f4456575145574e408d1df0d83f",
+  "media_urls": {
+   "slides": [
+    "https://raw.githubusercontent.com/aninenfour/sandbox/4d8411f308789f4456575145574e408d1df0d83f/ig-news/media/2026-12-18-micron-record-stock-falls/01.jpg",
+    "https://raw.githubusercontent.com/aninenfour/sandbox/4d8411f308789f4456575145574e408d1df0d83f/ig-news/media/2026-12-18-micron-record-stock-falls/02.jpg",
+    "https://raw.githubusercontent.com/aninenfour/sandbox/4d8411f308789f4456575145574e408d1df0d83f/ig-news/media/2026-12-18-micron-record-stock-falls/03.jpg",
+    "https://raw.githubusercontent.com/aninenfour/sandbox/4d8411f308789f4456575145574e408d1df0d83f/ig-news/media/2026-12-18-micron-record-stock-falls/04.jpg",
+    "https://raw.githubusercontent.com/aninenfour/sandbox/4d8411f308789f4456575145574e408d1df0d83f/ig-news/media/2026-12-18-micron-record-stock-falls/05.jpg"
+   ],
+   "story": "https://raw.githubusercontent.com/aninenfour/sandbox/4d8411f308789f4456575145574e408d1df0d83f/ig-news/media/2026-12-18-micron-record-stock-falls/story.jpg",
+   "tiktok": [
+    "https://raw.githubusercontent.com/aninenfour/sandbox/4d8411f308789f4456575145574e408d1df0d83f/ig-news/media/2026-12-18-micron-record-stock-falls/tt/01.jpg",
+    "https://raw.githubusercontent.com/aninenfour/sandbox/4d8411f308789f4456575145574e408d1df0d83f/ig-news/media/2026-12-18-micron-record-stock-falls/tt/02.jpg",
+    "https://raw.githubusercontent.com/aninenfour/sandbox/4d8411f308789f4456575145574e408d1df0d83f/ig-news/media/2026-12-18-micron-record-stock-falls/tt/03.jpg",
+    "https://raw.githubusercontent.com/aninenfour/sandbox/4d8411f308789f4456575145574e408d1df0d83f/ig-news/media/2026-12-18-micron-record-stock-falls/tt/04.jpg"
+   ]
+  },
+  "captions": {
+   "ig": "Micron earned $47B in 3 months. $MU still fell 👇\n\n💾 Sales hit a record $63.6B, up 366% in a year, and beat forecasts.\n📉 But growth is set to slow next quarter, and the CEO flagged export rules and weak consumer demand. $MUB dropped about 8% on Hotcoin overnight.\n\nWould you buy $MU on this dip? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Micron #MU #AIStocks #Earnings #Hotcoin",
+   "tiktok": "Micron earned $47B in 3 months. $MU still fell 👇 Sales jumped 366% to a record $63.6B, but growth is set to slow and the CEO flagged weak consumer demand. Would you buy $MU on this dip? Yes/No Not financial advice. #micron #stocks #aistocks #investing #fintok",
+   "story": "New post: Micron earned $47B, $MU still fell",
+   "x_research": "Micron earned $47B in one quarter. $MU still fell.\n\nSales jumped 366% to $63.6B.\nNext quarter's growth slows to about 7%.\n\nWould you buy the dip? 👇\n\n#Micron #AIStocks",
+   "first_comment": "Sources: Micron fiscal Q1 2027 results release (Dec 17, 2026); CNBC; Seoul Economic Daily; StockAnalysis; $MUB hourly prices (Hotcoin price).\nPhotos: Sanjay Mehrotra by Adam Schultz / The White House (public domain), Wikimedia Commons; silicon wafer by Laura Ockel / Unsplash.\nNot financial advice.",
+   "fb": "Micron earned $47B in 3 months. $MU still fell 👇\n\n💾 Sales hit a record $63.6B, up 366% in a year, and beat forecasts.\n📉 But growth is set to slow next quarter, and the CEO flagged export rules and weak consumer demand. $MUB dropped about 8% on Hotcoin overnight.\n\nWould you buy $MU on this dip? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Micron #MU #AIStocks #Earnings #Hotcoin"
+  },
+  "platforms": [
+   "ig 10:00 (01-05)",
+   "fb 10:00 (01-05)",
+   "tiktok_photo 10:02 (tt/01-04)",
+   "ig_story 10:05",
+   "x_research 11:00 (01-04)"
+  ],
+  "publer_ids": {},
+  "sources": [
+   "Micron press release 'Micron Technology, Inc. Reports Record Results for the First Quarter of Fiscal 2027' (Boise, Dec 17 2026, via StockTitan 4:01 PM ET and micron.gcs-web.com/node/48141): quarter ended Dec 3 2026; revenue $63.61B vs $54.23B prior quarter and $13.64B a year ago; GAAP net income $47.21B, GAAP EPS $41.19; non-GAAP net income $45.90B, EPS $39.93; GAAP GM 86.7%; operating cash flow $48.25B; Q2 FY27 guide revenue $68.0B +/- $1.5B, GM ~87%, GAAP EPS $43.15, non-GAAP $43.50; buyback authorization +$36.00B; dividend $0.15; Mehrotra: 'record revenue and EPS in fiscal Q1, both exceeding the high end of our guidance ranges'",
+   "CNBC (Dec 17 2026 4:06 PM ET, 'Micron beats on earnings as revenue more than quadruples. Stock still drops'): revenue $63.61B vs $62.12B LSEG; adj EPS $39.93 vs $38.34; net income $47.2B ($41.19/sh) vs $5.24B; Q2 guide ~$68B vs $67.64B; buyback +$36B; shares fell more than 7% after hours; data center revenue $20.9B; Mehrotra 'Despite certain factors impacting our demand outlook, industry fundamentals remain strong'",
+   "Seoul Economic Daily (Dec 18 2026): regular session +7.24%; after hours -5.28% at 5:05 pm ET; guide midpoint implies ~7% growth vs 17% in Q1; CEO cited export control licensing, data center regulation and financing, weakness in consumer markets",
+   "StockAnalysis (Dec 17 2026): revenue +366% to $63.6B, guide $68B; closed +7.6%; -4.3% at 4:15 pm ET; same three demand factors; stock 31% below Jun 25 high",
+   "$MUB (Hotcoin tokenised Micron, mub_usdt) hourly closes Dec 17 00:00 - Dec 18 07:00 UTC+8: 04:00-05:00 bar (15:00-16:00 ET, the regular close) close $859.86; Dec 18 07:44 UTC+8 last $787.71 (-8.4%); 24h high 862.59 low 782.72",
+   "Own math: 63.61/13.64 = 4.66x (+366%); 63.61/54.23 = +17.3%; 68.0/63.61 = +6.9%; 63.61 - 47.21 = 16.40; 47.21/63.61 = 74.2%"
+  ],
+  "photo_credits": [
+   "Sanjay Mehrotra, Syracuse NY, Apr 25 2024: Adam Schultz / The White House, public domain (US federal government work), Wikimedia Commons (Sanjay_Mehrotra_in_Syracuse,_New_York_(2024)_01.jpg)",
+   "Silicon wafer macro: Laura Ockel / Unsplash (RoZWxeFL27k)",
+   "Micron logo: assets/logos/MU.svg (Wikimedia Commons Micron logo file)"
+  ],
+  "note": "07:40 run Dec 18. Cover badge dropped (news2.py badge positions overflow the edge; templates frozen today). Hotcoin hourly price fetched 07:44, posted 10:00 same morning (head pill dated). Lint PASS; render.py no warnings."
  }
 ]
