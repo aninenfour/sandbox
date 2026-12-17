@@ -1,17 +1,11 @@
 {
-  "slug": "listing-gen-clo-pt-1x1",
+  "slug": "listing-clo-pt-1x1",
   "tag": "Nova listagem",
   "title": "Novos contratos<br><em>perpétuos</em>",
   "sub": "Cripto · USDT-M",
   "footL": "hotcoin.com",
   "risk": "Futuros envolvem alto risco.",
   "items": [
-    {
-      "base": "GEN",
-      "logo": "logo-gen.png",
-      "n": "GenLayer",
-      "lev": "Até 20x"
-    },
     {
       "base": "CLO",
       "logo": "logo-clo.png",

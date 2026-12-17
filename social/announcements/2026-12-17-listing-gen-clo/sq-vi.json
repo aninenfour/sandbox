@@ -1,17 +1,11 @@
 {
-  "slug": "listing-gen-clo-vi-1x1",
+  "slug": "listing-clo-vi-1x1",
   "tag": "Niêm yết mới",
   "title": "Hợp đồng<br><em>vĩnh cửu mới</em>",
   "sub": "Tiền mã hóa · USDT-M",
   "footL": "hotcoin.com",
   "risk": "Hợp đồng tương lai có rủi ro cao.",
   "items": [
-    {
-      "base": "GEN",
-      "logo": "logo-gen.png",
-      "n": "GenLayer",
-      "lev": "Tối đa 20x"
-    },
     {
       "base": "CLO",
       "logo": "logo-clo.png",

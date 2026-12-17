@@ -1,17 +1,11 @@
 {
-  "slug": "listing-gen-clo-en-1x1",
+  "slug": "listing-clo-en-1x1",
   "tag": "New listing",
   "title": "New perpetual<br><em>futures</em>",
   "sub": "Crypto · USDT-M",
   "footL": "hotcoin.com",
   "risk": "Futures carry high risk. Trade responsibly.",
   "items": [
-    {
-      "base": "GEN",
-      "logo": "logo-gen.png",
-      "n": "GenLayer",
-      "lev": "Up to 20x"
-    },
     {
       "base": "CLO",
       "logo": "logo-clo.png",
