@@ -71,7 +71,7 @@ const pages = [];
 {
     const lead = [I.sections[0].jobs[0], I.sections[0].jobs[1], I.sections[1].jobs[0], I.sections[1].jobs[1]];
   pages.push(shell(1, `
-  <div style="display:flex;gap:14px;align-items:center"><div class="pill">Web3 Jobs Weekly · No. ${String(I.issue).padStart(2, '0')}</div><div class="pill" style="border-color:${LINE};color:${GRAY}">${I.date}</div></div>
+  <div style="display:flex;gap:14px;align-items:center"><div class="pill">${esc(I.series || 'Web3 Jobs Weekly')} · No. ${String(I.issue).padStart(2, '0')}</div><div class="pill" style="border-color:${LINE};color:${GRAY}">${I.date}</div></div>
   <div class="kick" style="margin-top:58px">${esc(I.cover.bigLabel)}</div>
   <div style="display:flex;align-items:baseline;gap:18px;margin-top:8px"><div style="font-weight:800;font-size:210px;letter-spacing:-10px;line-height:.92;color:${UP}">${I.cover.big}</div><div class="m" style="font-weight:700;font-size:30px;color:${UP}">${I.cover.bigUnit}</div></div>
   <div style="font-weight:700;font-size:52px;letter-spacing:-1.6px;line-height:1.1;margin-top:26px">${esc(I.cover.h1)}<br><span style="color:${GRAY}">${esc(I.cover.h2)}</span></div>
@@ -100,14 +100,13 @@ pages.push(shell(TOTAL, `
     <div class="m" style="font-weight:700;font-size:26px;color:${UP};width:40px">${i + 1}</div>
     <div><div style="font-weight:700;font-size:36px;letter-spacing:-.8px">${a}</div><div style="font-size:26px;color:${GRAY};font-weight:500;margin-top:6px">${b}</div></div></div>`).join('')}</div>
   <div style="margin-top:auto;border-top:1.5px solid ${INK};padding-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:48px">
-    <div><div class="kick" style="color:${INK}">Looking</div>
-      <div style="font-weight:800;font-size:64px;letter-spacing:-2.5px;color:${UP};margin-top:12px">${I.apply.openJobs}</div>
-      <div style="font-size:27px;font-weight:600;line-height:1.3;margin-top:8px">open AI, web3 and payments roles on moledao.io, ${I.apply.newJobs7d} new this week.</div></div>
-    <div><div class="kick" style="color:${INK}">Hiring</div>
-      <div style="font-weight:800;font-size:64px;letter-spacing:-2.5px;margin-top:12px">"HIRE"</div>
-      <div style="font-size:27px;font-weight:600;line-height:1.3;margin-top:8px">Comment it and Moledao's team gets in touch about your open role.</div></div>
+    ${(I.apply.blocks || [
+      {kick: 'Looking', big: I.apply.openJobs, green: true, text: `open AI, web3 and payments roles on moledao.io, ${I.apply.newJobs7d} new this week.`},
+      {kick: 'Hiring', big: '"HIRE"', text: "Comment it and Moledao's team gets in touch about your open role."}]).map(b => `<div><div class="kick" style="color:${INK}">${esc(b.kick)}</div>
+      <div style="font-weight:800;font-size:64px;letter-spacing:-2.5px;${b.green ? `color:${UP};` : ''}margin-top:12px">${esc(b.big)}</div>
+      <div style="font-size:27px;font-weight:600;line-height:1.3;margin-top:8px">${esc(b.text)}</div></div>`).join('')}
   </div>
-  <div class="m" style="margin-top:44px;font-weight:700;font-size:20px;letter-spacing:3px;color:${GRAY}">NEW ISSUE EVERY MONDAY · FOLLOW HOTCOIN</div>`,
+  ${I.footer === '' ? '' : `<div class="m" style="margin-top:44px;font-weight:700;font-size:20px;letter-spacing:3px;color:${GRAY}">${esc(I.footer ?? 'NEW ISSUE EVERY MONDAY · FOLLOW HOTCOIN')}</div>`}`,
   `<div style="position:absolute;right:-380px;top:-300px;opacity:.08">${globe(900)}</div>`));
 
 const browser = await chromium.launch();
