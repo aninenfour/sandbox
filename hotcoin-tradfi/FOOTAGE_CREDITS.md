@@ -421,3 +421,8 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - Bear figurine (v3): Zhao Yangjun, https://unsplash.com/photos/LW4ZCjgIw5c
 - Parking meter (v4): Elijah Mears, https://unsplash.com/photos/reEBPI3TbuY
 - Sink drain (v4): Daniel Dan, https://unsplash.com/photos/DqC8-L5oNlo
+
+### Trader data post v5 (social/trader-data/art/, Dec 17 2026, Unsplash License)
+- Brown bear face (bearhead.png): Peter Neumann, https://unsplash.com/photos/5gqxvFCRXWk
+- Wide-eyed tabby cat (cat.png): Anton Darius, https://unsplash.com/photos/fP3NaY3VUPM
+- Deflated smiley balloon (balloon.png): Nathan Dumlao, https://unsplash.com/photos/qDbnNDF2jZ4
