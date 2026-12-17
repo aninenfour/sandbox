@@ -60,34 +60,22 @@ Generation: fal-ai/nano-banana/edit, about 38 images at $0.0398, about $1.50 tot
 
 ---
 
-# Panel 2: 夜场 Drop 02 "气场全开 / Aura farming. Night run." (Dec 17 2026)
-Sheet: `hotcoin-snow-merch-sheet-jdm` (code: `render-jdm.mjs`). Same rules as panel 1 (no wordmark, mark / dot / squish / Dot check, ink-white-green, no green hats), shot as JDM night culture: harsh flash, film grain, snowy parking lots, unbadged 90s coupe, anonymous riders in balaclavas.
+# Panel 2: Drop 02 "气场全开 / Aura farming." (Dec 17 2026, v2)
+v1 (dark night sheet, cars, white roundel behind the mark, 18 items) was rejected by Alex. v2 rules:
+- Light sheet, bright overcast snow daylight. The cool comes from attitude and styling, not from darkness or cars.
+- The mark is printed straight onto the fabric. No badge, circle or sticker shape behind it.
+- 8 pieces only, shot as one lookbook so they read as a collection.
 
-## Why it works
-- Our mark reads like a race number ("7."), so the white racing roundel is a natural JDM language: door number, jacket back, beanie patch, car decal.
-- Car culture + snow culture share the same kids: the drive to the mountain at night is the content. Car decals and mirror hangers turn every rider's car into a billboard.
-- Team jacket is the Riders Only piece for this drop (Red Bull logic again). It is the one deliberately big mark in the line; swap for a small chest patch if it still screams.
+| # | 中文 | English | Tier | Note |
+|---|------|---------|------|------|
+| 01 | 领口标T恤 | Back-collar tee | 卖 Sell | small mark under the back collar |
+| 02 | 羽绒服 | Puffer | 卖 Sell | green lining, mark between the shoulders |
+| 03 | 袖点卫衣 | Sleeve-dot hoodie | 卖 Sell | row of green dots down the sleeve |
+| 04 | 面罩 | Balaclava | 送 Give | small white mark on the forehead |
+| 05 | 帆布托特包 | Canvas tote | 送 Give | the one big-mark piece, off the hill |
+| 06 | 绿点手套 | Grip-dot mittens | 必备 Essential | green dot silicone grip |
+| 07 | 捏捏暖手宝 | Squish hand warmer | 必备 Essential | Squish 101 as a rechargeable warmer (IP check first) |
+| 08 | 雪镜袋 | Goggle bag | 必备 Essential | microfibre bag in the Dot check pattern |
 
-## Pieces
-1. 赛车号T恤 Race-number tee (sell): back roundel + green speed lines.
-2. 拉花白T Livery tee (sell): one diagonal livery stripe, green dot on chest.
-3. 连帽卫衣 Hoodie (sell): row of green dots down one sleeve, small mark on hood.
-4. 车队夹克 Team jacket (not for sale): satin, green sleeves, back roundel.
-5. 羽绒服 Puffer (sell): gloss black, green lining, small chest mark.
-6. 面罩 Balaclava (give): small mark on forehead. Pure aura.
-7. 号码毛线帽 Roundel beanie (give): black, white roundel patch.
-8. 五片帽 Five-panel cap (sell) + patches.
-9. 围巾 Scarf (sell): Dot check knit.
-10. 帆布袋 Tote bag (give): heavy canvas, roundel, pattern lining.
-11. 连指手套 Mittens (season essential): green-dot palm grip, reflective mark.
-12. 雪镜 + 镜袋 Goggles + bag (season essential): pattern microfiber bag doubles as lens wipe.
-13. 充电暖手宝 Squish hand warmer (season essential): the 101 dot as a USB-C rechargeable warmer. Most useful squish item.
-14. 打蜡套装 Wax kit (season essential): green wax bar, pattern scraper, tin.
-15. 防丢绳 + 钥匙扣 Leash + jet tag (season essential).
-16. 保温瓶 + 杯 Bottle + mug (sell).
-17. 车贴 Car decals (give): big mark on the rear window + five-dot livery strip.
-18. 后视镜挂件 Mirror hanger (give): mini squish plush.
-
-## Notes
-- All are standard Taobao / 1688 custom categories except the team jacket (small-run satin bomber, still doable) and the rechargeable warmer (custom shell needs a mould; start with a stock pebble warmer + squish sleeve).
-- Renders: 23 more nano-banana images, about $0.92. AI marks are approximate; production art from the SVG.
+All Taobao-producible (print or embroidery on stock blanks; warmer and mittens are custom-mould and custom-grip OEM).
+Product shots are AI mockups (fal nano-banana/edit); production art uses the official SVG.
