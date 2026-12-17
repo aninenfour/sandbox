@@ -15,7 +15,18 @@ const DIR = path.dirname(new URL(import.meta.url).pathname);
 const ROOT = path.resolve(DIR, '../..');
 const LOGO = `file://${ROOT}/hotcoin-tradfi/public/brand/logo-official-white.png`;
 const FIELD = '#14532D', FIELD2 = '#0D3B20', LIME = '#B8F26A', INK = '#0B0E11', PAPER = '#F2EFE6', LOSS = '#E5484D';
-const FPS = 12, SECONDS = 3, N = FPS * SECONDS;
+const FPS = 12, SECONDS = 3, N = process.env.FRAMES ? +process.env.FRAMES : FPS * SECONDS;
+// Backgrounds rotate by day of year (Alex, Dec 17: "play with bg, some gradient, no AI slop"), so two days in a row
+// never share a field. Override with BG=<n>. All stay inside ink / greens / lime.
+const BGS = [
+  ['classic', `radial-gradient(110% 85% at 55% 65%, #14532D 0%, #0D3B20 100%)`, ''],
+  ['gradient', `linear-gradient(165deg, #062614 0%, #0F4A27 38%, #1E8A47 74%, #8FD45E 100%)`, ''],
+  ['sunburst', `repeating-conic-gradient(from 0deg at 62% 72%, #11502B 0deg 9deg, #0C3D21 9deg 18deg)`,
+    `<div style="position:absolute;inset:0;background:radial-gradient(70% 55% at 62% 72%, rgba(184,242,106,.28) 0%, rgba(184,242,106,0) 70%),linear-gradient(180deg,#0A3019 0%,rgba(10,48,25,0) 42%)"></div>`],
+  ['halftone', `linear-gradient(180deg, #0B3A20 0%, #11552E 100%)`,
+    `<div style="position:absolute;inset:0;background-image:radial-gradient(circle, rgba(184,242,106,.55) 0 5px, transparent 6px);background-size:26px 26px;-webkit-mask-image:radial-gradient(75% 60% at 85% 95%, #000 0%, transparent 75%);mask-image:radial-gradient(75% 60% at 85% 95%, #000 0%, transparent 75%)"></div>`],
+  ['ink', `radial-gradient(90% 70% at 60% 75%, #145A31 0%, #0A2416 55%, #07090A 100%)`, ''],
+];
 
 const d = JSON.parse(fs.readFileSync(path.resolve(process.argv[2]), 'utf8'));
 const B = (v) => `$${(v / 1e9).toFixed(1)}B`;
@@ -195,15 +206,18 @@ ${head(txt, 150, 100)}`,
 }
 
 const C = {fear, funding, stables, trending}[d.type]();
+const BGI = process.env.BG !== undefined ? +process.env.BG : Math.floor(Date.parse(d.date) / 864e5) % BGS.length;
+const [bgName, bgCss, bgLayer] = BGS[BGI];
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;700&display=block');
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:'Inter Tight',sans-serif;
-  background:radial-gradient(110% 85% at 55% 65%, ${FIELD} 0%, ${FIELD2} 100%)}
+  background:${bgCss}}
 .m{font-family:'JetBrains Mono',monospace}
 .L{position:absolute;inset:0}
 #grain{position:absolute;inset:0;width:1080px;height:1350px;mix-blend-mode:overlay;opacity:.4;pointer-events:none}
 </style></head><body>
+${bgLayer}
 ${C.html}
 <img src="${LOGO}" style="position:absolute;left:72px;top:64px;height:40px">
 <canvas id="grain" width="1080" height="1350"></canvas>
@@ -245,4 +259,4 @@ const ff = (args) => execFileSync('/usr/bin/ffmpeg', ['-y', '-loglevel', 'error'
 ff(['-framerate', String(FPS), '-i', `${tmp}/f%03d.png`, '-vf', 'scale=720:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=192:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a', '-loop', '0', `${base}.gif`]);
 ff(['-stream_loop', '2', '-framerate', String(FPS), '-i', `${tmp}/f%03d.png`, '-r', '24', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `${base}.mp4`]);
 fs.copyFileSync(`${tmp}/f000.png`, `${base}-f0.png`);
-console.log(base);
+console.log(base, 'bg:', bgName);

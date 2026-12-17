@@ -1,12 +1,12 @@
 {
-  "_note": "Daily 18:30 Beijing (UTC+8) trader data post, X main + Telegram. Weekday -> type. No look runs two days in a row. 'oi' needs yesterday's snapshot and a renderer (not built yet); until then oi days fall back to 'funding'.",
-  "mode": "demo",
-  "mon": "funding",
-  "tue": "stables",
-  "wed": "oi",
-  "thu": "fear",
-  "fri": "funding",
-  "sat": "oi",
-  "sun": "fear",
-  "fallback": {"oi": "funding"}
+  "_note": "Daily 18:30 Beijing (UTC+8) trader data GIF, X main + Telegram. Weekday -> type. Alex Dec 17: daily post in the animated cut-out style; most-watched coins 3x a week. Backgrounds rotate by day in render-anim.mjs.",
+  "mode": "live",
+  "mon": "trending",
+  "tue": "funding",
+  "wed": "stables",
+  "thu": "trending",
+  "fri": "fear",
+  "sat": "funding",
+  "sun": "trending",
+  "fallback": "trending"
 }
