@@ -74,3 +74,11 @@ A Hotcoin vai lançar 3 contratos futuros perpétuos USDT-M em 17/12, às 21:00 
 ⚠️ Futuros envolvem alto risco. Negocie com responsabilidade.
 
 Detalhes: [ANNOUNCEMENT LINK]
+
+## Released 2026-12-17, 14:40–14:43 UTC+8 (no announcement link; @iShares and @AmericanExpress checked on their sites, TSMC untagged)
+
+- EN X (Hotcoin 🟩): https://x.com/1065817584396713984/status/2133452298843992357
+- EN Facebook: https://www.facebook.com/107965200554050_1702390568346377
+- EN Telegram: https://t.me/c/2399913285/6253
+- PT X (Hotcoin Português): https://x.com/1895401255163576320/status/2133452982381408583
+- VI: text given to the team in chat (no Vietnamese account in Publer)
