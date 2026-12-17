@@ -19,3 +19,5 @@ Public copies of images already posted on the Hotcoin LinkedIn page, used as a p
 - 2026-12-15/tue-red.jpg: Data Desk "-$84B wiped off crypto in 24 hours", 16 biggest coins on Hotcoin, 24h change (CoinGecko Dec 15 08:26 to 08:32 UTC+8), LinkedIn Dec 15 13:00.
 - 2026-12-16/wed-dca.jpg: Hotcoin 101 "Same $5,000 in Bitcoin": $100 every Monday -37% vs $5,000 on Jan 1 -49% (BTCUSDT daily, Binance public data, to Dec 16 08:40 UTC+8), LinkedIn Dec 16 13:00.
 - 2026-12-16/archive-hot-tip-1957.mp4: archive clip "Skip the hot tip. Buy a little every month. Advice from 1957" (Working Dollars, 1957, Prelinger, PD), LinkedIn Dec 16 21:00.
+- 2026-12-17/thu-stable.jpg: Data Desk single, stablecoin supply -$15.4B in November (Dec 17 13:00)
+- 2026-12-17/thu-memory.jpg: Why Hotcoin single, Micron reports tonight, 73 US stock tokens (Dec 17 21:00)
