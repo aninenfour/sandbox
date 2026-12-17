@@ -1304,5 +1304,17 @@
   "doc_row": false,
   "media_commit": "a1f7894ad8f16b6ba6320f9065bb9c64b2fb522f",
   "publer_id": "6b23899ddefd637bfdbc15c3"
+ },
+ {
+  "id": "2026-12-18-academy-santa-rally",
+  "slot": "2026-12-18T08:32:00+08:00",
+  "format": "photo",
+  "topic": "Academy: Myth vs Fact, the Santa rally",
+  "hook": "The Santa rally skipped stocks 3 years in a row",
+  "status": "scheduled",
+  "note": "scheduled 08:32 Dec 18 (photo, tt/01-04)",
+  "doc_row": false,
+  "media_commit": "73d445d490a66b1735b2e4a0f0517608944ca4bc",
+  "publer_id": "6b23a375cbc7a95b0c407a9d"
  }
 ]
