@@ -419,3 +419,5 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 ## Daily 18:30 trader data post, editorial art (social/trader-data/art, Dec 17 2026), Unsplash License
 - Terrified stone mask: Massimo Virgilio, https://unsplash.com/photos/h9143TsQjHQ
 - Bear figurine (v3): Zhao Yangjun, https://unsplash.com/photos/LW4ZCjgIw5c
+- Parking meter (v4): Elijah Mears, https://unsplash.com/photos/reEBPI3TbuY
+- Sink drain (v4): Daniel Dan, https://unsplash.com/photos/DqC8-L5oNlo
