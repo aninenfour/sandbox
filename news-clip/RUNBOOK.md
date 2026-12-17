@@ -22,6 +22,11 @@ One run = one finished news-clip reel posted to Instagram (Reel), TikTok and Fac
 - Layout (owner Dec 15 v3): no kicker/date line, no extra story row on the band; the headline sits on the bottom safe line
   (280 px reserve), the band and divider stack above it and the footage fills the rest. Put each speaker's name + role in
   clip.json "names" (one entry per segment): a name tag shows above the ticker for that segment.
+- Price when they said it (owner Dec 17): add the ticker asset's price at the moment of the speech as the 3rd item of each
+  "names" entry, e.g. ["Neha Kochar", "DIRECTOR OF ENGINEERING, MOZILLA", 84530.89]. The tag then shows
+  "$BTC WHEN SAID $84.5K -47% SINCE" next to the name. Use the Hotcoin 1h bar of the speech time when the date is within
+  ~21 days, else the daily close of that day (UTC+8); note which in caption.md. Old archive dates before Hotcoin's data
+  (2019) use CoinGecko history, checked against a second source.
 - The first build freezes the data in `clips/<slug>/ticker-data.json`; re-renders reuse it so numbers match the caption.
   Build and post the same day; the caption says the time of the price ("Hotcoin $BTC, Dec 15, 14:00 UTC+8").
 - Footage priority: (1) same-week video of the person in the news under a free licence (government = public domain,

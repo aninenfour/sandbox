@@ -141,6 +141,11 @@ html,body{margin:0;width:WIDTHpx;height:HEIGHTpx;background:transparent;overflow
 #name{position:absolute;left:40px;display:none;background:rgba(7,9,10,.86);border-left:6px solid #B8F26A;border-radius:6px;padding:10px 18px 12px}
 #name b{display:block;font:800 32px/1.1 'Inter Tight';color:#fff}
 #name i{display:block;font:700 24px/1.2 'JetBrains Mono';font-style:normal;color:#B8F26A;letter-spacing:.04em;margin-top:4px}
+#name{display:none;align-items:center;gap:20px}
+#name .then{border-left:1px solid rgba(255,255,255,.22);padding-left:20px}
+#name .then em{display:block;font:700 22px/1.1 'JetBrains Mono';font-style:normal;color:rgba(255,255,255,.8);letter-spacing:.05em}
+#name .then strong{display:flex;align-items:baseline;gap:12px;font:800 34px/1.1 'Inter Tight';color:#fff;font-variant-numeric:tabular-nums;margin-top:3px}
+#name .then span{font:800 22px/1 'JetBrains Mono';color:#fff;padding:5px 8px;border-radius:6px}
 </style></head><body>
 <div id="fade"></div><div id="panel"></div>
 <div id="div"><div class="ln"></div><img src="LOGO"><div class="ln"></div></div>
@@ -186,9 +191,16 @@ const { chromium } = require('playwright');
   for (let i = 0; i < names.length; i++) {
     if (!names[i]) continue;
     await p.evaluate(([n, bx]) => { const e = document.getElementById('name');
-      e.innerHTML = ''; const b = document.createElement('b'); b.textContent = n[0]; e.appendChild(b);
-      if (n[1]) { const r = document.createElement('i'); r.textContent = n[1]; e.appendChild(r); }
-      e.style.display = 'block'; e.style.top = (bx - 24 - e.getBoundingClientRect().height) + 'px'; }, [names[i], box]);
+      e.innerHTML = ''; const who = document.createElement('div'); e.appendChild(who);
+      const b = document.createElement('b'); b.textContent = n[0]; who.appendChild(b);
+      if (n[1]) { const r = document.createElement('i'); r.textContent = n[1]; who.appendChild(r); }
+      if (n[2]) {   // owner Dec 17: the price at the moment they said it, next to their name
+        const t = document.createElement('div'); t.className = 'then'; e.appendChild(t);
+        const l = document.createElement('em'); l.textContent = n[2].label; t.appendChild(l);
+        const v = document.createElement('strong'); v.textContent = n[2].price; t.appendChild(v);
+        if (n[2].pct) { const c = document.createElement('span'); c.textContent = n[2].pct; c.style.background = n[2].pct[0] === '-' ? '#F6465D' : '#2DBD85'; v.appendChild(c); }
+      }
+      e.style.display = 'flex'; e.style.top = (bx - 24 - e.getBoundingClientRect().height) + 'px'; }, [names[i], box]);
     await p.screenshot({ path: `${outDir}/name${String(i).padStart(2,'0')}.png`, omitBackground: true });
   }
   await p.evaluate(() => { document.getElementById('name').style.display = 'none'; });
@@ -242,7 +254,14 @@ def main(path, export_lines=False):
     open(f"{tmp}/page.html", "w").write(page)
     open(f"{tmp}/r.js", "w").write(JS)
     env = dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip())
-    names = c.get("names") or []                       # per segment: ["Name", "Role, Org"] or null
+    names = [list(n) if n else None for n in (c.get("names") or [])]   # per segment: ["Name", "Role, Org", then_price?] or null
+    if TICK:                                           # 3rd item = asset price when they said it -> "$BTC THEN $84.5K -47%"
+        snap = tk.load(TICK, here)
+        tag = TICK.get("cashtag", "$" + snap["pair"].split("_")[0].upper())
+        for n in names:
+            if n and len(n) > 2 and isinstance(n[2], (int, float)):
+                pct = (snap["close"][-1] / n[2] - 1) * 100
+                n[2] = {"label": f"{tag} WHEN SAID", "price": tk.short_usd(n[2]), "pct": f"{pct:+.0f}% SINCE".replace("+-", "-")}
     json.dump(names, open(f"{tmp}/names.json", "w"))
     bottom = F.get("BOTTOM_TICK", F["BOTTOM"]) if TICK else F["BOTTOM"]
     r = subprocess.run(["node", f"{tmp}/r.js", f"{tmp}/page.html", tmp, f"{tmp}/subs.json", str(W), str(H), str(bottom),

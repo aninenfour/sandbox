@@ -117,14 +117,28 @@ const { chromium } = require('playwright');
 """
 
 
-def render(cfg, dur, tmp, here):
-    """Render the band frames into tmp/ticker/; returns (frame pattern, fps, band height, snapshot)."""
+def load(cfg, here):
+    """Frozen snapshot next to clip.json, fetched on the first build (delete ticker-data.json to refresh)."""
     snap_path = os.path.join(here, os.path.basename(cfg.get("data", "ticker-data.json")))
     if os.path.exists(snap_path):
-        snap = json.load(open(snap_path))
-    else:
-        snap = snapshot(cfg["pair"], cfg.get("window_min", 240))
-        json.dump(snap, open(snap_path, "w"), indent=0)
+        return json.load(open(snap_path))
+    snap = snapshot(cfg["pair"], cfg.get("window_min", 240))
+    json.dump(snap, open(snap_path, "w"), indent=0)
+    return snap
+
+
+def short_usd(v):
+    """$84.5K / $1.25M / $182.40 for the 'price when they said it' chip."""
+    if v >= 1e6:
+        return f"${v / 1e6:,.2f}M"
+    if v >= 1e4:
+        return f"${v / 1e3:,.1f}K"
+    return f"${v:,.2f}"
+
+
+def render(cfg, dur, tmp, here):
+    """Render the band frames into tmp/ticker/; returns (frame pattern, fps, band height, snapshot)."""
+    snap = load(cfg, here)
     hours = round(len(snap["close"]) / 60, 1)
     span = f"LAST {int(hours) if hours == int(hours) else hours}H" if hours >= 1 else f"LAST {len(snap['close'])} MIN"
     last = snap["close"][-1]
