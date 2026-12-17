@@ -72,7 +72,7 @@
   "facebook": {
    "publer_id": "6a72f281aed075b6f35a33c0",
    "label": "Hotcoin (Facebook)",
-   "cap_per_day": 5,
+   "cap_per_day": 7,
    "min_gap_min": 60,
    "publer_name": "Hotcoin",
    "channel": "Facebook"
@@ -80,7 +80,7 @@
   "telegram": {
    "publer_id": "6b06a3329879bc40ec04e64e",
    "label": "Hotcoin Announcements (TG)",
-   "cap_per_day": 5,
+   "cap_per_day": 7,
    "min_gap_min": 60,
    "publer_name": "Hotcoin Announcements",
    "channel": "Telegram"
