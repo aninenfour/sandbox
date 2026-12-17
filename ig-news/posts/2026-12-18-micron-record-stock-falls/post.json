@@ -1,0 +1,179 @@
+{
+ "type": "news",
+ "style": "v2",
+ "date": "DEC 18",
+ "sources": [
+  "Micron press release 'Micron Technology, Inc. Reports Record Results for the First Quarter of Fiscal 2027' (Boise, Dec 17 2026, via StockTitan 4:01 PM ET and micron.gcs-web.com/node/48141): quarter ended Dec 3 2026; revenue $63.61B vs $54.23B prior quarter and $13.64B a year ago; GAAP net income $47.21B, GAAP EPS $41.19; non-GAAP net income $45.90B, EPS $39.93; GAAP GM 86.7%; operating cash flow $48.25B; Q2 FY27 guide revenue $68.0B +/- $1.5B, GM ~87%, GAAP EPS $43.15, non-GAAP $43.50; buyback authorization +$36.00B; dividend $0.15; Mehrotra: 'record revenue and EPS in fiscal Q1, both exceeding the high end of our guidance ranges'",
+  "CNBC (Dec 17 2026 4:06 PM ET, 'Micron beats on earnings as revenue more than quadruples. Stock still drops'): revenue $63.61B vs $62.12B LSEG; adj EPS $39.93 vs $38.34; net income $47.2B ($41.19/sh) vs $5.24B; Q2 guide ~$68B vs $67.64B; buyback +$36B; shares fell more than 7% after hours; data center revenue $20.9B; Mehrotra 'Despite certain factors impacting our demand outlook, industry fundamentals remain strong'",
+  "Seoul Economic Daily (Dec 18 2026): regular session +7.24%; after hours -5.28% at 5:05 pm ET; guide midpoint implies ~7% growth vs 17% in Q1; CEO cited export control licensing, data center regulation and financing, weakness in consumer markets",
+  "StockAnalysis (Dec 17 2026): revenue +366% to $63.6B, guide $68B; closed +7.6%; -4.3% at 4:15 pm ET; same three demand factors; stock 31% below Jun 25 high",
+  "$MUB (Hotcoin tokenised Micron, mub_usdt) hourly closes Dec 17 00:00 - Dec 18 07:00 UTC+8: 04:00-05:00 bar (15:00-16:00 ET, the regular close) close $859.86; Dec 18 07:44 UTC+8 last $787.71 (-8.4%); 24h high 862.59 low 782.72",
+  "Own math: 63.61/13.64 = 4.66x (+366%); 63.61/54.23 = +17.3%; 68.0/63.61 = +6.9%; 63.61 - 47.21 = 16.40; 47.21/63.61 = 74.2%"
+ ],
+ "photo_credits": [
+  "Sanjay Mehrotra, Syracuse NY, Apr 25 2024: Adam Schultz / The White House, public domain (US federal government work), Wikimedia Commons (Sanjay_Mehrotra_in_Syracuse,_New_York_(2024)_01.jpg)",
+  "Silicon wafer macro: Laura Ockel / Unsplash (RoZWxeFL27k)",
+  "Micron logo: assets/logos/MU.svg (Wikimedia Commons Micron logo file)"
+ ],
+ "captions": {
+  "ig": "Micron earned $47B in 3 months. $MU still fell 👇\n\n💾 Sales hit a record $63.6B, up 366% in a year, and beat forecasts.\n📉 But growth is set to slow next quarter, and the CEO flagged export rules and weak consumer demand. $MUB dropped about 8% on Hotcoin overnight.\n\nWould you buy $MU on this dip? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Micron #MU #AIStocks #Earnings #Hotcoin",
+  "tiktok": "Micron earned $47B in 3 months. $MU still fell 👇 Sales jumped 366% to a record $63.6B, but growth is set to slow and the CEO flagged weak consumer demand. Would you buy $MU on this dip? Yes/No Not financial advice. #micron #stocks #aistocks #investing #fintok",
+  "story": "New post: Micron earned $47B, $MU still fell",
+  "x_research": "Micron earned $47B in one quarter. $MU still fell.\n\nSales jumped 366% to $63.6B.\nNext quarter's growth slows to about 7%.\n\nWould you buy the dip? 👇\n\n#Micron #AIStocks",
+  "first_comment": "Sources: Micron fiscal Q1 2027 results release (Dec 17, 2026); CNBC; Seoul Economic Daily; StockAnalysis; $MUB hourly prices (Hotcoin price).\nPhotos: Sanjay Mehrotra by Adam Schultz / The White House (public domain), Wikimedia Commons; silicon wafer by Laura Ockel / Unsplash.\nNot financial advice.",
+  "fb": "Micron earned $47B in 3 months. $MU still fell 👇\n\n💾 Sales hit a record $63.6B, up 366% in a year, and beat forecasts.\n📉 But growth is set to slow next quarter, and the CEO flagged export rules and weak consumer demand. $MUB dropped about 8% on Hotcoin overnight.\n\nWould you buy $MU on this dip? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Micron #MU #AIStocks #Earnings #Hotcoin"
+ },
+ "slides": [
+  {
+   "kind": "nhero",
+   "photo": "mehrotra.jpg",
+   "photo_pos": "45% 22%",
+   "tag": "EARNINGS",
+   "headline": "Micron earned [$47B] in 3 months. The stock {still fell}"
+  },
+  {
+   "kind": "nbars",
+   "tag": "WHAT HAPPENED",
+   "title": "Sales up [366%] in a year",
+   "bars": [
+    {
+     "l": "A YEAR AGO",
+     "v": 13.64,
+     "txt": "$13.6B"
+    },
+    {
+     "l": "LAST QUARTER",
+     "v": 54.23,
+     "txt": "$54.2B"
+    },
+    {
+     "l": "THIS QUARTER",
+     "v": 63.61,
+     "txt": "$63.6B",
+     "hi": true
+    },
+    {
+     "l": "NEXT (FORECAST)",
+     "v": 68.0,
+     "txt": "$68B"
+    }
+   ],
+   "text": [
+    "Micron makes the memory that AI chips need.",
+    "Next quarter, growth slows to about {7%} from 17%."
+   ],
+   "source": "Micron fiscal Q1 2027 results release"
+  },
+  {
+   "kind": "nchart",
+   "tag": "THE STOCK",
+   "title": "{-8%} after the numbers",
+   "series": [
+    782.14,
+    784.04,
+    801.65,
+    802.47,
+    801.56,
+    812.03,
+    812.51,
+    813.44,
+    810.31,
+    812.51,
+    815.61,
+    813.77,
+    813.7,
+    816.04,
+    814.83,
+    814.46,
+    817.59,
+    829.91,
+    826.16,
+    821.69,
+    823.16,
+    812.44,
+    824.59,
+    828.91,
+    839.97,
+    838.77,
+    835.94,
+    846.78,
+    859.86,
+    807.57,
+    808.03,
+    787.71
+   ],
+   "dates": [
+    "Dec 17",
+    "Dec 17, 16:00",
+    "Dec 18"
+   ],
+   "photo": "mehrotra.jpg",
+   "logo": "logos/MU.svg",
+   "neg": true,
+   "marks": [
+    {
+     "i": 28,
+     "label": "BEFORE THE REPORT",
+     "v": "$860",
+     "at": "above"
+    }
+   ],
+   "head": {
+    "label": "DEC 18, 07:44",
+    "v": "$788"
+   },
+   "text": "Micron on Hotcoin, by the hour. It closed up [7%], then dropped.",
+   "source": "$MUB hourly prices, Hotcoin price"
+  },
+  {
+   "kind": "nmath",
+   "tag": "THE MATH",
+   "title": "[74 cents] of every dollar was profit",
+   "photo": "wafer.jpg",
+   "photo_pos": "50% 40%",
+   "tags": [
+    {
+     "x": 260,
+     "y": 330,
+     "l": "PROFIT PER SHARE",
+     "v": "$41.19",
+     "rot": -6
+    },
+    {
+     "x": 830,
+     "y": 500,
+     "l": "BUYBACK ADDED",
+     "v": "$36B",
+     "rot": 5,
+     "dark": true
+    }
+   ],
+   "eq": [
+    [
+     {
+      "v": "$63.6B",
+      "l": "SALES"
+     },
+     "-",
+     {
+      "v": "$16.4B",
+      "l": "ALL COSTS AND TAX"
+     },
+     "=",
+     {
+      "v": "$47.2B",
+      "l": "PROFIT"
+     }
+    ]
+   ],
+   "text": "Still, the CEO flagged {export rules} and weak consumer demand.",
+   "source": "Micron fiscal Q1 2027 results release; CNBC"
+  },
+  {
+   "kind": "end"
+  }
+ ],
+ "notes": [
+  "Cover badge dropped: every news2.py badge position sits 30-60 px past the slide edge (owner rule today: logo badges fully inside the frame) and templates are frozen today; the real MU logo stays fully inside on the nchart slide."
+ ]
+}
