@@ -1,0 +1,160 @@
+{
+ "issue": 1,
+ "series": "Hotcoin Careers",
+ "date": "Dec 17, 2026",
+ "scan": "Moledao career/details, Dec 17, 2026 02:20 UTC",
+ "note": "Owner Dec 17: Hotcoin jobs only. All 12 roles re-checked open on Moledao Dec 17 02:20 UTC with pay shown. Skipped: 5 roles with hidden pay (Futures BD, Spot BD, C2C BD, Retail User Engagement Specialist, Overseas Futures Operations) and 2 duplicate listings (BD Leader fgje23, SEO intern wmmutb). C2C Business Lead pay is CNY on Moledao (issue 01 draft wrongly showed USD).",
+ "cover": {
+  "big": "$10K",
+  "bigUnit": "a month",
+  "bigLabel": "Hotcoin is hiring · top pay this week",
+  "h1": "12 roles at Hotcoin. Pay on every one.",
+  "h2": "Engineering, markets and growth. Remote or Shenzhen."
+ },
+ "sections": [
+  {
+   "kicker": "01 · Engineering and product",
+   "title": "Build the exchange.",
+   "jobs": [
+    {
+     "id": "J01",
+     "code": "r44quz",
+     "title": "Senior Quant Backend Engineer, Perps",
+     "co": "Hotcoin",
+     "where": "Shenzhen",
+     "pay": "$5K to 10K",
+     "per": "month"
+    },
+    {
+     "id": "J02",
+     "code": "uty5vj",
+     "title": "Senior Go Backend Engineer, Web3 Data",
+     "co": "Hotcoin",
+     "where": "Shenzhen",
+     "pay": "$5K to 10K",
+     "per": "month"
+    },
+    {
+     "id": "J03",
+     "code": "pr516h",
+     "title": "Senior Data Platform Architect",
+     "co": "Hotcoin",
+     "where": "Shenzhen",
+     "pay": "$5K to 10K",
+     "per": "month"
+    },
+    {
+     "id": "J04",
+     "code": "rf96j0",
+     "title": "Web3 Product Manager",
+     "co": "Hotcoin",
+     "where": "Shenzhen",
+     "pay": "$3K to 5K",
+     "per": "month"
+    }
+   ]
+  },
+  {
+   "kicker": "02 · Markets and BD",
+   "title": "Grow the markets.",
+   "jobs": [
+    {
+     "id": "J05",
+     "code": "o59xev",
+     "title": "Overseas Derivatives Operations",
+     "co": "Hotcoin",
+     "where": "Remote",
+     "pay": "$5K to 10K",
+     "per": "month"
+    },
+    {
+     "id": "J06",
+     "code": "c4wmqd",
+     "title": "C2C Business Lead",
+     "co": "Hotcoin",
+     "where": "Remote",
+     "pay": "¥12K to 30K",
+     "per": "month"
+    },
+    {
+     "id": "J07",
+     "code": "kao25q",
+     "title": "BD Leader",
+     "co": "Hotcoin",
+     "where": "Remote",
+     "pay": "$3K to 5K",
+     "per": "month"
+    },
+    {
+     "id": "J08",
+     "code": "n6v4p6",
+     "title": "Overseas Contract BD, Europe and US",
+     "co": "Hotcoin",
+     "where": "Remote",
+     "pay": "$2K to 5K",
+     "per": "month"
+    }
+   ]
+  },
+  {
+   "kicker": "03 · Growth and content",
+   "title": "Grow the brand.",
+   "jobs": [
+    {
+     "id": "J09",
+     "code": "b2v0yd",
+     "title": "Web3 Growth Operations",
+     "co": "Hotcoin",
+     "where": "Shenzhen",
+     "pay": "$3K to 5K",
+     "per": "month"
+    },
+    {
+     "id": "J10",
+     "code": "xxzyp0",
+     "title": "SEO Site Network Specialist",
+     "co": "Hotcoin",
+     "where": "Remote",
+     "pay": "$2K to 2.5K",
+     "per": "month"
+    },
+    {
+     "id": "J11",
+     "code": "upfe4i",
+     "title": "Growth Operations Intern",
+     "co": "Hotcoin",
+     "where": "Remote",
+     "pay": "$200 to 500",
+     "per": "month"
+    },
+    {
+     "id": "J12",
+     "code": "9d92bbba37",
+     "title": "SEO and Brand Content Intern",
+     "co": "Hotcoin",
+     "where": "Remote",
+     "pay": "$500",
+     "per": "month"
+    }
+   ]
+  }
+ ],
+ "apply": {
+  "openJobs": "17",
+  "newJobs7d": "",
+  "blocks": [
+   {
+    "kick": "Open at Hotcoin",
+    "big": "17",
+    "green": true,
+    "text": "roles live on moledao.io today. 12 with pay are above, 5 more share pay on request."
+   },
+   {
+    "kick": "Where",
+    "big": "12 remote",
+    "text": "The other 5 are on site in Shenzhen."
+   }
+  ]
+ },
+ "footer": ""
+}
