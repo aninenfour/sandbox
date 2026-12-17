@@ -191,12 +191,16 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   the daily run took it for the Dec 14 edit bug and released it (live Dec 16 00:13). Ep 8 dropped, archive clips paused,
   RUNBOOK and STRATEGY updated, daily scheduled task prompt rewritten. Rule: a Draft in Publer is the owner's choice.
 
+- Dec 17 13:35: ep 7 deleted via Publer on the owner's yes. Publer no longer lists it, but the public LinkedIn post page still
+  loaded at 13:38; owner asked to check the page. Google Sheets connector is now on: the Google Sheet tracker
+  (1dGU2jU4gf2qj_nj6FBQnxk7synCvXcq_A9LUnrpwk3s, tab "Untitled") is current through row 39; keep both sheets in sync.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - Fri Dec 18: 13:00 Micron results follow-up single (verified numbers only); 21:00 Hotcoin 101 or Why Hotcoin single.
   No ep 8: the owner cut "Hiring, then and now" (Dec 16) and archive clips are paused.
 - Sat Dec 19: one post only, 21:00. Sun rest.
 - Mon Dec 21: weekly review, Moledao rescan, roles carousel 13:00 only if roles changed (new cover again).
 - No native polls and no promo posts of our own unless a new campaign launches.
-- Owner items: follower count from the LinkedIn admin, fal credits, Google Sheets connector (not installed; Docs + Drive only), parked old Publer videos
+- Owner items: follower count from the LinkedIn admin, fal credits, parked old Publer videos
   (never delete without a yes).
 - Google Sheet snapshot Dec 16 (36 rows, made with Drive, static): https://docs.google.com/spreadsheets/d/1zNNj7gVdCsosygzI95AX0RpXdaYxMI9c6zTE_0Yuv9g. The Claude Sheet stays the live tracker until the Sheets connector is on.
