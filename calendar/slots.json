@@ -283,7 +283,7 @@
    "id": "lesson",
    "time": "15:00",
    "days": [
-    "Wed"
+    "Thu"
    ],
    "owner": "ig-news",
    "pillar": "learn",
@@ -293,7 +293,7 @@
     "telegram"
    ],
    "format": "video",
-   "note": "Chart lesson, weekly (Dec 15 slate)"
+   "note": "Chart lesson, weekly. Dec 15 slate said Wed; moved to Thu so it clears the 12:40 news clip (6 h video gap, TikTok cap 3)"
   },
   {
    "id": "data",
