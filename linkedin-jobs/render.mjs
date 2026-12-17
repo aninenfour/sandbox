@@ -89,7 +89,17 @@ I.sections.forEach((s, i) => pages.push(shell(i + 2, `
   <div>${s.jobs.map(jobRow).join('')}</div>
   <div class="m" style="margin-top:auto;font-weight:700;font-size:20px;letter-spacing:3px;text-align:right">SWIPE →</div>`,
   `<div style="position:absolute;right:-560px;top:-520px;opacity:.10">${globe(1000)}</div>`)));
-// Last: how to apply (the lead capture) + the hiring side.
+// Minimal last slide (owner, Dec 17): one ask, every code with its role, no partner name, no stats.
+if (I.lastSlide) {
+  const all = I.sections.flatMap(x => x.jobs);
+  pages.push(shell(TOTAL, `
+  <div style="font-weight:800;font-size:92px;letter-spacing:-4px;line-height:1;margin-top:40px;margin-bottom:48px">${esc(I.lastSlide.title)}</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin-top:auto">${all.map(j => `<div style="display:flex;gap:18px;align-items:center;border:1.5px solid ${LINE};border-radius:18px;padding:16px 18px">
+    <div class="m" style="font-weight:700;font-size:30px;background:${LIME};border-radius:12px;padding:10px 14px">${j.id}</div>
+    <div style="font-weight:700;font-size:25px;letter-spacing:-.4px;line-height:1.15">${esc(j.short || j.title)}</div></div>`).join('')}</div>
+  <div style="font-weight:800;font-size:44px;letter-spacing:-1.2px;margin-top:40px;display:flex;justify-content:space-between;align-items:center"><span>${esc(I.lastSlide.cta)}</span><span style="font-size:64px;color:${UP}">↓</span></div>`,
+  `<div style="position:absolute;right:-380px;top:-300px;opacity:.08">${globe(900)}</div>`));
+} else // Last: how to apply (the lead capture) + the hiring side.
 pages.push(shell(TOTAL, `
   <div class="kick" style="margin-top:28px">How to apply</div>
   <div style="font-weight:800;font-size:88px;letter-spacing:-3.5px;line-height:1;margin-top:16px">Comment the code.</div>

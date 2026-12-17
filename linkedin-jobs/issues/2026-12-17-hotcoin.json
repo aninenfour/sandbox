@@ -23,7 +23,8 @@
      "co": "Hotcoin",
      "where": "Shenzhen",
      "pay": "$5K to 10K",
-     "per": "month"
+     "per": "month",
+     "short": "Quant Backend, Perps"
     },
     {
      "id": "J02",
@@ -32,7 +33,8 @@
      "co": "Hotcoin",
      "where": "Shenzhen",
      "pay": "$5K to 10K",
-     "per": "month"
+     "per": "month",
+     "short": "Go Backend, Web3 Data"
     },
     {
      "id": "J03",
@@ -41,7 +43,8 @@
      "co": "Hotcoin",
      "where": "Shenzhen",
      "pay": "$5K to 10K",
-     "per": "month"
+     "per": "month",
+     "short": "Data Platform Architect"
     },
     {
      "id": "J04",
@@ -50,7 +53,8 @@
      "co": "Hotcoin",
      "where": "Shenzhen",
      "pay": "$3K to 5K",
-     "per": "month"
+     "per": "month",
+     "short": "Web3 Product Manager"
     }
    ]
   },
@@ -65,7 +69,8 @@
      "co": "Hotcoin",
      "where": "Remote",
      "pay": "$5K to 10K",
-     "per": "month"
+     "per": "month",
+     "short": "Derivatives Operations"
     },
     {
      "id": "J06",
@@ -74,7 +79,8 @@
      "co": "Hotcoin",
      "where": "Remote",
      "pay": "¥12K to 30K",
-     "per": "month"
+     "per": "month",
+     "short": "C2C Business Lead"
     },
     {
      "id": "J07",
@@ -83,7 +89,8 @@
      "co": "Hotcoin",
      "where": "Remote",
      "pay": "$3K to 5K",
-     "per": "month"
+     "per": "month",
+     "short": "BD Leader"
     },
     {
      "id": "J08",
@@ -92,7 +99,8 @@
      "co": "Hotcoin",
      "where": "Remote",
      "pay": "$2K to 5K",
-     "per": "month"
+     "per": "month",
+     "short": "Contract BD, EU and US"
     }
    ]
   },
@@ -107,7 +115,8 @@
      "co": "Hotcoin",
      "where": "Shenzhen",
      "pay": "$3K to 5K",
-     "per": "month"
+     "per": "month",
+     "short": "Web3 Growth Ops"
     },
     {
      "id": "J10",
@@ -116,7 +125,8 @@
      "co": "Hotcoin",
      "where": "Remote",
      "pay": "$2K to 2.5K",
-     "per": "month"
+     "per": "month",
+     "short": "SEO Site Network"
     },
     {
      "id": "J11",
@@ -125,7 +135,8 @@
      "co": "Hotcoin",
      "where": "Remote",
      "pay": "$200 to 500",
-     "per": "month"
+     "per": "month",
+     "short": "Growth Ops Intern"
     },
     {
      "id": "J12",
@@ -134,7 +145,8 @@
      "co": "Hotcoin",
      "where": "Remote",
      "pay": "$500",
-     "per": "month"
+     "per": "month",
+     "short": "SEO and Content Intern"
     }
    ]
   }
@@ -156,5 +168,9 @@
    }
   ]
  },
- "footer": ""
+ "footer": "",
+ "lastSlide": {
+  "title": "Comment the code you're interested in below.",
+  "cta": "We reply to every comment."
+ }
 }
