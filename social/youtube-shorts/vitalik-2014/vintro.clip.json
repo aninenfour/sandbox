@@ -1,0 +1,19 @@
+{
+ "src": "src/vintrod.mp4",
+ "segments": [
+  [
+   0,
+   8.9
+  ]
+ ],
+ "transcript": "src/vintro.txt.json",
+ "kicker": "JULY 2014 \u00b7 VITALIK BUTERIN",
+ "headline": "A year before Ethereum went live, its creator said what it could do. Was he right?",
+ "hi": [
+  "Ethereum"
+ ],
+ "sub_fix": {},
+ "names": [
+  null
+ ]
+}

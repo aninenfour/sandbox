@@ -1,0 +1,22 @@
+diff --git a/news-clip/make.py b/news-clip/make.py
+index 9573fa0..1f3442e 100644
+--- a/news-clip/make.py
++++ b/news-clip/make.py
+@@ -180,6 +180,8 @@ const { chromium } = require('playwright');
+     $('fade').style.top = (bx - 160) + 'px'; $('sub').style.top = (bx - subup) + 'px';
+     return bx;
+   }, [(+H) - (+BOTTOM), +TICKH, +SUBUP]);
++  // no ticker: name tags sit just above the panel, same as above the ticker band
++  const nameBase = box || await p.evaluate(() => document.getElementById('panel').getBoundingClientRect().top);
+   await p.screenshot({ path: outDir + '/panel.png', omitBackground: true });
+   // subtitles: one transparent PNG per chunk (panel hidden)
+   await p.evaluate(() => { for (const id of ['panel','fade','div','kick','hl']) document.getElementById(id).style.visibility = 'hidden'; });
+@@ -190,7 +192,7 @@ const { chromium } = require('playwright');
+       e.innerHTML = ''; const who = document.createElement('div'); e.appendChild(who);
+       const b = document.createElement('b'); b.textContent = n[0]; who.appendChild(b);
+       if (n[1]) { const r = document.createElement('i'); r.textContent = n[1]; who.appendChild(r); }
+-      e.style.display = 'flex'; e.style.top = (bx - 24 - e.getBoundingClientRect().height) + 'px'; }, [names[i], box]);
++      e.style.display = 'flex'; e.style.top = (bx - 24 - e.getBoundingClientRect().height) + 'px'; }, [names[i], nameBase]);
+     await p.screenshot({ path: `${outDir}/name${String(i).padStart(2,'0')}.png`, omitBackground: true });
+   }
+   await p.evaluate(() => { document.getElementById('name').style.display = 'none'; });
