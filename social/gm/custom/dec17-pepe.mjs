@@ -1,5 +1,5 @@
 // Dec 17 GM: user-supplied 4-panel frog meme ("every day i fail / but every day i try again").
-// Old captions removed with fal google/nano-banana-3/edit + mask (inbox/dec17-pepe/clean.png); frog cutouts for
+// Old captions removed with fal google/nano-banana-3/edit + mask (social/gm/inbox/dec17-pepe/clean.png); frog cutouts for
 // panels 2 and 4 via rembg isnet-general-use (cut-p2.png, cut-p4.png) so the charts sit behind the frogs.
 // Charts are illustrative shapes only (no price data, no numbers). Captions re-set in brand fonts.
 // Run: PW_PATH=$(npm root -g)/playwright node social/gm/custom/dec17-pepe.mjs
@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PW_PATH || 'playwright');
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const IN = path.join(ROOT, '../../inbox/dec17-pepe');
+const IN = path.join(ROOT, 'inbox/dec17-pepe');
 const BRAND = path.resolve(ROOT, '../../hotcoin-tradfi/public/brand');
 const OUT = path.join(ROOT, 'out/dec17');
 fs.mkdirSync(OUT, { recursive: true });
