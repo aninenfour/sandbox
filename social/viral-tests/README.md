@@ -15,6 +15,9 @@ The flowchart was used once as a GM (Nov 29); from now on these formats are for 
   ranked bars, heatmap grid, timeline, "then vs now" comparison, map, etc.
 - Scripts: data-posts.mjs (table + quadrant), flowchart.mjs. Outputs in out/ (gitignored). Log each post in posted.md.
 
+## Calendar guard, shadow week (Alex, Dec 17)
+Right before the first `submit_publer_posts` call, run the hook in `calendar/ROUTINES.md` on the default branch (steps A to D; read it with `git fetch -q origin claude/pexels-pixabay-api-access-7iwjqa && git show FETCH_HEAD:calendar/ROUTINES.md`, or from branch claude/project-thread-plevpw until that PR merges) with `--pipeline data-post --accounts x_main,facebook,linkedin,telegram --at <the chosen time T, UTC+8> --story "<2-3 key words>"` (add `--priority P1` for a campaign launch or last day). Append the `[guard-shadow]` lines to `social/viral-tests/guard-shadow.log` and commit it with the run. This only logs: whatever it prints, post exactly as today. If the hook fails, log the error and post anyway.
+
 ## Template (owner, Dec 2: "much much better, from now on this is the template")
 Reference: `stable-waffle-art.mjs` and `posted-img/preview-waffle-art.jpg`. Every industry-data post uses this frame,
 whatever the chart type (bars, table, waffle, quadrant, heatmap...):

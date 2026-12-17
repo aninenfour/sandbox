@@ -12,6 +12,9 @@ Posted on X (main) and Facebook every day around 14:00 UTC+8 (time varies, rough
 5. Captions: `out/<date>/caption-x.txt` (links go in the first reply) and `caption-fb.txt`. Futures campaigns carry
    "Futures trading is high risk", others "Not financial advice".
 
+## Calendar guard, shadow week (Alex, Dec 17)
+Right before the first `submit_publer_posts` call, run the hook in `calendar/ROUTINES.md` on the default branch (steps A to D; read it with `git fetch -q origin claude/pexels-pixabay-api-access-7iwjqa && git show FETCH_HEAD:calendar/ROUTINES.md`, or from branch claude/project-thread-plevpw until that PR merges) with `--pipeline events --accounts x_main,facebook,telegram --at <the chosen time T, UTC+8> --story "<2-3 key words>"` (add `--priority P1` for a campaign launch or last day). Append the `[guard-shadow]` lines to `social/events-daily/guard-shadow.log` and commit it with the run. This only logs: whatever it prints, post exactly as today. If the hook fails, log the error and post anyway.
+
 ## Poster design: grainy collage (approved Nov 24, live from Nov 25)
 Slides now use `proto/grain.mjs` (title + headline only, brand-green shapes, stippled symbol, chrome candles, film grain):
 1. `render.mjs --pick=a,b` as before (picks campaigns, writes captions).
