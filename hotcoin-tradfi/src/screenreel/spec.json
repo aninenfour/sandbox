@@ -1,0 +1,115 @@
+{
+ "type": "trending",
+ "date": "2026-12-18",
+ "updated": "Dec 18, 2026 · 11:01 UTC+8",
+ "tab": "Markets",
+ "title": "Most watched today",
+ "pill": {
+  "text": "Top 5 searches, 24h",
+  "color": "#0B0E11"
+ },
+ "kpis": [
+  {
+   "label": "Most watched coin",
+   "value": "NATIX Network",
+   "viz": {
+    "kind": "logo",
+    "url": "screenreel/logos/natix-network.png"
+   }
+  },
+  {
+   "label": "NATIX 24h change",
+   "value": "-5.3%",
+   "color": "#E5484D",
+   "sub": "Price $0.00025"
+  },
+  {
+   "label": "NATIX market cap rank",
+   "value": "#805",
+   "sub": "among all coins"
+  }
+ ],
+ "panel": {
+  "kind": "table",
+  "title": "Most watched coins, last 24 hours",
+  "cols": [
+   "#",
+   "Coin",
+   "Price",
+   "24h"
+  ],
+  "rows": [
+   {
+    "rank": 1,
+    "name": "NATIX Network",
+    "sym": "NATIX",
+    "logo": "screenreel/logos/natix-network.png",
+    "price": "$0.00025",
+    "chg": "-5.3%",
+    "up": false
+   },
+   {
+    "rank": 2,
+    "name": "Akedo",
+    "sym": "AKE",
+    "logo": "screenreel/logos/akedo.png",
+    "price": "$0.000574",
+    "chg": "+26%",
+    "up": true
+   },
+   {
+    "rank": 3,
+    "name": "Bitcoin",
+    "sym": "BTC",
+    "logo": "screenreel/logos/bitcoin.png",
+    "price": "$44,482",
+    "chg": "-0.5%",
+    "up": false
+   },
+   {
+    "rank": 4,
+    "name": "XRP",
+    "sym": "XRP",
+    "logo": "screenreel/logos/ripple.png",
+    "price": "$0.7619",
+    "chg": "+2.9%",
+    "up": true
+   },
+   {
+    "rank": 5,
+    "name": "Velo",
+    "sym": "VELO",
+    "logo": "screenreel/logos/velo.png",
+    "price": "$0.00165",
+    "chg": "-16%",
+    "up": false
+   }
+  ]
+ },
+ "beats": [
+  {
+   "text": "Everyone is watching NATIX Network today.",
+   "target": "kpi0"
+  },
+  {
+   "text": "It is the most searched coin right now, down 5.3% in 24 hours.",
+   "target": "kpi1"
+  },
+  {
+   "text": "Number two is Akedo, up 26%.",
+   "target": "row:1"
+  },
+  {
+   "text": "Then Bitcoin, down 0.5%.",
+   "target": "row:2"
+  },
+  {
+   "text": "XRP and Velo close out the top five.",
+   "target": "row:4"
+  },
+  {
+   "text": "Which one is on your watchlist? Tell us in the comments.",
+   "target": "wide"
+  }
+ ]
+}
