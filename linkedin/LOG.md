@@ -207,6 +207,10 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   XRP 64, ARB 70, LINK 77, BTC 96; HYPE $15.0B mcap vs $63.0B FDV). CoinGecko markets Dec 18 08:35. Both checked as
   Scheduled. Tracker rows 40 to 41 in both sheets.
 
+- Dec 18 22:47: both singles live (13:00 Micron, 21:00 FDV). Other people also posted on the page today: 16:15 proof of
+  reserves (BTC 107%, ETH 103%, USDT 109%, Dec 11), 18:36 BTC -64% from top vs past bear markets. Not ours, not in the tracker;
+  avoid reserves and BTC drawdown themes for a week. Followers about 900 (reach_rate). Dec 16 DCA single reach 58, best this week.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
 - Sat Dec 19: one post only, 21:00 (not Micron, BTC/gold, stablecoins or FDV again; try a Careers static or a
   Why Hotcoin product single in a new layout). Sun rest.
