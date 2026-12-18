@@ -5,6 +5,7 @@ import {BtcLesson, LESSON_DURATION, LESSON_FPS} from './btccycle/BtcLesson';
 import {Wrapped26, W26_DURATION, W26_FPS} from './wrapped26/Wrapped26';
 import {TextCutUnveil, TC_DURATION, TC_FPS} from './textcut/TextCutUnveil';
 import {Film, DURATION} from './Film';
+import {ScreenReel, SR_DURATION, SR_FPS} from './screenreel/ScreenReel';
 import {AltA} from './alt/AltA';
 import {AltB} from './alt/AltB';
 import {AltC} from './alt/AltC';
@@ -218,5 +219,6 @@ export const Root: React.FC = () => (
     <Composition id="BtcLesson" component={BtcLesson} durationInFrames={LESSON_DURATION} fps={LESSON_FPS} width={1080} height={1350} />
     <Composition id="BtcCycle" component={BtcCycle} durationInFrames={BTC_DURATION} fps={BTC_FPS} width={1080} height={1350} />
     <Composition id="Meme-4x5" component={Meme} durationInFrames={MEME_DURATION} fps={60} width={1080} height={1350} />
+    <Composition id="ScreenReel-9x16" component={ScreenReel} durationInFrames={SR_DURATION} fps={SR_FPS} width={1080} height={1920} />
   </>
 );
