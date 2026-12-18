@@ -19,7 +19,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f);overflow-x:clip}
-.wrap{max-width:1180px;margin:0 auto;padding:36px max(4vw,16px) 80px;display:flex;flex-direction:column;gap:60px}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 48px;display:flex;flex-direction:column;gap:34px}
 .en{display:block;font-size:13px;line-height:1.45;color:var(--mut);font-weight:400}
 h1{font:900 clamp(32px,4.8vw,50px)/1.08 var(--f);margin:0}
 h1 .en{font:500 16px/1.4 var(--f);margin-top:8px}
@@ -28,11 +28,11 @@ h2 .en{font-size:14px;margin-top:3px}
 h3{font:700 18px/1.3 var(--f);margin:0}
 h3 .en{font-size:12.5px}
 p{margin:0}
-section{display:flex;flex-direction:column;gap:20px;padding-top:24px;border-top:2px solid var(--ink)}
-nav.toc{display:flex;gap:8px;overflow-x:auto;padding:10px 0;position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--line);margin:-20px 0 -30px}
+section{display:flex;flex-direction:column;gap:14px;padding-top:16px;border-top:2px solid var(--ink)}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:10px 0;position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--line);margin:-14px 0 -20px}
 nav.toc a{flex:none;font:600 13.5px var(--f);color:var(--ink);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
 nav.toc a:hover{background:var(--soft)}
-.lead{font-size:18px;max-width:70ch;margin-top:16px}
+.lead{font-size:18px;max-width:none;margin-top:10px}
 .lead .en{font-size:14px}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .kpis div{background:var(--soft);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
@@ -52,7 +52,7 @@ tr.tot td{font-weight:700;border-bottom:1.5px solid var(--ink)}
 .tag{display:inline-block;font:600 12px var(--f);padding:2px 9px;border-radius:999px;background:var(--lime);white-space:nowrap}
 .tag.g{background:var(--soft);border:1px solid var(--line)}
 .tag.r{background:#FDE7E8;color:#B3262B}
-.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 .note{font-size:13.5px;color:var(--mut)}
 .callout{background:var(--soft);border-left:4px solid var(--lime);border-radius:0 10px 10px 0;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
@@ -81,7 +81,7 @@ figcaption .en{font-size:12px}
 .st.win b{color:var(--lime)}
 .vids{max-width:880px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 .vids video,.vids img.v{aspect-ratio:9/16;object-fit:cover}
-.fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fmt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
 .fmt>div{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .fmt video,.fmt img{width:100%;border-radius:8px;display:block;background:#0B0E11}
 .fmt .t{display:flex;flex-direction:column;gap:4px}
@@ -98,11 +98,13 @@ figcaption .en{font-size:12px}
 .hb i{display:block;height:16px;border-radius:3px;background:var(--up)}
 .hb i.r{background:var(--dn)}
 .hb b{text-align:right;font-variant-numeric:tabular-nums}
+.mm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.mm img{aspect-ratio:4/5;object-fit:cover}
 .yt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .yt img{aspect-ratio:16/9;object-fit:cover}
 .foot{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
 a{color:var(--ink)}
-@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.cmp{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.vids,.yt{grid-template-columns:repeat(2,minmax(0,1fr))}.mapf{height:1900px}}
+@media(max-width:900px){.fmt{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.cmp{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.vids,.yt,.mm{grid-template-columns:repeat(2,minmax(0,1fr))}.mapf{height:1900px}}
 @media(max-width:560px){table{font-size:13px}th,td{padding:7px 8px 7px 0}.kpis b{font-size:24px}.vids,.yt,.g3{grid-template-columns:minmax(0,1fr)}.bars b{font-size:10.5px}.hb{grid-template-columns:90px minmax(0,1fr) 70px}}
 </style>
 </head>
@@ -119,27 +121,26 @@ a{color:var(--ink)}
 <div><b>~300</b><span>X 真实新增关注 <small>Real new follows, 806 minus ~500 bots (Ryan)</small></span></div>
 <div class="hl"><b>$500</b><span>X 返还免费广告额度 <small>Free X ad credit to spend</small></span></div>
 <div><b>6 + 1</b><span>活动完成 + 进行中 <small>Events finished + live</small></span></div>
-<div><b>2</b><span>新渠道上线 <small>New channels: YouTube, Threads</small></span></div>
+<div class="hl"><b>10.0%</b><span>X 互动率 <small>Engagement rate, community rewards $10/day</small></span></div>
 </div>
 
 <nav class="toc" aria-label="Sections">
-<a href="#data">平台数据</a><a href="#viral">爆款短片</a><a href="#formats">新内容形式</a><a href="#map">运营全景</a><a href="#ads">广告</a><a href="#events">活动</a><a href="#zealy">Zealy 复盘</a><a href="#youtube">YouTube</a><a href="#linkedin">LinkedIn · Threads</a><a href="#updates">本周更新</a><a href="#next">下周</a>
+<a href="#data">平台数据</a><a href="#viral">爆款短片</a><a href="#formats">新内容形式</a><a href="#map">运营全景</a><a href="#ads">广告</a><a href="#events">活动</a><a href="#zealy">Zealy 复盘</a><a href="#youtube">YouTube</a><a href="#linkedin">LinkedIn · Threads</a><a href="#updates">本周更新</a><a href="#next">圣诞计划</a>
 </nav>
 
 <!-- 1 DATA -->
 <section id="data">
-<h2>1. 平台数据：Facebook 爆发，X 稳定，Discord 新成员翻倍<span class="en">Platform numbers: Facebook broke out, X steady, Discord new members doubled</span></h2>
+<h2>1. 平台数据：Facebook 爆发，X 互动率 10%<span class="en">Platform numbers: Facebook broke out, X engagement rate at 10%</span></h2>
 <div class="scroll"><table>
 <thead><tr><th>平台<small>Platform</small></th><th class="n">观看 / 曝光<small>Views / impr.</small></th><th class="n">互动<small>Interactions</small></th><th class="n">访问<small>Visits</small></th><th class="n">新增关注<small>New follows</small></th><th>说明<small>Note</small></th></tr></thead>
 <tbody>
 <tr><td><b>Facebook</b><small>12/10–12/16</small></td><td class="n"><b>63,500</b><br><span class="up">+1,500%</span></td><td class="n">212<br><span class="up">+506%</span></td><td class="n">251<br><span class="up">+146%</span></td><td class="n">50<br><span class="up">+317%</span></td><td>4.72 万观看人数（+2,300%），几乎全部来自 12月16日的黄仁勋新闻短片<small>47.2K viewers; almost all from the Dec 16 Huang news clip</small></td></tr>
 <tr><td><b>Instagram</b><small>12/10–12/16</small></td><td class="n">6,000<br><span class="up">+56%</span></td><td class="n">139<br><span class="up">+4%</span></td><td class="n">51<br><span class="up">+9%</span></td><td class="n">15<br><span class="up">+36%</span></td><td>观看人数 3,400（+135%），纯自然流量<small>3.4K viewers (+135%), organic only</small></td></tr>
 <tr><td><b>X 主号</b><small>X main, 12/10–12/16</small></td><td class="n"><b>133,257</b></td><td class="n">13,370</td><td class="n">8,158</td><td class="n"><b>806</b></td><td><b class="dn">注意：Ryan 判断约 500 个为机器人账号，真实新增约 300。</b>净增 707（取关 99）；回复 1,732，点赞 2,587，转发 763<small>Ryan flagged about 500 of the 806 as bot accounts, so real new follows are about 300. Net +707 after 99 unfollows; 1,732 replies, 2,587 likes, 763 reposts</small></td></tr>
-<tr><td><b>Discord</b><small>近 7 天</small></td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n"><b>71</b><br><span class="up">+97%</span></td><td>新发言用户 6（+50%）<small>6 new communicators (+50%)</small></td></tr>
-<tr><td><b>LinkedIn</b></td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">903<br><small>粉丝 followers</small></td><td>上周 873，11月26日约 800<small>873 last week, about 800 on Nov 26</small></td></tr>
-<tr><td><b>YouTube</b><small>新频道 new</small></td><td class="n">115</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td>12月17日开通，3 条视频已上线<small>Live Dec 17, 3 videos up, 115 views so far</small></td></tr>
-<tr><td><b>Threads</b><small>新渠道 new</small></td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td>12月17日开通，每天 4 至 5 条<small>Live Dec 17, 4 to 5 posts a day</small></td></tr>
+<tr><td><b>Discord</b><small>近 7 天</small></td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n"><b>71</b></td><td>新发言用户 6（+50%）<small>6 new communicators (+50%)</small></td></tr>
+<tr><td><b>其他渠道</b><small>Other channels</small></td><td colspan="5">LinkedIn 粉丝 903（上周 873）；YouTube 新频道 3 条视频、115 观看；Threads 12/17 上线，每天 4 至 5 条<small>LinkedIn 903 followers (873 last week); YouTube 3 videos, 115 views; Threads live Dec 17, 4 to 5 posts a day</small></td></tr>
 </tbody></table></div>
+<div class="callout big"><b class="k">X 互动率 10.0%：每天 10 美元的社区互动奖励</b><p>13,370 次互动 ÷ 133,257 次曝光 = 10.0%。主要推动力：付费 X 社区互动奖励，每天只花 10 美元（每周 70 美元），约 0.005 美元一次互动。<span class="en">X engagement rate 10.0%: 13,370 engagements on 133,257 impressions. Driven by paid X community interaction rewards at only $10 a day ($70 a week), about $0.005 per engagement.</span></p></div>
 <p class="note">Facebook / Instagram 百分比为与 12月3日至9日对比（Meta 后台）。X 为官方导出，12月16日为导出时的部分数据。两平台链接点击均为 0：新闻和数据帖不带链接，下一步在置顶评论加 UTM 链接。<span class="en">FB/IG changes are vs Dec 3 to 9 (Meta). X is the official export; Dec 16 is partial. Link clicks are 0 on both because news and data posts carry no link; next step is a UTM link in the first comment.</span></p>
 
 <div class="g2">
@@ -150,7 +151,7 @@ a{color:var(--ink)}
 </div>
 <div class="bl"><span>12/10</span><span>12/11</span><span>12/12</span><span>12/13</span><span>12/14</span><span>12/15</span><span>12/16*</span></div>
 <p class="note" style="margin-top:8px">12月11日 AMA 当天新增关注 565；12月15日交易机器人帖带来 7,543 次主页访问。<span class="en">Dec 11 AMA day: 565 new follows. Dec 15 trading-bot post drove 7,543 profile visits.</span></p>
-<figure style="margin-top:16px"><img src="img/discord.webp" alt="Discord server insights: 71 new members, 6 new communicators" loading="lazy"><figcaption>Discord：本周新成员 71（+97%），新发言 6（+50%）<span class="en">Discord server insights</span></figcaption></figure>
+
 </div>
 <div class="scroll"><table>
 <thead><tr><th>X 热门帖子<small>Top X posts</small></th><th class="n">曝光<small>Impr.</small></th><th class="n">互动<small>Eng.</small></th><th class="n">关注<small>Follows</small></th></tr></thead>
@@ -194,9 +195,9 @@ a{color:var(--ink)}
 <div><video src="v/screenreel.mp4" poster="img/poster-screenreel.webp" controls muted playsinline preload="none"></video><div class="t"><div><b>屏幕实拍数据 Reel</b><span class="tag">新</span></div><p>“手机拍电脑仪表盘”风格，配音 + 字幕，12月18日起每天发 FB、IG、YouTube、TikTok。<span class="en">Filmed-dashboard data Reel, daily on 4 platforms from Dec 18.</span></p></div></div>
 <div><video src="v/mascot.mp4" poster="img/poster-mascot.webp" controls muted playsinline preload="none"></video><div class="t"><div><b>“给吉祥物起名”互动活动</b><span class="tag">新</span></div><p>16:9 动画，200 USDT 合约体验券，12月24日公布名字。<span class="en">Name our mascot giveaway video, reveal Dec 24.</span></p></div></div>
 <div><img src="img/li-doc.webp" alt="Hotcoin Careers LinkedIn document" loading="lazy"><div class="t"><div><b>Hotcoin Careers 招聘文档</b><span class="tag">新</span></div><p>LinkedIn 每周招聘轮播，只发 Hotcoin 自己的职位，最高 1 万美元月薪。<span class="en">Weekly careers document, own roles only.</span></p></div></div>
-<div><img src="img/xmas1.webp" alt="Christmas TaskOn key visual with Ronaldinho" loading="lazy"><img src="img/xmas2.webp" alt="Website gift draw visual" loading="lazy"><div class="t"><div><b>圣诞 TaskOn 主视觉</b><span class="tag g">下周上线</span></div><p>小罗主视觉 + 官网抽奖礼物图，2:1 与 TaskOn 尺寸。<span class="en">Christmas TaskOn visuals, ready.</span></p></div></div>
-<div><div class="t"><div><b>X 固定发布时间表 + BREAKING</b><span class="tag g">系统</span></div><p>12月18日起 X 主号固定档期，帖子间隔至少 90 分钟；突发新闻每小时检测（先写入文档演示）。<span class="en">Fixed X grid from Dec 18, 90 min apart; hourly BREAKING check in demo mode.</span></p></div></div>
+
 </div>
+<p class="note">系统更新：12月18日起 X 主号固定档期，帖子间隔至少 90 分钟；突发新闻每小时检测（演示模式）。<span class="en">System: fixed X grid from Dec 18, posts 90 min apart; hourly BREAKING check in demo mode.</span></p>
 </section>
 
 <!-- 4 MAP -->
@@ -263,7 +264,6 @@ a{color:var(--ink)}
 <!-- 6 EVENTS -->
 <section id="events">
 <h2>6. 活动：6 个已完成（2 个已发奖，4 个发放中），1 个进行中，2 个下周<span class="en">Events: 6 finished (2 paid, 4 being paid), 1 live, 2 next week</span></h2>
-<div class="g2">
 <div class="scroll"><table>
 <thead><tr><th>已完成的活动<small>Finished events</small></th><th class="n">获奖<small>Winners</small></th><th class="n">金额<small>Total</small></th><th>发奖<small>Payout</small></th></tr></thead>
 <tbody>
@@ -276,15 +276,8 @@ a{color:var(--ink)}
 <tr class="tot"><td>合计（全部为合约体验券）<small>Total, all futures trial vouchers</small></td><td class="n">108</td><td class="n">$2,650</td><td></td></tr>
 </tbody></table>
 <p class="note" style="margin-top:8px">已发放 2 个（20 人，400 美元）；待运营发放 4 个（90 人，2,270 美元），名单 12月17日已交。全部 UID 已校验，无效 UID 不发奖。<span class="en">2 paid (20 winners, $400); 4 with ops (90 winners, $2,270), list sent Dec 17. Every UID validated; invalid UIDs get no reward.</span></p></div>
-<div class="scroll"><table>
-<thead><tr><th>进行中与下周<small>In delivery and next</small></th><th>状态<small>Status</small></th></tr></thead>
-<tbody>
-<tr><td>“给吉祥物起名”，200 USDT 体验券<small>Name our mascot, X + TG + FB + IG</small></td><td><span class="tag">进行中</span><small>12/24 公布</small></td></tr>
-<tr><td>4 个活动奖励发放（90 人，2,270 美元）<small>Payout of 4 events, with ops</small></td><td><span class="tag">运营发放中</span></td></tr>
-<tr><td>圣诞 TaskOn：2,500 USDT（1,500 奖金 + 1,000 平台费，未达 KPI 退回）<small>Christmas TaskOn; KPI 18,000 followers on X, TG, Discord, IG</small></td><td><span class="tag g">12/23 周三上线</span></td></tr>
-<tr><td>与 @playtaunt 的圣诞联合活动<small>Christmas integration with @playtaunt</small></td><td><span class="tag g">洽谈中</span></td></tr>
-</tbody></table></div>
-</div>
+<p class="note">进行中与下周的活动（吉祥物起名、圣诞 TaskOn、官网礼物、@playtaunt）见第 11 部分圣诞计划。<span class="en">Live and upcoming events are in section 11, Christmas plan.</span></p>
+
 </section>
 
 <!-- 7 ZEALY -->
@@ -356,15 +349,15 @@ a{color:var(--ink)}
 <!-- 9 LINKEDIN + THREADS -->
 <section id="linkedin">
 <h2>9. LinkedIn 与 Threads<span class="en">LinkedIn and Threads</span></h2>
-<div class="g2">
+<div class="g2" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
 <div style="display:flex;flex-direction:column;gap:14px">
 <h3>LinkedIn：新形式“Hotcoin Careers”<span class="en">LinkedIn: new "Hotcoin Careers" format</span></h3>
 <p>停掉“面试今昔”系列，改为每周招聘文档：只发 Hotcoin 自己在 Moledao 上的职位，评论职位代码领取链接。第一期 6 个新职位，最高月薪 1 万美元，7 个点赞、3 条评论；粉丝 903。<span class="en">Stopped the interview series; now a weekly careers document with Hotcoin's own Moledao roles. Issue 1: 6 new roles up to $10K a month, 7 reactions, 3 comments; 903 followers.</span></p>
 <div class="callout red"><b>阻碍增长：HR 问题仍未解决</b><p>LinkedIn 上收到大量求职申请和咨询，但没有 HR 负责回复和跟进。没人接手，招聘帖越成功，对品牌伤害越大，所以我们无法继续加大 LinkedIn 投入。需要指定一位 HR 当天处理申请。<span class="en">Blocker: many applications arrive on LinkedIn with no HR owner to answer them. Until HR takes this on, more reach only means more unanswered candidates, so LinkedIn growth is on hold. We need one HR owner replying the same day.</span></p></div>
+<div class="callout"><b>Threads 已上线（12月17日）</b><p>每天 4 至 5 条：与 X 同步的梗图、13:07 与 21:07 两条纯文字新闻、18:30 交易员数据 GIF、行业数据帖。已发新闻：克利夫兰联储 Hammack 称 2027 年还需加息（12/17），日本央行加息至 1.5%、31 年最高（12/18）。<span class="en">Threads live Dec 17: 4 to 5 posts a day (memes, two plain-text news posts, trader data GIF, industry data). First news: Fed's Hammack on more 2027 hikes; BoJ to 1.5%, a 31-year high.</span></p></div>
 </div>
 <figure><img src="img/li-post.webp" alt="LinkedIn Hotcoin Careers post: 6 new roles, up to 10K a month" loading="lazy"><figcaption>LinkedIn 招聘文档第一期<span class="en">Hotcoin Careers issue 1</span></figcaption></figure>
 </div>
-<div class="callout"><b>Threads 已上线（12月17日）</b><p>每天 4 至 5 条：与 X 同步的梗图、13:07 与 21:07 两条纯文字新闻、18:30 交易员数据 GIF、行业数据帖。已发新闻：克利夫兰联储 Hammack 称 2027 年还需加息（12/17），日本央行加息至 1.5%、31 年最高（12/18）。<span class="en">Threads live Dec 17: 4 to 5 posts a day (memes, two plain-text news posts, trader data GIF, industry data). First news: Fed's Hammack on more 2027 hikes; BoJ to 1.5%, a 31-year high.</span></p></div>
 </section>
 
 <!-- 10 UPDATES -->
@@ -388,32 +381,44 @@ a{color:var(--ink)}
 </tbody></table></div>
 </section>
 
-<!-- 11 NEXT -->
+<!-- 11 XMAS -->
 <section id="next">
-<h2>11. 下周计划与需要的支持<span class="en">Next week and what we need</span></h2>
-<div class="g2">
+<h2>11. 圣诞冲刺：已准备好的和下周计划<span class="en">Christmas push: what is ready and the plan for next week</span></h2>
+<div class="callout big"><b class="k">圣诞 = 九周年最后一波：1 个 TaskOn 大活动 + 2 个赠送 + 1 个联合活动 + 每天圣诞梗图</b><p>TaskOn 保底 18,000 新关注（X 7,000、TG 3,000、Discord 3,000、IG 5,000），每个关注约 0.14 美元；未达标退还全部 1,000 USDT 平台费。<span class="en">Christmas is the last wave of the 9th anniversary: TaskOn, 2 giveaways, 1 partner integration, daily Christmas memes. TaskOn guarantees 18,000 new followers at about $0.14 each, or refunds the $1,000 fee.</span></p></div>
 <div class="scroll"><table>
-<thead><tr><th>时间<small>When</small></th><th>事项<small>What</small></th></tr></thead>
+<thead><tr><th>日期<small>When</small></th><th>活动<small>What</small></th><th>预算 / 奖励<small>Budget</small></th><th>状态<small>Status</small></th></tr></thead>
 <tbody>
-<tr><td><b>尽快</b></td><td>用 500 美元免费 X 广告额度推九周年最后冲刺（葡语版优先，每次点击 0.035 美元）<small>Spend the $500 X credit on the final anniversary push, PT first</small></td></tr>
-<tr><td><b>12/23 周三</b></td><td>圣诞 TaskOn 上线（2,500 USDT，KPI 1.8 万关注）<small>Christmas TaskOn launch</small></td></tr>
-<tr><td><b>洽谈中</b></td><td>与 @playtaunt 圣诞联合活动<small>Christmas integration with @playtaunt</small></td></tr>
-<tr><td><b>12/24</b></td><td>公布吉祥物名字与获奖者<small>Mascot name reveal and winners</small></td></tr>
-<tr><td><b>每天</b></td><td>新闻短片、交易员数据、屏幕实拍 Reel、YouTube Short、Threads<small>Daily formats keep running</small></td></tr>
+<tr><td><b>12/16 至 12/24</b></td><td>赠送 1：“给吉祥物起名”，X 回复名字 + UID，X、TG、FB、IG 同步<small>Giveaway 1: Name our mascot</small></td><td>200 USDT 合约体验券（5 × 20 + 10 × 10）</td><td><span class="tag">进行中</span><small>12/24 公布名字</small></td></tr>
+<tr><td><b>尽快</b></td><td>X 广告：用 500 美元免费额度推九周年最后冲刺，葡语优先<small>$500 free X ad credit on the final push, PT first</small></td><td>$500 免费额度（葡语每次点击 $0.035）</td><td><span class="tag">可立即使用</span></td></tr>
+<tr><td><b>12/23 周三</b></td><td>圣诞 TaskOn：小罗 × 圣诞，TaskOn 首页横幅首位，TaskOn 主号（69.3 万粉）发帖，加入 Taskmas 2026 联合活动（33 个项目）<small>Christmas TaskOn launch, homepage banner, Taskmas 2026 joint campaign</small></td><td>2,500 USDT（1,500 奖池 + 1,000 平台费）</td><td><span class="tag g">物料已完成</span></td></tr>
+<tr><td><b>12/23 起</b></td><td>赠送 2：官网圣诞礼物，新用户注册即可射门一次，奖池含保时捷 911、劳力士、1 BTC、圣诞礼盒（链接带 UTM）<small>Giveaway 2: website Christmas gift shot for new sign-ups</small></td><td>九周年 Lucky Draw 奖池</td><td><span class="tag g">随 TaskOn 上线</span></td></tr>
+<tr><td><b>洽谈中</b></td><td>与 @playtaunt 的圣诞联合活动<small>Christmas integration with @playtaunt</small></td><td>待定</td><td><span class="tag g">洽谈中</span></td></tr>
+<tr><td><b>每天</b></td><td>X 圣诞梗图与节日数据帖，统一 #HotcoinChristmas；YouTube 加入 TaskOn 观看与问答任务<small>Daily Christmas memes on X; YouTube watch and quiz tasks in TaskOn</small></td><td>自有内容，0 成本</td><td><span class="tag">已在发</span></td></tr>
 </tbody></table></div>
+<div class="g2">
+<figure><img src="img/xmas1.webp" alt="Christmas TaskOn key visual" loading="lazy"><figcaption>TaskOn 主视觉：小罗 × 圣诞，1,500 美元奖励<span class="en">TaskOn key visual, ready</span></figcaption></figure>
+<figure><img src="img/xmas2.webp" alt="Website Christmas gift visual" loading="lazy"><figcaption>官网圣诞礼物：注册射门赢奖<span class="en">Website gift visual, ready</span></figcaption></figure>
+</div>
+<h3>已发布的圣诞梗图与节日内容<span class="en">Christmas memes and seasonal posts already live</span></h3>
+<div class="mm">
+<figure><a href="https://x.com/1065817584396713984/status/2133590181697777671" target="_blank" rel="noopener"><img src="img/meme-tree.webp" alt="Reverse Christmas tree chart meme" loading="lazy"></a><figcaption>“倒圣诞树 K 线”，X 12/17<span class="en">Reverse Christmas tree chart</span></figcaption></figure>
+<figure><a href="https://x.com/1065817584396713984/status/2132043099471782369" target="_blank" rel="noopener"><img src="img/meme-santa.webp" alt="Santa with a green Hotcoin car stuck on the chimney" loading="lazy"></a><figcaption>圣诞老人的礼物卡在烟囱，X 12/13<span class="en">Santa's rough night (video)</span></figcaption></figure>
+<figure><a href="https://x.com/1065817584396713984/status/2131743706038354405" target="_blank" rel="noopener"><img src="img/meme-tier.webp" alt="10 Christmas gifts ranked by the stock behind them" loading="lazy"></a><figcaption>圣诞礼物股票排行，X 12/12<span class="en">Christmas gifts tier list (video)</span></figcaption></figure>
+<figure><a href="https://www.facebook.com/107965200554050_1697138295538271" target="_blank" rel="noopener"><img src="img/meme-portfolio.webp" alt="Hedgehog in a Christmas sweater trading in a burning office" loading="lazy"></a><figcaption>“十二月交易的感觉”，FB、IG、TikTok 12/12<span class="en">The feeling of trading in December</span></figcaption></figure>
+</div>
 <div class="callout"><b>需要老板支持</b><ul>
 <li><b>HR：</b>指定一人负责 LinkedIn 申请，当天回复。<span class="en">One HR owner for LinkedIn applications.</span></li>
 <li><b>Zealy 下一季：</b>批准 1,500 至 2,000 美元现金奖池，不再只用体验券。<span class="en">Approve a cash pool for the next Zealy season.</span></li>
 <li><b>CMC：</b>下一轮链接统一加 UTM，才能算清注册转化。<span class="en">UTM on all CMC links.</span></li>
 <li><b>配音：</b>ElevenLabs 免费额度约 12月30日用完，每日 Reel 需小额升级。<span class="en">Small ElevenLabs upgrade before ~Dec 30.</span></li>
 </ul></div>
-</div>
 </section>
+
 
 <p class="foot">数据来源：X 官方导出（12/10–12/16）、Meta Business Suite（12/10–12/16 对比 12/3–12/9）、Discord 服务器洞察、GA4、CoinMarketCap Exchange Boost 后台、X 广告后台与结算报告、Publer、Zealy 导出（第三季数据来自 10月17–23日周报）、YouTube 频道记录（12/18 10:45）。<span class="en">Sources: X export, Meta Business Suite, Discord Insights, GA4, CMC Exchange Boost, X Ads Manager and settlement report, Publer, Zealy exports (Season 3 from the Oct 17 to 23 report), YouTube channel log.</span></p>
 </main>
 <script>
-{const f=document.getElementById('mapf');const fit=()=>{try{const d=f.contentDocument;if(d&&d.body)f.style.height=d.documentElement.scrollHeight+'px'}catch(e){}};f.addEventListener('load',()=>{fit();setTimeout(fit,800)});addEventListener('resize',()=>setTimeout(fit,300))}
+{const f=document.getElementById('mapf');const fit=()=>{try{const d=f.contentDocument;if(d&&d.body){const h=Math.ceil(d.body.getBoundingClientRect().height);if(h>200)f.style.height=h+'px'}}catch(e){}};f.addEventListener('load',()=>{fit();setTimeout(fit,800)});addEventListener('resize',()=>setTimeout(fit,300))}
 </script>
 </body>
 </html>

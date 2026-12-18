@@ -97,15 +97,7 @@ button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
  <div class="sel" id="sel"></div>
 </div></section>
 
-<section class="band" style="padding-top:8px"><div class="w">
- <h2>各渠道专属内容<small>Content made only for one channel</small></h2>
- <div class="own" id="own"></div>
-</div></section>
 
-<section class="band" style="padding-top:8px"><div class="w">
- <h2>每周节奏<small>Weekly rota on top of the daily grid</small></h2>
- <div class="wk" id="wk"></div>
-</div></section>
 
 
 <script>
@@ -225,7 +217,7 @@ const OWN=[
  {img:'clip.jpg',zh:'IG + 抖音国际版',en:'IG + TikTok share one pipeline',p:[['11:37','找素材 footage'],['','剪辑 + 价格条 edit + ticker'],['12:40','IG · TikTok · FB']],n:'故事短片 00:40 · 视频间隔 6 小时 · 6 h between videos'},
  {img:'drop.jpg',zh:'每周赠送',en:'Weekly Drop giveaway (pilot)',p:[['周一 20:00','上线 launch'],['周六 18:00','最后机会 last call'],['周一 19:30','公布 winners']],n:'只在 X 报名 · TG 和 IG 快拍导流到 X'}
 ];
-document.getElementById('own').innerHTML=OWN.map(o=>`<div class="card"><div class="ph"><img src="img/${o.img}" alt="${esc(o.en)}"></div><div class="bd"><h4>${o.zh}<small>${esc(o.en)}</small></h4><div class="pipe">${o.p.map((s,k)=>(k?'<span class="ar">→</span>':'')+`<span>${s[0]?`<b>${esc(s[0])}</b>`:''}${esc(s[1])}</span>`).join('')}</div><div style="color:var(--mute);font-size:14px;margin-top:12px">${esc(o.n)}</div></div></div>`).join('');
+if(document.getElementById('own'))document.getElementById('own').innerHTML=OWN.map(o=>`<div class="card"><div class="ph"><img src="img/${o.img}" alt="${esc(o.en)}"></div><div class="bd"><h4>${o.zh}<small>${esc(o.en)}</small></h4><div class="pipe">${o.p.map((s,k)=>(k?'<span class="ar">→</span>':'')+`<span>${s[0]?`<b>${esc(s[0])}</b>`:''}${esc(s[1])}</span>`).join('')}</div><div style="color:var(--mute);font-size:14px;margin-top:12px">${esc(o.n)}</div></div></div>`).join('');
 const WK=[
  ['周一','Mon',[['交易员数据: 热门','Trader data: trending','l'],['新闻短片','News clip'],['IG 周复盘 06:20','IG weekly learning'],['短片周复盘 10:20','Reel weekly review'],['领英职位扫描','LinkedIn job scan'],['赠送公布 19:30','Drop winners','t']]],
  ['周二','Tue',[['交易员数据: 资金费率','Trader data: funding','l'],['故事短片 00:40','Story reel']]],
@@ -235,7 +227,7 @@ const WK=[
  ['周六','Sat',[['交易员数据: 资金费率','Trader data: funding','l'],['新闻短片','News clip'],['故事短片 00:40','Story reel'],['赠送最后机会 18:00','Drop last call','t']]],
  ['周日','Sun',[['交易员数据: 热门','Trader data: trending','l'],['新闻短片','News clip'],['WHAT IF 21:30','WHAT IF reel']]]
 ];
-document.getElementById('wk').innerHTML=WK.map(d=>`<div class="d"><b>${d[0]}</b><small>${d[1]}</small>${d[2].map(c=>`<span class="c ${c[2]||''}">${esc(c[0])}<br><span style="opacity:.75">${esc(c[1])}</span></span>`).join('')}</div>`).join('');
+if(document.getElementById('wk'))document.getElementById('wk').innerHTML=WK.map(d=>`<div class="d"><b>${d[0]}</b><small>${d[1]}</small>${d[2].map(c=>`<span class="c ${c[2]||''}">${esc(c[0])}<br><span style="opacity:.75">${esc(c[1])}</span></span>`).join('')}</div>`).join('');
 const FL=[
  ['梗图 20:30 / 23:00 没有任务负责','Meme queue runs to Dec 23; no routine refills it after that'],
  ['GM 10:00 靠手动','GM has no scheduled task (Mac or by hand)'],
