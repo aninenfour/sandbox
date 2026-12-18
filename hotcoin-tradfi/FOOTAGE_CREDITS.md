@@ -427,3 +427,10 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
   https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls/
   Used: about 38:30 (Jensen Huang), 1:58:24 (Sen. Raphael Warnock, Huang) and 2:02:28 (Huang), cropped to the speakers.
   News clip, no endorsement implied. NVDAB token logo from CoinGecko (nvidia-bstocks).
+
+## News clip with speech ticker: US stablecoin rules (news-clip/clips/stablecoin-rules-senate, Dec 18, 2026)
+- "Oversight of Prudential Regulators", US Senate Committee on Banking, Housing, and Urban Affairs, Dec 15, 2026,
+  official Senate webcast (US government recording, public domain), filename banking121526.
+  https://www.banking.senate.gov/hearings/oversight-of-prudential-regulators/
+  Used: webcast 39:04 to 39:23 (Jonathan Gould, OCC), 45:43 to 45:52 (John Crews, NCUA), 51:25 to 51:36 (Travis Hill, FDIC),
+  cropped to the speakers. News clip, no endorsement implied. BTC logo from CoinGecko.

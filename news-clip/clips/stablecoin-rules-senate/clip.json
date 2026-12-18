@@ -1,0 +1,68 @@
+{
+  "src": "src/pru.mp4",
+  "segments": [
+    [
+      27.7,
+      47.6
+    ],
+    [
+      103.32,
+      112.42
+    ],
+    [
+      192.98,
+      204.13
+    ]
+  ],
+  "seg_crops": [
+    "560:640:400:20",
+    "560:640:310:20",
+    "560:640:330:20"
+  ],
+  "transcript": "src/pru.txt.json",
+  "sub_fix": {
+    "NCOA": "NCUA",
+    "Genius Act": "GENIUS Act",
+    "stable coin": "stablecoin",
+    "U .S.": "U.S.",
+    "stablecoin innovation": "stablecoin innovation.",
+    "the GENIUS Act leaves": "The GENIUS Act leaves",
+    "Congress's intent,": "Congress's intent.",
+    "intent,": "intent."
+  },
+  "kicker": "",
+  "headline": "US stablecoin rules start Jan 18. Watch what bank regulators told the Senate",
+  "hi": [
+    "stablecoin rules",
+    "Jan 18"
+  ],
+  "ticker": {
+    "pair": "btc",
+    "cashtag": "$BTC",
+    "logo": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png",
+    "speech": {
+      "start_utc": "2026-12-15T15:00:00Z",
+      "minutes": 33,
+      "seg_at": [
+        1143.7,
+        1543.3,
+        1884.95
+      ],
+      "note": "Senate Banking 'Oversight of Prudential Regulators', Dec 15 2026, scheduled 10:00 ET; start_utc = gavel (webcast 20:00), APPROX. seg_at = seconds after the gavel (webcast time minus 1200 s): Gould 39:03, Crews 45:43, Hill 51:25 on the webcast."
+    }
+  },
+  "names": [
+    [
+      "Jonathan Gould",
+      "COMPTROLLER OF THE CURRENCY"
+    ],
+    [
+      "John Crews",
+      "CHAIRMAN, NCUA"
+    ],
+    [
+      "Travis Hill",
+      "CHAIRMAN, FDIC"
+    ]
+  ]
+}
