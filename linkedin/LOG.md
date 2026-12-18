@@ -214,4 +214,5 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
 - No native polls and no promo posts of our own unless a new campaign launches.
 - Owner items: follower count from the LinkedIn admin, fal credits, parked old Publer videos
   (never delete without a yes).
-- Google Sheet snapshot Dec 16 (36 rows, made with Drive, static): https://docs.google.com/spreadsheets/d/1zNNj7gVdCsosygzI95AX0RpXdaYxMI9c6zTE_0Yuv9g. Now redundant (the live Google Sheet is synced); ask the owner before trashing it.
+- Dec 18: the static Dec 16 snapshot Google Sheet was trashed on the owner's yes. Live tracker: Google Sheet
+  1dGU2jU4gf2qj_nj6FBQnxk7synCvXcq_A9LUnrpwk3s (tab "Untitled") plus the Claude Sheet, kept in sync.
