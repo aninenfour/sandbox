@@ -1318,5 +1318,27 @@
   "doc_row": true,
   "media_commit": "73d445d490a66b1735b2e4a0f0517608944ca4bc",
   "publer_id": "6b23a375cbc7a95b0c407a9d"
+ },
+ {
+  "id": "2026-12-18-micron-record-stock-falls",
+  "slot": "2026-12-18T10:02:00+08:00",
+  "format": "photo",
+  "topic": "News: Micron record quarter, stock still fell",
+  "hook": "Micron earned $47B in 3 months. $MU still fell",
+  "status": "draft",
+  "note": "built, NOT scheduled: Publer hung twice on the IG submit; tt/01-04 at media commit 4d8411f3. Status 'draft' keeps it out of the TikTok doc until it is actually scheduled.",
+  "doc_row": false,
+  "media_commit": "4d8411f308789f4456575145574e408d1df0d83f"
+ },
+ {
+  "id": "2026-12-18-dotmatrix-weekend",
+  "slot": "2026-12-18T16:00:00+08:00",
+  "format": "video",
+  "topic": "DOT MATRIX: weekend (BTC, ETH, app, SOL)",
+  "hook": "Saturday? Bitcoin's open",
+  "status": "draft",
+  "note": "built, NOT scheduled (Publer stopped this run); v916_tiktok.mp4 at media commit 9b8602ea.",
+  "doc_row": false,
+  "media_commit": "9b8602ea7a36392cfd14c45c89c3725679abc437"
  }
 ]

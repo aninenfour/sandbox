@@ -5238,7 +5238,7 @@
   "score": 11,
   "score_detail": "Hook 3 (absurd $47B quarterly profit vs falling stock), Relevance 2 (AI / Wall Street, Micron is the 2026 top performer in our Dec 17 ranking), Freshness 3 (reported 05:00 UTC+8 today), Visual 3 (CEO Sanjay Mehrotra face, public domain)",
   "candidates": "Micron Q1 FY27 11/12 (picked); Block ~$1B Cash App AML settlement 10/12 (Dorsey face, but Dorsey WHAT IF ran Dec 16 and its channels are off-limits today); Gemini $28 -> $1 (built Dec 17, not scheduled) 8/12 (one day staler, needs refreshed price, competitor exchange as subject); Chainalysis record $10B crypto theft (security theme paused to Dec 20); JPMorgan 'extremely bearish' BTC positioning 8/12; Japan megabanks stablecoin 7/12.",
-  "status": "building",
+  "status": "built_not_scheduled: Publer failed twice (IG submit for 10:00 sent ~07:47 hung, answered 'time has already passed' ~10:16; retry for 10:45 sent 10:17 hung, same answer ~10:49); list at 10:49 shows no desk Micron post on any channel. Stopped Publer work per run rules; handed to the owner via the run report.",
   "layouts": [
    "nhero",
    "nbars",
@@ -5263,12 +5263,12 @@
    ]
   },
   "captions": {
-   "ig": "Micron earned $47B in 3 months. $MU still fell 👇\n\n💾 Sales hit a record $63.6B, up 366% in a year, and beat forecasts.\n📉 But growth is set to slow next quarter, and the CEO flagged export rules and weak consumer demand. $MUB dropped about 8% on Hotcoin overnight.\n\nWould you buy $MU on this dip? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Micron #MU #AIStocks #Earnings #Hotcoin",
+   "ig": "Micron earned $47B in 3 months. $MU still fell 👇\n\n💾 Sales hit a record $63.6B, up 366% in a year, and beat forecasts.\n📉 But growth is set to slow next quarter, and the CEO flagged export rules and weak consumer demand. $MUB fell as much as 9% on Hotcoin overnight.\n\nWould you buy $MU on this dip? Yes/No\n\nNot financial advice.\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Micron #MU #AIStocks #Earnings #Hotcoin",
    "tiktok": "Micron earned $47B in 3 months. $MU still fell 👇 Sales jumped 366% to a record $63.6B, but growth is set to slow and the CEO flagged weak consumer demand. Would you buy $MU on this dip? Yes/No Not financial advice. #micron #stocks #aistocks #investing #fintok",
    "story": "New post: Micron earned $47B, $MU still fell",
    "x_research": "Micron earned $47B in one quarter. $MU still fell.\n\nSales jumped 366% to $63.6B.\nNext quarter's growth slows to about 7%.\n\nWould you buy the dip? 👇\n\n#Micron #AIStocks",
    "first_comment": "Sources: Micron fiscal Q1 2027 results release (Dec 17, 2026); CNBC; Seoul Economic Daily; StockAnalysis; $MUB hourly prices (Hotcoin price).\nPhotos: Sanjay Mehrotra by Adam Schultz / The White House (public domain), Wikimedia Commons; silicon wafer by Laura Ockel / Unsplash.\nNot financial advice.",
-   "fb": "Micron earned $47B in 3 months. $MU still fell 👇\n\n💾 Sales hit a record $63.6B, up 366% in a year, and beat forecasts.\n📉 But growth is set to slow next quarter, and the CEO flagged export rules and weak consumer demand. $MUB dropped about 8% on Hotcoin overnight.\n\nWould you buy $MU on this dip? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Micron #MU #AIStocks #Earnings #Hotcoin"
+   "fb": "Micron earned $47B in 3 months. $MU still fell 👇\n\n💾 Sales hit a record $63.6B, up 366% in a year, and beat forecasts.\n📉 But growth is set to slow next quarter, and the CEO flagged export rules and weak consumer demand. $MUB fell as much as 9% on Hotcoin overnight.\n\nWould you buy $MU on this dip? Yes/No\n\nNot financial advice.\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Micron #MU #AIStocks #Earnings #Hotcoin"
   },
   "platforms": [
    "ig 10:00 (01-05)",
@@ -5291,6 +5291,60 @@
    "Silicon wafer macro: Laura Ockel / Unsplash (RoZWxeFL27k)",
    "Micron logo: assets/logos/MU.svg (Wikimedia Commons Micron logo file)"
   ],
-  "note": "07:40 run Dec 18. Cover badge dropped (news2.py badge positions overflow the edge; templates frozen today). Hotcoin hourly price fetched 07:44, posted 10:00 same morning (head pill dated). Lint PASS; render.py no warnings."
+  "note": "07:40 run Dec 18. Cover badge dropped (news2.py badge positions overflow the edge; templates frozen today). Hotcoin hourly price fetched 07:44, posted 10:00 same morning (head pill dated). Lint PASS; render.py no warnings. Caption line refreshed 10:16 ($MUB last $801.19, 24h low $782.72 = -9.0% from the $859.86 close): 'fell as much as 9% on Hotcoin overnight'. Another Hotcoin desk scheduled a Micron LinkedIn post for 13:00 (Publer 6b24976f2d0a32a814245886), not ours.",
+  "publer_media_ids": {
+   "slides": [
+    "6b24744d8edee4bfac31dce3",
+    "6b24744e8edee4bfac31dcea",
+    "6b2474508edee4bfac31dcf0",
+    "6b2474528edee4bfac31dcf1",
+    "6b2474548edee4bfac31dcf6"
+   ],
+   "story": "6b2474568edee4bfac31dcf9",
+   "tiktok": [
+    "6b2474578edee4bfac31dcfa",
+    "6b2474588edee4bfac31dd05",
+    "6b24745a8edee4bfac31dd16",
+    "6b24745b8edee4bfac31dd18"
+   ]
+  }
+ },
+ {
+  "id": "2026-12-18-dotmatrix-weekend",
+  "type": "dotmatrix",
+  "slot": "2026-12-18T16:00:00+08:00",
+  "title": "DOT MATRIX weekly (Fri): 'Saturday? Bitcoin's open' / 'Ethereum, all night long' / 'Every market, one app' / 'Sunday? Solana's live' / end card 'Trade crypto on Hotcoin' + Download Hotcoin pill. 13.0 s.",
+  "scenes": [
+   "BTC coin (assets/dotmotion/btc.png)",
+   "ETH logo (assets/logos/ETH.svg rendered via chromium, posts/.../eth.png)",
+   "phone cutout (assets/dotmotion/phone.png, lit screen)",
+   "SOL logo (assets/logos/SOL.svg rendered, sol.png)",
+   "Hotcoin symbol end card"
+  ],
+  "music": "Mixkit 132 'Hazy After Hours' by Alejandro Magaña (A. M.), from 0.0 s, -14 LUFS (Mixkit free licence; first use)",
+  "status": "built_not_scheduled: Publer failed twice in a row on the 10:00 news submits this run (hung ~30 min each, then 'time has already passed'), so Publer work stopped per run rules. Ready to schedule for 16:00 by the main session or the owner.",
+  "channels_planned": [
+   "ig reel 16:00 v916.mp4",
+   "tiktok video 16:00 v916_tiktok.mp4",
+   "fb video 16:00 v169.mp4",
+   "x main 16:00 v169.mp4",
+   "telegram 16:00 v169.mp4"
+  ],
+  "media_commit": "9b8602ea7a36392cfd14c45c89c3725679abc437",
+  "media_urls": {
+   "v916": "https://raw.githubusercontent.com/aninenfour/sandbox/9b8602ea7a36392cfd14c45c89c3725679abc437/ig-news/media/2026-12-18-dotmatrix-weekend/v916.mp4",
+   "v916_tiktok": "https://raw.githubusercontent.com/aninenfour/sandbox/9b8602ea7a36392cfd14c45c89c3725679abc437/ig-news/media/2026-12-18-dotmatrix-weekend/v916_tiktok.mp4",
+   "v169": "https://raw.githubusercontent.com/aninenfour/sandbox/9b8602ea7a36392cfd14c45c89c3725679abc437/ig-news/media/2026-12-18-dotmatrix-weekend/v169.mp4",
+   "cover": "https://raw.githubusercontent.com/aninenfour/sandbox/9b8602ea7a36392cfd14c45c89c3725679abc437/ig-news/media/2026-12-18-dotmatrix-weekend/cover.jpg"
+  },
+  "captions": {
+   "ig": "Weekend plans? $BTC never clocks out 🟩\n\n$ETH and $SOL keep trading on Saturday and Sunday too, so the market is always one tap away.\n\nDo you check charts on weekends? Yes/No\n\n.\nFollow @hotcoinex for more updates about finance and trading\n.\n#Crypto #Bitcoin #Ethereum #Solana #Hotcoin",
+   "fb": "Weekend plans? $BTC never clocks out 🟩\n\n$ETH and $SOL keep trading on Saturday and Sunday too, so the market is always one tap away.\n\nDo you check charts on weekends? Yes/No\n\n.\nFollow @HotcoinExchange for more updates about finance and trading\n.\n#Crypto #Bitcoin #Ethereum #Solana #Hotcoin",
+   "tiktok": "Weekend plans? $BTC never clocks out 🟩 $ETH and $SOL keep trading on Saturday and Sunday too. Do you check charts on weekends? Yes/No Not financial advice. #crypto #bitcoin #ethereum #solana #fintok",
+   "x_main": "Weekend plans? $BTC never clocks out.\n\nDo you check charts on weekends? 👀\n\n#Crypto #Bitcoin",
+   "tg": "Weekend plans? $BTC never clocks out 🟩\n$ETH and $SOL trade all weekend too. Do you check charts on Sundays? 👇",
+   "first_comment": "Music: \"Hazy After Hours\" by Alejandro Magaña (A. M.), Mixkit Stock Music Free License\nNot financial advice."
+  },
+  "note": "07:40 run Dec 18 (finished ~11:00). Checked cover.jpg, contact_916/169, safezones.jpg: every line 2 lines max, headline on the 1620 baseline, nothing in the right reserve, TikTok cut ends on the symbol + Hotcoin with no CTA. Lint PASS. No subject reused from Dec 11 (chart, XRP, DOGE, bull)."
  }
 ]
