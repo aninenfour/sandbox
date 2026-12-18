@@ -8,8 +8,10 @@ This section wins over every older section below where they differ. All times UT
 1. **STOPPED Dec 18:** tier list v2 Reels, DOT MATRIX, IN COMMON and photo + text slideshow Reels. Do not build or schedule
    them; their how-to text below is kept for reference only. The desk posts no 21:30 Reel other than the Sunday WHAT IF (3).
 2. **News and Academy carousels no longer go to the Instagram FEED.**
-   - News: IG Story + FB feed + TikTok photo post + Hotcoin Research X (+ Telegram only where this playbook already sends it).
-   - Academy: IG Story + FB feed + Hotcoin Research X (+ Telegram only where this playbook already sends it). **No TikTok.**
+   - News: IG Story + FB feed + TikTok photo post + Hotcoin Research X + Telegram.
+   - Academy: IG Story + FB feed + Hotcoin Research X + Telegram. **No TikTok.**
+   - Telegram "Hotcoin Announcements" (owner yes, Dec 18): slides 01-04 at the slot time; caption = the FB caption
+     without the follow line and the dots.
    - The IG Story text never says "New post" (there is no feed post): Story caption = the hook with its $CASHTAG.
    - The Sunday weekly preview (§7) is not named in the plan: keep its channels as they are until the owner decides.
 3. **WHAT IF B2: once a week, Sunday 21:30**, on TikTok + FB Reels + X video only (no IG Reel, no IG Story). Built by the
@@ -20,9 +22,10 @@ This section wins over every older section below where they differ. All times UT
    around 12:00 Sun/Mon/Wed/Fri/Sat and story Reels late Mon/Tue/Thu/Fri; on Wednesday a news clip goes to TikTok at 12:40.
    Check those videos in the Publer listing (§1 step 2) before picking a time; if a desk slot would break a gap (e.g. the
    10:02 news TikTok photo vs a clip at ~12:00), flag it in the run report.
-Unchanged: news at 10:00; the Academy 08:30 test week (Dec 14-20; back to 19:00 from Dec 21 unless the owner decides
-otherwise); MEME REACT is made by hand and never sent to Publer (§7d).
-Known gap (code, not changed): cta.py still draws a "NEW POST" pill on story.jpg.
+Unchanged: news at 10:00; the Academy 08:30 test week (Dec 14-20). Owner left the time to the desk (Dec 18): the
+Academy goes back to **19:00 from Mon Dec 21** (TikTok was the only channel that gained at 08:30, and the Academy has
+no TikTok now); MEME REACT is made by hand and never sent to Publer (§7d).
+cta.py story card fixed (3482d2cb): "TODAY <label>" + "Follow for daily updates @hotcoinex", no "NEW POST".
 
 ## 0. Setup (every run, ~1 min)
 ```bash
