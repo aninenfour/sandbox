@@ -1,6 +1,6 @@
 # New perpetual futures live: TAKE, ZIL, ONE, TUT, DUSK (USDT-M)
 
-Status: PREPARED, not posted.
+Status: releasing EN (X, FB, TG) + PT X. User: no futures-risk line; PT without handles, with the English art. VI keeps its risk line only if the VN team wants it.
 
 Images: the design team's finals → design-en.jpg (EN + PT), design-vi.jpg (VI). No new design.
 Image says "Now Live"; no launch time given → posts say live now.
@@ -19,8 +19,6 @@ Link: 9th-anniversary page, as for the GEN/CLO listings.
 → $TUT (TUTUSDT): @tutorialtoken · up to 10x
 → $DUSK (DUSKUSDT): @DuskFoundation · up to 50x
 
-⚠️ Futures trading carries high risk. Trade responsibly.
-
 Celebrate 9 years with Hotcoin: https://www.hotcoin.com/en_US/campaign/anniversary9/
 
 ## EN · Facebook, Telegram
@@ -34,8 +32,6 @@ Celebrate 9 years with Hotcoin: https://www.hotcoin.com/en_US/campaign/anniversa
 → ONEUSDT: Harmony · up to 50x
 → TUTUSDT: Tutorial · up to 10x
 → DUSKUSDT: Dusk · up to 50x
-
-⚠️ Futures trading carries high risk. Trade responsibly.
 
 Celebrate 9 years with Hotcoin: https://www.hotcoin.com/en_US/campaign/anniversary9/
 
@@ -55,18 +51,16 @@ Celebrate 9 years with Hotcoin: https://www.hotcoin.com/en_US/campaign/anniversa
 
 Cùng Hotcoin mừng sinh nhật 9 năm: https://www.hotcoin.com/vi_VN/campaign/anniversary9/
 
-## PT · X (Hotcoin Português, cashtags, handles, long post)
+## PT · X (Hotcoin Português, cashtags, no handles, English art)
 
 📢 NOVA LISTAGEM
 
 5 novos contratos futuros perpétuos USDT-M já estão disponíveis na Hotcoin
 
-→ $TAKE (TAKEUSDT): @overtake_world · até 10x
-→ $ZIL (ZILUSDT): @zilliqa · até 25x
-→ $ONE (ONEUSDT): @harmonyprotocol · até 50x
-→ $TUT (TUTUSDT): @tutorialtoken · até 10x
-→ $DUSK (DUSKUSDT): @DuskFoundation · até 50x
-
-⚠️ Futuros envolvem alto risco. Negocie com responsabilidade.
+→ $TAKE (TAKEUSDT): OVERTAKE · até 10x
+→ $ZIL (ZILUSDT): Zilliqa · até 25x
+→ $ONE (ONEUSDT): Harmony · até 50x
+→ $TUT (TUTUSDT): Tutorial · até 10x
+→ $DUSK (DUSKUSDT): Dusk · até 50x
 
 Comemore 9 anos com a Hotcoin: https://www.hotcoin.com/pt_PT/campaign/anniversary9/
