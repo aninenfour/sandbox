@@ -5379,16 +5379,18 @@
   "sources": [
    "see posts/2026-12-19-academy-nft-boom/post.json sources"
   ],
-  "note": "Dec 18 15:40 run. Calendar topic for Dec 19 ('Money History: the 2021 NFT boom, then vs now', ngrid + nchart) kept, Dorsey tweet left out; floors from two sources (CoinGecko + NFT Price Floor, identical). Variant b after Dec 18 variant a. Grow plan channels: FB 08:30 + IG Story 08:35 + Research X 10:00; no IG feed, no TikTok, no Telegram (PLAYBOOK sends no Academy there). Cover photo padded on top (cover_pad.jpg) so Bieber's face clears the question headline. Story card shows 'TODAY Hotcoin Academy' + 'Follow for daily updates @hotcoinex' (cta.py fix 3482d2cb). Sunday Beeple WHAT IF: this post is NFT-themed, pick a non-NFT angle or asset (calendar note). Publer slow: each async submit took ~1 h to return a job handle, all three done first try, no retries. Micron news not scheduled (owner deciding).",
+  "note": "Dec 18 15:40 run. Calendar topic for Dec 19 ('Money History: the 2021 NFT boom, then vs now', ngrid + nchart) kept, Dorsey tweet left out; floors from two sources (CoinGecko + NFT Price Floor, identical). Variant b after Dec 18 variant a. Grow plan channels: FB 08:30 + IG Story 08:35 + Research X 10:00; no IG feed, no TikTok, Telegram added later in the run at 08:30 (owner said yes to TG for news and Academy carousels, relayed by the main session; PLAYBOOK update left to the main session). Cover photo padded on top (cover_pad.jpg) so Bieber's face clears the question headline. Story card shows 'TODAY Hotcoin Academy' + 'Follow for daily updates @hotcoinex' (cta.py fix 3482d2cb). Sunday Beeple WHAT IF: this post is NFT-themed, pick a non-NFT angle or asset (calendar note). Publer slow: each async submit took ~1 h to return a job handle, all three done first try, no retries. Micron news not scheduled (owner deciding).",
   "platforms": [
    "fb 08:30 (01-04)",
    "ig_story 08:35 (story.jpg)",
-   "x_research 10:00 (01-04)"
+   "x_research 10:00 (01-04)",
+   "telegram 08:30 (01-04)"
   ],
   "publer_ids": {
    "fb": "6b24f730e1c1d20c53cdc1b1",
    "ig_story": "6b250d6f8edee4bfac3361c3",
-   "x_research": "6b250d78e1c1d20c53ce1c34"
+   "x_research": "6b250d78e1c1d20c53ce1c34",
+   "telegram": "6b2512b8e1c1d20c53ce34d6"
   }
  }
 ]
