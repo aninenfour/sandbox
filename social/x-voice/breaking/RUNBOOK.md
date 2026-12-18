@@ -19,7 +19,7 @@ is short. Being right beats being first. Most hours post nothing.
 In demo mode every "stop" above and every skip below still ends with the one SKIP row in the Google Doc (step 4).
 
 ## 1. Find candidates
-`python3 -I social/x-voice/breaking/check.py --pretty` (takes about 20 s). It prints ranked candidates with outlets,
+`python3 -I social/x-voice/breaking/check.py --top 20 --pretty` (takes about 20 s; use --top 20 so recaps of an already covered story do not hide new ones). It prints ranked candidates with outlets,
 age in minutes, flags and Hotcoin prices. Also run one web search for "breaking crypto news" restricted to the last
 hour, in case the feeds lag.
 
