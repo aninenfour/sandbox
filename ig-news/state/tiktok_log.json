@@ -1336,9 +1336,10 @@
   "format": "video",
   "topic": "DOT MATRIX: weekend (BTC, ETH, app, SOL)",
   "hook": "Saturday? Bitcoin's open",
-  "status": "draft",
-  "note": "built, NOT scheduled (Publer stopped this run); v916_tiktok.mp4 at media commit 9b8602ea.",
+  "status": "scheduled",
+  "note": "v916_tiktok.mp4 at media commit 9b8602ea. Scheduled Dec 18 16:00 by the main session (wait_for_completion:false).",
   "doc_row": false,
-  "media_commit": "9b8602ea7a36392cfd14c45c89c3725679abc437"
+  "media_commit": "9b8602ea7a36392cfd14c45c89c3725679abc437",
+  "publer_id": "6b24a63de1c1d20c53ccfe93"
  }
 ]
