@@ -199,12 +199,19 @@ Tracker with every released post and its numbers: https://claude.ai/artifact/R7p
   5 minutes" (YouTube link), 16:56 BTC priced in gold (12 oz), 20:34 Ronaldinho anniversary video (26 min before our 21:00).
   Not ours, not in the tracker; avoid BTC/gold for a week. Ep 7 still showed on LinkedIn at 18:15 (owner asked to delete it by hand).
 
+- Dec 18 run: Dec 17 metrics not synced in Publer yet (Dec 16 21:00 clip still empty too). Scheduled 13:00 Data Desk single
+  "$63.6B, Micron revenue in one quarter. The stock still fell." (linkedin/singles/fri-micron.mjs, warm off-white, horizontal
+  bars $13.64B / $54.23B / $63.61B / guided $68.0B; dark box MU on Hotcoin 24h high $862.59 to $801.36, -7.1%). Micron press
+  release FQ1 FY27 ended Dec 3; Hotcoin ticker Dec 18 08:34. 21:00 Hotcoin 101 single "Only 24% of HYPE is trading"
+  (linkedin/singles/fri-fdv.mjs, white, circulating share of max supply with CoinGecko logos: HYPE 24, SUI 42, ONDO 49,
+  XRP 64, ARB 70, LINK 77, BTC 96; HYPE $15.0B mcap vs $63.0B FDV). CoinGecko markets Dec 18 08:35. Both checked as
+  Scheduled. Tracker rows 40 to 41 in both sheets.
+
 ## Next up (copy and covers in linkedin/plan-2026-11-25.html and linkedin/copy-*.json; covers in linkedin/covers)
-- Fri Dec 18: 13:00 Micron results follow-up single (verified numbers only); 21:00 Hotcoin 101 or Why Hotcoin single.
-  No ep 8: the owner cut "Hiring, then and now" (Dec 16) and archive clips are paused.
-- Sat Dec 19: one post only, 21:00. Sun rest.
+- Sat Dec 19: one post only, 21:00 (not Micron, BTC/gold, stablecoins or FDV again; try a Careers static or a
+  Why Hotcoin product single in a new layout). Sun rest.
 - Mon Dec 21: weekly review, Moledao rescan, roles carousel 13:00 only if roles changed (new cover again).
 - No native polls and no promo posts of our own unless a new campaign launches.
 - Owner items: follower count from the LinkedIn admin, fal credits, parked old Publer videos
   (never delete without a yes).
-- Google Sheet snapshot Dec 16 (36 rows, made with Drive, static): https://docs.google.com/spreadsheets/d/1zNNj7gVdCsosygzI95AX0RpXdaYxMI9c6zTE_0Yuv9g. The Claude Sheet stays the live tracker until the Sheets connector is on.
+- Google Sheet snapshot Dec 16 (36 rows, made with Drive, static): https://docs.google.com/spreadsheets/d/1zNNj7gVdCsosygzI95AX0RpXdaYxMI9c6zTE_0Yuv9g. Now redundant (the live Google Sheet is synced); ask the owner before trashing it.
