@@ -1,0 +1,79 @@
+{
+ "date": "DEC 18",
+ "dow": "FRI",
+ "template": "gallery",
+ "window": "Prices at Dec 18 11:43 (UTC+8)",
+ "items": [
+  {
+   "sym": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "handle": "",
+   "why": "BOJ raised rates to 1.50% today in a 7-2 vote",
+   "last": 44648.15,
+   "ch": -1.02,
+   "vol": 793357903.24,
+   "logo": "btc",
+   "bg": "#f7931a",
+   "glow": "#f7931a"
+  },
+  {
+   "sym": "WLD",
+   "name": "Worldcoin",
+   "kind": "crypto",
+   "handle": "@worldcoin",
+   "why": "Top Hotcoin mover, up over 17% in 24h",
+   "last": 0.2295,
+   "ch": 17.69,
+   "vol": 935765.43,
+   "logo": "wld",
+   "bg": "#fefefe",
+   "glow": "#9AA3B5"
+  },
+  {
+   "sym": "MUB",
+   "name": "Micron",
+   "kind": "tradfi",
+   "handle": "@MicronTech",
+   "why": "Reported Dec 17, guides Q2 revenue at $68B",
+   "last": 804.76,
+   "ch": -0.92,
+   "vol": 683683.76,
+   "logo": "mub",
+   "bg": "#63027b",
+   "glow": "#6d0288"
+  },
+  {
+   "sym": "SPYB",
+   "name": "S&P 500 ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "Quarterly options expiry (triple witching) today",
+   "last": 714.51,
+   "ch": 2.03,
+   "vol": 703066.67,
+   "logo": "spyb",
+   "bg": "#fcfcfc",
+   "glow": "#f8ab25"
+  },
+  {
+   "sym": "SMHB",
+   "name": "Semiconductor ETF",
+   "kind": "tradfi",
+   "handle": "",
+   "why": "Chip ETF up 4% in 24h as chip stocks rally",
+   "last": 455.68,
+   "ch": 4.06,
+   "vol": 715668.05,
+   "logo": "smhb",
+   "bg": "#17468f",
+   "glow": "#17468f"
+  }
+ ],
+ "bg": {
+  "id": "04",
+  "side": "l",
+  "x": -150,
+  "layout": "hero"
+ }
+}

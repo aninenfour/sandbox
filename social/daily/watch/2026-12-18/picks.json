@@ -1,0 +1,9 @@
+{
+ "items": [
+  {"sym": "BTC", "kind": "crypto", "handle": "", "why": "BOJ raised rates to 1.50% today in a 7-2 vote"},
+  {"sym": "WLD", "kind": "crypto", "why": "Top Hotcoin mover, up over 17% in 24h"},
+  {"sym": "MUB", "kind": "tradfi", "why": "Reported Dec 17, guides Q2 revenue at $68B"},
+  {"sym": "SPYB", "kind": "tradfi", "why": "Quarterly options expiry (triple witching) today"},
+  {"sym": "SMHB", "kind": "tradfi", "why": "Chip ETF up 4% in 24h as chip stocks rally"}
+ ]
+}

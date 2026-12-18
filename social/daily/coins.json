@@ -927,5 +927,19 @@
   "twitter": "aave",
   "image": "https://coin-images.coingecko.com/coins/images/12645/large/aave-token-round.png?1720472354",
   "logo": "aave"
+ },
+ "WLD": {
+  "id": "worldcoin-wld",
+  "name": "Worldcoin",
+  "twitter": "worldcoin",
+  "image": "https://coin-images.coingecko.com/coins/images/31069/large/worldcoin.jpeg?1696529903",
+  "logo": "wld"
+ },
+ "SMHB": {
+  "id": "vaneck-semiconductor-etf-bstocks-tokenized-stock",
+  "name": "VanEck Semiconductor ETF (bStocks Tokenized ETF)",
+  "twitter": "binance",
+  "image": "https://coin-images.coingecko.com/coins/images/102175189/large/SMHB.png?1785457887",
+  "logo": "smhb"
  }
 }
