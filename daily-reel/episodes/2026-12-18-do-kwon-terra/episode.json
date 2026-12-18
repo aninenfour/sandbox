@@ -1,0 +1,223 @@
+{
+ "slug": "do-kwon-terra",
+ "thumb": {
+  "text": "He lost $40 billion, then got caught",
+  "hi": [
+   "$40",
+   "billion"
+  ],
+  "kicker": "True story",
+  "img": "s01",
+  "zoom": 1.2,
+  "fx": 45,
+  "fy": 45
+ },
+ "highlight": [
+  "forty",
+  "billion",
+  "fake",
+  "passport",
+  "Kwon",
+  "safe",
+  "dollar",
+  "twenty",
+  "percent",
+  "lie",
+  "code",
+  "secretly",
+  "trading",
+  "crash",
+  "ten",
+  "cents",
+  "forged",
+  "fifteen",
+  "who's"
+ ],
+ "scenes": [
+  {
+   "at": "One crypto",
+   "img": "s02",
+   "mode": "wide"
+  },
+  {
+   "at": "of other people's",
+   "img": "s02",
+   "mode": "close",
+   "fx": 50,
+   "fy": 88
+  },
+  {
+   "at": "then got",
+   "img": "s01",
+   "mode": "wide"
+  },
+  {
+   "at": "with a fake",
+   "img": "s01",
+   "mode": "close",
+   "fx": 35,
+   "fy": 45
+  },
+  {
+   "at": "His name",
+   "img": "s03",
+   "mode": "wide"
+  },
+  {
+   "at": "and his coin",
+   "img": "s04",
+   "mode": "wide"
+  },
+  {
+   "at": "One TerraUSD",
+   "img": "s14",
+   "mode": "wide"
+  },
+  {
+   "at": "always worth",
+   "img": "s04",
+   "mode": "close",
+   "fx": 50,
+   "fy": 55
+  },
+  {
+   "at": "So how does",
+   "img": "s08",
+   "mode": "wide"
+  },
+  {
+   "at": "Four steps",
+   "img": "s03",
+   "mode": "close",
+   "fx": 50,
+   "fy": 30
+  },
+  {
+   "at": "Step one",
+   "step": 1
+  },
+  {
+   "at": "Park your",
+   "img": "s09",
+   "mode": "wide"
+  },
+  {
+   "at": "and earn",
+   "img": "s15",
+   "mode": "wide"
+  },
+  {
+   "at": "Step two",
+   "step": 2
+  },
+  {
+   "at": "In2021",
+   "img": "s16",
+   "mode": "wide"
+  },
+  {
+   "at": "below a",
+   "img": "s16",
+   "mode": "close",
+   "fx": 50,
+   "fy": 40
+  },
+  {
+   "at": "He said",
+   "img": "s10",
+   "mode": "wide"
+  },
+  {
+   "at": "Really",
+   "img": "s05",
+   "mode": "wide"
+  },
+  {
+   "at": "had secretly",
+   "img": "s05",
+   "mode": "close",
+   "fx": 35,
+   "fy": 45
+  },
+  {
+   "at": "Step three",
+   "step": 3
+  },
+  {
+   "at": "In May2022",
+   "img": "s06",
+   "mode": "wide"
+  },
+  {
+   "at": "it slipped",
+   "img": "s06",
+   "mode": "close",
+   "fx": 15,
+   "fy": 20
+  },
+  {
+   "at": "and nothing",
+   "img": "s11",
+   "mode": "wide"
+  },
+  {
+   "at": "About a",
+   "img": "s17",
+   "mode": "wide"
+  },
+  {
+   "at": "that dollar",
+   "img": "s06",
+   "mode": "close",
+   "fx": 50,
+   "fy": 50
+  },
+  {
+   "at": "Step four",
+   "step": 4
+  },
+  {
+   "at": "Police in",
+   "img": "s07",
+   "mode": "wide"
+  },
+  {
+   "at": "flying to",
+   "img": "s07",
+   "mode": "close",
+   "fx": 50,
+   "fy": 35
+  },
+  {
+   "at": "on forged",
+   "img": "s01",
+   "mode": "close",
+   "fx": 25,
+   "fy": 50
+  },
+  {
+   "at": "He pleaded",
+   "img": "s12",
+   "mode": "wide"
+  },
+  {
+   "at": "and got",
+   "img": "s12",
+   "mode": "close",
+   "fx": 50,
+   "fy": 60
+  },
+  {
+   "at": "If a safe",
+   "img": "s19",
+   "mode": "wide"
+  },
+  {
+   "at": "ask who's",
+   "img": "s19",
+   "mode": "close",
+   "fx": 60,
+   "fy": 30
+  }
+ ]
+}
