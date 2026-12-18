@@ -21,3 +21,5 @@ Public copies of images already posted on the Hotcoin LinkedIn page, used as a p
 - 2026-12-16/archive-hot-tip-1957.mp4: archive clip "Skip the hot tip. Buy a little every month. Advice from 1957" (Working Dollars, 1957, Prelinger, PD), LinkedIn Dec 16 21:00.
 - 2026-12-17/thu-stable.jpg: Data Desk single, stablecoin supply -$15.4B in November (Dec 17 13:00)
 - 2026-12-17/thu-memory.jpg: Why Hotcoin single, Micron reports tonight, 73 US stock tokens (Dec 17 21:00)
+- 2026-12-18/fri-micron.jpg: Data Desk single, Micron $63.6B quarter and MU reaction on Hotcoin (Dec 18 13:00)
+- 2026-12-18/fri-fdv.jpg: Hotcoin 101 single, market cap vs fully diluted, share of max supply in circulation (Dec 18 21:00)
