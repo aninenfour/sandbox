@@ -107,7 +107,7 @@
    "date": "2026-12-17",
    "angle": "Ambassador / 9-year story mirroring the main 'Hotcoin in 5 minutes' video post (since 2017, 8.1M+ traders, 120+ countries, World Cup winner in our jersey); own KV pose 07 dark; video link in reply",
    "time": "11:47",
-   "status": "scheduled"
+   "status": "published", "url": "https://x.com/Hotcoin_PT/status/2133574725402054947"
   }
  ],
  "_note2": "Owner 08/12: from 08/12 the daily PT post MIRRORS the main-account #Hotcoin9Years series (plan: branch claude/ig-news-automation, ig-news/anniv9/SERIES.md). Each day: take the team's official image from that day's main X post (orig size via cdn.syndication.twimg.com tweet-result -> pbs.twimg.com ?name=orig), replace only the English text with pt-BR (anniv9_pt_overlay.mjs), pt-BR caption <=280 with #Hotcoin9Years #Hotcoin9thAnniversary, pt_PT landing page + UTM and risk line in the first reply, ~11:47 Brasilia. Numbers only if on the landing page rules. Tracker Google Doc (English): https://docs.google.com/document/d/1MUFPSYT2KcpYFCo-3oz7jGA_LXZnc9u6lOgjs70ywKM/edit , update it after each post (status + link)."
