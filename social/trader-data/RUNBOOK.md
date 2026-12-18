@@ -23,7 +23,9 @@ liquidations (CoinGlass needs key). A CoinGlass API key would unlock both.
    It prints DATE, TYPE, GIF_URL, CAPTIONS, FRAME.
 3. LOOK at FRAME: no overlap, nothing cut, logos present.
 4. Publer, scheduled 18:30 +08:00: X main (6a72f2aa4bc9fe4b339c4e09) GIF with the X post, the X reply as a follow-up
-   comment; Telegram Hotcoin Announcements (6b06a3329879bc40ec04e64e) GIF with the TG caption.
+   comment; Telegram Hotcoin Announcements (6b06a3329879bc40ec04e64e) GIF with the TG caption; Threads Hotcoin
+   Exchange (6b23a042a6c474a9a4a4b12b) as a VIDEO post with MP4_URL (Publer sends no GIF type to Threads), X caption
+   without the @handle line, #Crypto as the only hashtag.
 
 ## Look (Dec 17, approved: "better much better")
 Animated cut-out collage (render-anim.mjs): grainy B&W Unsplash cutouts on a lime circle, 12 fps stop motion with a
