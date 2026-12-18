@@ -420,3 +420,5 @@ Data: CoinMarketCap (Altcoin Season Index, altcoin market cap, BTC dominance), B
 - PT GM 16/12 (Olinda, colour postcard): same photo as 22/11, Edson Junior, Unsplash Mt1JYSpY35g, Unsplash License.
 - PT meme 16/12 (roller coaster lift hill): Anderson Schmig, Unsplash R4zbB0p8-v0, Unsplash License. No people, converted to mono.
 - PT GM 17/12 (Ponte Hercílio Luz, Florianópolis, colour postcard): same photo as 20/11, Jucélio Silva, Unsplash ozqrMP0y-zE, Unsplash License.
+- PT GM 18/12 (Jardim Botânico, Curitiba): Marcelo Harassen do Ó, Unsplash wXu8B2Q6hoo, Unsplash License. Colour postcard (gm_postcard.mjs).
+- PT meme 18/12 ("Open 24 hours" green neon sign): Cyle De Guzman, Unsplash EPeWf0rWslk, Unsplash License. Kept in colour, caption above.
