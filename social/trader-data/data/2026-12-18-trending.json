@@ -1,0 +1,61 @@
+{
+ "type": "trending",
+ "date": "2026-12-18",
+ "fetched": "2026-12-18T11:01:26.916964+08:00",
+ "rows": [
+  {
+   "rank": 1,
+   "sym": "NATIX",
+   "coin_id": "natix-network",
+   "name": "NATIX Network",
+   "mcap_rank": 805,
+   "price": 0.00025033,
+   "chg24": -5.32117,
+   "x": "NATIXNetwork"
+  },
+  {
+   "rank": 2,
+   "sym": "AKE",
+   "coin_id": "akedo",
+   "name": "Akedo",
+   "mcap_rank": 882,
+   "price": 0.00057435,
+   "chg24": 26.40255,
+   "x": "akedofun"
+  },
+  {
+   "rank": 3,
+   "sym": "BTC",
+   "coin_id": "bitcoin",
+   "name": "Bitcoin",
+   "mcap_rank": 1,
+   "price": 44482,
+   "chg24": -0.5295,
+   "x": "bitcoin"
+  },
+  {
+   "rank": 4,
+   "sym": "XRP",
+   "coin_id": "ripple",
+   "name": "XRP",
+   "mcap_rank": 6,
+   "price": 0.761946,
+   "chg24": 2.93673,
+   "x": "Ripple"
+  },
+  {
+   "rank": 5,
+   "sym": "VELO",
+   "coin_id": "velo",
+   "name": "Velo",
+   "mcap_rank": 533,
+   "price": 0.00165028,
+   "chg24": -15.7348,
+   "x": "veloprotocol"
+  }
+ ],
+ "sources": [
+  "https://api.coingecko.com/api/v3/search/trending",
+  "https://api.coingecko.com/api/v3/coins/markets"
+ ]
+}
