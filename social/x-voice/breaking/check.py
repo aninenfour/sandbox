@@ -184,7 +184,11 @@ def score(g):
     if BIG.search(titles):
         s += 2; why.append("big name/market")
     if CB_DECISION.search(titles):
-        s += 4; why.append("central bank decision")
+        first = min((i["at"] for i in g["items"] if i.get("at")), default=None)
+        if first and (NOW - first).total_seconds() > 3 * 3600:
+            s -= 3; flags.append("old central bank decision (first report over 3 h ago)")
+        else:
+            s += 4; why.append("central bank decision")
     if re.search(r"\$\s?\d|\d+(\.\d+)?\s?(%|bn|billion|million|m\b|k\b)", titles, re.I):
         s += 1; why.append("has a number")
     s += min(len(outlets), 4) - 1
