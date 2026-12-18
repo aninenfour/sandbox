@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotcoin Weekly Dec 12–18</title>
+<meta name="claude:search" content="Weekly social media results report for a crypto exchange, Dec 12 to 18, 2026, in Chinese with small English lines. White financial-paper layout with tables: platform numbers, a viral news Reel and how its template was found, ad results, events, a community quest post-mortem, YouTube, Threads and LinkedIn, plus an embedded animated workflow map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+/* Sources (all checked Dec 18, 2026):
+   X: account overview export Dec 10-16 + post export Dec 3-16 (Alex upload). FB/IG: Meta Business Suite, Dec 10-16 vs Dec 3-9 (screenshots).
+   Discord: Server Insights, last week (screenshot). GA4: session source tables (screenshots). CMC: Exchange Boost dashboard (screenshot).
+   X ads: settlement report hr-x-ads-settlement (Dec 16), Su confirmation screenshot. Publer: FB post insights Nov 20-Dec 18.
+   Zealy: export 7 (quest submissions) + export 8 (leaderboard), Season 3 numbers from the Oct 17-23 weekly report.
+   Events: giveaway payout doc Dec 17. YouTube: channel Google Doc, Dec 18 10:45. Threads: threads-news/log.md. */
+:root{color-scheme:light;--bg:#fff;--ink:#0B0E11;--mut:#5B6468;--line:#E3E7E5;--soft:#F4F7F2;--lime:#B8F26A;--up:#17A86B;--dn:#E5484D;--f:"Inter Tight","Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f);overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:36px max(4vw,16px) 80px;display:flex;flex-direction:column;gap:60px}
+.en{display:block;font-size:13px;line-height:1.45;color:var(--mut);font-weight:400}
+h1{font:900 clamp(32px,4.8vw,50px)/1.08 var(--f);margin:0}
+h1 .en{font:500 16px/1.4 var(--f);margin-top:8px}
+h2{font:800 27px/1.25 var(--f);margin:0}
+h2 .en{font-size:14px;margin-top:3px}
+h3{font:700 18px/1.3 var(--f);margin:0}
+h3 .en{font-size:12.5px}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:20px;padding-top:24px;border-top:2px solid var(--ink)}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:10px 0;position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--line);margin:-20px 0 -30px}
+nav.toc a{flex:none;font:600 13.5px var(--f);color:var(--ink);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+nav.toc a:hover{background:var(--soft)}
+.lead{font-size:18px;max-width:70ch;margin-top:16px}
+.lead .en{font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kpis div{background:var(--soft);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.kpis div.hl{background:var(--lime)}
+.kpis b{font:800 30px/1.1 var(--f);font-variant-numeric:tabular-nums}
+.kpis span{font-size:14px;line-height:1.35}
+.kpis small{font-size:12px;color:var(--mut);line-height:1.35}
+.kpis .hl small{color:#2c3a1a}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mut);font-weight:500;border-bottom:1.5px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td small,th small{display:block;color:var(--mut);font-size:12.5px;font-weight:400}
+tr.tot td{font-weight:700;border-bottom:1.5px solid var(--ink)}
+.up{color:var(--up);font-weight:700}.dn{color:var(--dn);font-weight:700}
+.tag{display:inline-block;font:600 12px var(--f);padding:2px 9px;border-radius:999px;background:var(--lime);white-space:nowrap}
+.tag.g{background:var(--soft);border:1px solid var(--line)}
+.tag.r{background:#FDE7E8;color:#B3262B}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.note{font-size:13.5px;color:var(--mut)}
+.callout{background:var(--soft);border-left:4px solid var(--lime);border-radius:0 10px 10px 0;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.callout.red{background:#FFF4F4;border-left-color:var(--dn)}
+.callout.big{background:var(--lime);border-left-color:var(--ink)}
+.callout b.k{font:800 22px/1.25 var(--f)}
+.callout ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+figure{margin:0;display:flex;flex-direction:column;gap:6px}
+figure img,figure video{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line);background:#0B0E11}
+figcaption{font-size:13.5px;line-height:1.4}
+figcaption .en{font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:190px;border-bottom:1.5px solid var(--ink);padding-top:22px}
+.bars div{flex:1;position:relative;height:100%}
+.bars i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--h)*1%);background:var(--soft);border:1px solid var(--ink);border-bottom:0;border-radius:3px 3px 0 0}
+.bars .pk i{background:var(--lime)}
+.bars .pt i{border-style:dashed}
+.bars b{position:absolute;left:0;right:0;bottom:calc(var(--h)*1% + 4px);text-align:center;font:600 12.5px var(--f);font-variant-numeric:tabular-nums}
+.bl{display:flex;gap:8px;font-size:12.5px;color:var(--mut)}.bl span{flex:1;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.st{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.st small{font-size:12px;color:var(--mut);font-weight:700}
+.st b{font-size:15px;line-height:1.35}
+.st p{font-size:13px;line-height:1.4;color:var(--mut)}
+.st.win{background:var(--ink);color:#fff;border-color:var(--ink)}
+.st.win small,.st.win p{color:#C9D0CC}
+.st.win b{color:var(--lime)}
+.vids{max-width:880px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.vids video,.vids img.v{aspect-ratio:9/16;object-fit:cover}
+.fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fmt>div{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.fmt video,.fmt img{width:100%;border-radius:8px;display:block;background:#0B0E11}
+.fmt .t{display:flex;flex-direction:column;gap:4px}
+.fmt .t>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fmt .t p{font-size:14px;line-height:1.45}
+.mapf{width:100%;height:1500px;border:0;border-radius:14px;display:block;background:#07090A}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.cmp>div{border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.cmp .a{background:#F1F9E6;border:2px solid var(--up)}
+.cmp .b{background:#FFF4F4;border:2px solid var(--dn)}
+.cmp .big{font:800 34px/1 var(--f);font-variant-numeric:tabular-nums}
+.cmp .a .big{color:var(--up)}.cmp .b .big{color:var(--dn)}
+.hb{display:grid;grid-template-columns:110px minmax(0,1fr) 88px;gap:10px;align-items:center;font-size:14px;margin-top:6px}
+.hb i{display:block;height:16px;border-radius:3px;background:var(--up)}
+.hb i.r{background:var(--dn)}
+.hb b{text-align:right;font-variant-numeric:tabular-nums}
+.yt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.yt img{aspect-ratio:16/9;object-fit:cover}
+.foot{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+a{color:var(--ink)}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.cmp{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.vids,.yt{grid-template-columns:repeat(2,minmax(0,1fr))}.mapf{height:1900px}}
+@media(max-width:560px){table{font-size:13px}th,td{padding:7px 8px 7px 0}.kpis b{font-size:24px}.vids,.yt,.g3{grid-template-columns:minmax(0,1fr)}.bars b{font-size:10.5px}.hb{grid-template-columns:90px minmax(0,1fr) 70px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+<h1>社媒周报 · 2026年12月12日至18日<span class="en">Hotcoin weekly social media report, Dec 12 to 18, 2026</span></h1>
+<p class="lead">本周最大结果：<b>一条新闻短片让 Facebook 观看量涨了 15 倍</b>（6.35 万，+1,500%），这是我们迭代 5 个版本后找到的模板，现在每天自动生产。X 广告 500 美元换来 503 万曝光、4,283 位官网访客，<b>X 又返还了 500 美元免费广告额度</b>，可用于九周年最后一轮推广。新开 YouTube 与 Threads。最大问题：<b>Zealy 用合约体验券做奖励，参与人数比上一季现金奖励少 77%</b>。<span class="en">One news clip lifted Facebook views 15x (63.5K, +1,500%); it is the template we found after 5 iterations and it now runs daily. X ads turned $500 into 5.03M impressions and 4,283 site visitors, and X has returned $500 in free ad credit for the final anniversary push. YouTube and Threads are live. Biggest problem: the voucher-only Zealy season drew 77% fewer players than the cash season.</span></p>
+</header>
+
+<div class="kpis">
+<div class="hl"><b>63.5K</b><span>Facebook 观看 <small>Views, +1,500% vs prior week</small></span></div>
+<div><b>806</b><span>X 新增关注 <small>New follows, Dec 10 to 16</small></span></div>
+<div class="hl"><b>$500</b><span>X 返还免费广告额度 <small>Free X ad credit to spend</small></span></div>
+<div><b>6 + 1</b><span>活动完成 + 进行中 <small>Events finished + live</small></span></div>
+<div><b>2</b><span>新渠道上线 <small>New channels: YouTube, Threads</small></span></div>
+</div>
+
+<nav class="toc" aria-label="Sections">
+<a href="#data">平台数据</a><a href="#viral">爆款短片</a><a href="#formats">新内容形式</a><a href="#map">运营全景</a><a href="#ads">广告</a><a href="#events">活动</a><a href="#zealy">Zealy 复盘</a><a href="#youtube">YouTube</a><a href="#linkedin">LinkedIn · Threads</a><a href="#updates">本周更新</a><a href="#next">下周</a>
+</nav>
+
+<!-- 1 DATA -->
+<section id="data">
+<h2>1. 平台数据：Facebook 爆发，X 稳定，Discord 新成员翻倍<span class="en">Platform numbers: Facebook broke out, X steady, Discord new members doubled</span></h2>
+<div class="scroll"><table>
+<thead><tr><th>平台<small>Platform</small></th><th class="n">观看 / 曝光<small>Views / impr.</small></th><th class="n">互动<small>Interactions</small></th><th class="n">访问<small>Visits</small></th><th class="n">新增关注<small>New follows</small></th><th>说明<small>Note</small></th></tr></thead>
+<tbody>
+<tr><td><b>Facebook</b><small>12/10–12/16</small></td><td class="n"><b>63,500</b><br><span class="up">+1,500%</span></td><td class="n">212<br><span class="up">+506%</span></td><td class="n">251<br><span class="up">+146%</span></td><td class="n">50<br><span class="up">+317%</span></td><td>4.72 万观看人数（+2,300%），几乎全部来自 12月16日的黄仁勋新闻短片<small>47.2K viewers; almost all from the Dec 16 Huang news clip</small></td></tr>
+<tr><td><b>Instagram</b><small>12/10–12/16</small></td><td class="n">6,000<br><span class="up">+56%</span></td><td class="n">139<br><span class="up">+4%</span></td><td class="n">51<br><span class="up">+9%</span></td><td class="n">15<br><span class="up">+36%</span></td><td>观看人数 3,400（+135%），纯自然流量<small>3.4K viewers (+135%), organic only</small></td></tr>
+<tr><td><b>X 主号</b><small>X main, 12/10–12/16</small></td><td class="n"><b>133,257</b></td><td class="n">13,370</td><td class="n">8,158</td><td class="n"><b>806</b></td><td>净增 707（取关 99）；回复 1,732，点赞 2,587，转发 763<small>Net +707 after 99 unfollows; 1,732 replies, 2,587 likes, 763 reposts</small></td></tr>
+<tr><td><b>Discord</b><small>近 7 天</small></td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n"><b>71</b><br><span class="up">+97%</span></td><td>新发言用户 6（+50%）<small>6 new communicators (+50%)</small></td></tr>
+<tr><td><b>LinkedIn</b></td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">903<br><small>粉丝 followers</small></td><td>上周 873，11月26日约 800<small>873 last week, about 800 on Nov 26</small></td></tr>
+<tr><td><b>YouTube</b><small>新频道 new</small></td><td class="n">115</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td>12月17日开通，3 条视频已上线<small>Live Dec 17, 3 videos up, 115 views so far</small></td></tr>
+<tr><td><b>Threads</b><small>新渠道 new</small></td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td>12月17日开通，每天 4 至 5 条<small>Live Dec 17, 4 to 5 posts a day</small></td></tr>
+</tbody></table></div>
+<p class="note">Facebook / Instagram 百分比为与 12月3日至9日对比（Meta 后台）。X 为官方导出，12月16日为导出时的部分数据。两平台链接点击均为 0：新闻和数据帖不带链接，下一步在置顶评论加 UTM 链接。<span class="en">FB/IG changes are vs Dec 3 to 9 (Meta). X is the official export; Dec 16 is partial. Link clicks are 0 on both because news and data posts carry no link; next step is a UTM link in the first comment.</span></p>
+
+<div class="g2">
+<div>
+<h3>X 每日曝光<span class="en">X daily impressions</span></h3>
+<div class="bars">
+<div class="pk" style="--h:100"><i></i><b>28.8K</b></div><div style="--h:84.9"><i></i><b>24.4K</b></div><div style="--h:57"><i></i><b>16.4K</b></div><div style="--h:59.1"><i></i><b>17.0K</b></div><div style="--h:64.5"><i></i><b>18.6K</b></div><div class="pk" style="--h:94.3"><i></i><b>27.2K</b></div><div class="pt" style="--h:3"><i></i><b>0.9K*</b></div>
+</div>
+<div class="bl"><span>12/10</span><span>12/11</span><span>12/12</span><span>12/13</span><span>12/14</span><span>12/15</span><span>12/16*</span></div>
+<p class="note" style="margin-top:8px">12月11日 AMA 当天新增关注 565；12月15日交易机器人帖带来 7,543 次主页访问。<span class="en">Dec 11 AMA day: 565 new follows. Dec 15 trading-bot post drove 7,543 profile visits.</span></p>
+<figure style="margin-top:16px"><img src="img/discord.webp" alt="Discord server insights: 71 new members, 6 new communicators" loading="lazy"><figcaption>Discord：本周新成员 71（+97%），新发言 6（+50%）<span class="en">Discord server insights</span></figcaption></figure>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>X 热门帖子<small>Top X posts</small></th><th class="n">曝光<small>Impr.</small></th><th class="n">互动<small>Eng.</small></th><th class="n">关注<small>Follows</small></th></tr></thead>
+<tbody>
+<tr><td>项目合作推广帖（12/13）<small>Partner projects post</small></td><td class="n">14,075</td><td class="n">178</td><td class="n">0</td></tr>
+<tr><td>合约马丁格尔交易机器人（12/15）<small>Futures Martingale bot, tech update</small></td><td class="n">12,400</td><td class="n"><b>8,137</b></td><td class="n">1</td></tr>
+<tr><td>九周年 AMA（12/10）<small>9th anniversary AMA</small></td><td class="n">11,129</td><td class="n">1,792</td><td class="n"><b>33</b></td></tr>
+<tr><td>涨幅榜 Top 5，全部项目标记（12/13）<small>Top 5, every project tagged</small></td><td class="n">6,812</td><td class="n">747</td><td class="n">21</td></tr>
+<tr><td>$NZERO 上币 500 美元活动（12/10）<small>NZERO listing giveaway</small></td><td class="n">4,534</td><td class="n">759</td><td class="n">26</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<!-- 2 VIRAL -->
+<section id="viral">
+<h2>2. 爆款：黄仁勋参议院新闻短片，Facebook 触达 4.5 万<span class="en">Viral: the Jensen Huang Senate news clip reached 45K on Facebook</span></h2>
+<div class="callout big"><b class="k">1 条短片 = 本周 Facebook 70% 的观看</b><p>12月16日发布。Facebook 触达 45,256，播放 44,470，点击 2,400，点赞 138，评论 23，分享 12，互动率 5.69%。我们 Facebook 普通帖子触达 60 至 380。<span class="en">One clip = 70% of the week's Facebook views. Posted Dec 16: 45,256 reach, 44,470 plays, 2,400 clicks, 5.69% engagement rate. Our usual FB post reaches 60 to 380.</span></p></div>
+
+<h3>我们如何找到这个模板：5 个版本，3 天<span class="en">How we found the template: 5 versions in 3 days</span></h3>
+<div class="steps">
+<div class="st"><small>V1 · 12/15</small><b>第一版</b><p>25 秒，1 位讲者，底部空，价格条太宽<span class="en">25 s, one speaker, empty bottom</span></p></div>
+<div class="st"><small>V2 · 12/15</small><b>加长、加人</b><p>43 秒，3 位讲者，价格条变窄<span class="en">43 s, 3 speakers, slimmer ticker</span></p></div>
+<div class="st"><small>V3 · 12/15</small><b>讲者姓名</b><p>去掉日期，加姓名职位，面板下移<span class="en">Name tags, panel moved down</span></p></div>
+<div class="st"><small>V4 · 12/17</small><b>发言时的币价</b><p>同屏显示讲话时 $BTC 价格<span class="en">BTC price when they said it</span></p></div>
+<div class="st"><small>V5 · 12/17</small><b>唯一动态图</b><p>讲话期间 $BTC 逐分钟回放<span class="en">BTC replays minute by minute</span></p></div>
+<div class="st win"><small>模板 · 每天 12:40</small><b>4.5 万触达</b><p>自动任务每天找素材、剪辑、加实时价格条，IG、TikTok、FB 同发<span class="en">Daily task: footage, edit, live ticker, IG/TikTok/FB</span></p></div>
+</div>
+<div class="vids">
+<figure><video src="v/qday-v1.mp4" poster="img/poster-qday-v1.webp" controls muted playsinline preload="none"></video><figcaption><b>V1 起点</b>：量子安全峰会，1 位讲者<span class="en">Where we started</span></figcaption></figure>
+<figure><video src="v/qday-v5.mp4" poster="img/poster-qday-v5.webp" controls muted playsinline preload="none"></video><figcaption><b>V5</b>：3 位女性专家谈网络安全与量子风险（Mozilla、欧盟委员会）<span class="en">3 women experts on cybersecurity and quantum risk</span></figcaption></figure>
+<figure><img class="v" src="img/huang.webp" alt="Huang Senate news clip with live NVDA ticker"><figcaption><b>爆款</b>：参议院听证 + $NVDA 实时价格条。<a href="https://www.facebook.com/reel/2725384771229917" target="_blank" rel="noopener">在 Facebook 查看</a><span class="en">The viral one, same template</span></figcaption></figure>
+</div>
+<p class="note">素材只用公开听证、公开会议录像，不用名人代言式画面；每条附“非投资建议”。<span class="en">Only public hearings and public conference footage, never endorsement-style; every caption carries "Not financial advice".</span></p>
+</section>
+
+<!-- 3 FORMATS -->
+<section id="formats">
+<h2>3. 本周新内容形式<span class="en">New content formats delivered this week</span></h2>
+<div class="fmt">
+<div><video src="v/trader.mp4" poster="img/poster-trader.webp" controls muted loop playsinline preload="none"></video><div class="t"><div><b>交易员数据 GIF · 每天 18:30</b><span class="tag">新</span></div><p>报纸拼贴动画，一句话事实：资金费率、恐慌指数、稳定币。<span class="en">Daily newspaper-collage GIF with one plain fact.</span></p></div></div>
+<div><video src="v/screenreel.mp4" poster="img/poster-screenreel.webp" controls muted playsinline preload="none"></video><div class="t"><div><b>屏幕实拍数据 Reel</b><span class="tag">新</span></div><p>“手机拍电脑仪表盘”风格，配音 + 字幕，12月18日起每天发 FB、IG、YouTube、TikTok。<span class="en">Filmed-dashboard data Reel, daily on 4 platforms from Dec 18.</span></p></div></div>
+<div><video src="v/mascot.mp4" poster="img/poster-mascot.webp" controls muted playsinline preload="none"></video><div class="t"><div><b>“给吉祥物起名”互动活动</b><span class="tag">新</span></div><p>16:9 动画，200 USDT 合约体验券，12月24日公布名字。<span class="en">Name our mascot giveaway video, reveal Dec 24.</span></p></div></div>
+<div><img src="img/li-doc.webp" alt="Hotcoin Careers LinkedIn document" loading="lazy"><div class="t"><div><b>Hotcoin Careers 招聘文档</b><span class="tag">新</span></div><p>LinkedIn 每周招聘轮播，只发 Hotcoin 自己的职位，最高 1 万美元月薪。<span class="en">Weekly careers document, own roles only.</span></p></div></div>
+<div><img src="img/xmas1.webp" alt="Christmas TaskOn key visual with Ronaldinho" loading="lazy"><img src="img/xmas2.webp" alt="Website gift draw visual" loading="lazy"><div class="t"><div><b>圣诞 TaskOn 主视觉</b><span class="tag g">下周上线</span></div><p>小罗主视觉 + 官网抽奖礼物图，2:1 与 TaskOn 尺寸。<span class="en">Christmas TaskOn visuals, ready.</span></p></div></div>
+<div><div class="t"><div><b>X 固定发布时间表 + BREAKING</b><span class="tag g">系统</span></div><p>12月18日起 X 主号固定档期，帖子间隔至少 90 分钟；突发新闻每小时检测（先写入文档演示）。<span class="en">Fixed X grid from Dec 18, 90 min apart; hourly BREAKING check in demo mode.</span></p></div></div>
+</div>
+</section>
+
+<!-- 4 MAP -->
+<section id="map">
+<h2>4. 社媒运营全景：一天内的每条内容如何生产和分发<span class="en">How the machine runs: one day of production and distribution, animated</span></h2>
+<p>10 个渠道，20 多个自动任务。绿点为自动任务，虚线圈为团队发布窗口，移动的绿点表示同一内容同步到其他渠道。可点击任意节点查看步骤。<span class="en">10 channels, 20+ automated routines. Green = automated, dashed = team window, moving dots = the same post flowing to other channels. Click any node for its steps.</span></p>
+<iframe class="mapf" id="mapf" src="map/index.html" title="Hotcoin social workflow map"></iframe>
+</section>
+
+<!-- 5 ADS -->
+<section id="ads">
+<h2>5. 广告：X 广告 500 美元带来 4,283 位官网访客，再得 500 美元免费额度<span class="en">Ads: $500 on X brought 4,283 site visitors, and $500 of free credit came back</span></h2>
+<div class="callout big"><b class="k">500 美元免费 X 广告额度已到账，建议全部用于九周年最后冲刺</b><p>X 活动“花满 500 美元送 500 美元”。按上一轮数据，同样预算约可带来 500 万曝光、9,500 次点击、4,000 位以上官网访客，无需新增预算。<span class="en">$500 free X ad credit for the final anniversary push. At last round's rates that is about 5M impressions, 9.5K clicks and 4K+ site visitors, with no new budget.</span></p></div>
+<div class="g2">
+<div class="scroll"><table>
+<thead><tr><th>X 广告（11/28–12/11）<small>X ads, 9th anniversary x Ronaldinho</small></th><th class="n">花费<small>Spend</small></th><th class="n">曝光<small>Impr.</small></th><th class="n">点击<small>Clicks</small></th><th class="n">每次点击<small>CPC</small></th></tr></thead>
+<tbody>
+<tr><td>葡语版（巴西）<small>Portuguese</small></td><td class="n">$300</td><td class="n">4,524,940</td><td class="n">8,516</td><td class="n">$0.035</td></tr>
+<tr><td>中 / 英文版<small>CN / EN</small></td><td class="n">$200</td><td class="n">507,582</td><td class="n">1,056</td><td class="n">$0.189</td></tr>
+<tr class="tot"><td>合计 Total</td><td class="n">$500</td><td class="n">5,032,522</td><td class="n">9,572</td><td class="n">$0.052</td></tr>
+</tbody></table>
+<table style="margin-top:14px">
+<thead><tr><th>官网结果（GA4，11/24–12/15）<small>Website result</small></th><th class="n">访问用户<small>Users</small></th><th class="n">停留<small>Avg time</small></th></tr></thead>
+<tbody>
+<tr><td>X 广告葡语<small>PT ads</small></td><td class="n">3,639</td><td class="n">2分41秒</td></tr>
+<tr><td>X 广告英文<small>EN ads</small></td><td class="n">644</td><td class="n">3分59秒</td></tr>
+<tr class="tot"><td>广告合计（占活动页 84%）<small>Ads total, 84% of campaign users</small></td><td class="n">4,283</td><td class="n">约 3 分钟</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:8px">结算报告已交 HR（12月16日）。Su 在后台核对确认数据真实（Su 口径：约 50% 活动流量来自广告）。<span class="en">Settlement report sent to HR Dec 16; Su verified the data in the backend.</span></p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<figure><img src="img/x-ads.webp" alt="X Ads Manager: 5,032,522 impressions, $500 spend, 9,572 clicks" loading="lazy"><figcaption>X 广告后台<span class="en">X Ads Manager</span></figcaption></figure>
+<figure><img src="img/su.webp" alt="Su confirms the ad traffic is visible in backend data" loading="lazy"><figcaption>Su 确认数据真实可见<span class="en">Su's confirmation</span></figcaption></figure>
+</div>
+</div>
+
+<h3>广告停后，X 付费流量从 2,449 降到 42<span class="en">After the ads stopped, X paid sessions fell from 2,449 to 42</span></h3>
+<div class="scroll"><table>
+<thead><tr><th>官网来源（GA4 会话 / 用户）<small>Website source, sessions / users</small></th><th class="n">11/27–28</th><th class="n">11/29–12/5</th><th class="n">12/6–12/12</th><th class="n">12/13–12/17</th></tr></thead>
+<tbody>
+<tr><td>X 付费广告<small>twitter / paid_social</small></td><td class="n">–</td><td class="n">2,027 / 1,929</td><td class="n"><b>2,449 / 2,338</b></td><td class="n dn">42 / 42</td></tr>
+<tr><td>X 自然引流<small>t.co / referral</small></td><td class="n">115 / 88</td><td class="n">353 / 219</td><td class="n"><b>1,251 / 1,042</b></td><td class="n">147 / 106</td></tr>
+<tr><td>CoinMarketCap<small>coinmarketcap.com / referral</small></td><td class="n">91 / 53</td><td class="n"><b>373 / 199</b></td><td class="n">334 / 136</td><td class="n">203 / 88</td></tr>
+</tbody></table></div>
+<p class="note">这正是需要用 500 美元额度重启广告的原因。近 7 天社媒来源：t.co 184 用户、X 付费 118、Facebook 各入口 124、IG 20、Telegram 12、Discord 10。<span class="en">This is why the $500 credit should restart ads now. Last 7 days of social sources: t.co 184 users, X paid 118, Facebook entries 124, IG 20, Telegram 12, Discord 10.</span></p>
+
+<h3>CoinMarketCap 交易所推广（11月26日起持续投放）<span class="en">CoinMarketCap Exchange Boost, running since late November</span></h3>
+<div class="g2">
+<div class="scroll"><table>
+<thead><tr><th>活动<small>Campaign</small></th><th class="n">曝光<small>Impr.</small></th><th class="n">点击<small>Clicks</small></th><th class="n">点击率<small>CTR</small></th><th class="n">预算 / 已用<small>Budget / used</small></th></tr></thead>
+<tbody>
+<tr><td>TradeFi AD<small>11/26–12/8 · BR, PT, AR, MX</small></td><td class="n">250,479</td><td class="n">1,731</td><td class="n">0.69%</td><td class="n">$2,500 / 100%</td></tr>
+<tr><td>r10 (Brazil)<small>11/24–12/10 · XRP, HYPE</small></td><td class="n">37,420</td><td class="n">231</td><td class="n">0.62%</td><td class="n">$2,500 / 12.3%</td></tr>
+<tr><td>r10_v2<small>12/7–12/12 · BR, KR, CN</small></td><td class="n">26,774</td><td class="n">364</td><td class="n"><b>1.36%</b></td><td class="n">$2,193 / 12.2%</td></tr>
+<tr><td>Campaign 3 December Spot <span class="tag">在投</span><small>12/14–1/15 · KR, JP, CN, HK</small></td><td class="n">27,684</td><td class="n">138</td><td class="n">0.50%</td><td class="n">$1,925 / 17.3%</td></tr>
+<tr class="tot"><td>合计 Total</td><td class="n">342,357</td><td class="n">2,464</td><td class="n">0.72%</td><td class="n">约 $3,410 已用</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:8px">已用金额按后台“预算消耗比例”估算，每次点击约 1.38 美元，是 X 广告的约 26 倍，但 CMC 用户是正在看行情的交易者。CMC 链接仍没有 UTM，GA 只能看到约 476 位 CMC 来源用户，需要在下一轮链接加 UTM。<span class="en">Spend estimated from the dashboard's budget-used %: about $1.38 per click, ~26x X ads, but CMC visitors are active traders. CMC links still lack UTM, so GA sees only ~476 CMC users; add UTM next round.</span></p>
+</div>
+<figure><img src="img/cmc.webp" alt="CoinMarketCap Exchange Boost dashboard with four campaigns" loading="lazy"><figcaption>CMC Exchange Boost 后台<span class="en">CMC dashboard</span></figcaption></figure>
+</div>
+</section>
+
+<!-- 6 EVENTS -->
+<section id="events">
+<h2>6. 活动：6 个已完成（2 个已发奖，4 个发放中），1 个进行中，2 个下周<span class="en">Events: 6 finished (2 paid, 4 being paid), 1 live, 2 next week</span></h2>
+<div class="g2">
+<div class="scroll"><table>
+<thead><tr><th>已完成的活动<small>Finished events</small></th><th class="n">获奖<small>Winners</small></th><th class="n">金额<small>Total</small></th><th>发奖<small>Payout</small></th></tr></thead>
+<tbody>
+<tr><td>BTH 上币欢迎活动<small>BTH welcome giveaway</small></td><td class="n">10</td><td class="n">$200</td><td><span class="tag">已发放</span></td></tr>
+<tr><td>$BLZ 上币欢迎活动<small>BLZ welcome giveaway</small></td><td class="n">10</td><td class="n">$200</td><td><span class="tag">已发放</span></td></tr>
+<tr><td>eFootball 足球锦标赛<small>eFootball tournament</small></td><td class="n">30</td><td class="n">$470</td><td><span class="tag g">发放中</span></td></tr>
+<tr><td>Zealy 排行榜（九周年季）<small>Zealy leaderboard</small></td><td class="n">40</td><td class="n">$1,500</td><td><span class="tag g">发放中</span></td></tr>
+<tr><td>九周年传奇卡片抽奖<small>Legend Card giveaway</small></td><td class="n">10</td><td class="n">$200</td><td><span class="tag g">发放中</span></td></tr>
+<tr><td>Discord 每周活动 + AMA<small>Discord weekly and AMA</small></td><td class="n">8</td><td class="n">$80</td><td><span class="tag g">发放中</span></td></tr>
+<tr class="tot"><td>合计（全部为合约体验券）<small>Total, all futures trial vouchers</small></td><td class="n">108</td><td class="n">$2,650</td><td></td></tr>
+</tbody></table>
+<p class="note" style="margin-top:8px">已发放 2 个（20 人，400 美元）；待运营发放 4 个（90 人，2,270 美元），名单 12月17日已交。全部 UID 已校验，无效 UID 不发奖。<span class="en">2 paid (20 winners, $400); 4 with ops (90 winners, $2,270), list sent Dec 17. Every UID validated; invalid UIDs get no reward.</span></p></div>
+<div class="scroll"><table>
+<thead><tr><th>进行中与下周<small>In delivery and next</small></th><th>状态<small>Status</small></th></tr></thead>
+<tbody>
+<tr><td>“给吉祥物起名”，200 USDT 体验券<small>Name our mascot, X + TG + FB + IG</small></td><td><span class="tag">进行中</span><small>12/24 公布</small></td></tr>
+<tr><td>4 个活动奖励发放（90 人，2,270 美元）<small>Payout of 4 events, with ops</small></td><td><span class="tag">运营发放中</span></td></tr>
+<tr><td>圣诞 TaskOn：2,500 USDT（1,500 奖金 + 1,000 平台费，未达 KPI 退回）<small>Christmas TaskOn; KPI 18,000 followers on X, TG, Discord, IG</small></td><td><span class="tag g">12/23 周三上线</span></td></tr>
+<tr><td>与 @playtaunt 的圣诞联合活动<small>Christmas integration with @playtaunt</small></td><td><span class="tag g">洽谈中</span></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<!-- 7 ZEALY -->
+<section id="zealy">
+<h2>7. Zealy 复盘：用体验券代替现金，是本季最大的浪费<span class="en">Zealy post-mortem: replacing cash with vouchers was this season's biggest waste</span></h2>
+<div class="callout red"><b class="k">结论：大型社区活动不再只用合约体验券作奖励。</b><p>体验券奖励让参与人数下降 77%，完成任务下降 82%，每位玩家成本反而高出 5 倍；大量时间花在核对 UID 和解释规则上，也伤害了社区信任。<span class="en">Conclusion: never again run a major community event on vouchers only. Players fell 77%, completed quests 82%, cost per player rose 5x, and we spent the time on UID checks and rule disputes that cost community trust.</span></p></div>
+<div class="scroll"><table>
+<thead><tr><th>指标<small>Metric</small></th><th class="n">第三季 · 现金 USDT<small>S3 "Road to Nine", cash</small></th><th class="n">九周年季 · 体验券<small>Anniversary season, vouchers</small></th><th class="n">变化<small>Change</small></th></tr></thead>
+<tbody>
+<tr><td>时长<small>Length</small></td><td class="n">32 天 (9/20–10/21)</td><td class="n">54 天 (10/25–12/17)</td><td class="n">+69%</td></tr>
+<tr><td>参与玩家<small>Players with a quest done</small></td><td class="n"><b>902</b></td><td class="n">209</td><td class="n dn">−77%</td></tr>
+<tr><td>完成任务<small>Quests completed (approved)</small></td><td class="n"><b>8,466</b></td><td class="n">1,495</td><td class="n dn">−82%</td></tr>
+<tr><td>人均完成任务<small>Quests per player</small></td><td class="n">9.4</td><td class="n">7.2<small>中位数 3 · median 3</small></td><td class="n dn">−23%</td></tr>
+<tr><td>只做 1 个任务就离开<small>Players who did only 1 quest</small></td><td class="n">–</td><td class="n">80（38%）</td><td class="n">–</td></tr>
+<tr><td>提交 Hotcoin UID<small>Hotcoin UIDs submitted</small></td><td class="n"><b>194</b></td><td class="n">60</td><td class="n dn">−69%</td></tr>
+<tr><td>加入 Discord<small>Discord joins via quest</small></td><td class="n">843</td><td class="n">177</td><td class="n dn">−79%</td></tr>
+<tr><td>X 互动 Raid 留存<small>Raid 1 to Raid 10 players</small></td><td class="n">195 人参与 25 轮</td><td class="n">61 → 31</td><td class="n dn">−49%</td></tr>
+<tr><td>奖励<small>Rewards</small></td><td class="n">$1,226（含 $596 现金）</td><td class="n">$1,500 体验券</td><td class="n">+22%</td></tr>
+<tr class="tot"><td>每位玩家成本<small>Cost per player</small></td><td class="n up">$1.36</td><td class="n dn">$7.18</td><td class="n dn">5.3 倍</td></tr>
+<tr class="tot"><td>每个任务成本<small>Cost per completed quest</small></td><td class="n up">$0.14</td><td class="n dn">$1.00</td><td class="n dn">7 倍</td></tr>
+</tbody></table></div>
+
+<h3>对比：同行怎么做<span class="en">How a competitor does it</span></h3>
+<div class="g2">
+<div class="cmp">
+<div class="b"><small>Hotcoin 九周年季</small><span class="big">$1,500</span><p>合约体验券，不可提现，无平台推广<span class="en">Vouchers only, no Zealy promotion</span></p></div>
+<div class="a"><small>MEXC 当前 Zealy 活动</small><span class="big">~$2,000</span><p>1,000 USDT 链上直接发放 + 约 1,000 美元购买 Zealy 推广位，推的还只是员工个人号 @Mindy_MEXC<span class="en">1,000 USDT paid on-chain + ~$1K Zealy promo, to grow one staff member's account</span></p></div>
+</div>
+<figure><img src="img/mexc-zealy.webp" alt="MEXC Zealy quests: follow Mindy_MEXC, join Quest Hub, register at MEXC" loading="lazy"><figcaption>MEXC 的 Zealy 任务：关注员工账号、注册并提交截图<span class="en">MEXC's Zealy quests. Reward and promo figures from our own observation on Zealy.</span></figcaption></figure>
+</div>
+<div class="callout"><b>下一季建议</b><ul>
+<li>奖池用 USDT 现金（链上发放），满分玩家可领，复制第三季的成功做法。<span class="en">Cash USDT pool paid on-chain, as in Season 3.</span></li>
+<li>体验券只作为小额参与奖或抽奖，不作为主奖。<span class="en">Vouchers only as small participation prizes.</span></li>
+<li>预算 1,500 至 2,000 美元现金 + Zealy 平台推广位，目标 900+ 玩家、200+ UID。<span class="en">$1.5K to 2K cash plus Zealy promo; target 900+ players, 200+ UIDs.</span></li>
+</ul></div>
+</section>
+
+<!-- 8 YOUTUBE -->
+<section id="youtube">
+<h2>8. YouTube 新频道上线：The Hotcoin Channel<span class="en">YouTube relaunched as a new channel, @hotcoinexchange</span></h2>
+<div class="yt">
+<figure><img src="img/yt-7FbpQwyrBIQ.webp" alt="What is Hotcoin video thumbnail" loading="lazy"><figcaption><b>什么是 Hotcoin</b>（4分55秒）：9 年历程、活动、团队、小罗。<a href="https://youtu.be/7FbpQwyrBIQ" target="_blank" rel="noopener">观看</a><span class="en">What is Hotcoin, long video, Dec 17</span></figcaption></figure>
+<figure><img src="img/yt-UsPB2MIZOQY.webp" alt="Ronaldinho 9th anniversary ad thumbnail" loading="lazy"><figcaption><b>小罗 × Hotcoin 九周年广告</b>（团队上传）。<a href="https://youtu.be/UsPB2MIZOQY" target="_blank" rel="noopener">观看</a><span class="en">Ronaldinho anniversary ad, Dec 17</span></figcaption></figure>
+<figure><img src="img/yt-q8_h-lJrjus.webp" alt="Money Stories Madoff short thumbnail" loading="lazy"><figcaption><b>金钱故事：麦道夫</b>（Short）。<a href="https://youtu.be/q8_h-lJrjus" target="_blank" rel="noopener">观看</a><span class="en">Money Stories: Madoff, Dec 17</span></figcaption></figure>
+</div>
+<div class="g2">
+<div class="scroll"><table>
+<thead><tr><th>已排期 Shorts · 每天 23:00<small>Scheduled Shorts, 23:00 Beijing</small></th><th>日期<small>Date</small></th></tr></thead>
+<tbody>
+<tr><td>波亚斯：不存在的国家<small>Poyais, the fake country</small></td><td>12/18</td></tr>
+<tr><td>维卡币“加密女王”<small>OneCoin Cryptoqueen</small></td><td>12/19</td></tr>
+<tr><td>中本聪与比特币白皮书<small>Satoshi and the whitepaper</small></td><td>12/20</td></tr>
+<tr><td>卖掉埃菲尔铁塔的骗子<small>The man who sold the Eiffel Tower</small></td><td>12/21</td></tr>
+<tr><td>反复卖布鲁克林大桥的人<small>Selling the Brooklyn Bridge</small></td><td>12/22</td></tr>
+<tr><td>洪贝尔夫人的空保险箱<small>Humbert's empty safe</small></td><td>12/23</td></tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead><tr><th>30 天目标<small>Day-30 plan (proposed)</small></th><th class="n">现在<small>Now</small></th><th class="n">目标<small>Target</small></th></tr></thead>
+<tbody>
+<tr><td>长视频播放中位数<small>Median views, long videos</small></td><td class="n">~8</td><td class="n">150+</td></tr>
+<tr><td>Shorts 播放中位数<small>Median views, Shorts</small></td><td class="n">新</td><td class="n">300+</td></tr>
+<tr><td>自然新增订阅<small>Organic new subscribers</small></td><td class="n">0</td><td class="n">+500</td></tr>
+<tr><td>长视频平均观看比例<small>Avg view duration, long</small></td><td class="n">新</td><td class="n">40%+</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:8px">每天 1 条 Short，每天 10:41 自动检查，队列保持 5 天以上；圣诞 TaskOn 加入观看与问答任务；Google Ads 需先完成加密货币广告国家认证。<span class="en">1 Short daily, queue 5+ days ahead; TaskOn watch and quiz tasks at Christmas; Google Ads needs per-country crypto certification first.</span></p></div>
+</div>
+</section>
+
+<!-- 9 LINKEDIN + THREADS -->
+<section id="linkedin">
+<h2>9. LinkedIn 与 Threads<span class="en">LinkedIn and Threads</span></h2>
+<div class="g2">
+<div style="display:flex;flex-direction:column;gap:14px">
+<h3>LinkedIn：新形式“Hotcoin Careers”<span class="en">LinkedIn: new "Hotcoin Careers" format</span></h3>
+<p>停掉“面试今昔”系列，改为每周招聘文档：只发 Hotcoin 自己在 Moledao 上的职位，评论职位代码领取链接。第一期 6 个新职位，最高月薪 1 万美元，7 个点赞、3 条评论；粉丝 903。<span class="en">Stopped the interview series; now a weekly careers document with Hotcoin's own Moledao roles. Issue 1: 6 new roles up to $10K a month, 7 reactions, 3 comments; 903 followers.</span></p>
+<div class="callout red"><b>阻碍增长：HR 问题仍未解决</b><p>LinkedIn 上收到大量求职申请和咨询，但没有 HR 负责回复和跟进。没人接手，招聘帖越成功，对品牌伤害越大，所以我们无法继续加大 LinkedIn 投入。需要指定一位 HR 当天处理申请。<span class="en">Blocker: many applications arrive on LinkedIn with no HR owner to answer them. Until HR takes this on, more reach only means more unanswered candidates, so LinkedIn growth is on hold. We need one HR owner replying the same day.</span></p></div>
+</div>
+<figure><img src="img/li-post.webp" alt="LinkedIn Hotcoin Careers post: 6 new roles, up to 10K a month" loading="lazy"><figcaption>LinkedIn 招聘文档第一期<span class="en">Hotcoin Careers issue 1</span></figcaption></figure>
+</div>
+<div class="callout"><b>Threads 已上线（12月17日）</b><p>每天 4 至 5 条：与 X 同步的梗图、13:07 与 21:07 两条纯文字新闻、18:30 交易员数据 GIF、行业数据帖。已发新闻：克利夫兰联储 Hammack 称 2027 年还需加息（12/17），日本央行加息至 1.5%、31 年最高（12/18）。<span class="en">Threads live Dec 17: 4 to 5 posts a day (memes, two plain-text news posts, trader data GIF, industry data). First news: Fed's Hammack on more 2027 hikes; BoJ to 1.5%, a 31-year high.</span></p></div>
+</section>
+
+<!-- 10 UPDATES -->
+<section id="updates">
+<h2>10. 本周重要更新<span class="en">Major updates this week</span></h2>
+<div class="scroll"><table>
+<thead><tr><th>事项<small>Item</small></th><th>结果<small>Result</small></th></tr></thead>
+<tbody>
+<tr><td>eFootball 足球锦标赛结束<small>eFootball tournament finished</small></td><td>30 名获奖者，470 美元体验券，发放中</td></tr>
+<tr><td>6 个活动奖励名单一次性整理<small>Payout doc for 6 events</small></td><td>108 人、2,650 美元；BTH 与 $BLZ 已发放，其余 4 个运营发放中</td></tr>
+<tr><td>“给吉祥物起名”活动上线（12/16）<small>Name our mascot launched</small></td><td>X、TG、FB、IG 同步，12/24 公布</td></tr>
+<tr><td>新闻短片 + 实时价格条模板<small>News clip with live ticker</small></td><td>5 版迭代，每天 12:40 自动生产，黄仁勋短片 FB 触达 4.5 万</td></tr>
+<tr><td>交易员数据 GIF（18:30）与屏幕实拍数据 Reel<small>Trader data GIF and Screen Reel</small></td><td>每天自动，Reel 覆盖 FB、IG、YouTube、TikTok</td></tr>
+<tr><td>YouTube 新频道 + Threads 上线<small>YouTube and Threads launched</small></td><td>12/17 开通，排期到 12/23</td></tr>
+<tr><td>X 主号固定发布时间表<small>Fixed X posting grid</small></td><td>12/18 起，帖子间隔 ≥ 90 分钟，留出团队上币窗口</td></tr>
+<tr><td>统一内容日历与发布防撞检查<small>Shared calendar + posting guard</small></td><td>所有自动任务发布前检查，避免同一时间扎堆</td></tr>
+<tr><td>X 广告结算报告（中文）交 HR<small>X ad settlement report for HR</small></td><td>12/16 完成，附发票与 Su 确认</td></tr>
+<tr><td>X 竞品社媒复盘交管理层<small>X competitor review for leadership</small></td><td>12/17 汇报：我们互动率 1.08%，高于 Gate、MEXC、Bitget</td></tr>
+<tr><td>圣诞 TaskOn 方案与主视觉<small>Christmas TaskOn plan and visuals</small></td><td>中文方案 + 2 张主视觉完成，12/23 上线</td></tr>
+<tr><td>上币支持：GenLayer $GEN 等<small>Listing support</small></td><td>按团队窗口发布，避免重复帖</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- 11 NEXT -->
+<section id="next">
+<h2>11. 下周计划与需要的支持<span class="en">Next week and what we need</span></h2>
+<div class="g2">
+<div class="scroll"><table>
+<thead><tr><th>时间<small>When</small></th><th>事项<small>What</small></th></tr></thead>
+<tbody>
+<tr><td><b>尽快</b></td><td>用 500 美元免费 X 广告额度推九周年最后冲刺（葡语版优先，每次点击 0.035 美元）<small>Spend the $500 X credit on the final anniversary push, PT first</small></td></tr>
+<tr><td><b>12/23 周三</b></td><td>圣诞 TaskOn 上线（2,500 USDT，KPI 1.8 万关注）<small>Christmas TaskOn launch</small></td></tr>
+<tr><td><b>洽谈中</b></td><td>与 @playtaunt 圣诞联合活动<small>Christmas integration with @playtaunt</small></td></tr>
+<tr><td><b>12/24</b></td><td>公布吉祥物名字与获奖者<small>Mascot name reveal and winners</small></td></tr>
+<tr><td><b>每天</b></td><td>新闻短片、交易员数据、屏幕实拍 Reel、YouTube Short、Threads<small>Daily formats keep running</small></td></tr>
+</tbody></table></div>
+<div class="callout"><b>需要老板支持</b><ul>
+<li><b>HR：</b>指定一人负责 LinkedIn 申请，当天回复。<span class="en">One HR owner for LinkedIn applications.</span></li>
+<li><b>Zealy 下一季：</b>批准 1,500 至 2,000 美元现金奖池，不再只用体验券。<span class="en">Approve a cash pool for the next Zealy season.</span></li>
+<li><b>CMC：</b>下一轮链接统一加 UTM，才能算清注册转化。<span class="en">UTM on all CMC links.</span></li>
+<li><b>配音：</b>ElevenLabs 免费额度约 12月30日用完，每日 Reel 需小额升级。<span class="en">Small ElevenLabs upgrade before ~Dec 30.</span></li>
+</ul></div>
+</div>
+</section>
+
+<p class="foot">数据来源：X 官方导出（12/10–12/16）、Meta Business Suite（12/10–12/16 对比 12/3–12/9）、Discord 服务器洞察、GA4、CoinMarketCap Exchange Boost 后台、X 广告后台与结算报告、Publer、Zealy 导出（第三季数据来自 10月17–23日周报）、YouTube 频道记录（12/18 10:45）。<span class="en">Sources: X export, Meta Business Suite, Discord Insights, GA4, CMC Exchange Boost, X Ads Manager and settlement report, Publer, Zealy exports (Season 3 from the Oct 17 to 23 report), YouTube channel log.</span></p>
+</main>
+<script>
+{const f=document.getElementById('mapf');const fit=()=>{try{const d=f.contentDocument;if(d&&d.body)f.style.height=d.documentElement.scrollHeight+'px'}catch(e){}};f.addEventListener('load',()=>{fit();setTimeout(fit,800)});addEventListener('resize',()=>setTimeout(fit,300))}
+</script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotcoin social workflow map</title>
+<meta name="claude:search" content="An animated one-day map of how a crypto exchange's social media channels run, in Beijing time. Each channel is a lane on a 24-hour timeline; dots mark releases, bars mark preparation, and moving dots show the same content flowing on to other channels. Labels are in Chinese with English underneath, with poster examples, team posting windows and a weekly rota.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090A;--p:#0F1316;--p2:#151a1e;--ink:#EDEFEA;--mute:#8C949B;--line:#22292e;--lime:#B8F26A;--green:#7EC25A;--red:#F6465D}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 "Inter Tight","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}
+.w{max-width:1400px;margin:0 auto}
+h1{font:900 clamp(32px,4.4vw,52px)/1.05 "Noto Sans SC","Inter Tight",sans-serif;margin:0;letter-spacing:-.01em}
+h1 small,h2 small{display:block;font:500 clamp(15px,1.5vw,18px)/1.3 "Inter Tight",sans-serif;color:var(--mute);letter-spacing:0;margin-top:8px}
+h2{font:800 clamp(24px,2.6vw,32px)/1.1 "Noto Sans SC",sans-serif;margin:0 0 18px}
+h2 small{font-size:15px;margin-top:4px}
+.top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;align-items:center}
+.key span{display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.key em{font-style:normal;color:var(--mute);font-size:13px}
+.k{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
+.k.a{background:var(--lime)}.k.m{background:#fff}.k.t{border:2px dashed var(--lime)}.k.q{background:#59616a}.k.d{width:2px;height:14px;border-radius:0;background:repeating-linear-gradient(#8C949B 0 3px,transparent 3px 5px)}
+.k.f{width:22px;height:2px;border-radius:0;background:var(--lime);box-shadow:8px 0 0 2px var(--lime) inset}
+button{font:600 15px "Inter Tight","Noto Sans SC",sans-serif;background:var(--lime);color:#0B0E11;border:0;border-radius:999px;padding:0 20px;height:44px;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.clock{font:700 22px "JetBrains Mono",monospace;color:var(--lime);min-width:80px}
+.map{margin-top:22px;overflow-x:auto;border-radius:16px;background:var(--p);border:1px solid var(--line)}
+#svg{display:block;min-width:1000px;width:100%}
+#svg text{font-family:"Inter Tight","Noto Sans SC",sans-serif}
+.dot{cursor:pointer}
+.sel{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:22px;background:var(--p);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,28px)}
+.sel .pic{border-radius:10px;overflow:hidden;background:#000;aspect-ratio:4/5;display:grid;place-items:center}
+.sel .pic img{width:100%;height:100%;object-fit:cover}
+.sel .pic.none{aspect-ratio:auto;min-height:160px;background:var(--p2);color:var(--mute);font-size:14px;text-align:center;padding:20px}
+.sel h3{font:800 clamp(26px,3vw,40px)/1.1 "Noto Sans SC",sans-serif;margin:0}
+.sel h3 small{display:block;font:500 17px "Inter Tight",sans-serif;color:var(--mute);margin-top:6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.chip{background:var(--p2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.chip b{font-family:"JetBrains Mono",monospace;color:var(--lime);font-weight:700;margin-right:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;counter-reset:s}
+.st{position:relative;padding:18px 12px 0 0;border-top:3px solid var(--line)}
+.st.on{border-color:var(--lime)}
+.st::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--p);border:3px solid var(--line)}
+.st.on::before{background:var(--lime);border-color:var(--lime)}
+.st b{display:block;font:700 18px "Noto Sans SC",sans-serif}
+.st span{display:block;font-size:13px;color:var(--mute)}
+.st i{display:block;font:700 15px "JetBrains Mono",monospace;font-style:normal;color:var(--lime);margin-top:4px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px;font-size:15px}
+.flow .to{display:inline-flex;align-items:center;gap:8px;background:#B8F26A1a;border:1px solid #B8F26A55;border-radius:10px;padding:6px 12px}
+.flow .to b{font-weight:700}.flow .to small{color:var(--mute);font:500 13px "JetBrains Mono",monospace}
+.own{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--p);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:16/9;background:#000;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card .bd{padding:18px 20px 20px}
+.card h4{margin:0;font:800 22px/1.15 "Noto Sans SC",sans-serif}
+.card h4 small{display:block;font:500 14px "Inter Tight",sans-serif;color:var(--mute);margin-top:3px}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:14px}
+.pipe span{background:var(--p2);border-radius:8px;padding:4px 9px}
+.pipe span b{font:700 13px "JetBrains Mono",monospace;color:var(--lime);margin-right:5px}
+.pipe .ar{background:none;padding:0;color:var(--mute)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wk .d{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:12px 10px;min-height:170px}
+.wk .d>b{display:block;font:800 18px "Noto Sans SC",sans-serif}
+.wk .d>small{display:block;color:var(--mute);font-size:13px;margin-bottom:8px}
+.wk .c{display:block;font-size:13px;line-height:1.3;padding:5px 7px;border-radius:6px;background:var(--p2);margin-top:5px}
+.wk .c.l{background:#B8F26A;color:#0B0E11;font-weight:600}
+.wk .c.t{background:transparent;border:1px dashed var(--lime)}
+.flags{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.fl{border-left:3px solid #59616a;padding:6px 0 6px 14px}
+.fl b{display:block;font:700 17px "Noto Sans SC",sans-serif}
+.fl span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.sel{grid-template-columns:minmax(0,1fr)}.sel .pic{max-width:280px}.wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.st,.st::before{transition:none}}
+</style>
+</head>
+<body>
+<section class="band"><div class="w">
+ <div class="top">
+  <h1>社媒一日运营全景<small>Hotcoin social, one day. Beijing time (UTC+8), X grid from Dec 18</small></h1>
+  <div class="ctl"><span class="clock" id="clk">06:00</span><button id="play">暂停 Pause</button><button class="g" id="now">现在 Now</button></div>
+ </div>
+ <div class="key" style="margin-top:18px">
+  <span><i class="k a"></i>自动任务 <em>Claude routine</em></span>
+  <span><i class="k m"></i>手动 <em>by hand</em></span>
+  <span><i class="k t"></i>团队窗口 <em>team slot</em></span>
+  <span><i class="k d"></i>演示 <em>demo only</em></span>
+  <span><i class="k f"></i>准备 → 发布 <em>prep to release</em></span>
+ </div>
+ <div class="map"><svg id="svg" role="img" aria-label="One-day timeline of all social channels"></svg></div>
+ <div class="sel" id="sel"></div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="w">
+ <h2>各渠道专属内容<small>Content made only for one channel</small></h2>
+ <div class="own" id="own"></div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="w">
+ <h2>每周节奏<small>Weekly rota on top of the daily grid</small></h2>
+ <div class="wk" id="wk"></div>
+</div></section>
+
+
+<script>
+{
+const LANES=[
+ ['x','X 主号','X main',150],
+ ['th','Threads','Threads',46],
+ ['tg','电报','Telegram',46],
+ ['fb','脸书','Facebook',46],
+ ['li','领英','LinkedIn',52],
+ ['igt','IG + 抖音国际版','IG + TikTok',60],
+ ['yt','YouTube','YouTube',52],
+ ['xr','X 研究号','X Research',46],
+ ['pt','X 葡语','X Portuguese',46],
+ ['ops','后台监测','Monitor',46]
+];
+const CH={x:'X',th:'Threads',tg:'TG',fb:'FB',li:'LinkedIn',igt:'IG/TikTok',yt:'YouTube',xr:'X Research',pt:'X PT'};
+const S4=[['查数据','Check data'],['做内容','Make content'],['适配海报','Adapt poster'],['发布','Release']];
+const IT=[
+ {id:'gm',l:'x',t:'10:00',k:'m',zh:'早安 GM',en:'GM post',img:'gm.jpg',own:'Alex 手动 · by hand',d:'每天 daily',steps:[['挑图','Pick image'],['发布','Post by hand']]},
+ {id:'w1',l:'x',t:'11:00',k:'t',zh:'团队窗口',en:'Team: listing, event, AMA'},
+ {id:'watch',l:'x',p:'11:40',t:'12:01',k:'a',zh:'今日关注',en:'What to Watch',img:'watch.jpg',to:[['tg',0],['fb',0]],own:'What to Watch 任务',d:'每天 · 周末 13:00'},
+ {id:'events',l:'x',p:'13:21',t:'14:00',k:'a',zh:'活动海报',en:'Events live now',img:'events.jpg',to:[['fb',0],['tg',2]],own:'Events 任务',d:'每天 13:50 to 14:10'},
+ {id:'w2',l:'x',t:'15:00',e:'16:00',k:'t',zh:'团队窗口',en:'Team: listing, event, AMA'},
+ {id:'data',l:'x',p:'16:07',t:'17:00',k:'a',zh:'行业数据',en:'Industry data post',img:'data.jpg',to:[['th',0],['fb',0],['li',0],['tg',2]],own:'Data post 任务',d:'每天 16:50 to 17:10'},
+ {id:'trader',l:'x',p:'17:41',t:'18:30',k:'a',zh:'交易员数据 GIF',en:'Trader data GIF',img:'trader.gif',to:[['tg',0],['th',0]],own:'Trader data 任务',d:'每天 daily'},
+ {id:'w3',l:'x',t:'19:30',k:'t',zh:'团队窗口',en:'Team: listing, event, AMA'},
+ {id:'meme1',l:'x',t:'20:30',k:'a',zh:'梗图',en:'Meme',img:'meme.jpg',to:[['th',0]],own:'Publer 队列 · Publer queue',d:'每天 daily',steps:[['入队列','Queued in Publer'],['发布','Release']]},
+ {id:'w4',l:'x',t:'21:30',k:'t',zh:'团队窗口',en:'Team: listing, event, AMA'},
+ {id:'meme2',l:'x',t:'23:00',k:'a',zh:'梗图',en:'Meme',to:[['th',0]],own:'Publer 队列 · Publer queue',d:'每天 daily',steps:[['入队列','Queued in Publer'],['发布','Release']]},
+ {id:'thn1',l:'th',p:'13:07',t:'13:12',k:'a',zh:'新闻短文',en:'Plain text news',own:'Threads news 任务',d:'每天 daily',steps:[['查新闻','Find story'],['写短文','Write 8th-grade text'],['发布','Release']]},
+ {id:'thn2',l:'th',p:'21:07',t:'21:12',k:'a',zh:'新闻短文',en:'Plain text news',own:'Threads news 任务',d:'每天 daily',steps:[['查新闻','Find story'],['写短文','Write 8th-grade text'],['发布','Release']]},
+ {id:'news',l:'igt',p:'07:40',t:'10:00',k:'a',zh:'早间新闻',en:'News carousel',to:[['fb',0],['tg',0],['xr',60]],own:'IG news desk 任务',d:'每天 · IG 仅快拍 story only'},
+ {id:'clip',l:'igt',p:'11:37',t:'12:40',k:'a',zh:'新闻短片 + 价格条',en:'News clip + live ticker',img:'clip.jpg',to:[['fb',0]],own:'News-clip 任务',d:'周日 一 三 五 六'},
+ {id:'lesson',l:'igt',p:'07:40',t:'15:00',k:'a',zh:'图表课',en:'Chart lesson',to:[['xr',0],['tg',0]],own:'IG news desk 任务',d:'周四 Thu'},
+ {id:'whatif',l:'igt',p:'15:40',t:'21:30',k:'a',zh:'WHAT IF 短片',en:'WHAT IF reel',to:[['x',0],['fb',0]],own:'IG news desk 任务',d:'周日 Sun'},
+ {id:'reel',l:'igt',p:'00:10',t:'00:40',k:'a',zh:'故事短片',en:'Story reel in 4 steps',to:[['fb',0]],own:'Story reel 任务',d:'周二 三 五 六'},
+ {id:'acad',l:'fb',p:'15:40',t:'19:00',k:'a',zh:'学院',en:'Academy',to:[['tg',30]],own:'IG news desk 任务',d:'每天 daily'},
+ {id:'li',l:'li',p:'08:33',t:'13:00',k:'a',zh:'招聘 / 数据',en:'Hotcoin Careers or data',img:'li.jpg',own:'LinkedIn 每日任务',d:'周一 三 五'},
+ {id:'yt',l:'yt',p:'10:41',t:'23:00',k:'a',zh:'每日 Short',en:'Daily Short',img:'yt.jpg',own:'YouTube 每日任务',d:'每天 · 队列提前 5 天',steps:[['查队列','Check queue'],['选片','Pick best IG/TikTok'],['排期','Schedule'],['发布','Release']]},
+ {id:'pt1',l:'pt',t:'18:43',k:'a',zh:'葡语 早检',en:'PT check 1 (Brasília 07:43)',own:'PT 任务',d:'每天 · 仅葡语号'},
+ {id:'pt2',l:'pt',t:'23:07',k:'a',zh:'葡语 午检',en:'PT check 2 (Brasília 12:07)',own:'PT 任务',d:'每天 · 仅葡语号'},
+ {id:'pt3',l:'pt',t:'03:13',k:'a',zh:'葡语 晚检',en:'PT check 3 (Brasília 16:13)',own:'PT 任务',d:'每天 · 仅葡语号'},
+ {id:'rev',l:'ops',t:'06:50',k:'a',zh:'IG 每日复盘',en:'IG daily review',own:'IG review 任务',d:'每天 daily',steps:[['看数据','Read 7-day numbers'],['改模板','Fix at most 2 things']]},
+ {id:'trk',l:'ops',t:'13:15',k:'a',zh:'领英追踪表',en:'LinkedIn tracker',own:'Tracker 任务',d:'13:15 · 18:15 · 22:45',steps:[['查上线','Check live'],['写表','Update sheet']]}
+];
+const BK=[...Array(24).keys()].map(h=>h*60+9);
+const T0=360,SPAN=1440;
+const m=s=>{let[h,mi]=s.split(':').map(Number),v=h*60+mi;return v<T0?v+1440:v};
+IT.forEach(i=>{i.T=m(i.t);i.P=i.p?m(i.p):null;i.E=i.e?m(i.e):null;if(i.P!==null&&i.P>i.T)i.P-=1440});
+const hm=v=>{v=((v%1440)+1440)%1440;return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const svg=document.getElementById('svg'),NS='http://www.w3.org/2000/svg';
+let W=1200,LX=170,RX=24,Y={},H=0,AX=40;
+const X=v=>LX+(v-T0)/SPAN*(W-LX-RX);
+let play=true,cur=T0,last=performance.now(),parts=[],selId='watch',auto=true,ph,pl,clk=document.getElementById('clk');
+function draw(){
+ W=Math.max(1000,svg.clientWidth||1000);
+ let y=AX+14;LANES.forEach(l=>{Y[l[0]]=y+l[3]/2+(l[0]==='x'?34:0);y+=l[3]});H=y+16;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+ let g='';
+ let yy=AX+14;LANES.forEach((l,i)=>{g+=`<rect x="0" y="${yy}" width="${W}" height="${l[3]}" fill="${i%2?'#0F1316':'#121719'}"/>`;
+  g+=`<text x="18" y="${Y[l[0]]-2}" fill="#EDEFEA" font-size="${l[0]==='x'?20:15}" font-weight="800">${l[1]}</text><text x="18" y="${Y[l[0]]+15}" fill="#8C949B" font-size="13">${l[2]}</text>`;yy+=l[3]});
+ for(let h=0;h<=24;h+=2){const x=X(T0+h*60);g+=`<line x1="${x}" x2="${x}" y1="${AX+6}" y2="${H-14}" stroke="#22292e"/><text x="${x}" y="${AX-4}" fill="#8C949B" font-size="13" text-anchor="middle" font-family="JetBrains Mono">${hm(T0+h*60)}</text>`}
+ // links
+ IT.forEach(i=>(i.to||[]).forEach(([c,o])=>{const x1=X(i.T),x2=X(i.T+o);g+=`<path d="M${x1} ${Y[i.l]} C${x1} ${(Y[i.l]+Y[c])/2} ${x2} ${(Y[i.l]+Y[c])/2} ${x2} ${Y[c]}" fill="none" stroke="#B8F26A" stroke-opacity=".22" stroke-width="1.5"/>`}));
+ // breaking ticks
+ BK.forEach(v=>{const x=X(v<T0?v+1440:v);g+=`<line x1="${x}" x2="${x}" y1="${Y.ops-12}" y2="${Y.ops+12}" stroke="#8C949B" stroke-dasharray="3 2" stroke-width="2"/>`});
+ // prep bars
+ IT.filter(i=>i.P!==null).forEach(i=>{g+=`<rect class="pb" data-id="${i.id}" x="${X(i.P)}" y="${Y[i.l]-3}" width="${Math.max(3,X(i.T)-X(i.P))}" height="6" rx="3" fill="#7EC25A" fill-opacity=".45"/>`});
+ // targets (syndicated copies)
+ IT.forEach(i=>(i.to||[]).forEach(([c,o])=>{g+=`<circle class="dot" data-id="${i.id}" cx="${X(i.T+o)}" cy="${Y[c]}" r="5" fill="#0F1316" stroke="#B8F26A" stroke-width="2"/>`}));
+ // items
+ IT.forEach(i=>{const x=X(i.T),y=Y[i.l];
+  if(i.img&&i.l==='x'){g+=`<g class="dot" data-id="${i.id}"><rect x="${x-24}" y="${y-82}" width="48" height="62" rx="6" fill="#000" stroke="#22292e"/><image href="img/${i.img}" x="${x-23}" y="${y-81}" width="46" height="60" preserveAspectRatio="xMidYMid slice" clip-path="inset(0 round 5px)"/><line x1="${x}" x2="${x}" y1="${y-20}" y2="${y-8}" stroke="#B8F26A" stroke-opacity=".5"/></g>`}
+  if(i.k==='t'){const w=i.E?X(i.E)-x:0;g+=`<g class="dot" data-id="${i.id}"><rect x="${x-10}" y="${y-10}" width="${w+20}" height="20" rx="10" fill="none" stroke="#B8F26A" stroke-width="2" stroke-dasharray="4 3"/><text x="${x+w/2}" y="${y+30}" fill="#B8F26A" font-size="13" text-anchor="middle" font-weight="700">团队</text></g>`;return}
+  const f=i.k==='a'?'#B8F26A':i.k==='m'?'#fff':'#59616a';
+  g+=`<g class="dot" data-id="${i.id}"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/><circle class="core" cx="${x}" cy="${y}" r="7" fill="${f}"/>${i.k==='q'?`<text x="${x}" y="${y+4}" fill="#EDEFEA" font-size="11" font-weight="800" text-anchor="middle">?</text>`:''}`;
+  if(i.l!=='x')g+=`<text x="${x}" y="${y+(i.l==='igt'?24:22)}" fill="#C9CED2" font-size="13" text-anchor="middle">${esc(i.zh)}</text>`;
+  else if(!i.img)g+=`<text x="${x}" y="${y-18}" fill="#C9CED2" font-size="13" text-anchor="middle">${esc(i.zh)}</text>`;
+  g+=`</g>`});
+ g+=`<g id="ring"></g><g id="pp"></g><line id="ph" y1="${AX+6}" y2="${H-14}" stroke="#fff" stroke-width="1.5"/><line id="nl" y1="${AX+6}" y2="${H-14}" stroke="#F6465D" stroke-width="1.5" stroke-dasharray="4 4"/><text id="nt" y="${H-2}" fill="#F6465D" font-size="13" text-anchor="middle" font-family="JetBrains Mono"></text>`;
+ svg.innerHTML=g;ph=svg.querySelector('#ph');pl=svg.querySelector('#pp');
+ svg.querySelectorAll('.dot').forEach(e=>e.addEventListener('click',()=>{select(e.dataset.id);auto=false}));
+ nowLine();
+}
+function bj(){const d=new Date();return (d.getUTCHours()*60+d.getUTCMinutes()+480)%1440}
+function nowLine(){let v=bj();if(v<T0)v+=1440;const x=X(v),n=svg.querySelector('#nl'),t=svg.querySelector('#nt');if(!n)return;n.setAttribute('x1',x);n.setAttribute('x2',x);t.setAttribute('x',x);t.textContent='现在 now '+hm(v)}
+function spawn(i){(i.to||[]).forEach(([c,o],k)=>{for(let j=0;j<3;j++)parts.push({x1:X(i.T),y1:Y[i.l],x2:X(i.T+o),y2:Y[c],s:performance.now()+k*120+j*160,d:1100})})}
+function tick(now){
+ const dt=now-last;last=now;
+ if(play){const prev=cur;cur+=dt/1000*30;if(cur>T0+SPAN){cur=T0}
+  IT.forEach(i=>{if(prev<i.T&&cur>=i.T){spawn(i);if(auto&&i.k!=='t'&&i.l!=='ops')select(i.id)}})}
+ ph&&ph.setAttribute('x1',X(cur)),ph&&ph.setAttribute('x2',X(cur));clk.textContent=hm(Math.floor(cur));
+ parts=parts.filter(p=>now<p.s+p.d);
+ if(pl)pl.innerHTML=parts.filter(p=>now>=p.s).map(p=>{const u=(now-p.s)/p.d,e=u<.5?2*u*u:1-((-2*u+2)**2)/2,my=(p.y1+p.y2)/2,a=1-e,
+  x=a*a*a*p.x1+3*a*a*e*p.x1+3*a*e*e*p.x2+e*e*e*p.x2,y=a*a*a*p.y1+3*a*a*e*my+3*a*e*e*my+e*e*e*p.y2;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#B8F26A"/>`}).join('');
+ requestAnimationFrame(tick)
+}
+function select(id){
+ selId=id;const i=IT.find(z=>z.id===id);if(!i)return;
+ const r=svg.querySelector('#ring');if(r)r.innerHTML=`<circle cx="${X(i.T)}" cy="${Y[i.l]}" r="13" fill="none" stroke="#fff" stroke-width="2"/>`;
+ svg.querySelectorAll('.pb').forEach(b=>b.setAttribute('fill-opacity',b.dataset.id===id?'1':'.45'));
+ let st=i.steps||(i.k==='t'?[['团队提交','Team brings post'],['避开固定档 45 分钟','Keep 45 min from fixed slots'],['发布','Release']]:i.P!==null?S4:[['发布','Release']]);
+ const n=st.length,times=st.map((s,k)=>i.P!==null&&!i.steps?hm(Math.round(i.P+(i.T-i.P)*k/(n-1))):(k===0&&i.P!==null?hm(i.P):k===n-1?hm(i.T):''));
+ if(i.k==='t'&&i.E)times[n-1]=hm(i.T)+' to '+hm(i.E);
+ const lane=LANES.find(l=>l[0]===i.l);
+ document.getElementById('sel').innerHTML=
+  (i.img?`<div class="pic"><img src="img/${i.img}" alt="${esc(i.en)} example"></div>`:`<div class="pic none">${i.k==='t'?'团队自带海报<br>Team brings its own poster':'暂无样图<br>No sample saved'}</div>`)+
+  `<div><h3>${esc(i.zh)}<small>${esc(i.en)}</small></h3><div class="meta"><span class="chip"><b>${hm(i.T)}</b>${esc(lane[1])}</span>${i.d?`<span class="chip">${esc(i.d)}</span>`:''}<span class="chip">${esc(i.own||'团队 Team')}</span></div>`+
+  `<div class="steps">${st.map((s,k)=>`<div class="st on"><b>${esc(s[0])}</b><span>${esc(s[1])}</span>${times[k]?`<i>${times[k]}</i>`:'<i>&nbsp;</i>'}</div>`).join('')}</div>`+
+  (i.to?`<div class="flow"><span style="color:var(--mute)">同步到 Also goes to</span>${i.to.map(([c,o])=>`<span class="to"><b>${CH[c]}</b><small>${o?'+'+(o>=60?o/60+' h':o+' min'):'同时 same time'}</small></span>`).join('')}</div>`:'')+`</div>`;
+}
+const OWN=[
+ {img:'li.jpg',zh:'领英',en:'LinkedIn: Hotcoin Careers + data',p:[['08:33','任务开始 run'],['周一','Moledao 职位扫描 job scan'],['13:00','发布 post']],n:'只发 Hotcoin 自己的职位 · own roles only, 1 a day'},
+ {img:'yt.jpg',zh:'YouTube',en:'YouTube: one Short a day',p:[['10:41','查队列 queue check'],['','选 IG/TikTok 最佳 pick best'],['23:00','发布 Short']],n:'队列提前 5 天 · queue 5+ days ahead'},
+ {img:'clip.jpg',zh:'IG + 抖音国际版',en:'IG + TikTok share one pipeline',p:[['11:37','找素材 footage'],['','剪辑 + 价格条 edit + ticker'],['12:40','IG · TikTok · FB']],n:'故事短片 00:40 · 视频间隔 6 小时 · 6 h between videos'},
+ {img:'drop.jpg',zh:'每周赠送',en:'Weekly Drop giveaway (pilot)',p:[['周一 20:00','上线 launch'],['周六 18:00','最后机会 last call'],['周一 19:30','公布 winners']],n:'只在 X 报名 · TG 和 IG 快拍导流到 X'}
+];
+document.getElementById('own').innerHTML=OWN.map(o=>`<div class="card"><div class="ph"><img src="img/${o.img}" alt="${esc(o.en)}"></div><div class="bd"><h4>${o.zh}<small>${esc(o.en)}</small></h4><div class="pipe">${o.p.map((s,k)=>(k?'<span class="ar">→</span>':'')+`<span>${s[0]?`<b>${esc(s[0])}</b>`:''}${esc(s[1])}</span>`).join('')}</div><div style="color:var(--mute);font-size:14px;margin-top:12px">${esc(o.n)}</div></div></div>`).join('');
+const WK=[
+ ['周一','Mon',[['交易员数据: 热门','Trader data: trending','l'],['新闻短片','News clip'],['IG 周复盘 06:20','IG weekly learning'],['短片周复盘 10:20','Reel weekly review'],['领英职位扫描','LinkedIn job scan'],['赠送公布 19:30','Drop winners','t']]],
+ ['周二','Tue',[['交易员数据: 资金费率','Trader data: funding','l'],['故事短片 00:40','Story reel']]],
+ ['周三','Wed',[['交易员数据: 稳定币','Trader data: stablecoins','l'],['新闻短片','News clip'],['故事短片 00:40','Story reel']]],
+ ['周四','Thu',[['交易员数据: 热门','Trader data: trending','l'],['图表课 15:00','Chart lesson']]],
+ ['周五','Fri',[['交易员数据: 恐惧指数','Trader data: fear','l'],['新闻短片','News clip'],['故事短片 00:40','Story reel']]],
+ ['周六','Sat',[['交易员数据: 资金费率','Trader data: funding','l'],['新闻短片','News clip'],['故事短片 00:40','Story reel'],['赠送最后机会 18:00','Drop last call','t']]],
+ ['周日','Sun',[['交易员数据: 热门','Trader data: trending','l'],['新闻短片','News clip'],['WHAT IF 21:30','WHAT IF reel']]]
+];
+document.getElementById('wk').innerHTML=WK.map(d=>`<div class="d"><b>${d[0]}</b><small>${d[1]}</small>${d[2].map(c=>`<span class="c ${c[2]||''}">${esc(c[0])}<br><span style="opacity:.75">${esc(c[1])}</span></span>`).join('')}</div>`).join('');
+const FL=[
+ ['梗图 20:30 / 23:00 没有任务负责','Meme queue runs to Dec 23; no routine refills it after that'],
+ ['GM 10:00 靠手动','GM has no scheduled task (Mac or by hand)'],
+ ['X 研究号 03:30 / 20:30 负责人不明','Guide link and explainer owner not found in any routine'],
+ ['领英一天两帖','13:00 post plus the 17:00 data post exceed the cap of 1 a day'],
+ ['学院本周 08:30','Academy test week runs at 08:30 until Dec 20, back to 19:00 Dec 21'],
+ ['突发新闻仍是演示','BREAKING writes to a Google Doc only, nothing posts until you OK it'],
+ ['每周赠送仍是试点','Weekly Drop dates are a draft, not a live routine']
+];
+
+document.getElementById('play').addEventListener('click',e=>{play=!play;e.target.textContent=play?'暂停 Pause':'播放 Play'});
+document.getElementById('now').addEventListener('click',()=>{let v=bj();if(v<T0)v+=1440;cur=v;const nx=IT.filter(i=>i.T>=v&&i.k!=='t'&&i.l!=='ops').sort((a,b)=>a.T-b.T)[0]||IT[0];select(nx.id);auto=false});
+const ro=new ResizeObserver(()=>{draw();select(selId)});ro.observe(svg);
+draw();select(selId);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){play=false;document.getElementById('play').textContent='播放 Play'}
+setInterval(nowLine,30000);
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
