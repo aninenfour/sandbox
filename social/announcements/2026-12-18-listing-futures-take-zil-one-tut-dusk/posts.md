@@ -1,6 +1,6 @@
 # New perpetual futures live: TAKE, ZIL, ONE, TUT, DUSK (USDT-M)
 
-Status: releasing EN (X, FB, TG) + PT X. User: no futures-risk line; PT without handles, with the English art. VI keeps its risk line only if the VN team wants it.
+Status: RELEASED (log at the end). No futures-risk line; PT without handles, with the English art. VI text given in chat.
 
 Images: the design team's finals → design-en.jpg (EN + PT), design-vi.jpg (VI). No new design.
 Image says "Now Live"; no launch time given → posts say live now.
@@ -64,3 +64,12 @@ Cùng Hotcoin mừng sinh nhật 9 năm: https://www.hotcoin.com/vi_VN/campaign/
 → $DUSK (DUSKUSDT): Dusk · até 50x
 
 Comemore 9 anos com a Hotcoin: https://www.hotcoin.com/pt_PT/campaign/anniversary9/
+
+---
+
+## Released 2026-12-18 (UTC+8)
+
+- EN X (Hotcoin 🟩), 12:44: https://x.com/1065817584396713984/status/2133785511193886892
+- EN Facebook, 12:45: https://www.facebook.com/107965200554050_1703364668248967
+- EN Telegram, 12:45: https://t.me/c/2399913285/6261
+- PT X (Hotcoin Português), 13:57 (delayed by a session restart): https://x.com/1895401255163576320/status/2133803882119639066
