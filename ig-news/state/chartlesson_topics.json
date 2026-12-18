@@ -1,5 +1,5 @@
 {
- "note": "CHART LESSON topic log (owner, Dec 2). One lesson every 3 days (Dec 2, 5, 8, 11, ...), 17:30 UTC+8 on IG Reel + TikTok (+2 min). A topic is never repeated: check 'done' before picking; take the first 'queue' item for the next date unless news makes another one clearly better (then move it, do not drop it). Each lesson = a different, clearly readable chart idea, real data (Binance + a second source).",
+ "note": "CHART LESSON topic log (owner, Dec 2). One lesson every 3 days (Dec 2, 5, 8, 11, ...), 17:30 UTC+8 on IG Reel + TikTok (+2 min) until Dec 17; from Dec 24 (Grow plan, owner Dec 18): once a week, Thursday ~15:00 UTC+8 on TikTok + Hotcoin Research X + Telegram, no IG Reel (PLAYBOOK §7g). A topic is never repeated: check 'done' before picking; take the first 'queue' item for the next date unless news makes another one clearly better (then move it, do not drop it). Each lesson = a different, clearly readable chart idea, real data (Binance + a second source).",
  "done": [
   {
    "date": "2026-12-02",
@@ -110,35 +110,35 @@
  ],
  "queue": [
   {
-   "date": "2026-12-20",
+   "date": "2026-12-24",
    "topic": "What volume spikes tell you",
    "asset": "BTC/USDT",
    "interval": "1d",
    "idea": "volume panel, ring the biggest spikes and what price did next"
   },
   {
-   "date": "2026-12-23",
+   "date": "2026-12-31",
    "topic": "How to read the 200-day average",
    "asset": "ETH/USDT",
    "interval": "1d",
    "idea": "price above/below the 200-day line (use ETH so it is not a second BTC average lesson in a row)"
   },
   {
-   "date": "2026-12-26",
+   "date": "2027-01-07",
    "topic": "Bitcoin dominance: what share of crypto is BTC",
    "asset": "BTC dominance",
    "interval": "1w",
    "idea": "needs a free dominance history source (CoinGecko global has no history on the free API): check before the run, else swap with a queued topic"
   },
   {
-   "date": "2026-12-29",
+   "date": "2027-01-14",
    "topic": "How to read MACD",
    "asset": "BTC/USDT",
    "interval": "1w",
    "idea": "MACD lower panel (needs an ema-based panel type: check build.py first, else swap with another topic)"
   },
   {
-   "date": "2027-01-01",
+   "date": "2027-01-21",
    "topic": "How to read a higher low",
    "asset": "BTC/USDT",
    "interval": "1d",

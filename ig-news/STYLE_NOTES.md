@@ -11,6 +11,9 @@ Newest rules win over older ones and over PLAYBOOK.md wording where they conflic
 - Don't touch posts that are already scheduled or published.
 - Done Oct 29: news v2 (news2.py) + Academy v2. See PLAYBOOK §4/§6. Before/after: research/2026-W44/style-revision-before-after.jpg.
 
+## OWNER DECISION, Dec 18: Grow IG and TikTok plan
+The owner approved the "Grow IG and TikTok" plan on Dec 18; the full rules are in PLAYBOOK.md "GROW IG AND TIKTOK PLAN (owner approved Dec 18)", which wins over older sections. In short: tier list v2, DOT MATRIX, IN COMMON and photo + text slideshow Reels are STOPPED; news and Academy carousels no longer go to the IG feed (news: IG Story + FB + TikTok photo + Research X; Academy: IG Story + FB + Research X, no TikTok) and the IG Story text never says "New post"; WHAT IF B2 runs Sunday 21:30 only on TikTok + FB Reels + X; CHART LESSON runs Thursday ~15:00 on TikTok + Research X + TG, its cover opening with the day's market move (next: Thu Dec 24); keep 6 h between videos and 2 h between a photo post and a video on IG and TikTok.
+
 ## OWNER FEEDBACK, Dec 16: MEME REACT (mandatory)
 - Owner Dec 16: meme videos carry a joke, not the news line; stats go in the caption. Two-beat setup/punchline with a clip and music switch works. Text must be big and readable at a glance.
 - Owner's words: "I'm part of the 60% is not readable", "the most bitcoin in loss is line from caption of the post not video, video must have a joke". Rebuilt the same day as a two-beat meme with ig-news/memebeats.py: setup clip + top line + sad music, hard cut, punchline clip (an "aura" moment) + top line + a banger whose drop lands on the cut frame. No stat boxes on screen. Lines ~110 px black on a white meme band, max 3 lines. Example: media/2026-12-16-memereact-btc-underwater/ (Neymar sad then Haaland aura).
@@ -77,7 +80,7 @@ holders/holders.py stop on its ERRORs. Save every caption you schedule in the sp
 
 ## OWNER FEEDBACK, Dec 1 (mandatory)
 - **IN COMMON is stopped.** No more parallel-story "What do X and Y have in common?" Reels.
-- **TIERLIST_V2 (the old tier list "sucks", full redo):**
+- **TIERLIST_V2 (the old tier list "sucks", full redo; tier lists STOPPED Dec 18, Grow plan):**
   - Title must be complete and self-explanatory, e.g. "10 assets ranked by return since ChatGPT launched (Nov 2022 to Nov 2026)", not a cryptic pill like "4 years since ChatGPT".
   - Minimal, clean look: white / very light background, the real Hotcoin logo as a faint watermark (low opacity), dark text, tier colours kept but flat and clean.
   - Faster, smoother motion: each asset appears big in the CENTRE (real logo + name + its number), holds briefly, then glides smoothly into its tier row; then the next one. Eased motion, no hard cuts, no slideshow cross-fades.

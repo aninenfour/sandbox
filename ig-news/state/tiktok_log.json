@@ -1336,10 +1336,11 @@
   "format": "video",
   "topic": "DOT MATRIX: weekend (BTC, ETH, app, SOL)",
   "hook": "Saturday? Bitcoin's open",
-  "status": "scheduled",
+  "status": "draft (stopped: DOT MATRIX ended by Grow plan Dec 18)",
   "note": "v916_tiktok.mp4 at media commit 9b8602ea. Scheduled Dec 18 16:00 by the main session (wait_for_completion:false).",
   "doc_row": false,
   "media_commit": "9b8602ea7a36392cfd14c45c89c3725679abc437",
-  "publer_id": "6b24a63de1c1d20c53ccfe93"
+  "publer_id": "6b24a63de1c1d20c53ccfe93",
+  "stop_note": "Grow IG and TikTok plan (owner approved Dec 18) stopped DOT MATRIX. All 5 posts were moved to draft at 12:01 UTC+8 Dec 18 and were not published. Publer ids: IG 6b24a1ef8edee4bfac323601, TikTok 6b24a63de1c1d20c53ccfe93, FB 6b24a6542d0a32a814247815, X 6b24a65f2d0a32a81424781e, TG 6b24a6698edee4bfac3240b1."
  }
 ]

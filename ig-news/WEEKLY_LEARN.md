@@ -21,14 +21,14 @@ For each of the 20 videos write one line: **topic · format · hook (title + cov
 object reveal, big-number contrarian claim, reaction/split-screen, persistent title pill, word-by-word captions, data screenshot).
 Then answer:
 1. Which 2–3 patterns repeat across *different* channels? (A pattern on one channel only is that creator's style, not a trend.)
-2. Which of them can our photo-slideshow Reels and carousels copy cheaply, with real data and no hype?
+2. Which of them can our Reels and carousels copy cheaply, with real data and no hype?
 3. What did our own best and worst post of the week have in common?
 
 ## 3. Ship 1–3 upgrades (same day)
 - A new or changed format → implement it in `reel.py` / `render.py` / `extra_templates.py`, build a real example, look at the frames.
 - A hook/visual rule → add it to `STYLE_NOTES.md` with a before → after example.
 - A rotation change → edit `PLAYBOOK.md` §7b or the slot plan.
-- Pick **one experiment** for the coming week (e.g. "2 of 7 Reels use the tier-list format") and write how we'll judge it
+- Pick **one experiment** for the coming week (e.g. "the Sunday WHAT IF opens on a face"; tier lists, DOT MATRIX and slideshow Reels are STOPPED, PLAYBOOK Grow plan Dec 18) and write how we'll judge it
   (reach, saves, comments vs the previous 7 days).
 Facts stay verified as always; never copy another creator's content, only the format idea.
 
