@@ -397,5 +397,21 @@
   "pose": "09 (stardrop), 02 (tradfi)",
   "channels": [],
   "note": "posters ready and uploaded by 13:25 (posted-img/2026-12-17-*), but the worker restarted twice while Publer submits waited for approval; the 14:28 when=now attempt was interrupted. Nothing created in Publer (checked 16:09). Next run: lime."
+ },
+ {
+  "date": "2026-12-18",
+  "time": "13:58 UTC+8 (X scheduled; FB posted now at 13:58 after a worker restart dropped its submit), Telegram 14:01",
+  "slugs": [
+   "stardrop-predict",
+   "tradfi-0-fee-carnival-round-2"
+  ],
+  "layout": "kv-lime (stardrop win, tradfi win)",
+  "pose": "09 (stardrop), 02 (tradfi)",
+  "channels": [
+   "X main",
+   "Facebook",
+   "Telegram"
+  ],
+  "note": "container reset: re-cut r10 poses with person-cut.py + defringe.py (installed rembg, opencv). Pose 07 rejected on lime: the raised fingertip washes out pale where it meets the photo's top edge. Posters in posted-img/2026-12-18-*. Next run: dark."
  }
 ]
