@@ -64,6 +64,9 @@ SOFT = re.compile(
     r"sponsored|press release|rumou?r|reportedly considering|eyes|set to|poised|here['’]?s|watch:|"
     r"update for|evening update|morning update|bonus code|sign-up|promo code|odds|live:|live updates|"
     r"\?$)", re.I)
+# A rate decision by a big central bank always goes to the top (missed BoE Dec 17, BoJ buried Dec 18).
+CB_DECISION = re.compile(r"\b(Fed|FOMC|Federal Reserve|ECB|European Central Bank|Bank of England|BoE|Bank of Japan|BOJ|PBOC|People's Bank of China)\b"
+                         r".{0,40}\b(raises|hikes|cuts|holds|leaves|keeps|lifts|lowers)\b", re.I)
 HARD = re.compile(
     r"\b(approves?|approved|rejects?|cuts?|hikes?|raises?|holds? rates|rate decision|signs?|signed|"
     r"bans?|banned|launch(es|ed)?|lists?|listed|delists?|hack(ed)?|exploit(ed)?|drained|stolen|"
@@ -180,6 +183,8 @@ def score(g):
         s += 3; why.append("hard verb")
     if BIG.search(titles):
         s += 2; why.append("big name/market")
+    if CB_DECISION.search(titles):
+        s += 4; why.append("central bank decision")
     if re.search(r"\$\s?\d|\d+(\.\d+)?\s?(%|bn|billion|million|m\b|k\b)", titles, re.I):
         s += 1; why.append("has a number")
     s += min(len(outlets), 4) - 1
